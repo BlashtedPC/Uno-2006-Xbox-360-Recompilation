@@ -27,5 +27,5 @@ Add the package to RecompLauncher.
 Select your extracted UNO game folder when prompted.
 Launch the game through RecompLauncher.
   
-<strong>Original game files are not included. You must provide your own copy.</strong>
+<p align="center"><strong>Original game files are not included. You must provide your own copy.</strong>
 </p>
