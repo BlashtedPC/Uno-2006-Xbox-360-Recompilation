@@ -21,11 +21,11 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 
 <p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup</strong>
 
-<p align="center"> Manual Installation:
+<p align="center"> (Manual Installation:
 Download and extract UnoRecomp-v0.5.0-Windows-x64.zip.
 Add the package to RecompLauncher.
 Select your extracted UNO game folder when prompted.
-Launch the game through RecompLauncher.
+Launch the game through RecompLauncher.)
   
 <p align="center"><strong>Original game files are not included. You must provide your own copy.</strong>
 </p>
