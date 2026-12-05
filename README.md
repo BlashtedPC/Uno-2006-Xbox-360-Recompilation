@@ -15,9 +15,9 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 
 <p align="center"> <strong>Requirements:</strong>
                                           
-<p align="center">Windows 10 or later (64-bit)
-<p align="center">RecompLauncher
-<p align="center">Your own extracted Xbox 360 copy of UNO
+<p align="center">~ Windows 10 or later (64-bit)
+<p align="center">~ RecompLauncher
+<p align="center">~ Your own extracted Xbox 360 copy of UNO
 
 <p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup</strong>
 
