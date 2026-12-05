@@ -13,7 +13,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 <p align="center">
 <strong>Notice:</strong> No game files or proprietary Microsoft Xbox 360 code will be provided here. You must acquire a legal copy of the game via your own disc or console to perform the recompilation.
 
-<p align="center"> <strong>Requirements:</strong
+<p align="center"> <strong>Requirements:</strong>
                                           
 <p align="center">Windows 10 or later (64-bit)
 <p align="center">RecompLauncher
@@ -26,5 +26,6 @@ Download and extract UnoRecomp-v0.5.0-Windows-x64.zip.
 Add the package to RecompLauncher.
 Select your extracted UNO game folder when prompted.
 Launch the game through RecompLauncher.
-Original game files are not included. You must provide your own copy.
+  
+<strong>Original game files are not included. You must provide your own copy.</strong>
 </p>
