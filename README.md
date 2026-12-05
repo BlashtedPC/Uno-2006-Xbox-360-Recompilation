@@ -14,6 +14,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 <strong>Notice:</strong> No game files or proprietary Microsoft Xbox 360 code will be provided here. You must acquire a legal copy of the game via your own disc or console to perform the recompilation.
 
 <p align="center"> <strong>Requirements:</strong
+                                          
 <p align="center">Windows 10 or later (64-bit)
 <p align="center">RecompLauncher
 <p align="center">Your own extracted Xbox 360 copy of UNO
