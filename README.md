@@ -12,3 +12,22 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 
 <p align="center">
 <strong>Notice:</strong> No game files or proprietary Microsoft Xbox 360 code will be provided here. You must acquire a legal copy of the game via your own disc or console to perform the recompilation.
+
+<p align="center"> UNO (Xbox 360) Recompilation v0.5.0 (Beta)
+
+Initial Windows x64 release of the Xbox 360 version of UNO (2006), recompiled to run natively on Windows. Features like leaderboards, achievements, and multiplayer are currently not working.
+
+<strong>Requirements:</strong>
+Windows 10 or later (64-bit)
+RecompLauncher
+Your own extracted Xbox 360 copy of UNO
+
+<strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup</strong>
+
+Manual Installation:
+Download and extract UnoRecomp-v0.5.0-Windows-x64.zip.
+Add the package to RecompLauncher.
+Select your extracted UNO game folder when prompted.
+Launch the game through RecompLauncher.
+Original game files are not included. You must provide your own copy.
+</p>
