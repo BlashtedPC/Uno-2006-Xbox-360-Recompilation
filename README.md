@@ -1,7 +1,7 @@
 # Uno-2006-Xbox-360-Recompilation
 
 <p align="center">
-  <img src="[https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/image1]" alt="GitHub Repository Banner" width="900">
+  <img src="[https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/image1]](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/uno%20image.jpg)" alt="Uno image.jpg" width="900">
 </p>
 
 An Uno (2006) Xbox 360 Recompilation project focused on bringing the Xbox 360 arcade classic from Carbonated Games back to life, natively on PC with eventual multiplayer support.
