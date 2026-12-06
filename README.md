@@ -17,13 +17,11 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 
 <p align="center"> <strong>Beta Requirements:</strong>
                                           
-<p align="center">~ Windows 10 or later (64-bit)
-
-<p align="center"> (Note: MacOS/Linux/Android not supported at this time)
+<p align="center">~ Windows 10 or later (64-bit) | (Note: MacOS/Linux/Android not supported at this time)
 
 <p align="center">~ Latest ZIP folder download from the Releases section
   
-<p align="center">~ Your own Xbox 360 copy of UNO 
+<p align="center">~ Your own legally acquired Xbox 360 copy of UNO 
   
 <p align="center">(Note: Once acquired, your copy of Uno will be a file with no file extension. The game files must be extracted from this beforehand. Use the tool below to manually pull your game files from that package. You will want to place these extracted game files in the same folder as your recompilation files from the ZIP you downloaded from the Releases section.)
 
