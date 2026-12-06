@@ -39,6 +39,8 @@ NOTICE: Online functionality is currently in development and should be out by en
 <em>If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.</em>
 </p>
 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 </p>
 <p align="center">
 NOTICE: No proprietary Xbox 360 code or UNO game files will be provided here. You must bring your own legal copy of the game for recompilation. 
