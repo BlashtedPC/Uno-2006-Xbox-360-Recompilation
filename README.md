@@ -1,4 +1,4 @@
-<h1 align="center">Uno (2006) Xbox 360 Recompilation</h1>
+<h1 align="center">Uno (2006) Xbox 360 Recompilation *CURRENTLY IN BETA*</h1>
 
 <p align="center">
 <img src="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/uno%20image.jpg?raw=true" alt="Uno image" width="100">
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade classic Uno from Carbonated Games back to life, 20 years later, natively on PC, with online multiplayer support, enhanced resolution, webcam capabilities, additional gamepad support, Steam Deck support, and more.
+An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade classic Uno from Carbonated Games back to life, 20 years later, natively on PC, with eventual online multiplayer support, enhanced resolution, webcam capabilities, additional gamepad support, Steam Deck support, and more.
 </p>
 
 <p align="center">
