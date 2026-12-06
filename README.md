@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade classic Uno from Carbonated Games back to life, 20 years later, natively on PC, with eventual online multiplayer support, enhanced resolution, webcam capabilities, additional gamepad support, Steam Deck support, and more.
+An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade classic UNO from Carbonated Games back to life, 20 years later, natively on PC, with eventual online multiplayer support, enhanced resolution, webcam capabilities, additional gamepad support, Steam Deck support, and more.
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of UNO 
   
-<p align="center">(Note: Once acquired, your copy of Uno will be a file with no file extension. The game files must be extracted from this beforehand. Use the tool below to manually pull your game files from that package. You will want to place these extracted game files in the same folder as your recompilation files from the ZIP you downloaded from the Releases section.)
+<p align="center">(Note: Once acquired legitimately, your copy of UNO will be a file with no file extension. The game files must be extracted from that package beforehand. Use the tool below to manually pull all of the your files/folders from that package. You will want to place these extracted game files/folders in the same folder as your recompilation files from the ZIP you downloaded from the Releases section.)
 
 <p align="center">Velocity Extraction Tool: https://github.com/hetelek/Velocity/releases
 
