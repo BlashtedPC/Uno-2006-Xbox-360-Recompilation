@@ -18,12 +18,10 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 <p align="center"> <strong>Beta Requirements:</strong>
                                           
 <p align="center">~ Windows 10 or later (64-bit) | (MacOS/Linux/Android not supported at this time)
-
-<p align="center">~ Latest ZIP folder download from the Releases section
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of UNO 
   
-<p align="center">(Note: Once acquired legitimately, your copy of UNO will be a file with no file extension. The game files must be extracted from that package beforehand. Use the tool below to manually pull all of the your files/folders from that package. You will want to place these extracted game files/folders in the same folder as your recompilation files from the ZIP you downloaded from the Releases section.)
+<p align="center">(Note: Once acquired legitimately, your copy of UNO will likely be a file with no file extension which is not ready for recompilation. The game files must be extracted from that package beforehand. Use the extraction tool below to manually pull all of the game files/folders from that single package. 
 
 <p align="center">Velocity Extraction Tool: https://github.com/hetelek/Velocity/releases
 
