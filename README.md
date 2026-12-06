@@ -34,4 +34,5 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center"><strong>Original game files are not included. You must provide your own copy.</strong>
+<p align="center"><strong>AI Disclosure: AI-Assisted Coding was used in the development of this project.</strong>
 </p>
