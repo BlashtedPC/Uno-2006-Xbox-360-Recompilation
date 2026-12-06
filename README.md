@@ -13,7 +13,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-<p align="center"> <strong>Beta Requirements:</strong>
+<p align="center"> <strong>Requirements:</strong>
                                           
 <p align="center">~ Windows 10 or later
   
