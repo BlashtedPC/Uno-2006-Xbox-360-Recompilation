@@ -24,14 +24,9 @@ NOTICE: Online functionality is currently in development and should be out by en
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-<p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select your folder containing the games' files. 
+<p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select your folder containing the game file. 
   
-<p align="center">(Note: Once acquired legitimately, your copy of UNO will likely be a file with no file extension which is not ready for recompilation. The game files must be extracted from that package beforehand. Use the extraction tool below to manually pull all of the game files/folders from that single package. It is recommended to place these files/folders in their own dedicated game folder wherever you like. You then should not encounter any issues getting the game set up with RecompLauncher.
-
 <p align="center">If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game files are. You can then run "uno_2006.exe" directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.</strong>
-
-<p align="center">Velocity Extraction Tool: https://github.com/hetelek/Velocity/releases
-</p>
 
 <p align="center">
 NOTICE: No proprietary Xbox 360 code or UNO game files will be provided here. You must bring your own legal copy of the game for recompilation. 
