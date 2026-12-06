@@ -19,7 +19,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 <p align="center">~ RecompLauncher
 <p align="center">~ Your own Xbox 360 copy of UNO (Note: Once acquired, your copy of Uno will be a file with no file extension. The game files must be extracted from this beforehand. Use the tool below to manually pull your game files from that package. You will want to place these extracted game files in the same folder as your recompilation files from the ZIP you downloaded from the Releases section.)
 
-Velocity Extraction Tool: https://github.com/hetelek/Velocity/releases
+<p align="center">Velocity Extraction Tool: https://github.com/hetelek/Velocity/releases
 
 <p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360).</strong>
 
