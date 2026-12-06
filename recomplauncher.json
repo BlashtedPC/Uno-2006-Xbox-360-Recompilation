@@ -1,0 +1,66 @@
+﻿{
+    "$schema":  "https://recomplauncher.com/schema/recomplauncher.json",
+    "format":  1,
+    "name":  "UNO (Xbox 360)",
+    "repo":  "BlashtedPC/Uno-2006-Xbox-360-Recompilation",
+    "inputs":  [
+                   {
+                       "id":  "game",
+                       "label":  "Your Xbox 360 copy of UNO",
+                       "help":  "Select your original STFS package file or an extracted folder containing default.xex.",
+                       "formats":  [
+                                       {
+                                           "type":  "file"
+                                       },
+                                       {
+                                           "type":  "folder"
+                                       }
+                                   ],
+                       "check":  {
+                                     "ids":  [
+                                                 "584107F3"
+                                             ]
+                                 }
+                   }
+               ],
+    "prepare":  {
+                    "program":  [
+                                    "uno_2006.exe"
+                                ],
+                    "args":  [
+                                 "--prepare",
+                                 "--game={input:game}",
+                                 "--out={data}/game"
+                             ],
+                    "done":  [
+                                 "{data}/game/recomp-prepared.txt"
+                             ]
+                },
+    "start":  {
+                  "program":  [
+                                  "uno_2006.exe"
+                              ],
+                  "args":  [
+                               "--game_data_root={data}/game"
+                           ]
+              },
+    "folders":  {
+                    "cache":  [
+                                  {
+                                      "path":  "{data}/cache"
+                                  }
+                              ],
+                    "logs":  [
+                                 {
+                                     "path":  "{data}/logs"
+                                 }
+                             ]
+                },
+    "actions":  [
+                    {
+                        "id":  "logs",
+                        "label":  "Open Logs Folder",
+                        "open":  "logs"
+                    }
+                ]
+}
