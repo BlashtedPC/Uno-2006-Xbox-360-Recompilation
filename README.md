@@ -9,8 +9,8 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 </p>
 
 <p align="center">
-<strong>Notice:</strong> No game files or proprietary Microsoft Xbox 360 code will be provided here. You must acquire a legal copy of the game via your own disc or console to perform the recompilation.
-
+NOTICE: Online functionality is currently in development and should be out by end of year.
+</p>
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center"> <strong>Requirements:</strong>
