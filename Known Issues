@@ -1,8 +1,9 @@
 Known Issues:
 
-~ Multiplayer is currently not working
-~ Download Content menu is currently not working 
-~ Leaderboards menu is currently not working
-~ Achievements menu is currently not working
-~ Gamertag shows as "User" with a blank white square as the gamerpic
-~ Webcam implementation is currently not working 
+~ Multiplayer is currently not working in game
+~ Download Content menu is currently not working in game
+~ Leaderboards menu is currently not working in game
+~ Achievements menu is currently not working in game
+~ Gamertag shows as "User" with a blank white square as the gamerpic in game
+~ Webcam implementation is currently not working in game
+~ MacOS/Linux/Android are not supported
