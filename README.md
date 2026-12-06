@@ -23,6 +23,8 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 
 <p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)
 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 <p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select your folder containing the games' files.</strong>
   
 <p align="center">(Note: Once acquired legitimately, your copy of UNO will likely be a file with no file extension which is not ready for recompilation. The game files must be extracted from that package beforehand. Use the extraction tool below to manually pull all of the game files/folders from that single package. It is recommended to place these files/folders in their own dedicated game folder wherever you like. 
