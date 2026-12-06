@@ -13,15 +13,23 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 <p align="center">
 <strong>Notice:</strong> No game files or proprietary Microsoft Xbox 360 code will be provided here. You must acquire a legal copy of the game via your own disc or console to perform the recompilation.
 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 <p align="center"> <strong>Beta Requirements:</strong>
                                           
 <p align="center">~ Windows 10 or later (64-bit) (MacOS/Linux/Android not supported at this time)
 <p align="center">~ RecompLauncher
-<p align="center">~ Your own Xbox 360 copy of UNO (Note: Once acquired, your copy of Uno will be a file with no file extension. The game files must be extracted from this beforehand. Use the tool below to manually pull your game files from that package. You will want to place these extracted game files in the same folder as your recompilation files from the ZIP you downloaded from the Releases section.)
+<p align="center">~ Your own Xbox 360 copy of UNO 
+  
+<p align="center">(Note: Once acquired, your copy of Uno will be a file with no file extension. The game files must be extracted from this beforehand. Use the tool below to manually pull your game files from that package. You will want to place these extracted game files in the same folder as your recompilation files from the ZIP you downloaded from the Releases section.)
 
 <p align="center">Velocity Extraction Tool: https://github.com/hetelek/Velocity/releases
 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 <p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360).</strong>
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center"><strong>Original game files are not included. You must provide your own copy.</strong>
 </p>
