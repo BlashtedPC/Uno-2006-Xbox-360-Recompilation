@@ -9,33 +9,604 @@
       "label": "Your extracted Xbox 360 copy of UNO",
       "help": "Select the folder containing default.xex.",
       "formats": [
-        { "type": "folder" }
+        {
+          "type": "folder"
+        }
       ],
       "check": {
         "file": "default.xex",
-        "ids": ["584107F3"]
+        "ids": [
+          "584107F3"
+        ]
       }
     }
   ],
   "start": {
-    "program": ["uno_2006.exe"],
+    "program": [
+      "uno_2006.exe"
+    ],
     "args": [
-      "--game_data_root={input:game}"
+      "--game_data_root={data}/game"
     ]
   },
+  "saves": [
+    "{data}/userdata"
+  ],
   "folders": {
+    "saves": [
+      {
+        "path": "{data}/userdata"
+      }
+    ],
     "cache": [
-      { "path": "{data}/cache" }
+      {
+        "path": "{data}/cache"
+      }
     ],
     "logs": [
-      { "path": "{data}/logs" }
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "game": [
+      {
+        "path": "{data}/game"
+      }
     ]
   },
   "actions": [
+    {
+      "id": "saves",
+      "label": "Open Saves Folder",
+      "open": "saves"
+    },
     {
       "id": "logs",
       "label": "Open Logs Folder",
       "open": "logs"
     }
-  ]
+  ],
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{data}/uno_2006.toml"
+        }
+      ],
+      "ensure": {
+        "keybind_a": "\"Space,Z\"",
+        "keybind_b": "\"X,Backspace\"",
+        "keybind_x": "\"C\"",
+        "keybind_y": "\"V\"",
+        "keybind_left_shoulder": "\"Q\"",
+        "keybind_right_shoulder": "\"E\"",
+        "keybind_left_trigger": "\"1,Control\"",
+        "keybind_right_trigger": "\"Shift,3\"",
+        "keybind_lstick_up": "\"W\"",
+        "keybind_lstick_down": "\"S\"",
+        "keybind_lstick_left": "\"A\"",
+        "keybind_lstick_right": "\"D\"",
+        "keybind_lstick_press": "\"F\"",
+        "keybind_rstick_up": "\"I\"",
+        "keybind_rstick_down": "\"K\"",
+        "keybind_rstick_left": "\"J\"",
+        "keybind_rstick_right": "\"L\"",
+        "keybind_rstick_press": "\"G\"",
+        "keybind_dpad_up": "\"Up\"",
+        "keybind_dpad_down": "\"Down\"",
+        "keybind_dpad_left": "\"Left\"",
+        "keybind_dpad_right": "\"Right\"",
+        "keybind_start": "\"Return\"",
+        "keybind_back": "\"Tab\"",
+        "log_file": "'{data}/logs/uno_2006.log'"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "window",
+      "label": "Fullscreen",
+      "help": "Fullscreen fills your screen. Off plays in a window.",
+      "choices": [
+        {
+          "label": "Fullscreen",
+          "set": {
+            "fullscreen": "true"
+          }
+        },
+        {
+          "label": "Windowed",
+          "set": {
+            "fullscreen": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "fullscreen": "false"
+      },
+      "group": "Display"
+    },
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "What the game draws at, and the size of its window. Higher is sharper but needs a stronger graphics card.",
+      "choices": [
+        {
+          "label": "720p",
+          "set": {
+            "resolution": "\"720p\""
+          }
+        },
+        {
+          "label": "1080p",
+          "set": {
+            "resolution": "\"1080p\""
+          }
+        },
+        {
+          "label": "1440p",
+          "set": {
+            "resolution": "\"1440p\""
+          }
+        },
+        {
+          "label": "4K",
+          "set": {
+            "resolution": "\"4k\""
+          }
+        }
+      ],
+      "defaults": {
+        "resolution": "\"720p\""
+      },
+      "group": "Display"
+    },
+    {
+      "id": "monitor",
+      "label": "Monitor",
+      "help": "Which screen the game opens on. Automatic uses the default one.",
+      "choices": [
+        {
+          "label": "Automatic",
+          "set": {
+            "monitor": "0"
+          }
+        },
+        {
+          "label": "Primary",
+          "set": {
+            "monitor": "1"
+          }
+        },
+        {
+          "label": "Second",
+          "set": {
+            "monitor": "2"
+          }
+        },
+        {
+          "label": "Third",
+          "set": {
+            "monitor": "3"
+          }
+        }
+      ],
+      "defaults": {
+        "monitor": "0"
+      },
+      "group": "Display"
+    },
+    {
+      "id": "letterbox",
+      "label": "Letterbox",
+      "help": "Adds black bars to keep the picture's shape on screens that aren't 4:3 or 16:9.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "present_letterbox": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "present_letterbox": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "present_letterbox": "false"
+      },
+      "group": "Display"
+    },
+    {
+      "id": "vrr",
+      "label": "Variable refresh",
+      "help": "Shows each frame as soon as it's ready on G-Sync and FreeSync screens. Off waits for the screen's refresh.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "d3d12_allow_variable_refresh_rate_and_tearing": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "d3d12_allow_variable_refresh_rate_and_tearing": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "d3d12_allow_variable_refresh_rate_and_tearing": "false"
+      },
+      "group": "Display"
+    },
+    {
+      "id": "dither",
+      "label": "Dithering",
+      "help": "Smooths colour banding in gradients. Costs next to nothing.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "present_dither": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "present_dither": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "present_dither": "false"
+      },
+      "group": "Display"
+    },
+    {
+      "id": "mute",
+      "label": "Sound",
+      "help": "Turn the game's sound on or off.",
+      "group": "Audio",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "audio_mute": "false"
+          }
+        },
+        {
+          "label": "Muted",
+          "set": {
+            "audio_mute": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "audio_mute": "false"
+      }
+    },
+    {
+      "id": "audio_buffer",
+      "label": "Audio buffer",
+      "group": "Audio",
+      "advanced": true,
+      "help": "How many audio frames the game queues, 4 to 64. Lower reduces delay but can crackle. Raise it if you hear stutter.",
+      "slider": {
+        "key": "audio_maxqframes",
+        "min": 4,
+        "max": 64,
+        "step": 4,
+        "format": "%g"
+      },
+      "defaults": {
+        "audio_maxqframes": "16"
+      }
+    },
+    {
+      "id": "input",
+      "label": "Input",
+      "help": "Which system reads your controller. SDL works with most controllers. XInput is for Xbox controllers.",
+      "choices": [
+        {
+          "label": "SDL",
+          "set": {
+            "input_backend": "\"sdl\""
+          }
+        },
+        {
+          "label": "XInput",
+          "set": {
+            "input_backend": "\"xinput\""
+          }
+        }
+      ],
+      "defaults": {
+        "input_backend": "\"sdl\""
+      },
+      "group": "Controls"
+    },
+    {
+      "id": "guide",
+      "label": "Guide button",
+      "help": "Lets the controller's Guide/Home button reach the game instead of Windows.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "guide_button": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "guide_button": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "guide_button": "false"
+      },
+      "group": "Controls"
+    },
+    {
+      "id": "mnk",
+      "label": "Keyboard and mouse",
+      "help": "Play with a keyboard and mouse as if they were a controller.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "mnk_mode": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "mnk_mode": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "mnk_mode": "false"
+      },
+      "group": "Controls"
+    },
+    {
+      "id": "mnk_mouse",
+      "label": "Mouse as right stick",
+      "help": "With keyboard and mouse on, the mouse moves the right stick. Off uses keys only.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "mnk_mouse": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "mnk_mouse": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "mnk_mouse": "false"
+      },
+      "group": "Controls"
+    },
+    {
+      "id": "keys_buttons",
+      "label": "Buttons",
+      "group": "Keyboard & Mouse",
+      "help": "Press a key chip, then the key you want. Needs Keyboard and mouse turned on.",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "names": {
+          "Ctrl": "Control"
+        },
+        "actions": [
+          {
+            "label": "A",
+            "key": "keybind_a"
+          },
+          {
+            "label": "B",
+            "key": "keybind_b"
+          },
+          {
+            "label": "X",
+            "key": "keybind_x"
+          },
+          {
+            "label": "Y",
+            "key": "keybind_y"
+          },
+          {
+            "label": "Left bumper",
+            "key": "keybind_left_shoulder"
+          },
+          {
+            "label": "Right bumper",
+            "key": "keybind_right_shoulder"
+          },
+          {
+            "label": "Left trigger",
+            "key": "keybind_left_trigger"
+          },
+          {
+            "label": "Right trigger",
+            "key": "keybind_right_trigger"
+          }
+        ]
+      },
+      "defaults": {
+        "keybind_a": "Space,Z",
+        "keybind_b": "X,Backspace",
+        "keybind_x": "C",
+        "keybind_y": "V",
+        "keybind_left_shoulder": "Q",
+        "keybind_right_shoulder": "E",
+        "keybind_left_trigger": "1,Control",
+        "keybind_right_trigger": "Shift,3"
+      }
+    },
+    {
+      "id": "keys_left",
+      "label": "Left stick",
+      "group": "Keyboard & Mouse",
+      "help": "Keys that move the left stick.",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "names": {
+          "Ctrl": "Control"
+        },
+        "actions": [
+          {
+            "label": "Up",
+            "key": "keybind_lstick_up"
+          },
+          {
+            "label": "Down",
+            "key": "keybind_lstick_down"
+          },
+          {
+            "label": "Left",
+            "key": "keybind_lstick_left"
+          },
+          {
+            "label": "Right",
+            "key": "keybind_lstick_right"
+          },
+          {
+            "label": "Press",
+            "key": "keybind_lstick_press"
+          }
+        ]
+      },
+      "defaults": {
+        "keybind_lstick_up": "W",
+        "keybind_lstick_down": "S",
+        "keybind_lstick_left": "A",
+        "keybind_lstick_right": "D",
+        "keybind_lstick_press": "F"
+      }
+    },
+    {
+      "id": "keys_right",
+      "label": "Right stick",
+      "group": "Keyboard & Mouse",
+      "help": "Keys that move the right stick when Mouse as right stick is off.",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "names": {
+          "Ctrl": "Control"
+        },
+        "actions": [
+          {
+            "label": "Up",
+            "key": "keybind_rstick_up"
+          },
+          {
+            "label": "Down",
+            "key": "keybind_rstick_down"
+          },
+          {
+            "label": "Left",
+            "key": "keybind_rstick_left"
+          },
+          {
+            "label": "Right",
+            "key": "keybind_rstick_right"
+          },
+          {
+            "label": "Press",
+            "key": "keybind_rstick_press"
+          }
+        ]
+      },
+      "defaults": {
+        "keybind_rstick_up": "I",
+        "keybind_rstick_down": "K",
+        "keybind_rstick_left": "J",
+        "keybind_rstick_right": "L",
+        "keybind_rstick_press": "G"
+      }
+    },
+    {
+      "id": "keys_menu",
+      "label": "D-pad and menu",
+      "group": "Keyboard & Mouse",
+      "help": "The D-pad, Start and Back.",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "names": {
+          "Ctrl": "Control"
+        },
+        "actions": [
+          {
+            "label": "D-pad up",
+            "key": "keybind_dpad_up"
+          },
+          {
+            "label": "D-pad down",
+            "key": "keybind_dpad_down"
+          },
+          {
+            "label": "D-pad left",
+            "key": "keybind_dpad_left"
+          },
+          {
+            "label": "D-pad right",
+            "key": "keybind_dpad_right"
+          },
+          {
+            "label": "Start",
+            "key": "keybind_start"
+          },
+          {
+            "label": "Back",
+            "key": "keybind_back"
+          }
+        ]
+      },
+      "defaults": {
+        "keybind_dpad_up": "Up",
+        "keybind_dpad_down": "Down",
+        "keybind_dpad_left": "Left",
+        "keybind_dpad_right": "Right",
+        "keybind_start": "Return",
+        "keybind_back": "Tab"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "Advanced",
+      "advanced": true
+    }
+  ],
+  "prepare": {
+    "program": [
+      "uno_2006.exe"
+    ],
+    "args": [
+      "--prepare",
+      "--game={input:game}",
+      "--out={data}/game"
+    ],
+    "label": "Copying your UNO files and creating the menu files the game needs",
+    "done": [
+      "{data}/game/recomp-prepared.txt"
+    ],
+    "keeps_copy": true
+  }
 }
