@@ -32,3 +32,7 @@ NOTICE: Online functionality is currently in development and should be out by en
 
 <p align="center">Velocity Extraction Tool: https://github.com/hetelek/Velocity/releases
 </p>
+
+<p align="center">
+NOTICE: No proprietary Xbox 360 code or UNO game files will be provided here. You must bring your own legal copy of the game for recompilation. 
+</p>
