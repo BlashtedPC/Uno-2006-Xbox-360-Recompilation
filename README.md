@@ -24,22 +24,16 @@ NOTICE: Online functionality is currently in development and should be out by en
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Use GitHub-compatible Markdown with HTML alignment:
 
-Writing
-
-\<p align="center"\>
-
+<p align="center">
 **Recommended Installation:** Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select the game file from your local folder.
+</p>
 
-\</p\>
+<p align="center">
+<em>If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.</em>
+</p>
 
-\<p align="center"\>
-
-_If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run__`uno_2006.exe`__directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead._
-
-\</p\>
-
+</p>
 <p align="center">
 NOTICE: No proprietary Xbox 360 code or UNO game files will be provided here. You must bring your own legal copy of the game for recompilation. 
 </p>
