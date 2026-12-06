@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade classic UNO from Carbonated Games back to life, 20 years later, natively on PC, with eventual online multiplayer support, enhanced resolution, webcam capabilities, additional gamepad support, Steam Deck support, and more.
+An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade classic UNO from Carbonated Games back to life, 20 years later, natively on PC, with online multiplayer support, enhanced resolution, webcam capabilities, additional gamepad support, Steam Deck support, and more.
 </p>
 
 <p align="center">
