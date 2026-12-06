@@ -11,6 +11,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 <p align="center">
 NOTICE: Online functionality is currently in development and should be out by end of year.
 </p>
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center"> <strong>Requirements:</strong>
