@@ -9,7 +9,7 @@ An Xbox 360 recompilation project dedicated to bringing the Xbox Live Arcade cla
 <p align="center">
 Featuring online and local multiplayer, achievements, enhanced resolution, webcam support, cloud saves, leaderboards, gamepad support, customizable keybinds, and an easy setup with RecompLauncher!
 <p align="center">
-Also featuring <strong>RexLiveless Guide integration</strong>, bringing the classic Xbox 360 social experience to PC with profile customization, friends lists, messaging, notifications, game invites, customizable Guide themes, and more!
+Also featuring <strong>RexLiveless Guide integration</strong>, bringing the classic Xbox 360 social experience to PC with profile customization, friends lists, messaging, notifications, game invites, customizable Guide themes such as Blades, and more!
 </p>
 
 <p align="center">
