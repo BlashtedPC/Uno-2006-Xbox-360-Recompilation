@@ -5,7 +5,11 @@
 </p>
 
 <p align="center">
-An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade classic UNO from Carbonated Games back to life, 20 years later, natively on PC, with online/local multiplayer support, achievements, enhanced resolution, webcam capabilities, cloud saves, leaderboards, gamepad support, and more.
+An Xbox 360 recompilation project dedicated to bringing the Xbox Live Arcade classic UNO (2006), originally developed by Carbonated Games, back to life 20 years later as a native PC experience.
+
+Featuring online and local multiplayer, achievements, enhanced resolution, webcam support, cloud saves, leaderboards, gamepad support, customizable keybinds, and much more!
+
+Also featuring <strong>RexLiveless Guide integration</strong>, bringing the classic Xbox 360 social experience to PC with profile customization, friends lists, messaging, notifications, game invites, customizable Guide themes, and more!
 </p>
 
 <p align="center">
