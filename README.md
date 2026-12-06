@@ -24,7 +24,7 @@ NOTICE: Online functionality is currently in development and should be out by en
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-<p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select your folder containing the game file. 
+<p align="center"> <strong>Recommended Installation: Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select the game file from your local folder. 
   
 <p align="center">If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game files are. You can then run "uno_2006.exe" directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.</strong>
 
