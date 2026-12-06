@@ -20,7 +20,7 @@ NOTICE: Online functionality is currently in development and should be out by en
 
 <p align="center"> <strong>Requirements:</strong>
                                           
-<p align="center">~ Windows 10 or later
+<p align="center">~ Windows 10 (64-bit) or later
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of UNO 
 
