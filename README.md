@@ -9,7 +9,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 </p>
 
 <p align="center">
-NOTICE: Online functionality is currently in development and should be out by end of year.
+NOTICE: Online functionality is currently in development and should be out by end of year.</em>
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -26,7 +26,7 @@ NOTICE: Online functionality is currently in development and should be out by en
 
 
 <p align="center">
-**Recommended Installation:** Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select the game file from your local folder.
+<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select the game file from your local folder.
 </p>
 
 <p align="center">
