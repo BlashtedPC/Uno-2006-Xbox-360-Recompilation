@@ -1,8 +1,6 @@
 <h1 align="center">UNO (2006) Xbox 360 Recompilation | *IN BETA*</h1>
 
 <p align="center">
-<img src="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/uno%20image.jpg?raw=true" alt="Uno image" width="100">
-<br><br>
 <img src="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/uno%20image%202.jpg?raw=true" alt="Uno image 2" width="400">
 </p>
 
