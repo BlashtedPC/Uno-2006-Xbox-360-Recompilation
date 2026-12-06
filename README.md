@@ -17,7 +17,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 
 <p align="center"> <strong>Beta Requirements:</strong>
                                           
-<p align="center">~ Windows 10 or later (64-bit) | (MacOS/Linux/Android not supported at this time)
+<p align="center">~ Windows 10 or later (64-bit) | (MacOS/Linux/Android/SteamOS not supported at this time)
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of UNO 
 
