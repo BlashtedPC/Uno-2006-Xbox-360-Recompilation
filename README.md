@@ -19,7 +19,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
                                           
 <p align="center">~ Windows 10 or later (64-bit)
 
-(Note: MacOS/Linux/Android not supported at this time)
+<p align="center"> (Note: MacOS/Linux/Android not supported at this time)
 
 <p align="center">~ Latest ZIP folder download from the Releases section
   
