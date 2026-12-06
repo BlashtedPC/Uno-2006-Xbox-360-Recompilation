@@ -30,7 +30,7 @@ NOTICE: Online functionality is currently in development and should be out by en
 
 
 <p align="center">
-<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) and select the game file from your local folder.
+<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) in the Catalog and select the game file from your local folder.
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
