@@ -1,0 +1,41 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "UNO (Xbox 360)",
+  "repo": "BlashtedPC/Uno-2006-Xbox-360-Recompilation",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your extracted Xbox 360 copy of UNO",
+      "help": "Select the folder containing default.xex.",
+      "formats": [
+        { "type": "folder" }
+      ],
+      "check": {
+        "file": "default.xex",
+        "ids": ["584107F3"]
+      }
+    }
+  ],
+  "start": {
+    "program": ["uno_2006.exe"],
+    "args": [
+      "--game_data_root={input:game}"
+    ]
+  },
+  "folders": {
+    "cache": [
+      { "path": "{data}/cache" }
+    ],
+    "logs": [
+      { "path": "{data}/logs" }
+    ]
+  },
+  "actions": [
+    {
+      "id": "logs",
+      "label": "Open Logs Folder",
+      "open": "logs"
+    }
+  ]
+}
