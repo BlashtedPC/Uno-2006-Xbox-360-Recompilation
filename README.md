@@ -15,7 +15,7 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 
 <p align="center"> <strong>Beta Requirements:</strong>
                                           
-<p align="center">~ Windows 10 or later (64-bit) | (MacOS/Linux/Android/SteamOS not supported at this time)
+<p align="center">~ Windows 10 or later
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of UNO 
 
@@ -30,9 +30,4 @@ An Xbox 360 recompilation project focused on bringing the Xbox Live Arcade class
 <p align="center">If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game files are. You can then run "uno_2006.exe" directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.</strong>
 
 <p align="center">Velocity Extraction Tool: https://github.com/hetelek/Velocity/releases
-
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-<p align="center"><strong>Original game files are not included. You must provide your own copy.</strong>
-<p align="center"><strong>AI Disclosure: AI-Assisted coding was used in the development of this project.</strong>
 </p>
