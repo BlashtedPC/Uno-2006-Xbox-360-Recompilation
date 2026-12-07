@@ -43,5 +43,5 @@ Also featuring <strong>RexLiveless Guide integration</strong>, bringing the clas
 
 </p>
 <p align="center">
-NOTICE: No proprietary Xbox 360 code or UNO game/DLC files will be provided here. You must bring your own legal copy of the game for recompilation. 
+NOTICE: This project does NOT connect to the actual Xbox Live servers and instead connects to RexLiveless servers for online features. No proprietary Xbox 360 code or UNO game/DLC files will be provided here. You must bring your own legal copy of the game for recompilation.
 </p>
