@@ -18,13 +18,13 @@ Also featuring <strong>RexLiveless Guide integration</strong>, bringing the clas
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-<p align="center"> <strong>Requirements:</strong>
+<p align="center"> <strong>Requirements:</strong></p>
                                           
 <p align="center">~ Windows 10 (64-bit) or later
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of UNO 
 
-<p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)
+<p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)</p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
