@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-NOTICE: Online functionality is currently in development and should be out within the next week. This will be the release of 1.0. </em>
+NOTICE: Online & Guide functionality are currently in development and should be out within the next week. This will be the release of 1.0. </em>
 </p>
 
 <p align="center">
