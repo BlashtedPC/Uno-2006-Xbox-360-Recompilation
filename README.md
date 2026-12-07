@@ -9,7 +9,7 @@ NOTICE: Online & Guide functionality are currently in development and should be 
 </p>
 
 <p align="center">
-An Xbox 360 recompilation project dedicated to bringing the Xbox Live Arcade classic UNO (2006), originally developed by Carbonated Games, back to life 20 years later as a native PC experience.
+An Xbox 360 recompilation project dedicated to bringing the explosive vehicular combat classic Full Auto (2006), originally developed by Pseudo Interactive, back to life 20 years later as a native PC experience.
 <p align="center">
 Featuring online and local multiplayer, original achievements, enhanced resolution, webcam support, cloud saves, leaderboards, gamepad support, customizable keybinds, and an easy setup with RecompLauncher!
 <p align="center">
