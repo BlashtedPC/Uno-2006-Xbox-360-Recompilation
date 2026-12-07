@@ -30,7 +30,7 @@ Also featuring <strong>RexLiveless Guide integration</strong>, bringing the clas
 
 
 <p align="center">
-<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) in the Catalog and select the game file from your local folder.
+<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) in the Catalog, click Easy Setup, then select the game file from your local folder. Done! 
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
