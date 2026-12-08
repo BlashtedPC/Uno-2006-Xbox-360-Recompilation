@@ -16,12 +16,12 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 ---
 
-<h2 align="center">ReXLiveLess, Multiplayer, Leaderboards, Achievements, &amp; Community Events</h2>
+<h2 align="center">ReXLiveless, Multiplayer, Leaderboards, Achievements, &amp; Community Events</h2>
 
 - Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby, a feature not possible before. 
 - Compare scores with friends and see where you rank on the worldwide leaderboards.
 - Join optional rotating Community Events **Friday, Saturday, and Sunday, 6–10 p.m. Eastern**.
-- The **ReXLiveLess Guide** brings back auto sign-in, profile customization, friends lists, messaging, notifications, game invites, and customizable themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
+- The **ReXLiveless Guide** brings back auto sign-in, profile customization, friends lists, messaging, notifications, game invites, and customizable themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 
 <h2 align="center">Webcam, Voice Chat, DLC, Custom Music, &amp; Mod Support</h2>
 
