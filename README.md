@@ -13,7 +13,7 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 <p align="center">
 Twenty years later, the Xbox Live Arcade classic UNO (2006), originally developed by Carbonated Games, returns as a native PC experience.
 
-<p align="center"> Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby, compare scores with friends, and see where you rank worldwide. Join optional rotating Community Events every Friday, Saturday, and Sunday from 6–10 p.m. Eastern. The main menu shows the live or upcoming event, how many players are online, and the message of the day.
+<p align="center"> Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby, compare scores with friends, and see where you rank worldwide. Join optional rotating Community Events every Friday, Saturday, and Sunday from 6–10 p.m. Eastern. The main menu shows the live or upcoming event, how many players are online, how many matches are active, and the message of the day.
 
 <p align="center"> The ReXLiveLess Guide brings back the classic Xbox 360 social experience with auto sign-in, profile customization, friends lists, messaging, notifications, game invites, and customizable themes. Open Friends and Achievements directly from UNO’s menus or via the Guide. Share live webcam video with local preview, toggle voice and video chat separately in RecompLauncher, and adjust incoming voice volume without turning down the game.
 
