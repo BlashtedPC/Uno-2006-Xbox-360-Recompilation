@@ -8,6 +8,8 @@
 NOTICE 12/8/2026: Online & Guide functionality are currently in development and should be out within the next week.
 </p>
 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 <p align="center">
 Twenty years later, the Xbox Live Arcade classic UNO (2006), originally developed by Carbonated Games, returns as a native PC experience.
 
