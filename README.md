@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-NOTICE 12/8/2026: Online & Guide functionality are currently in development and should be out within the next week.
+NOTICE 12/8/2026: Online & Guide functionality are currently in development and should be out within the next week! You can look forward to the full set of features below in the 1.0 release! 
 </p>
 
 ---
