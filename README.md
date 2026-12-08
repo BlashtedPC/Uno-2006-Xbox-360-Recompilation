@@ -16,6 +16,8 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
   Originally developed by Carbonated Games, the Xbox Live Arcade classic returns as a native PC experience.
 </p>
 
+---
+
 <h2 align="center">ReXLiveLess, Multiplayer, Leaderboards, Achievements, &amp; Community Events</h2>
 
 - Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby, a feature not possible before. 
