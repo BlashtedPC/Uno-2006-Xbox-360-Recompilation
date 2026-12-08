@@ -4,16 +4,16 @@
 <img src="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/UNO%20Gameplay%20Image.jpg" alt="Uno Gameplay Image" width="400">
 </p>
 
-<p align="center">
-NOTICE 12/8/2026: Online & Guide functionality are currently in development and should be out within the next week.
-</p>
-
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <h1 align="center">Twenty years later, UNO (2006) is back.</h1>
 
 <p align="center">
   Originally developed by Carbonated Games, the Xbox Live Arcade classic returns as a native PC experience.
+</p>
+
+<p align="center">
+NOTICE 12/8/2026: Online & Guide functionality are currently in development and should be out within the next week.
 </p>
 
 ---
