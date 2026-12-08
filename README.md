@@ -5,15 +5,19 @@
 </p>
 
 <p align="center">
-NOTICE: Online & Guide functionality are currently in development and should be out within the next week.
+NOTICE 12/8/2026: Online & Guide functionality are currently in development and should be out within the next week.
 </p>
 
 <p align="center">
-An Xbox 360 recompilation project dedicated to bringing the Xbox Live Arcade classic UNO (2006), originally developed by Carbonated Games, back to life 20 years later as a native PC experience.
-<p align="center">
-Featuring Online & Local Multiplayer, Achievements, Enhanced Resolution & Frame Rate, HDR, Webcam Support, Cloud Saves, Leaderboards, Gamepad Support, Customizable Keybinds, DLC & Mod Support, Voice Chat, & so much more!
-<p align="center">
-Also featuring <strong>RexLiveless Guide integration</strong>, bringing the classic Xbox 360 social experience to PC with profile customization, online matchmaking, friends lists, messaging, notifications, game invites, customizable Guide themes such as Blades, and more!
+Twenty years later, the Xbox Live Arcade classic UNO (2006), originally developed by Carbonated Games, returns as a native PC experience.
+
+Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby, compare scores with friends, and see where you rank worldwide. Join optional rotating Community Events every Friday, Saturday, and Sunday from 6–10 p.m. Eastern. The main menu shows the live or upcoming event, how many players are online, and the message of the day.
+
+The ReXLiveLess Guide brings back the classic Xbox 360 social experience with auto sign-in, profile customization, friends lists, messaging, notifications, game invites, and customizable themes. Open Friends and Achievements directly from UNO’s menus or via the Guide. Share live webcam video with local preview, toggle voice and video chat separately in RecompLauncher, and adjust incoming voice volume without turning down the game.
+
+Enable compatible official DLC or unofficial deck mods from the in-game Download Content menu. Bring your own music to the table by dropping tracks into the dedicated Music folder, then choosing one from that same menu to replace the in-game soundtrack. Switch it off anytime to restore the original. Cloud Saves let you pick up where you left off.
+
+Play with a compatible controller, or use the mouse to navigate menus and select cards. Keyboard controls inspired by modern UNO can be remapped in RecompLauncher. Prompts switch automatically between your current keybinds and Xbox, PlayStation, or Nintendo Switch button icons. Customize the picture with FXAA, anisotropic filtering, variable refresh rate, resolutions up to 8K, and frame-rate targets up to 240 FPS. HDR includes adjustable brightness and automatic SDR fallback. Color-vision options include settings for deuteranopia, protanopia, and tritanopia.
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -36,12 +40,12 @@ Also featuring <strong>RexLiveless Guide integration</strong>, bringing the clas
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-<em>If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.
+<em>If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO.
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 </p>
 <p align="center">
-NOTICE: This project does NOT connect to the actual Xbox Live servers and instead connects to RexLiveless servers for online features. No proprietary Xbox 360 code or UNO game/DLC files will be provided here. You must bring your own legal copy of the game for recompilation.
+LEGAL NOTICE: This project does NOT connect to the actual Xbox Live servers and instead connects to RexLiveless servers for online features. No proprietary Xbox 360 code or UNO game/DLC files will be provided here. You must bring your own legal copy of the game and/or DLC for recompilation.
 </p>
