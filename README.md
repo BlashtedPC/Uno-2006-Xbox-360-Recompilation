@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-NOTICE: Online & Guide functionality are currently in development and should be out within the next week.</em>
+NOTICE: Online & Guide functionality are currently in development and should be out within the next week.
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@ Also featuring <strong>RexLiveless Guide integration</strong>, bringing the clas
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-<em>If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.</em>
+<em>If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead.
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
