@@ -4,8 +4,6 @@
 <img src="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/UNO%20Gameplay%20Image.jpg" alt="Uno Gameplay Image" width="400">
 </p>
 
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
 <h1 align="center">Twenty years later, UNO (2006) is back.</h1>
 
 <p align="center">
