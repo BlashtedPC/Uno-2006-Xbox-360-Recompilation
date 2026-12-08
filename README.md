@@ -10,32 +10,33 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+<h1 align="center">Twenty years later, UNO (2006) is back.</h1>
+
 <p align="center">
-  <strong>Twenty years later, UNO (2006) is back.</strong><br>
   Originally developed by Carbonated Games, the Xbox Live Arcade classic returns as a native PC experience.
 </p>
 
-## ReXLiveLess, Multiplayer, Leaderboards, Achievements, & Community Events
+<h2 align="center">ReXLiveLess, Multiplayer, Leaderboards, Achievements, &amp; Community Events</h2>
 
-- Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby with up to two additional local players.
+- Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby.
 - Compare scores with friends and see where you rank on the worldwide leaderboards.
 - Join optional rotating Community Events **Friday, Saturday, and Sunday, 6–10 p.m. Eastern**.
 - The **ReXLiveLess Guide** brings back auto sign-in, profile customization, friends lists, messaging, notifications, game invites, and customizable themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 
-## Webcam, Voice Chat, DLC, Custom Music, & Mod Support
+<h2 align="center">Webcam, Voice Chat, DLC, Custom Music, &amp; Mod Support</h2>
 
 - Share live webcam video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
 - Enable compatible official DLC or unofficial deck mods from **Download Content**.
 - Bring your own music to the table. Drop tracks into the dedicated **Music** folder, then pick one from Download Content to replace the music in menus and matches. Choose **Off** to restore the original soundtrack.
 
-## Controls, Accessibility & Graphics
+<h2 align="center">Controls, Accessibility &amp; Graphics</h2>
 
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in RecompLauncher.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
 - Customize the picture with FXAA, anisotropic filtering, variable refresh rate, resolutions up to **8K**, and frame-rate targets up to **240 FPS**. HDR includes adjustable brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia.
 
-## Miscellaneous Adjustments & Fixes
+<h2 align="center">Miscellaneous Adjustments &amp; Fixes</h2>
 
 - The main menu shows the live or upcoming event, how many players are online, how many matches are active, and the message of the day.
 - Cloud Saves let you pick up where you left off.
