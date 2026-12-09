@@ -33,7 +33,7 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in RecompLauncher.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
-- Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, variable refresh rate, resolutions up to 8K, and frame-rate targets up to 240 FPS.
+- Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, resolutions up to 8K, and frame-rate targets up to 240 FPS.
 - Enable HDR in RecompLauncher, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia.
 
