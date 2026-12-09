@@ -41,7 +41,7 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 - See the live or upcoming Community Event and the message of the day on the main menu.
 - Easily check how many players are online and how many matches are active, right above the message of the day.
-- Keep track of your local time with a small clock in the top-right corner of menus and matches. It follows your operating systems 12- or 24-hour format.
+- Keep track of your local time with a small clock in the top-right corner of menus and matches. It follows your operating systems' 12- or 24-hour format.
 - Cloud Saves via RecompLauncher ensure you never lose your settings or stats.
 - RecompLauncher Easy Setup and Copy Verification integration ensure your copy is legitimate and ready to be played in no time. 
 
