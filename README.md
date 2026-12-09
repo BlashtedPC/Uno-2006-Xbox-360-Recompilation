@@ -39,7 +39,9 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 <h2 align="center">Miscellaneous Additions</h2>
 
-- The main menu shows the live or upcoming event, how many players are online, how many matches are active, and the message of the day, keeping you up to date with what's going on in UNO. Additionally, an in-game clock appears in the top right of the screen so you never lose track of time. 
+- See the live or upcoming Community Event and the message of the day on the main menu.
+- Easily check how many players are online and how many matches are active, right above the message of the day.
+- Keep track of your local time with a small clock in the top-right corner of menus and matches. It follows your operating systems 12- or 24-hour format.
 - Cloud Saves via RecompLauncher ensure you never lose your settings or stats.
 - RecompLauncher Easy Setup and Copy Verification integration ensure your copy is legitimate and ready to be played in no time. 
 
