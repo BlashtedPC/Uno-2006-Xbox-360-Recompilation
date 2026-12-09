@@ -18,7 +18,7 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 <h2 align="center">ReXLiveless, Multiplayer, Leaderboards, Achievements, and Challenges</h2>
 
-- Play with bots on your local PC, find players through online matchmaking, create your own custom ruleset match, or join a ranked lobby.
+- Play with bots on your local PC, find players through online matchmaking, or join a ranked lobby.
 - Compare scores with friends and see where you rank on the worldwide leaderboards.
 - Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6–10 p.m. Local Time** for that extra weekend task. 
 - The **ReXLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
