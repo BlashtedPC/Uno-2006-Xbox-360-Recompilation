@@ -74,5 +74,5 @@ If you do not wish to use RecompLauncher, simply download the latest release man
 
 </p>
 <p align="center">
-<strong>LEGAL NOTICE:</strong> No proprietary Xbox 360 code or UNO game/DLC files will be provided here. You must bring your own legal copy of the game and/or DLC for recompilation. This project does not connect to the actual Xbox Live servers and instead connects to RexLiveless servers for online features. No monetary compensation will be received for this fan-made project. This project is not endorsed or affiliated with Microsoft Corporation. 
+<strong>LEGAL NOTICE:</strong> No proprietary Xbox 360 code or UNO game/DLC files will be provided here. You must bring your own legal copy of the game and/or DLC for recompilation. This project does not connect to the actual Xbox Live servers and instead connects to RexLiveless servers for online features. No monetary compensation will be received for this project. This project is strictly a fan-made research project and is not endorsed or affiliated with Microsoft Corporation. 
 </p>
