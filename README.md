@@ -26,8 +26,8 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 <h2 align="center">Webcam, Voice Chat, DLC, Custom Music, &amp; Mod Support</h2>
 
 - Share live webcam video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
-- Enable compatible official DLC or unofficial deck mods from **Download Content**.
-- Bring your own music to the table. Drop tracks into the dedicated **Music** folder, then pick one from Download Content to replace the music in menus and matches. Choose **Off** to restore the original soundtrack.
+- Enable compatible official DLC or unofficial deck mods from the in-game **Download Content** menu.
+- Bring your own music to the table. Drop tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the both main menu music and match music easily. Choose **Off** to restore the original soundtrack.
 
 <h2 align="center">Controls, Accessibility &amp; Graphics</h2>
 
