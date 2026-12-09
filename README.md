@@ -67,12 +67,12 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. This is strictly a preservation/research project. 
+If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. This is strictly a preservation/research project. This project is not endorsed or affiliated with Microsoft Corporation. 
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 </p>
 <p align="center">
-<strong>LEGAL NOTICE:</strong> No proprietary Xbox 360 code or UNO game/DLC files will be provided here. This project does not connect to the actual Xbox Live servers and instead connects to RexLiveless servers for online features. You must bring your own legal copy of the game and/or DLC for recompilation. No monetary compensation will be received for this project. 
+<strong>LEGAL NOTICE:</strong> No proprietary Xbox 360 code or UNO game/DLC files will be provided here. You must bring your own legal copy of the game and/or DLC for recompilation. This project does not connect to the actual Xbox Live servers and instead connects to RexLiveless servers for online features. No monetary compensation will be received for this fan-made project. This project is not endorsed or affiliated with Microsoft Corporation. 
 </p>
