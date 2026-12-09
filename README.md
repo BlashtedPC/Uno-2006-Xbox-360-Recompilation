@@ -16,20 +16,20 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 ---
 
-<h2 align="center">ReXLiveless, Multiplayer, Leaderboards, Achievements, &amp; Community Events</h2>
+<h2 align="center">ReXLiveless, Multiplayer, Leaderboards, Achievements, and Community Events</h2>
 
 - Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby, a feature not possible before. 
 - Compare scores with friends and see where you rank on the worldwide leaderboards.
 - Join optional rotating Community Events **Friday, Saturday, and Sunday, 6–10 p.m. Eastern**.
 - The **ReXLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 
-<h2 align="center">Webcam, Voice Chat, DLC, Custom Music, &amp; Mod Support</h2>
+<h2 align="center">Webcam, Voice Chat, DLC, Custom Music, and Mod Support</h2>
 
 - Share live webcam video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
 - Enable compatible official DLC or unofficial deck mods from the in-game **Download Content** menu.
 - Bring your own music to the table. Drop tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the both main menu music and match music easily. Choose **Off** to restore the original soundtrack.
 
-<h2 align="center">Controls, Accessibility &amp; Graphics</h2>
+<h2 align="center">Controls, Accessibility and Graphics</h2>
 
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in RecompLauncher.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
