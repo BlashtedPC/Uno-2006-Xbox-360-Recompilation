@@ -20,7 +20,7 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 - Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby, a feature not possible before. 
 - Compare scores with friends and see where you rank on the worldwide leaderboards.
-- Join optional rotating Community Events **Friday, Saturday, and Sunday, 6–10 p.m. Eastern**.
+- Join optional rotating Community Challenges **Friday, Saturday, and Sunday, 6–10 p.m. Eastern**.
 - The **ReXLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 
 <h2 align="center">Webcam, Voice Chat, DLC, Custom Music, and Mod Support</h2>
@@ -39,7 +39,7 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 <h2 align="center">Miscellaneous Additions</h2>
 
-- See the live or upcoming Community Event and the message of the day on the main menu.
+- See the live or upcoming Community Challenge and the message of the day on the main menu.
 - Easily check how many players are online and how many matches are active, right above the message of the day.
 - Keep track of your local time with a small clock in the top-right corner of menus and matches. It follows your operating systems' 12- or 24-hour format.
 - Cloud Saves via RecompLauncher ensure you never lose your settings or stats.
