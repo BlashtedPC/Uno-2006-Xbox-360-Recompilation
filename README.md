@@ -21,7 +21,7 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 - Play with friends on the same PC, find players through online matchmaking, or join a ranked lobby. Bring up to two additional local players into an online lobby, a feature not possible before. 
 - Compare scores with friends and see where you rank on the worldwide leaderboards.
 - Join optional rotating Community Events **Friday, Saturday, and Sunday, 6–10 p.m. Eastern**.
-- The **ReXLiveless Guide** brings back auto sign-in, profile customization, friends lists, messaging, notifications, game invites, and customizable themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
+- The **ReXLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 
 <h2 align="center">Webcam, Voice Chat, DLC, Custom Music, &amp; Mod Support</h2>
 
@@ -33,7 +33,8 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in RecompLauncher.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
-- Customize the picture with FXAA, anisotropic filtering, variable refresh rate, resolutions up to **8K**, and frame-rate targets up to **240 FPS**. HDR includes adjustable brightness and automatic SDR fallback.
+- Customize the picture with FXAA, anisotropic filtering, variable refresh rate, resolutions up to 8K, and frame-rate targets up to 240 FPS.
+- Enable HDR in RecompLauncher, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia.
 
 <h2 align="center">Miscellaneous Adjustments &amp; Fixes</h2>
