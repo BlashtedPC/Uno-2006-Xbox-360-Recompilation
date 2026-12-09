@@ -38,7 +38,7 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 
 <h2 align="center">Miscellaneous Adjustments &amp; Fixes</h2>
 
-- The main menu shows the live or upcoming event, how many players are online, how many matches are active, and the message of the day.
+- The main menu shows the live or upcoming event, how many players are online, how many matches are active, and the message of the day, keeping you up to date with what's going on in UNO.
 - Cloud Saves let you pick up where you left off.
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
