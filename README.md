@@ -37,10 +37,11 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 - Enable HDR in RecompLauncher, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia.
 
-<h2 align="center">Miscellaneous Adjustments &amp; Fixes</h2>
+<h2 align="center">Miscellaneous Additions &amp; Fixes</h2>
 
 - The main menu shows the live or upcoming event, how many players are online, how many matches are active, and the message of the day, keeping you up to date with what's going on in UNO.
 - Cloud Saves via RecompLauncher ensure you never lose your settings or stats.
+- RecompLauncher Easy Setup and Copy Verification integration ensure your copy is legitimate and ready to be played in no time. 
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
