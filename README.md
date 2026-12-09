@@ -59,6 +59,8 @@ NOTICE 12/8/2026: Online & Guide functionality are currently in development and 
 <strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for Uno (Xbox 360) in the Catalog, click Easy Setup, then select the game file from your local folder. Done! 
 </p>
 
+<p align="center"><a href="https://recomplauncher.com/game/uno-2006-xbox-360-recompilation"><strong>View UNO on RecompLauncher</strong></a></p>
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
