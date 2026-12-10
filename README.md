@@ -68,7 +68,7 @@
 
 <p align="center"><a href="https://recomplauncher.com/game/uno-2006-xbox-360-recompilation"><strong>View UNO on RecompLauncher</strong></a></p>
 
-<p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, version, and log data.
+<p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, version, and log data. Please ensure you check the Issues list for known issues before leaving feedback or filing a new Issue. 
 <p align="center"><a href="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
