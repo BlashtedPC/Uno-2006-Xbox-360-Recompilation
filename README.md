@@ -18,15 +18,17 @@
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
 - Compare scores with friends and see where you rank on the worldwide leaderboards via RexLiveless and RecompLauncher leaderboards.
 - Grind it out with the original achievements just as they were back in the day via the RexLiveless and RecompLauncher achievements. 
-- Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6–10 p.m. Local Time** for that extra weekend task. 
+- Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6–10 p.m. Local Time** for that extra weekend task. Look to the top right of the main menu to see what’s coming up or live now. 
 - The game now offers a standard progression system with leveling 1-100 that will reflect in match near your gamerpic square as a level showing your dedication.
-- Completing challenges or having a play streak will unlock cosmetics to show off. Special frames and badges will be unlockable after reaching certain levels or completing certain challenges.
+- Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. There are 10 Prestige ranks, each with a unique badge and frame, followed by the glorious Max Prestige.
+- Completing challenges or having a play streak will unlock cosmetics to show off. Special frames and badges will be unlockable after reaching certain levels or completing certain challenges. Special holiday and seasonal themed cosmetics can be acquired throughout the year. Additionally, flag badges allow you to optionally show off where you hail from. Play before Jan. 1, 2027 to receive a special Founder's badge and frame!
 
-<h2 align="center">Webcam, Voice Chat, DLC, Custom Music, and Mod Support</h2>
+<h2 align="center">Webcam, Voice Chat, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
 - Share live webcam, now in HD, video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
 - Higher quality voice chat has been implemented so you can let loose with the community and enjoy a night of cards.
-- Enable compatible official DLC or unofficial deck mods from the in-game **Download Content** menu.
+- Enable compatible official DLC or unofficial deck customization mods from the in-game **Download Content** menu.
+- A new dedicated Cosmetic menu in the RexLiveless Guide allows you to select the, frame, flag, nameplate, and badges you wish to display and preview them before applying. Easily disable cosmetics if you want a vanilla experience. 
 - Bring your own music to the table. Drop tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the both main menu music and match music easily. Choose **Off** to restore the original soundtrack.
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
@@ -40,7 +42,9 @@
 <h2 align="center">Miscellaneous Additions</h2>
 
 - See the live or upcoming challenge and the message of the day on the main menu.
-- Easily check how many players are online and how many matches are active, right above the message of the day.
+- Easily check how many online matches are active, right above the message of the day.
+- See a scrolling ticker at the top on the main menu showcasing the world of UNO.
+- Stay on the grind via the season tracker on the main menu to keep track the seasonal challenge progression. 
 - Keep track of your local time with a small clock in the top-right corner of the screen. It follows your operating systems' 12- or 24-hour format.
 - Cloud Saves via RecompLauncher ensure you never lose your settings or stats.
 - RecompLauncher Easy Setup and Copy Verification integration ensure your copy is legitimate and ready to be played in no time. 
