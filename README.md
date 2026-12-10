@@ -65,8 +65,8 @@ These decks are optional and are not included with the recompilation. If you hav
 
 <h2 align="center">What’s Ahead in 2027</h2>
 
-- [**Xbox 360 Avatars**](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues/38): Bring classic Xbox 360 Avatars to UNO, complete with animations.
-- [**Redesigned badges and frames**](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues/13): Work with a graphic artist to give UNO’s badges and frames a fresh look.
+- [**Xbox 360 Avatars**](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues/38): Bring classic Xbox 360 Avatars back to UNO, complete with their reaction animations.
+- [**Redesigned badges and frames**](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues/13): Work with a real graphic artist to give UNO’s badges and frames a fresh look, made by a real human.
 - [**More ways to play**](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues/1): Bring UNO to macOS, Linux, and Android with native ports, and explore support for jailbroken PlayStation 5 consoles.
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
