@@ -61,7 +61,7 @@ The original Xbox 360 release of UNO had four downloadable theme decks:
 - Kameo Theme Deck
 - Street Fighter Theme Deck
 
-These decks are optional and are not included with the recompilation. If you have a lawfully acquired copy of a deck, you can enable it from UNO’s in-game **Download Content** menu. No DLC is required to play the base game.
+These decks are optional and are not included with the recompilation. If you have a lawfully acquired copy of a deck, you can enable it from UNO’s in-game **Download Content** menu once you add the files to the DLC folder. No DLC is required to play the base game.
 
 <h2 align="center">What’s Ahead in 2027</h2>
 
