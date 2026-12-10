@@ -12,12 +12,12 @@
 
 ---
 
-<h2 align="center">ReXLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
+<h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
-- The **ReXLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
+- The **RexLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
-- Compare scores with friends and see where you rank on the worldwide leaderboards through ReXLiveless and RecompLauncher.
-- Unlock the original UNO achievements through ReXLiveless and RecompLauncher. 
+- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher.
+- Unlock the original UNO achievements through RexLiveless and RecompLauncher. 
 - Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6–10 p.m. Local Time** for that extra weekend task. Look to the top right of the main menu to see what’s coming up or live now. 
 - Progress from level 1 to 100 and show off your level next to your gamerpic during matches.
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique badge and frame. Reach level 100 at Prestige 10 to earn **Master Prestige**.
@@ -28,7 +28,7 @@
 - Share live webcam video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
 - Voice chat uses a higher sample rate between updated clients: 24 kHz instead of 16 kHz.
 - Enable compatible official DLC or unofficial deck customization mods from the in-game **Download Content** menu.
-- Preview and equip your unlocked frames, flags, nameplates, and badges in the ReXLiveless Guide’s **Cosmetics** menu. Turn cosmetics off if you prefer the original look. 
+- Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off if you prefer the original look. 
 - Bring your own music to the table. Drop WAV tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the music in both menus and matches. Choose **Off** to restore the original soundtrack.
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
@@ -82,7 +82,7 @@ If you do not wish to use RecompLauncher, simply download the latest release man
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue or ReXLiveless teams. UNO is a trademark of Mattel, Inc.
+This is an independent, noncommercial, fan-made research project. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue or RexLiveless teams. UNO is a trademark of Mattel, Inc.
 </p>
 
 <p align="center">
@@ -90,5 +90,5 @@ This project does not distribute proprietary UNO game files, code, or DLC. You m
 </p>
 
 <p align="center">
-This project does not connect to Xbox Live. Certain online features rely on services independently operated by the ReXLiveless project. Use of these services is optional and at your own risk.
+This project does not connect to Xbox Live. Certain online features rely on services independently operated by the RexLiveless project. Use of these services is optional and at your own risk.
 </p>
