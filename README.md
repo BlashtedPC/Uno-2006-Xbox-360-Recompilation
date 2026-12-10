@@ -1,7 +1,7 @@
 <h1 align="center">UNO (2006) Xbox 360 Recompilation</h1>
 
 <p align="center">
-<img src="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/UNO%20Gameplay%20Image.jpg" alt="Uno Gameplay Image" width="400">
+<img src="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/UNO%20Title%20Image.jpg?raw=true" alt="Uno Title Image" width="400">
 </p>
 
 <h1 align="center">Twenty years later, UNO is back.</h1>
@@ -16,20 +16,20 @@
 
 - The **ReXLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
-- Compare scores with friends and see where you rank on the worldwide leaderboards via RexLiveless and RecompLauncher leaderboards.
-- Grind it out with the original achievements just as they were back in the day via the RexLiveless and RecompLauncher achievements. 
+- Compare scores with friends and see where you rank on the worldwide leaderboards through ReXLiveless and RecompLauncher.
+- Unlock the original UNO achievements through ReXLiveless and RecompLauncher. 
 - Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6–10 p.m. Local Time** for that extra weekend task. Look to the top right of the main menu to see what’s coming up or live now. 
-- The game now offers a standard progression system with leveling 1-100 that will reflect in match near your gamerpic square as a level showing your dedication.
-- Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. There are 10 Prestige ranks, each with a unique badge and frame, followed by the glorious Max Prestige.
+- Progress from level 1 to 100 and show off your level next to your gamerpic during matches.
+- Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique badge and frame. Reach level 100 at Prestige 10 to earn **Master Prestige**.
 - Completing challenges or having a play streak will unlock cosmetics to show off. Special frames and badges will be unlockable after reaching certain levels or completing certain challenges. Special holiday and seasonal themed cosmetics can be acquired throughout the year. Additionally, flag badges allow you to optionally show off where you hail from. Play before Jan. 1, 2027 to receive a special Founder's badge and frame!
 
 <h2 align="center">Webcam, Voice Chat, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
-- Share live webcam, now in HD, video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
-- Higher quality voice chat has been implemented so you can let loose with the community and enjoy a night of cards.
+- Share live webcam video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
+- Voice chat uses a higher sample rate between updated clients: 24 kHz instead of 16 kHz.
 - Enable compatible official DLC or unofficial deck customization mods from the in-game **Download Content** menu.
-- A new dedicated Cosmetic menu in the RexLiveless Guide allows you to select the, frame, flag, nameplate, and badges you wish to display and preview them before applying. Easily disable cosmetics if you want a vanilla experience. 
-- Bring your own music to the table. Drop tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the both main menu music and match music easily. Choose **Off** to restore the original soundtrack.
+- Preview and equip your unlocked frames, flags, nameplates, and badges in the ReXLiveless Guide’s **Cosmetics** menu. Turn cosmetics off if you prefer the original look. 
+- Bring your own music to the table. Drop WAV tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the music in both menus and matches. Choose **Off** to restore the original soundtrack.
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
@@ -42,20 +42,20 @@
 <h2 align="center">Miscellaneous Additions</h2>
 
 - See the live or upcoming challenge and the message of the day on the main menu.
-- Easily check how many online matches are active, right above the message of the day.
-- See a scrolling ticker at the top on the main menu showcasing the world of UNO.
-- Stay on the grind via the season tracker on the main menu to keep track the seasonal challenge progression. 
-- Keep track of your local time with a small clock in the top-right corner of the screen. It follows your operating systems' 12- or 24-hour format.
-- Cloud Saves via RecompLauncher ensure you never lose your settings or stats.
-- RecompLauncher Easy Setup and Copy Verification integration ensure your copy is legitimate and ready to be played in no time. 
+- Check the **Active Matches** count above the message of the day. It includes waiting lobbies and games in progress.
+- See UNO facts, history, and tips in the scrolling ticker at the top of the main menu.
+- Track your progress in the current seasonal challenge right from the main menu. 
+- Keep track of your local time with a small clock in the top-right corner of the screen. It follows your Windows 12- or 24-hour clock format.
+- Back up supported saves and settings with RecompLauncher Cloud Saves.
+- Install through RecompLauncher Easy Setup. Copy Verification checks that your UNO game file is compatible. 
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center"> <strong>Requirements:</strong></p>
                                           
-<p align="center">~ Windows 10 (64-bit) or later
+<p align="center">~ Windows 10 (64-bit) or later</p>
   
-<p align="center">~ Your own legally acquired Xbox 360 copy of UNO 
+<p align="center">~ Your own legally acquired Xbox 360 copy of UNO</p> 
 
 <p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)</p>
 
@@ -71,7 +71,7 @@
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. 
+If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run <code>uno_2006_tu5.exe</code> directly on your own without the need for RecompLauncher. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. 
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
