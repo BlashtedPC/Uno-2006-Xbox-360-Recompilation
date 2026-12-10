@@ -6,86 +6,365 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your Xbox 360 copy of UNO",
-      "help": "Select your original STFS package file or an extracted folder containing default.xex.",
-      "formats": [
-        {
-          "type": "file"
-        },
-        {
-          "type": "folder"
-        }
-      ],
-      "check": {
-        "ids": [
-          "584107F3"
-        ]
-      }
+      "role": "game",
+      "label": "Your original Xbox 360 copy of UNO",
+      "help": "Select your original UNO STFS package or extracted game folder.",
+      "formats": [{ "type": "file" }, { "type": "folder" }],
+      "check": { "ids": ["584107F3"] }
     }
   ],
   "start": {
-    "program": [
-      "uno_2006.exe"
-    ],
+    "program": ["uno_2006_tu5.exe"],
     "args": [
-      "--game_data_root={data}/game"
+      "--game_data_root={data}/uno-tu5/game",
+      "--update_data_root={data}/uno-tu5/update"
     ]
   },
-  "saves": [
-    "{data}/userdata"
-  ],
+  "saves": ["{data}/userdata"],
   "folders": {
-    "saves": [
-      {
-        "path": "{data}/userdata"
-      }
-    ],
-    "cache": [
-      {
-        "path": "{data}/cache"
-      }
-    ],
-    "logs": [
-      {
-        "path": "{data}/logs"
-      }
-    ],
-    "game": [
-      {
-        "path": "{data}/game"
-      }
-    ]
+    "saves": [{ "path": "{data}/userdata" }],
+    "cache": [{ "path": "{data}/cache" }],
+    "logs": [{ "path": "{data}/logs" }],
+    "dlc": [{ "path": "{data}/DLC" }],
+    "music": [{ "path": "{data}/Music" }],
+    "game": [{ "path": "{data}/uno-tu5/game" }],
+    "update": [{ "path": "{data}/uno-tu5/update" }]
   },
   "actions": [
+    { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
+    { "id": "logs", "label": "Open Logs Folder", "open": "logs" },
+    { "id": "dlc", "label": "Open DLC Folder", "open": "dlc" },
+    { "id": "music", "label": "Open Music Folder", "open": "music" }
+  ],
+  "prepare": {
+    "program": ["uno_2006_tu5_prepare.exe"],
+    "args": [
+      "--game={input:game}",
+      "--tu5={install}/UNO-Title-Update-5.stfs",
+      "--out={data}/uno-tu5"
+    ],
+    "label": "Preparing your UNO game files",
+    "done": ["{data}/uno-tu5/tu5-installed.txt"]
+  },
+  "settings": [
     {
-      "id": "saves",
-      "label": "Open Saves Folder",
-      "open": "saves"
+      "id": "voice_chat",
+      "label": "Voice Chat",
+      "group": "Audio",
+      "help": "Enable microphone and incoming voice audio during online UNO matches.",
+      "choices": [
+        { "label": "On", "set": { "uno_voice_chat": "true" } },
+        { "label": "Off", "set": { "uno_voice_chat": "false" } }
+      ],
+      "defaults": { "uno_voice_chat": "true" }
     },
     {
-      "id": "logs",
-      "label": "Open Logs Folder",
-      "open": "logs"
+      "id": "voice_chat_volume",
+      "label": "Voice Chat Volume",
+      "group": "Audio",
+      "help": "Adjust incoming voice audio from 0 to 100%.",
+      "when": { "uno_voice_chat": "true" },
+      "slider": { "key": "uno_voice_chat_volume", "min": 0, "max": 100, "step": 1, "format": "%.0f" },
+      "defaults": { "uno_voice_chat_volume": "100" }
+    },
+    {
+      "id": "video_chat",
+      "label": "Video Chat",
+      "group": "Audio",
+      "help": "Allow incoming webcam video and enable the camera controls in UNO. Your camera still requires Video to be enabled and saved in Player Settings.",
+      "choices": [
+        { "label": "On", "set": { "uno_video_chat": "true" } },
+        { "label": "Off", "set": { "uno_video_chat": "false" } }
+      ],
+      "defaults": { "uno_video_chat": "true" }
+    },
+    {
+      "id": "remote_video",
+      "label": "Other players' webcam video",
+      "group": "Online",
+      "help": "Choose whether to receive webcam video from other players. Your own camera is controlled separately in UNO's Player Settings.",
+      "choices": [
+        { "label": "Show", "set": { "uno_hide_remote_video": "false" } },
+        { "label": "Hide", "set": { "uno_hide_remote_video": "true" } }
+      ],
+      "defaults": { "uno_hide_remote_video": "false" }
+    },
+    {
+      "id": "show_cosmetics",
+      "label": "Show Cosmetics",
+      "group": "Display",
+      "help": "Show player badges, frames, nameplates, and country flags. Levels and reward notifications stay visible.",
+      "choices": [
+        { "label": "On", "set": { "uno_show_cosmetics": "true" } },
+        { "label": "Off", "set": { "uno_show_cosmetics": "false" } }
+      ],
+      "defaults": { "uno_show_cosmetics": "true" }
+    },
+    {
+      "id": "frame_rate",
+      "label": "Frame rate target",
+      "group": "Display",
+      "help": "Sets the game refresh target. Actual frame rate depends on your display, PC, and the game.",
+      "choices": [
+        { "label": "60 FPS", "set": { "video_mode_refresh_rate": "60.0" } },
+        { "label": "120 FPS", "set": { "video_mode_refresh_rate": "120.0" } },
+        { "label": "144 FPS", "set": { "video_mode_refresh_rate": "144.0" } },
+        { "label": "160 FPS", "set": { "video_mode_refresh_rate": "160.0" } },
+        { "label": "240 FPS", "set": { "video_mode_refresh_rate": "240.0" } }
+      ],
+      "defaults": { "video_mode_refresh_rate": "60.0" }
+    },
+    {
+      "id": "render_resolution",
+      "label": "Render resolution",
+      "group": "Display",
+      "help": "Scales UNO's 720p game image before it is presented. Higher resolutions use more GPU memory.",
+      "choices": [
+        { "label": "720p (native)", "set": { "resolution_scale": "1" } },
+        { "label": "1440p", "set": { "resolution_scale": "2" } },
+        { "label": "4K", "set": { "resolution_scale": "3" } },
+        { "label": "8K", "set": { "resolution_scale": "6" } }
+      ],
+      "defaults": { "resolution_scale": "1" }
+    },
+    {
+      "id": "hdr",
+      "label": "HDR",
+      "group": "Display",
+      "help": "Use HDR output on a Windows Direct3D 12 display with HDR enabled. UNO uses SDR on other displays.",
+      "choices": [
+        { "label": "Off", "set": { "uno_hdr": "false" } },
+        { "label": "On", "set": { "uno_hdr": "true" } }
+      ],
+      "defaults": { "uno_hdr": "false" }
+    },
+    {
+      "id": "hdr_brightness",
+      "label": "HDR Brightness",
+      "group": "Display",
+      "help": "Adjust the brightness of game and menu whites in HDR.",
+      "when": { "uno_hdr": "true" },
+      "choices": [
+        { "label": "120 nits", "set": { "uno_hdr_paper_white": "120" } },
+        { "label": "200 nits", "set": { "uno_hdr_paper_white": "200" } },
+        { "label": "280 nits", "set": { "uno_hdr_paper_white": "280" } },
+        { "label": "400 nits", "set": { "uno_hdr_paper_white": "400" } }
+      ],
+      "defaults": { "uno_hdr_paper_white": "200" }
+    },
+    {
+      "id": "vrr",
+      "label": "Variable Refresh Rate",
+      "group": "Display",
+      "help": "Allow variable refresh rate and tearing on supported Direct3D 12 displays.",
+      "choices": [
+        { "label": "On", "set": { "d3d12_allow_variable_refresh_rate_and_tearing": "true" } },
+        { "label": "Off", "set": { "d3d12_allow_variable_refresh_rate_and_tearing": "false" } }
+      ],
+      "defaults": { "d3d12_allow_variable_refresh_rate_and_tearing": "true" }
+    },
+    {
+      "id": "vsync",
+      "label": "VSync",
+      "group": "Display",
+      "help": "Synchronize UNO's frame timing to its configured refresh rate.",
+      "choices": [
+        { "label": "On", "set": { "vsync": "true" } },
+        { "label": "Off", "set": { "vsync": "false" } }
+      ],
+      "defaults": { "vsync": "true" }
+    },
+    {
+      "id": "color_vision",
+      "label": "Color vision",
+      "group": "Display",
+      "help": "Adjust the game palette for color distinction in the Windows Direct3D 12 renderer.",
+      "choices": [
+        { "label": "Off", "set": { "uno_color_vision": "0" } },
+        { "label": "Deuteranopia", "set": { "uno_color_vision": "1" } },
+        { "label": "Protanopia", "set": { "uno_color_vision": "2" } },
+        { "label": "Tritanopia", "set": { "uno_color_vision": "3" } }
+      ],
+      "defaults": { "uno_color_vision": "0" }
+    },
+    {
+      "id": "anti_aliasing",
+      "label": "Anti-aliasing",
+      "group": "Display",
+      "help": "Smooth edges in the finished game image.",
+      "choices": [
+        { "label": "Off", "set": { "swap_post_effect": "\"none\"" } },
+        { "label": "FXAA", "set": { "swap_post_effect": "\"fxaa\"" } },
+        { "label": "FXAA High", "set": { "swap_post_effect": "\"fxaa_extreme\"" } }
+      ],
+      "defaults": { "swap_post_effect": "\"none\"" }
+    },
+    {
+      "id": "anisotropic_filtering",
+      "label": "Anisotropic filtering",
+      "group": "Display",
+      "help": "Keep eligible textures sharper when viewed at an angle.",
+      "choices": [
+        { "label": "Game setting", "set": { "anisotropic_override": "-1" } },
+        { "label": "Off", "set": { "anisotropic_override": "0" } },
+        { "label": "2×", "set": { "anisotropic_override": "2" } },
+        { "label": "4×", "set": { "anisotropic_override": "3" } },
+        { "label": "8×", "set": { "anisotropic_override": "4" } },
+        { "label": "16×", "set": { "anisotropic_override": "5" } }
+      ],
+      "defaults": { "anisotropic_override": "3" }
+    },
+    {
+      "id": "input",
+      "label": "Controller backend",
+      "group": "Controls",
+      "help": "SDL supports most controllers. XInput is for Xbox-compatible controllers.",
+      "choices": [
+        { "label": "SDL", "set": { "input_backend": "\"sdl\"" } },
+        { "label": "XInput", "set": { "input_backend": "\"xinput\"" } }
+      ],
+      "defaults": { "input_backend": "\"sdl\"" }
+    },
+    {
+      "id": "guide",
+      "label": "Guide button",
+      "group": "Controls",
+      "help": "Pass the controller's Guide or Home button to UNO.",
+      "choices": [
+        { "label": "On", "set": { "guide_button": "true" } },
+        { "label": "Off", "set": { "guide_button": "false" } }
+      ],
+      "defaults": { "guide_button": "false" }
+    },
+    {
+      "id": "mnk",
+      "label": "Keyboard and mouse",
+      "group": "Controls",
+      "help": "Enable keyboard controls alongside the controller. The mouse can still click supported menus.",
+      "choices": [
+        { "label": "On", "set": { "mnk_mode": "true" } },
+        { "label": "Off", "set": { "mnk_mode": "false" } }
+      ],
+      "defaults": { "mnk_mode": "true" }
+    },
+    {
+      "id": "keys_buttons",
+      "label": "Buttons",
+      "group": "Keyboard & Mouse",
+      "bindings": {
+        "separator": ",",
+        "max": 3,
+        "names": { "Ctrl": "Ctrl+Control" },
+        "actions": [
+          { "label": "Select / Play card", "key": "keybind_a" },
+          { "label": "Back / Draw card", "key": "keybind_b" },
+          { "label": "Call UNO (X)", "key": "keybind_x" },
+          { "label": "Challenge (Y)", "key": "keybind_y" },
+          { "label": "Left bumper", "key": "keybind_left_shoulder" },
+          { "label": "Right bumper", "key": "keybind_right_shoulder" },
+          { "label": "Left trigger", "key": "keybind_left_trigger" },
+          { "label": "Right trigger", "key": "keybind_right_trigger" }
+        ]
+      },
+      "defaults": {
+        "keybind_a": "Space,Z",
+        "keybind_b": "Ctrl+Control,X,Backspace",
+        "keybind_x": "C",
+        "keybind_y": "V",
+        "keybind_left_shoulder": "Q",
+        "keybind_right_shoulder": "E",
+        "keybind_left_trigger": "1",
+        "keybind_right_trigger": "3"
+      }
+    },
+    {
+      "id": "keys_left",
+      "label": "Left stick",
+      "group": "Keyboard & Mouse",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "actions": [
+          { "label": "Up", "key": "keybind_lstick_up" },
+          { "label": "Down", "key": "keybind_lstick_down" },
+          { "label": "Left", "key": "keybind_lstick_left" },
+          { "label": "Right", "key": "keybind_lstick_right" },
+          { "label": "Press", "key": "keybind_lstick_press" }
+        ]
+      },
+      "defaults": {
+        "keybind_lstick_up": "W",
+        "keybind_lstick_down": "S",
+        "keybind_lstick_left": "A",
+        "keybind_lstick_right": "D",
+        "keybind_lstick_press": "F"
+      }
+    },
+    {
+      "id": "keys_right",
+      "label": "Right stick",
+      "group": "Keyboard & Mouse",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "actions": [
+          { "label": "Up", "key": "keybind_rstick_up" },
+          { "label": "Down", "key": "keybind_rstick_down" },
+          { "label": "Left", "key": "keybind_rstick_left" },
+          { "label": "Right", "key": "keybind_rstick_right" },
+          { "label": "Press", "key": "keybind_rstick_press" }
+        ]
+      },
+      "defaults": {
+        "keybind_rstick_up": "I",
+        "keybind_rstick_down": "K",
+        "keybind_rstick_left": "J",
+        "keybind_rstick_right": "L",
+        "keybind_rstick_press": "G"
+      }
+    },
+    {
+      "id": "keys_menu",
+      "label": "D-pad and menu",
+      "group": "Keyboard & Mouse",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "actions": [
+          { "label": "D-pad up", "key": "keybind_dpad_up" },
+          { "label": "D-pad down", "key": "keybind_dpad_down" },
+          { "label": "D-pad left", "key": "keybind_dpad_left" },
+          { "label": "D-pad right", "key": "keybind_dpad_right" },
+          { "label": "Pause", "key": "keybind_start" },
+          { "label": "Back button", "key": "keybind_back" }
+        ]
+      },
+      "defaults": {
+        "keybind_dpad_up": "Up",
+        "keybind_dpad_down": "Down",
+        "keybind_dpad_left": "Left",
+        "keybind_dpad_right": "Right",
+        "keybind_start": "Return",
+        "keybind_back": "Tab"
+      }
     }
   ],
   "config": [
     {
       "id": "main",
       "format": "toml",
-      "file": [
-        {
-          "path": "{data}/uno_2006.toml"
-        }
-      ],
+      "file": [{ "path": "{data}/uno_2006_tu5.toml" }],
       "ensure": {
+        "license_mask": "1",
+        "mnk_mode": "true",
         "keybind_a": "\"Space,Z\"",
-        "keybind_b": "\"X,Backspace\"",
+        "keybind_b": "\"Ctrl+Control,X,Backspace\"",
         "keybind_x": "\"C\"",
         "keybind_y": "\"V\"",
         "keybind_left_shoulder": "\"Q\"",
         "keybind_right_shoulder": "\"E\"",
-        "keybind_left_trigger": "\"1,Control\"",
-        "keybind_right_trigger": "\"Shift,3\"",
+        "keybind_left_trigger": "\"1\"",
+        "keybind_right_trigger": "\"3\"",
         "keybind_lstick_up": "\"W\"",
         "keybind_lstick_down": "\"S\"",
         "keybind_lstick_left": "\"A\"",
@@ -102,409 +381,8 @@
         "keybind_dpad_right": "\"Right\"",
         "keybind_start": "\"Return\"",
         "keybind_back": "\"Tab\"",
-        "log_file": "'{data}/logs/uno_2006.log'"
+        "log_file": "'{data}/logs/uno_2006_tu5.log'"
       }
     }
-  ],
-  "settings": [
-    {
-      "id": "window",
-      "label": "Fullscreen",
-      "help": "Fullscreen fills your screen. Off plays in a window.",
-      "choices": [
-        {
-          "label": "Fullscreen",
-          "set": {
-            "fullscreen": "true"
-          }
-        },
-        {
-          "label": "Windowed",
-          "set": {
-            "fullscreen": "false"
-          }
-        }
-      ],
-      "defaults": {
-        "fullscreen": "false"
-      },
-      "group": "Display"
-    },
-    {
-      "id": "resolution",
-      "label": "Resolution",
-      "help": "What the game draws at, and the size of its window. Higher is sharper but needs a stronger graphics card.",
-      "choices": [
-        {
-          "label": "720p",
-          "set": {
-            "resolution": "\"720p\""
-          }
-        },
-        {
-          "label": "1080p",
-          "set": {
-            "resolution": "\"1080p\""
-          }
-        },
-        {
-          "label": "1440p",
-          "set": {
-            "resolution": "\"1440p\""
-          }
-        },
-        {
-          "label": "4K",
-          "set": {
-            "resolution": "\"4k\""
-          }
-        }
-      ],
-      "defaults": {
-        "resolution": "\"720p\""
-      },
-      "group": "Display"
-    },
-    {
-      "id": "vrr",
-      "label": "Variable refresh",
-      "help": "Shows each frame as soon as it's ready on G-Sync and FreeSync screens. Off waits for the screen's refresh.",
-      "choices": [
-        {
-          "label": "On",
-          "set": {
-            "d3d12_allow_variable_refresh_rate_and_tearing": "true"
-          }
-        },
-        {
-          "label": "Off",
-          "set": {
-            "d3d12_allow_variable_refresh_rate_and_tearing": "false"
-          }
-        }
-      ],
-      "defaults": {
-        "d3d12_allow_variable_refresh_rate_and_tearing": "false"
-      },
-      "group": "Display"
-    },
-    {
-      "id": "mute",
-      "label": "Sound",
-      "help": "Turn the game's sound on or off.",
-      "group": "Audio",
-      "choices": [
-        {
-          "label": "On",
-          "set": {
-            "audio_mute": "false"
-          }
-        },
-        {
-          "label": "Muted",
-          "set": {
-            "audio_mute": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "audio_mute": "false"
-      }
-    },
-    {
-      "id": "audio_buffer",
-      "label": "Audio buffer",
-      "group": "Audio",
-      "advanced": true,
-      "help": "How many audio frames the game queues, 4 to 64. Lower reduces delay but can crackle. Raise it if you hear stutter.",
-      "slider": {
-        "key": "audio_maxqframes",
-        "min": 4,
-        "max": 64,
-        "step": 4,
-        "format": "%g"
-      },
-      "defaults": {
-        "audio_maxqframes": "16"
-      }
-    },
-    {
-      "id": "input",
-      "label": "Input",
-      "help": "Which system reads your controller. SDL works with most controllers. XInput is for Xbox controllers.",
-      "choices": [
-        {
-          "label": "SDL",
-          "set": {
-            "input_backend": "\"sdl\""
-          }
-        },
-        {
-          "label": "XInput",
-          "set": {
-            "input_backend": "\"xinput\""
-          }
-        }
-      ],
-      "defaults": {
-        "input_backend": "\"sdl\""
-      },
-      "group": "Controls"
-    },
-    {
-      "id": "guide",
-      "label": "Guide button",
-      "help": "Lets the controller's Guide/Home button reach the game instead of Windows.",
-      "choices": [
-        {
-          "label": "On",
-          "set": {
-            "guide_button": "true"
-          }
-        },
-        {
-          "label": "Off",
-          "set": {
-            "guide_button": "false"
-          }
-        }
-      ],
-      "defaults": {
-        "guide_button": "false"
-      },
-      "group": "Controls"
-    },
-    {
-      "id": "mnk",
-      "label": "Keyboard and mouse",
-      "help": "Play with a keyboard and mouse as if they were a controller.",
-      "choices": [
-        {
-          "label": "On",
-          "set": {
-            "mnk_mode": "true"
-          }
-        },
-        {
-          "label": "Off",
-          "set": {
-            "mnk_mode": "false"
-          }
-        }
-      ],
-      "defaults": {
-        "mnk_mode": "false"
-      },
-      "group": "Controls"
-    },
-    {
-      "id": "keys_buttons",
-      "label": "Buttons",
-      "group": "Keyboard & Mouse",
-      "help": "Press a key chip, then the key you want. Needs Keyboard and mouse turned on.",
-      "bindings": {
-        "separator": ",",
-        "max": 2,
-        "names": {
-          "Ctrl": "Control"
-        },
-        "actions": [
-          {
-            "label": "A",
-            "key": "keybind_a"
-          },
-          {
-            "label": "B",
-            "key": "keybind_b"
-          },
-          {
-            "label": "X",
-            "key": "keybind_x"
-          },
-          {
-            "label": "Y",
-            "key": "keybind_y"
-          },
-          {
-            "label": "Left bumper",
-            "key": "keybind_left_shoulder"
-          },
-          {
-            "label": "Right bumper",
-            "key": "keybind_right_shoulder"
-          },
-          {
-            "label": "Left trigger",
-            "key": "keybind_left_trigger"
-          },
-          {
-            "label": "Right trigger",
-            "key": "keybind_right_trigger"
-          }
-        ]
-      },
-      "defaults": {
-        "keybind_a": "Space,Z",
-        "keybind_b": "X,Backspace",
-        "keybind_x": "C",
-        "keybind_y": "V",
-        "keybind_left_shoulder": "Q",
-        "keybind_right_shoulder": "E",
-        "keybind_left_trigger": "1,Control",
-        "keybind_right_trigger": "Shift,3"
-      }
-    },
-    {
-      "id": "keys_left",
-      "label": "Left stick",
-      "group": "Keyboard & Mouse",
-      "help": "Keys that move the left stick.",
-      "bindings": {
-        "separator": ",",
-        "max": 2,
-        "names": {
-          "Ctrl": "Control"
-        },
-        "actions": [
-          {
-            "label": "Up",
-            "key": "keybind_lstick_up"
-          },
-          {
-            "label": "Down",
-            "key": "keybind_lstick_down"
-          },
-          {
-            "label": "Left",
-            "key": "keybind_lstick_left"
-          },
-          {
-            "label": "Right",
-            "key": "keybind_lstick_right"
-          },
-          {
-            "label": "Press",
-            "key": "keybind_lstick_press"
-          }
-        ]
-      },
-      "defaults": {
-        "keybind_lstick_up": "W",
-        "keybind_lstick_down": "S",
-        "keybind_lstick_left": "A",
-        "keybind_lstick_right": "D",
-        "keybind_lstick_press": "F"
-      }
-    },
-    {
-      "id": "keys_right",
-      "label": "Right stick",
-      "group": "Keyboard & Mouse",
-      "help": "Keys that move the right stick when Mouse as right stick is off.",
-      "bindings": {
-        "separator": ",",
-        "max": 2,
-        "names": {
-          "Ctrl": "Control"
-        },
-        "actions": [
-          {
-            "label": "Up",
-            "key": "keybind_rstick_up"
-          },
-          {
-            "label": "Down",
-            "key": "keybind_rstick_down"
-          },
-          {
-            "label": "Left",
-            "key": "keybind_rstick_left"
-          },
-          {
-            "label": "Right",
-            "key": "keybind_rstick_right"
-          },
-          {
-            "label": "Press",
-            "key": "keybind_rstick_press"
-          }
-        ]
-      },
-      "defaults": {
-        "keybind_rstick_up": "I",
-        "keybind_rstick_down": "K",
-        "keybind_rstick_left": "J",
-        "keybind_rstick_right": "L",
-        "keybind_rstick_press": "G"
-      }
-    },
-    {
-      "id": "keys_menu",
-      "label": "D-pad and menu",
-      "group": "Keyboard & Mouse",
-      "help": "The D-pad, Start and Back.",
-      "bindings": {
-        "separator": ",",
-        "max": 2,
-        "names": {
-          "Ctrl": "Control"
-        },
-        "actions": [
-          {
-            "label": "D-pad up",
-            "key": "keybind_dpad_up"
-          },
-          {
-            "label": "D-pad down",
-            "key": "keybind_dpad_down"
-          },
-          {
-            "label": "D-pad left",
-            "key": "keybind_dpad_left"
-          },
-          {
-            "label": "D-pad right",
-            "key": "keybind_dpad_right"
-          },
-          {
-            "label": "Start",
-            "key": "keybind_start"
-          },
-          {
-            "label": "Back",
-            "key": "keybind_back"
-          }
-        ]
-      },
-      "defaults": {
-        "keybind_dpad_up": "Up",
-        "keybind_dpad_down": "Down",
-        "keybind_dpad_left": "Left",
-        "keybind_dpad_right": "Right",
-        "keybind_start": "Return",
-        "keybind_back": "Tab"
-      }
-    }
-  ],
-  "groups": [
-    {
-      "id": "Advanced",
-      "advanced": true
-    }
-  ],
-  "prepare": {
-    "program": [
-      "uno_2006.exe"
-    ],
-    "args": [
-      "--prepare",
-      "--game={input:game}",
-      "--out={data}/game"
-    ],
-    "label": "Copying your UNO files and creating the menu files the game needs",
-    "done": [
-      "{data}/game/recomp-prepared.txt"
-    ],
-    "keeps_copy": true
-  }
+  ]
 }
