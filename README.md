@@ -63,6 +63,12 @@ The original Xbox 360 release of UNO had four downloadable theme decks:
 
 These decks are optional and are not included with the recompilation. If you have a lawfully acquired copy of a deck, you can enable it from UNO’s in-game **Download Content** menu. No DLC is required to play the base game.
 
+<h2 align="center">What’s Ahead in 2027</h2>
+
+- [**Xbox 360 Avatars**](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues/38): Bring classic Xbox 360 Avatars to UNO, complete with animations.
+- [**Redesigned badges and frames**](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues/13): Work with a graphic artist to give UNO’s badges and frames a fresh look.
+- [**More ways to play**](https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues/1): Bring UNO to macOS, Linux, and Android with native ports, and explore support for jailbroken PlayStation 5 consoles.
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center"> <strong>Requirements:</strong></p>
