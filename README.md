@@ -80,7 +80,7 @@ This is an independent, noncommercial, fan-made research project. It is not affi
 </p>
 
 <p align="center">
-This project does not distribute proprietary UNO game files, code, or DLC. You must provide your own lawfully acquired copy of UNO (2006) for Xbox 360 and any DLC you wish to use. Do not redistribute proprietary UNO content unless you have permission from the applicable rights holder or are otherwise permitted by law.
+This project does not distribute proprietary UNO game files, code, or DLC. You must provide your own lawfully acquired copy of UNO (2006) for Xbox 360 and any DLC you wish to use. Do not redistribute proprietary UNO content unless you have permission from the applicable rights holder or are otherwise permitted by law. This project is available free of charge and does not accept donations or sponsorships.
 </p>
 
 <p align="center">
