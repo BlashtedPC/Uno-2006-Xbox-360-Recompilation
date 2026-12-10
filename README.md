@@ -4,7 +4,7 @@
 <img src="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/blob/main/UNO%20Title%20Image.jpg?raw=true" alt="Uno Title Image" width="200">
 </p>
 
-<h1 align="center">Twenty years later, UNO is back.</h1>
+<h1 align="center">Twenty years later, the better UNO is back.</h1>
 
 <p align="center">
   Originally developed by Carbonated Games, the Xbox Live Arcade classic returns as a native PC experience.
