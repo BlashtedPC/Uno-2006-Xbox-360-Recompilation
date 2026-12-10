@@ -82,6 +82,4 @@ If you do not wish to use RecompLauncher, simply download the latest release man
 <p align="center">This project does not distribute proprietary Xbox 360 code, UNO game files, or DLC. You must supply your own lawfully acquired UNO game and any DLC you wish to use.
 
 <p align="center">This project does not connect to Xbox Live. Certain online features rely on services independently operated by the ReXLiveless project. Use of those services is optional, and users who choose to access them do so at their own risk.
-
-<p align="center">One thing to check before publishing: if the public ZIP includes TU5, make sure the distribution statement accurately reflects what’s in the archive.
 </p>
