@@ -76,7 +76,7 @@ If you do not wish to use RecompLauncher, simply download the latest release man
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc. UNO is a trademark of Mattel, Inc.
+This is an independent, noncommercial, fan-made research project. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue or ReXLiveless teams. UNO is a trademark of Mattel, Inc.
 </p>
 
 <p align="center">
