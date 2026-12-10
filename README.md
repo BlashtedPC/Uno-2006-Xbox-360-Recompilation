@@ -12,17 +12,20 @@
 
 ---
 
-<h2 align="center">ReXLiveless, Multiplayer, Leaderboards, Achievements, and Challenges</h2>
+<h2 align="center">ReXLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
+- The **ReXLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
 - Compare scores with friends and see where you rank on the worldwide leaderboards via RexLiveless and RecompLauncher leaderboards.
 - Grind it out with the original achievements just as they were back in the day via the RexLiveless and RecompLauncher achievements. 
 - Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6–10 p.m. Local Time** for that extra weekend task. 
-- The **ReXLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
+- The game now offers a standard progression system with leveling 1-100 that will reflect in match near your gamerpic square as a level showing your dedication.
+- Completing challenges or having a play streak will unlock cosmetics to show off. Special frames and badges will be unlockable after reaching certain levels or completing certain challenges.
 
 <h2 align="center">Webcam, Voice Chat, DLC, Custom Music, and Mod Support</h2>
 
-- Share live webcam video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
+- Share live webcam, now in HD, video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
+- Higher quality voice chat has been implemented so you can let loose with the community and enjoy a night of cards.
 - Enable compatible official DLC or unofficial deck mods from the in-game **Download Content** menu.
 - Bring your own music to the table. Drop tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the both main menu music and match music easily. Choose **Off** to restore the original soundtrack.
 
