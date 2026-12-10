@@ -14,7 +14,7 @@
 
 <h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
-- The **RexLiveless Guide** brings back auto sign-in, customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
+- The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher.
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher. 
