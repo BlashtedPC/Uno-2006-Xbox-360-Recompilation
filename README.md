@@ -77,7 +77,7 @@
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run the uno_2006_prepare.exe directly on your own without the need for RecompLauncher, in order to recompile the game. You can then play the gaming using the uno_2006.exe in the folder. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. 
+If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run the <code>uno_2006_prepare.exe</code> directly on your own without the need for RecompLauncher, in order to recompile the game. You can then play the gaming using the <code>uno_2006.exe</code> in the folder. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. 
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
