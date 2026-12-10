@@ -13,7 +13,7 @@
 ---
 
 <h2 align="center"><strong>Current Build State:</strong> Intermittently playable, bugs/crashes are present</h2>
-<h2 align="center"><strong>Projected Patch Update Release: December 14</h2>
+<h2 align="center"><strong>Projected Patch Update Release (v1.1): December 14</h2>
 
 <h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
