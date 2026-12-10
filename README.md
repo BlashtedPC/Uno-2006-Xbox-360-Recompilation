@@ -14,8 +14,6 @@
 
 <h2 align="center"><strong>Current Build State:</strong> Playable, but bugs/issues are present</h2>
 
----
-
 <h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
