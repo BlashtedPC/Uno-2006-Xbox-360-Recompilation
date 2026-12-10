@@ -75,5 +75,13 @@ If you do not wish to use RecompLauncher, simply download the latest release man
 
 </p>
 <p align="center">
-<strong>LEGAL NOTICE:</strong> No proprietary Xbox 360 code or UNO game/DLC files will be provided here. You must bring your own legal copy of the game and/or DLC for recompilation. This project does not connect to the actual Xbox Live servers and instead connects to RexLiveless servers for online features. No monetary compensation will be received for this project. This project is strictly a fan-made research project and is not officially endorsed or affiliated with Microsoft Corporation, Mattel, or the ReXGlue and RexLiveless projects. 
+<strong>LEGAL NOTICE:</strong> 
+  
+<p align="center">This is an independent, noncommercial, fan-made research project. It is not affiliated with or endorsed by Microsoft Corporation or Mattel.
+
+<p align="center">This project does not distribute proprietary Xbox 360 code, UNO game files, or DLC. You must supply your own lawfully acquired UNO game and any DLC you wish to use.
+
+<p align="center">This project does not connect to Xbox Live. Certain online features rely on services independently operated by the ReXLiveless project. Use of those services is optional, and users who choose to access them do so at their own risk.
+
+<p align="center">One thing to check before publishing: if the public ZIP includes TU5, make sure the distribution statement accurately reflects what’s in the archive.
 </p>
