@@ -52,6 +52,17 @@
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
 - Install through RecompLauncher Easy Setup. Copy Verification checks that your UNO game file is compatible. 
 
+<h2 align="center">Original Xbox 360 DLC</h2>
+
+The original Xbox 360 release of UNO had four downloadable theme decks:
+
+- 35th Anniversary Theme Deck
+- Project Gotham Racing 3 Theme Deck
+- Kameo Theme Deck
+- Street Fighter Theme Deck
+
+These decks are optional and are not included with the recompilation. If you have a lawfully acquired copy of a deck, you can enable it from UNO’s in-game **Download Content** menu. No DLC is required to play the base game.
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center"> <strong>Requirements:</strong></p>
