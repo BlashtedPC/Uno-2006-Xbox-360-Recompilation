@@ -12,7 +12,7 @@
 
 ---
 
-<h3 align="center">Current State: Playable, but bugs are present</h3>
+<h2 align="center"><strong>Current State:</strong>strong> Playable, but bugs are present</h2>
 
 ---
 
