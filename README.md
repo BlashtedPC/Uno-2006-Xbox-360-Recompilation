@@ -73,13 +73,16 @@ If you do not wish to use RecompLauncher, simply download the latest release man
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-</p>
+<p align="center"><strong>LEGAL NOTICE</strong></p>
+
 <p align="center">
-<strong>LEGAL NOTICE:</strong> 
-  
-<p align="center">This is an independent, noncommercial, fan-made research project. It is not affiliated with or endorsed by Microsoft Corporation or Mattel. UNO is a trademark of Mattel, Inc.
+This is an independent, noncommercial, fan-made research project. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc. UNO is a trademark of Mattel, Inc.
+</p>
 
-<p align="center">This project does not distribute proprietary Xbox 360 code, UNO game files, or DLC. You must supply your own lawfully acquired UNO game and any DLC you wish to use.
+<p align="center">
+This project does not distribute proprietary UNO game files, code, or DLC. You must provide your own lawfully acquired copy of UNO (2006) for Xbox 360 and any DLC you wish to use. Do not redistribute proprietary UNO content unless you have permission from the applicable rights holder or are otherwise permitted by law.
+</p>
 
-<p align="center">This project does not connect to Xbox Live. Certain online features rely on services independently operated by the ReXLiveless project. Use of those services is optional, and users who choose to access them do so at their own risk.
+<p align="center">
+This project does not connect to Xbox Live. Certain online features rely on services independently operated by the ReXLiveless project. Use of these services is optional and at your own risk.
 </p>
