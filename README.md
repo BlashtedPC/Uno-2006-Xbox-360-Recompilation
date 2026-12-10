@@ -12,7 +12,7 @@
 
 ---
 
-<h2 align="center"><strong>Current Build State:</strong> Playable, but bugs/issues are present</h2>
+<h2 align="center"><strong>Current Build State:</strong> Playable, but bugs are present</h2>
 
 <h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
