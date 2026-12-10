@@ -101,20 +101,6 @@
       "defaults": { "uno_show_cosmetics": "true" }
     },
     {
-      "id": "frame_rate",
-      "label": "Frame rate target",
-      "group": "Display",
-      "help": "Sets the game refresh target. Actual frame rate depends on your display, PC, and the game.",
-      "choices": [
-        { "label": "60 FPS", "set": { "video_mode_refresh_rate": "60.0" } },
-        { "label": "120 FPS", "set": { "video_mode_refresh_rate": "120.0" } },
-        { "label": "144 FPS", "set": { "video_mode_refresh_rate": "144.0" } },
-        { "label": "160 FPS", "set": { "video_mode_refresh_rate": "160.0" } },
-        { "label": "240 FPS", "set": { "video_mode_refresh_rate": "240.0" } }
-      ],
-      "defaults": { "video_mode_refresh_rate": "60.0" }
-    },
-    {
       "id": "render_resolution",
       "label": "Render resolution",
       "group": "Display",
@@ -354,6 +340,7 @@
       "id": "main",
       "format": "toml",
       "file": [{ "path": "{data}/uno_2006_tu5.toml" }],
+      "always": { "video_mode_refresh_rate": "60.0" },
       "ensure": {
         "license_mask": "1",
         "mnk_mode": "true",
