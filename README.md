@@ -18,7 +18,7 @@
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher.
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher. 
-- Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6–10 p.m. Local Time** for that extra weekend task. Look to the top right of the main menu to see what’s coming up or live now. 
+- Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6 p.m. to 12 a.m. Local Time** for that extra weekend task. Look to the top right of the main menu to see what’s coming up or live now. 
 - Progress from level 1 to 100 and show off your level next to your gamerpic during matches.
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique badge and frame. Reach level 100 at Prestige 10 to earn **Master Prestige**.
 - Completing challenges or having a play streak will unlock cosmetics to show off. Special frames and badges will be unlockable after reaching certain levels or completing certain challenges. Special holiday and seasonal themed cosmetics can be acquired throughout the year. Additionally, flag badges allow you to optionally show off where you hail from. Play before Jan. 1, 2027 to receive a special Founder's badge and frame!
