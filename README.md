@@ -75,7 +75,7 @@ These decks are optional and are not included with the recompilation. If you hav
                                           
 <p align="center">~ Windows 10 (64-bit) or later</p>
   
-<p align="center">~ Your own legally acquired Xbox 360 copy of UNO</p> 
+<p align="center">~ Your own legally acquired Xbox 360 copy of UNO along with the game's Title Update #5 file</p> 
 
 <p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)</p>
 
@@ -83,7 +83,7 @@ These decks are optional and are not included with the recompilation. If you hav
 
 
 <p align="center">
-<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for UNO (Xbox 360) in the Catalog, click Easy Setup, then select the game file from your local folder. Done! 
+<strong>Recommended Installation:</strong> Install via RecompLauncher's Catalog via Easy Setup. Just search for UNO (Xbox 360) in the Catalog, click Easy Setup, then select the game file and the update file from your local folder. Done! 
 </p>
 
 <p align="center"><a href="https://recomplauncher.com/game/uno-2006-xbox-360-recompilation"><strong>View UNO on RecompLauncher</strong></a></p>
@@ -94,7 +94,7 @@ These decks are optional and are not included with the recompilation. If you hav
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file is. You can then run the <code>uno_2006_prepare.exe</code> directly on your own without the need for RecompLauncher, in order to recompile the game. You can then play the gaming using the <code>uno_2006.exe</code> in the folder. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. 
+If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file and update file are. You can then run the <code>uno_2006_prepare.exe</code> directly on your own without the need for RecompLauncher, in order to recompile the game. You can then play the gaming using the <code>uno_2006.exe</code> in the folder. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. 
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ This is an independent, noncommercial, fan-made research project. It is not affi
 </p>
 
 <p align="center">
-This project does not distribute proprietary UNO game files, code, or DLC. You must provide your own lawfully acquired copy of UNO (2006) for Xbox 360 and any DLC you wish to use. Do not redistribute proprietary UNO content unless you have permission from the applicable rights holder or are otherwise permitted by law. This project is available free of charge and does not accept donations or sponsorships.
+This project does not distribute proprietary UNO game files, updates, code, or DLC. You must provide your own lawfully acquired copy of UNO (2006) for Xbox 360 and any DLC you wish to use. Do not redistribute proprietary UNO content unless you have permission from the applicable rights holder or are otherwise permitted by law. This project is available free of charge and does not accept donations or sponsorships.
 </p>
 
 <p align="center">
