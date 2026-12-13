@@ -23,10 +23,9 @@
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique badge and frame. Reach level 100 at Prestige 10 to earn **Master Prestige**.
 - Completing challenges or having a play streak will unlock cosmetics to show off. Special frames and badges will be unlockable after reaching certain levels or completing certain challenges. Special holiday and seasonal themed cosmetics can be acquired throughout the year. Additionally, flag badges allow you to optionally show off where you hail from. Play before Jan. 1, 2027 to receive a special Founder's badge and frame!
 
-<h2 align="center">Webcam, Voice Chat, DLC, Cosmetics, Custom Music, and Mod Support</h2>
+<h2 align="center">Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
 - Share live webcam video with local preview. Toggle voice and video chat separately in RecompLauncher and adjust incoming voice volume without turning down the game.
-- Voice chat uses a higher sample rate between updated clients: 24 kHz instead of 16 kHz.
 - Enable compatible official DLC or unofficial deck customization mods from the in-game **Download Content** menu.
 - Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off if you prefer the original look. 
 - Bring your own music to the table. Drop WAV tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the music in both menus and matches. Choose **Off** to restore the original soundtrack.
