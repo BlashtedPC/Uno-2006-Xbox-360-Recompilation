@@ -113,4 +113,4 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 ---
 
 <p align="center"><strong>Check out my other recompilation projects!</strong></p>
-- https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation
+<p align="center">- https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation</p>
