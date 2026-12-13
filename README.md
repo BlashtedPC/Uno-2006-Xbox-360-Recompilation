@@ -16,7 +16,7 @@
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
-- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher.
+- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration. 
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher. 
 - Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6 p.m. to 12 a.m. Local Time** for that extra weekend task. Look to the top right of the main menu to see what’s coming up or live now. 
 - Progress from level 1 to 100 and show off your level next to your gamerpic during matches.
