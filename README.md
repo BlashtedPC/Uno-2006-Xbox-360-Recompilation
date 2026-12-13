@@ -37,7 +37,7 @@
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
 - Enable HDR in RecompLauncher, with adjustable HDR brightness and automatic SDR fallback.
-- Color-vision options include settings for deuteranopia, protanopia, and tritanopia.
+- Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
 
 <h2 align="center">Miscellaneous Additions</h2>
 
