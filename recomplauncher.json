@@ -28,7 +28,7 @@
       "--update_data_root={data}/uno/update"
     ]
   },
-  "saves": ["{data}/userdata"],
+  "saves": ["{data}/userdata", "{data}/uno_2006.toml"],
   "folders": {
     "saves": [{ "path": "{data}/userdata" }],
     "cache": [{ "path": "{data}/cache" }],
@@ -55,38 +55,6 @@
     "done": ["{data}/uno/install-ready.txt"]
   },
   "settings": [
-    {
-      "id": "voice_chat",
-      "label": "Voice Chat",
-      "group": "Audio",
-      "help": "Enable microphone and incoming voice audio during online UNO matches.",
-      "choices": [
-        { "label": "Everyone", "set": { "uno_voice_chat": "true", "uno_voice_friends_only": "false" } },
-        { "label": "Friends Only", "set": { "uno_voice_chat": "true", "uno_voice_friends_only": "true" } },
-        { "label": "Off", "set": { "uno_voice_chat": "false", "uno_voice_friends_only": "false" } }
-      ],
-      "defaults": { "uno_voice_chat": "true", "uno_voice_friends_only": "false" }
-    },
-    {
-      "id": "voice_chat_input",
-      "label": "Voice Chat Input",
-      "group": "Audio",
-      "when": { "uno_voice_chat": "true" },
-      "choices": [
-        { "label": "Push to Talk", "set": { "uno_voice_open_mic": "false" } },
-        { "label": "Open Mic", "set": { "uno_voice_open_mic": "true" } }
-      ],
-      "defaults": { "uno_voice_open_mic": "false" }
-    },
-    {
-      "id": "voice_chat_volume",
-      "label": "Voice Chat Volume",
-      "group": "Audio",
-      "help": "Adjust incoming voice audio from 0 to 100%.",
-      "when": { "uno_voice_chat": "true" },
-      "slider": { "key": "uno_voice_chat_volume", "min": 0, "max": 100, "step": 1, "format": "%.0f" },
-      "defaults": { "uno_voice_chat_volume": "100" }
-    },
     {
       "id": "video_chat",
       "label": "Video Chat",
@@ -269,7 +237,7 @@
         { "label": "On", "set": { "guide_button": "true" } },
         { "label": "Off", "set": { "guide_button": "false" } }
       ],
-      "defaults": { "guide_button": "false" }
+      "defaults": { "guide_button": "true" }
     },
     {
       "id": "mnk",
