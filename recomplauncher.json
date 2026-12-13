@@ -11,13 +11,21 @@
       "help": "Select your original UNO STFS package or extracted game folder.",
       "formats": [{ "type": "file" }, { "type": "folder" }],
       "check": { "ids": ["584107F3"] }
+    },
+    {
+      "id": "update",
+      "role": "update",
+      "label": "UNO Title Update 5",
+      "help": "Select your own UNO Title Update 5 STFS package. You can keep it in the same folder as your original UNO game file.",
+      "formats": [{ "type": "file" }],
+      "check": { "ids": ["584107F3"] }
     }
   ],
   "start": {
-    "program": ["uno_2006_tu5.exe"],
+    "program": ["uno_2006.exe"],
     "args": [
-      "--game_data_root={data}/uno-tu5/game",
-      "--update_data_root={data}/uno-tu5/update"
+      "--game_data_root={data}/uno/game",
+      "--update_data_root={data}/uno/update"
     ]
   },
   "saves": ["{data}/userdata"],
@@ -27,8 +35,8 @@
     "logs": [{ "path": "{data}/logs" }],
     "dlc": [{ "path": "{data}/DLC" }],
     "music": [{ "path": "{data}/Music" }],
-    "game": [{ "path": "{data}/uno-tu5/game" }],
-    "update": [{ "path": "{data}/uno-tu5/update" }]
+    "game": [{ "path": "{data}/uno/game" }],
+    "update": [{ "path": "{data}/uno/update" }]
   },
   "actions": [
     { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
@@ -37,14 +45,14 @@
     { "id": "music", "label": "Open Music Folder", "open": "music" }
   ],
   "prepare": {
-    "program": ["uno_2006_tu5_prepare.exe"],
+    "program": ["uno_2006_prepare.exe"],
     "args": [
       "--game={input:game}",
-      "--tu5={install}/UNO-Title-Update-5.stfs",
-      "--out={data}/uno-tu5"
+      "--content={input:update}",
+      "--out={data}/uno"
     ],
     "label": "Preparing your UNO game files",
-    "done": ["{data}/uno-tu5/tu5-installed.txt"]
+    "done": ["{data}/uno/install-ready.txt"]
   },
   "settings": [
     {
@@ -53,10 +61,22 @@
       "group": "Audio",
       "help": "Enable microphone and incoming voice audio during online UNO matches.",
       "choices": [
-        { "label": "On", "set": { "uno_voice_chat": "true" } },
-        { "label": "Off", "set": { "uno_voice_chat": "false" } }
+        { "label": "Everyone", "set": { "uno_voice_chat": "true", "uno_voice_friends_only": "false" } },
+        { "label": "Friends Only", "set": { "uno_voice_chat": "true", "uno_voice_friends_only": "true" } },
+        { "label": "Off", "set": { "uno_voice_chat": "false", "uno_voice_friends_only": "false" } }
       ],
-      "defaults": { "uno_voice_chat": "true" }
+      "defaults": { "uno_voice_chat": "true", "uno_voice_friends_only": "false" }
+    },
+    {
+      "id": "voice_chat_input",
+      "label": "Voice Chat Input",
+      "group": "Audio",
+      "when": { "uno_voice_chat": "true" },
+      "choices": [
+        { "label": "Push to Talk", "set": { "uno_voice_open_mic": "false" } },
+        { "label": "Open Mic", "set": { "uno_voice_open_mic": "true" } }
+      ],
+      "defaults": { "uno_voice_open_mic": "false" }
     },
     {
       "id": "voice_chat_volume",
@@ -73,10 +93,22 @@
       "group": "Audio",
       "help": "Allow incoming webcam video and enable the camera controls in UNO. Your camera still requires Video to be enabled and saved in Player Settings.",
       "choices": [
-        { "label": "On", "set": { "uno_video_chat": "true" } },
-        { "label": "Off", "set": { "uno_video_chat": "false" } }
+        { "label": "Everyone", "set": { "uno_video_chat": "true", "uno_video_friends_only": "false" } },
+        { "label": "Friends Only", "set": { "uno_video_chat": "true", "uno_video_friends_only": "true" } },
+        { "label": "Off", "set": { "uno_video_chat": "false", "uno_video_friends_only": "false" } }
       ],
-      "defaults": { "uno_video_chat": "true" }
+      "defaults": { "uno_video_chat": "false", "uno_video_friends_only": "false" }
+    },
+    {
+      "id": "mono_audio",
+      "label": "Mono Audio",
+      "group": "Audio",
+      "help": "Play game audio through a single mix on both front channels.",
+      "choices": [
+        { "label": "Off", "set": { "uno_mono_audio": "false" } },
+        { "label": "On", "set": { "uno_mono_audio": "true" } }
+      ],
+      "defaults": { "uno_mono_audio": "false" }
     },
     {
       "id": "remote_video",
@@ -88,6 +120,17 @@
         { "label": "Hide", "set": { "uno_hide_remote_video": "true" } }
       ],
       "defaults": { "uno_hide_remote_video": "false" }
+    },
+    {
+      "id": "show_unofficial_dlc_decks",
+      "label": "Show Unofficial DLC Decks",
+      "group": "Online",
+      "help": "Show online lobbies using an unofficial deck when you have the same pack enabled in Download Content.",
+      "choices": [
+        { "label": "On", "set": { "uno_show_unofficial_dlc_decks": "true" } },
+        { "label": "Off", "set": { "uno_show_unofficial_dlc_decks": "false" } }
+      ],
+      "defaults": { "uno_show_unofficial_dlc_decks": "false" }
     },
     {
       "id": "show_cosmetics",
@@ -126,16 +169,11 @@
     },
     {
       "id": "hdr_brightness",
-      "label": "HDR Brightness",
+      "label": "HDR Brightness (nits)",
       "group": "Display",
       "help": "Adjust the brightness of game and menu whites in HDR.",
       "when": { "uno_hdr": "true" },
-      "choices": [
-        { "label": "120 nits", "set": { "uno_hdr_paper_white": "120" } },
-        { "label": "200 nits", "set": { "uno_hdr_paper_white": "200" } },
-        { "label": "280 nits", "set": { "uno_hdr_paper_white": "280" } },
-        { "label": "400 nits", "set": { "uno_hdr_paper_white": "400" } }
-      ],
+      "slider": { "key": "uno_hdr_paper_white", "min": 80, "max": 2000, "step": 10, "format": "%.0f" },
       "defaults": { "uno_hdr_paper_white": "200" }
     },
     {
@@ -162,7 +200,7 @@
     },
     {
       "id": "color_vision",
-      "label": "Color vision",
+      "label": "Colorblind Support",
       "group": "Display",
       "help": "Adjust the game palette for color distinction in the Windows Direct3D 12 renderer.",
       "choices": [
@@ -172,6 +210,17 @@
         { "label": "Tritanopia", "set": { "uno_color_vision": "3" } }
       ],
       "defaults": { "uno_color_vision": "0" }
+    },
+    {
+      "id": "high_contrast",
+      "label": "High-Contrast Mode",
+      "group": "Display",
+      "help": "Increase game image contrast in the Windows Direct3D 12 renderer.",
+      "choices": [
+        { "label": "Off", "set": { "uno_high_contrast": "false" } },
+        { "label": "On", "set": { "uno_high_contrast": "true" } }
+      ],
+      "defaults": { "uno_high_contrast": "false" }
     },
     {
       "id": "anti_aliasing",
@@ -253,7 +302,7 @@
         ]
       },
       "defaults": {
-        "keybind_a": "Space,Z",
+        "keybind_a": "Space",
         "keybind_b": "Ctrl+Control,X,Backspace",
         "keybind_x": "C",
         "keybind_y": "V",
@@ -322,6 +371,8 @@
           { "label": "D-pad left", "key": "keybind_dpad_left" },
           { "label": "D-pad right", "key": "keybind_dpad_right" },
           { "label": "Pause", "key": "keybind_start" },
+          { "label": "Start game in lobby", "key": "uno_lobby_start_key" },
+          { "label": "Push to Talk", "key": "uno_push_to_talk_key" },
           { "label": "Back button", "key": "keybind_back" }
         ]
       },
@@ -330,7 +381,9 @@
         "keybind_dpad_down": "Down",
         "keybind_dpad_left": "Left",
         "keybind_dpad_right": "Right",
-        "keybind_start": "Return",
+        "keybind_start": "Escape",
+        "uno_lobby_start_key": "Return",
+        "uno_push_to_talk_key": "T",
         "keybind_back": "Tab"
       }
     }
@@ -339,12 +392,12 @@
     {
       "id": "main",
       "format": "toml",
-      "file": [{ "path": "{data}/uno_2006_tu5.toml" }],
+      "file": [{ "path": "{data}/uno_2006.toml" }],
       "always": { "video_mode_refresh_rate": "60.0" },
       "ensure": {
         "license_mask": "1",
         "mnk_mode": "true",
-        "keybind_a": "\"Space,Z\"",
+        "keybind_a": "\"Space\"",
         "keybind_b": "\"Ctrl+Control,X,Backspace\"",
         "keybind_x": "\"C\"",
         "keybind_y": "\"V\"",
@@ -366,9 +419,11 @@
         "keybind_dpad_down": "\"Down\"",
         "keybind_dpad_left": "\"Left\"",
         "keybind_dpad_right": "\"Right\"",
-        "keybind_start": "\"Return\"",
+        "keybind_start": "\"Escape\"",
+        "uno_lobby_start_key": "\"Return\"",
+        "uno_push_to_talk_key": "\"T\"",
         "keybind_back": "\"Tab\"",
-        "log_file": "'{data}/logs/uno_2006_tu5.log'"
+        "log_file": "'{data}/logs/uno_2006.log'"
       }
     }
   ]
