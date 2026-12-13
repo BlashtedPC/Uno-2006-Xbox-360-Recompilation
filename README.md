@@ -109,3 +109,8 @@ This project does not distribute proprietary UNO game files, updates, code, or D
 <p align="center">
 This project does not connect to Xbox Live. Certain online features rely on services independently operated by the RexLiveless project. Use of these services is optional and at your own risk.
 </p>
+
+---
+
+<p align="center"><strong>Check out my other recompilation projects!</strong></p>
+- https://github.com/BlashtedPC/Full-Auto-Xbox-360-Recompilation
