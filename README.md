@@ -90,7 +90,7 @@ These decks are optional and are not included with the recompilation. If you hav
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center">
-If you do not wish to use RecompLauncher, simply download the latest release manually and extract the ZIP to where your game file and update file are. You can then run the <code>uno_2006_prepare.exe</code> directly on your own without the need for RecompLauncher, in order to recompile the game. You can then play the gaming using the <code>uno_2006.exe</code> in the folder. Please note that this method is less feature rich and it is recommended to use RecompLauncher instead. RecompLauncher offers the definitive experience for UNO. 
+If you prefer to play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click <code>Start UNO.cmd</code>, and select your own Xbox 360 UNO game file and Title Update 5. If any required build tools are missing, setup will ask whether to install them. Once UNO finishes building, click <strong>OK</strong> to play. For future sessions, use the <strong>UNO (2006)</strong> desktop shortcut that setup creates, or double-click <code>Start UNO.cmd</code> again. Both launch UNO and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. RecompLauncher is still recommended for the full UNO experience for an easier flow. 
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
