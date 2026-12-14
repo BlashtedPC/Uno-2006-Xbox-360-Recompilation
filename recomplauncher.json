@@ -56,51 +56,6 @@
   },
   "settings": [
     {
-      "id": "video_chat",
-      "label": "Video Chat",
-      "group": "Audio",
-      "help": "Allow incoming webcam video and enable the camera controls in UNO. Your camera still requires Video to be enabled and saved in Player Settings.",
-      "choices": [
-        { "label": "Everyone", "set": { "uno_video_chat": "true", "uno_video_friends_only": "false" } },
-        { "label": "Friends Only", "set": { "uno_video_chat": "true", "uno_video_friends_only": "true" } },
-        { "label": "Off", "set": { "uno_video_chat": "false", "uno_video_friends_only": "false" } }
-      ],
-      "defaults": { "uno_video_chat": "false", "uno_video_friends_only": "false" }
-    },
-    {
-      "id": "mono_audio",
-      "label": "Mono Audio",
-      "group": "Audio",
-      "help": "Play game audio through a single mix on both front channels.",
-      "choices": [
-        { "label": "Off", "set": { "uno_mono_audio": "false" } },
-        { "label": "On", "set": { "uno_mono_audio": "true" } }
-      ],
-      "defaults": { "uno_mono_audio": "false" }
-    },
-    {
-      "id": "remote_video",
-      "label": "Other players' webcam video",
-      "group": "Online",
-      "help": "Choose whether to receive webcam video from other players. Your own camera is controlled separately in UNO's Player Settings.",
-      "choices": [
-        { "label": "Show", "set": { "uno_hide_remote_video": "false" } },
-        { "label": "Hide", "set": { "uno_hide_remote_video": "true" } }
-      ],
-      "defaults": { "uno_hide_remote_video": "false" }
-    },
-    {
-      "id": "show_unofficial_dlc_decks",
-      "label": "Show Unofficial DLC Decks",
-      "group": "Online",
-      "help": "Show online lobbies using an unofficial deck when you have the same pack enabled in Download Content.",
-      "choices": [
-        { "label": "On", "set": { "uno_show_unofficial_dlc_decks": "true" } },
-        { "label": "Off", "set": { "uno_show_unofficial_dlc_decks": "false" } }
-      ],
-      "defaults": { "uno_show_unofficial_dlc_decks": "false" }
-    },
-    {
       "id": "show_cosmetics",
       "label": "Show Cosmetics",
       "group": "Display",
@@ -115,14 +70,15 @@
       "id": "render_resolution",
       "label": "Render resolution",
       "group": "Display",
-      "help": "Scales UNO's 720p game image before it is presented. Higher resolutions use more GPU memory.",
+      "help": "Choose UNO's 1080p guest display mode or scale its native 720p frame. Higher resolutions use more GPU memory.",
       "choices": [
-        { "label": "720p (native)", "set": { "resolution_scale": "1" } },
-        { "label": "1440p", "set": { "resolution_scale": "2" } },
-        { "label": "4K", "set": { "resolution_scale": "3" } },
-        { "label": "8K", "set": { "resolution_scale": "6" } }
+        { "label": "720p (native)", "set": { "resolution_scale": "1", "resolution": "\"\"" } },
+        { "label": "1080p", "set": { "resolution_scale": "1", "resolution": "\"1080p\"" } },
+        { "label": "1440p", "set": { "resolution_scale": "2", "resolution": "\"\"" } },
+        { "label": "4K", "set": { "resolution_scale": "3", "resolution": "\"\"" } },
+        { "label": "8K", "set": { "resolution_scale": "6", "resolution": "\"\"" } }
       ],
-      "defaults": { "resolution_scale": "1" }
+      "defaults": { "resolution_scale": "1", "resolution": "\"\"" }
     },
     {
       "id": "hdr",
@@ -148,7 +104,7 @@
       "id": "vrr",
       "label": "Variable Refresh Rate",
       "group": "Display",
-      "help": "Allow variable refresh rate and tearing on supported Direct3D 12 displays.",
+      "help": "Enable variable refresh on supported Direct3D 12 displays. Tearing can occur when VRR is inactive.",
       "choices": [
         { "label": "On", "set": { "d3d12_allow_variable_refresh_rate_and_tearing": "true" } },
         { "label": "Off", "set": { "d3d12_allow_variable_refresh_rate_and_tearing": "false" } }
@@ -216,6 +172,51 @@
         { "label": "16×", "set": { "anisotropic_override": "5" } }
       ],
       "defaults": { "anisotropic_override": "3" }
+    },
+    {
+      "id": "video_chat",
+      "label": "Video Chat",
+      "group": "Audio",
+      "help": "Allow incoming webcam video and enable the camera controls in UNO. Your camera still requires Video to be enabled and saved in Player Settings.",
+      "choices": [
+        { "label": "Everyone", "set": { "uno_video_chat": "true", "uno_video_friends_only": "false" } },
+        { "label": "Friends Only", "set": { "uno_video_chat": "true", "uno_video_friends_only": "true" } },
+        { "label": "Off", "set": { "uno_video_chat": "false", "uno_video_friends_only": "false" } }
+      ],
+      "defaults": { "uno_video_chat": "false", "uno_video_friends_only": "false" }
+    },
+    {
+      "id": "mono_audio",
+      "label": "Mono Audio",
+      "group": "Audio",
+      "help": "Play game audio through a single mix on both front channels.",
+      "choices": [
+        { "label": "Off", "set": { "uno_mono_audio": "false" } },
+        { "label": "On", "set": { "uno_mono_audio": "true" } }
+      ],
+      "defaults": { "uno_mono_audio": "false" }
+    },
+    {
+      "id": "remote_video",
+      "label": "Other players' webcam video",
+      "group": "Online",
+      "help": "Choose whether to receive webcam video from other players. Your own camera is controlled separately in UNO's Player Settings.",
+      "choices": [
+        { "label": "Show", "set": { "uno_hide_remote_video": "false" } },
+        { "label": "Hide", "set": { "uno_hide_remote_video": "true" } }
+      ],
+      "defaults": { "uno_hide_remote_video": "false" }
+    },
+    {
+      "id": "show_unofficial_dlc_decks",
+      "label": "Show Unofficial DLC Decks",
+      "group": "Online",
+      "help": "Allow matchmaking into unofficial deck lobbies and use the host's deck. Off hides and blocks those lobbies.",
+      "choices": [
+        { "label": "On", "set": { "uno_show_unofficial_dlc_decks": "true" } },
+        { "label": "Off", "set": { "uno_show_unofficial_dlc_decks": "false" } }
+      ],
+      "defaults": { "uno_show_unofficial_dlc_decks": "false" }
     },
     {
       "id": "input",
