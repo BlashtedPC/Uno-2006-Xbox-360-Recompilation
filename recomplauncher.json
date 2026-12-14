@@ -25,7 +25,8 @@
     "program": ["uno_2006_prepare.exe"],
     "args": [
       "--play",
-      "--out={data}/uno-local-v125"
+      "--launcher-play",
+      "--out={data}/uno-local-v130"
     ]
   },
   "saves": ["{data}/userdata", "{data}/uno_2006.toml"],
@@ -35,8 +36,8 @@
     "logs": [{ "path": "{data}/logs" }],
     "dlc": [{ "path": "{data}/DLC" }],
     "music": [{ "path": "{data}/Music" }],
-    "game": [{ "path": "{data}/uno-local-v125/game" }],
-    "update": [{ "path": "{data}/uno-local-v125/update" }]
+    "game": [{ "path": "{data}/uno-local-v130/game" }],
+    "update": [{ "path": "{data}/uno-local-v130/update" }]
   },
   "actions": [
     { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
@@ -47,14 +48,16 @@
   "prepare": {
     "program": ["uno_2006_prepare.exe"],
     "args": [
+      "--recomplauncher-setup",
       "--game={input:game}",
       "--content={input:update}",
-      "--out={data}/uno-local-v125"
+      "--out={data}/uno-local-v130"
     ],
     "label": "Verifying your game, checking build tools, and compiling UNO locally",
     "options": [
       {
         "id": "vs_build_tools",
+        "required": true,
         "label": "Install missing Microsoft Visual Studio Build Tools",
         "note": "Uses existing compatible tools when available. A first-time install may take several minutes and ask for administrator approval. If it fails, setup lists the tools to install manually.",
         "os": ["windows"],
@@ -65,7 +68,7 @@
         }
       }
     ],
-    "done": ["{data}/uno-local-v125/install-ready.txt", "{data}/uno-local-v125/bin/uno_2006.exe"]
+    "done": ["{data}/uno-local-v130/install-ready.txt", "{data}/uno-local-v130/bin/uno_2006.exe"]
   },
   "settings": [
     {
@@ -285,9 +288,9 @@
       },
       "defaults": {
         "keybind_a": "Space",
-        "keybind_b": "Ctrl+Control,X,Backspace",
-        "keybind_x": "C",
-        "keybind_y": "V",
+        "keybind_b": "R,Backspace",
+        "keybind_x": "U",
+        "keybind_y": "H",
         "keybind_left_shoulder": "Q",
         "keybind_right_shoulder": "E",
         "keybind_left_trigger": "1",
@@ -380,9 +383,9 @@
         "license_mask": "1",
         "mnk_mode": "true",
         "keybind_a": "\"Space\"",
-        "keybind_b": "\"Ctrl+Control,X,Backspace\"",
-        "keybind_x": "\"C\"",
-        "keybind_y": "\"V\"",
+        "keybind_b": "\"R,Backspace\"",
+        "keybind_x": "\"U\"",
+        "keybind_y": "\"H\"",
         "keybind_left_shoulder": "\"Q\"",
         "keybind_right_shoulder": "\"E\"",
         "keybind_left_trigger": "\"1\"",
