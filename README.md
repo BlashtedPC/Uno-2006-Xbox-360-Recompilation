@@ -42,7 +42,7 @@
 
 - See the live or upcoming challenge and the message of the day on the main menu.
 - Check the **Active Matches** count above the message of the day. It includes waiting lobbies and games in progress.
-- See UNO facts, history, and tips in the scrolling ticker at the top of the main menu.
+- See UNO facts and history in the scrolling ticker at the top of the main menu.
 - Track your progress in the current seasonal challenge right from the main menu. 
 - Keep track of your local time with a small clock in the top-right corner of the screen. It follows your Windows 12- or 24-hour clock format.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
