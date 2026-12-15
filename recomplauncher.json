@@ -26,7 +26,7 @@
     "args": [
       "--play",
       "--launcher-play",
-      "--out={data}/uno-local-v133"
+      "--out={data}/uno-local-v140"
     ]
   },
   "saves": ["{data}/userdata", "{data}/uno_2006.toml"],
@@ -36,8 +36,8 @@
     "logs": [{ "path": "{data}/logs" }],
     "dlc": [{ "path": "{data}/DLC" }],
     "music": [{ "path": "{data}/Music" }],
-    "game": [{ "path": "{data}/uno-local-v133/game" }],
-    "update": [{ "path": "{data}/uno-local-v133/update" }]
+    "game": [{ "path": "{data}/uno-local-v140/game" }],
+    "update": [{ "path": "{data}/uno-local-v140/update" }]
   },
   "actions": [
     { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
@@ -51,9 +51,9 @@
       "--recomplauncher-setup",
       "--game={input:game}",
       "--content={input:update}",
-      "--out={data}/uno-local-v133"
+      "--out={data}/uno-local-v140"
     ],
-    "label": "Verifying your game, checking build tools, and compiling UNO locally",
+    "label": "Verifying your game and building UNO (may take a few minutes to complete)",
     "options": [
       {
         "id": "vs_build_tools",
@@ -68,14 +68,14 @@
         }
       }
     ],
-    "done": ["{data}/uno-local-v133/install-ready.txt", "{data}/uno-local-v133/bin/uno_2006.exe"]
+    "done": ["{data}/uno-local-v140/install-ready.txt", "{data}/uno-local-v140/bin/uno_2006.exe"]
   },
   "settings": [
     {
       "id": "show_cosmetics",
-      "label": "Show Cosmetics",
+      "label": "Show Cosmetics (applies live)",
       "group": "Display",
-      "help": "Show player badges, frames, nameplates, and country flags. Levels and reward notifications stay visible.",
+      "help": "Applies while UNO is running. Show player badges, frames, nameplates, and country flags. Levels and reward notifications stay visible.",
       "choices": [
         { "label": "On", "set": { "uno_show_cosmetics": "true" } },
         { "label": "Off", "set": { "uno_show_cosmetics": "false" } }
@@ -84,9 +84,9 @@
     },
     {
       "id": "render_resolution",
-      "label": "Render resolution",
+      "label": "Render resolution (restart required)",
       "group": "Display",
-      "help": "Choose UNO's 1080p guest display mode or scale its native 720p frame. Higher resolutions use more GPU memory.",
+      "help": "Requires restarting UNO to apply. Choose UNO's 1080p guest display mode or scale its native 720p frame. Higher resolutions use more GPU memory.",
       "choices": [
         { "label": "720p (native)", "set": { "resolution_scale": "1", "resolution": "\"\"" } },
         { "label": "1080p", "set": { "resolution_scale": "1", "resolution": "\"1080p\"" } },
@@ -98,9 +98,9 @@
     },
     {
       "id": "hdr",
-      "label": "HDR",
+      "label": "HDR (restart required)",
       "group": "Display",
-      "help": "Use HDR output on a Windows Direct3D 12 display with HDR enabled. UNO uses SDR on other displays.",
+      "help": "Requires restarting UNO to apply. Use HDR output on a Windows Direct3D 12 display with HDR enabled. UNO uses SDR on other displays.",
       "choices": [
         { "label": "Off", "set": { "uno_hdr": "false" } },
         { "label": "On", "set": { "uno_hdr": "true" } }
@@ -109,18 +109,18 @@
     },
     {
       "id": "hdr_brightness",
-      "label": "HDR Brightness (nits)",
+      "label": "HDR Brightness (nits) (restart required)",
       "group": "Display",
-      "help": "Adjust the brightness of game and menu whites in HDR.",
+      "help": "Requires restarting UNO to apply. Adjust the brightness of game and menu whites in HDR.",
       "when": { "uno_hdr": "true" },
       "slider": { "key": "uno_hdr_paper_white", "min": 80, "max": 2000, "step": 10, "format": "%.0f" },
       "defaults": { "uno_hdr_paper_white": "200" }
     },
     {
       "id": "vrr",
-      "label": "Variable Refresh Rate",
+      "label": "Variable Refresh Rate (restart required)",
       "group": "Display",
-      "help": "Enable variable refresh on supported Direct3D 12 displays. Tearing can occur when VRR is inactive.",
+      "help": "Requires restarting UNO to apply. Enable variable refresh on supported Direct3D 12 displays. Tearing can occur when VRR is inactive.",
       "choices": [
         { "label": "On", "set": { "d3d12_allow_variable_refresh_rate_and_tearing": "true" } },
         { "label": "Off", "set": { "d3d12_allow_variable_refresh_rate_and_tearing": "false" } }
@@ -129,9 +129,9 @@
     },
     {
       "id": "vsync",
-      "label": "VSync",
+      "label": "VSync (restart required)",
       "group": "Display",
-      "help": "Synchronize UNO's frame timing to its configured refresh rate.",
+      "help": "Requires restarting UNO to apply. Synchronize UNO's frame timing to its configured refresh rate.",
       "choices": [
         { "label": "On", "set": { "vsync": "true" } },
         { "label": "Off", "set": { "vsync": "false" } }
@@ -140,9 +140,9 @@
     },
     {
       "id": "color_vision",
-      "label": "Colorblind Support",
+      "label": "Colorblind Support (restart required)",
       "group": "Display",
-      "help": "Adjust the game palette for color distinction in the Windows Direct3D 12 renderer.",
+      "help": "Requires restarting UNO to apply. Adjust the game palette for color distinction in the Windows Direct3D 12 renderer.",
       "choices": [
         { "label": "Off", "set": { "uno_color_vision": "0" } },
         { "label": "Deuteranopia", "set": { "uno_color_vision": "1" } },
@@ -153,9 +153,9 @@
     },
     {
       "id": "high_contrast",
-      "label": "High-Contrast Mode",
+      "label": "High-Contrast Mode (restart required)",
       "group": "Display",
-      "help": "Increase game image contrast in the Windows Direct3D 12 renderer.",
+      "help": "Requires restarting UNO to apply. Increase game image contrast in the Windows Direct3D 12 renderer.",
       "choices": [
         { "label": "Off", "set": { "uno_high_contrast": "false" } },
         { "label": "On", "set": { "uno_high_contrast": "true" } }
@@ -164,9 +164,9 @@
     },
     {
       "id": "anti_aliasing",
-      "label": "Anti-aliasing",
+      "label": "Anti-aliasing (restart required)",
       "group": "Display",
-      "help": "Smooth edges in the finished game image.",
+      "help": "Requires restarting UNO to apply. Smooth edges in the finished game image.",
       "choices": [
         { "label": "Off", "set": { "swap_post_effect": "\"none\"" } },
         { "label": "FXAA", "set": { "swap_post_effect": "\"fxaa\"" } },
@@ -176,9 +176,9 @@
     },
     {
       "id": "anisotropic_filtering",
-      "label": "Anisotropic filtering",
+      "label": "Anisotropic filtering (restart required)",
       "group": "Display",
-      "help": "Keep eligible textures sharper when viewed at an angle.",
+      "help": "Requires restarting UNO to apply. Keep eligible textures sharper when viewed at an angle.",
       "choices": [
         { "label": "Game setting", "set": { "anisotropic_override": "-1" } },
         { "label": "Off", "set": { "anisotropic_override": "0" } },
@@ -191,9 +191,9 @@
     },
     {
       "id": "video_chat",
-      "label": "Video Chat",
+      "label": "Video Chat (restart required)",
       "group": "Audio",
-      "help": "Allow incoming webcam video and enable the camera controls in UNO. Your camera still requires Video to be enabled and saved in Player Settings.",
+      "help": "Requires restarting UNO to apply. Allow incoming webcam video and enable the camera controls in UNO. Your camera still requires Video to be enabled and saved in Player Settings.",
       "choices": [
         { "label": "Everyone", "set": { "uno_video_chat": "true", "uno_video_friends_only": "false" } },
         { "label": "Friends Only", "set": { "uno_video_chat": "true", "uno_video_friends_only": "true" } },
@@ -203,9 +203,9 @@
     },
     {
       "id": "mono_audio",
-      "label": "Mono Audio",
+      "label": "Mono Audio (restart required)",
       "group": "Audio",
-      "help": "Play game audio through a single mix on both front channels.",
+      "help": "Requires restarting UNO to apply. Play game audio through a single mix on both front channels.",
       "choices": [
         { "label": "Off", "set": { "uno_mono_audio": "false" } },
         { "label": "On", "set": { "uno_mono_audio": "true" } }
@@ -214,9 +214,9 @@
     },
     {
       "id": "remote_video",
-      "label": "Other players' webcam video",
+      "label": "Other players' webcam video (restart required)",
       "group": "Online",
-      "help": "Choose whether to receive webcam video from other players. Your own camera is controlled separately in UNO's Player Settings.",
+      "help": "Requires restarting UNO to apply. Choose whether to receive webcam video from other players. Your own camera is controlled separately in UNO's Player Settings.",
       "choices": [
         { "label": "Show", "set": { "uno_hide_remote_video": "false" } },
         { "label": "Hide", "set": { "uno_hide_remote_video": "true" } }
@@ -225,9 +225,9 @@
     },
     {
       "id": "input",
-      "label": "Controller backend",
+      "label": "Controller backend (restart required)",
       "group": "Controls",
-      "help": "SDL supports most controllers. XInput is for Xbox-compatible controllers.",
+      "help": "Requires restarting UNO to apply. SDL supports most controllers. XInput is for Xbox-compatible controllers.",
       "choices": [
         { "label": "SDL", "set": { "input_backend": "\"sdl\"" } },
         { "label": "XInput", "set": { "input_backend": "\"xinput\"" } }
@@ -236,9 +236,9 @@
     },
     {
       "id": "guide",
-      "label": "Guide button",
+      "label": "Guide button (restart required)",
       "group": "Controls",
-      "help": "Pass the controller's Guide or Home button to UNO.",
+      "help": "Requires restarting UNO to apply. Pass the controller's Guide or Home button to UNO.",
       "choices": [
         { "label": "On", "set": { "guide_button": "true" } },
         { "label": "Off", "set": { "guide_button": "false" } }
@@ -247,9 +247,9 @@
     },
     {
       "id": "mnk",
-      "label": "Keyboard and mouse",
+      "label": "Keyboard and mouse (restart required)",
       "group": "Controls",
-      "help": "Enable keyboard controls alongside the controller. The mouse can still click supported menus.",
+      "help": "Requires restarting UNO to apply. Enable keyboard controls alongside the controller. The mouse can still click supported menus.",
       "choices": [
         { "label": "On", "set": { "mnk_mode": "true" } },
         { "label": "Off", "set": { "mnk_mode": "false" } }
@@ -258,8 +258,9 @@
     },
     {
       "id": "keys_buttons",
-      "label": "Buttons",
+      "label": "Buttons (restart required)",
       "group": "Keyboard & Mouse",
+      "help": "Requires restarting UNO to apply.",
       "bindings": {
         "separator": ",",
         "max": 3,
@@ -288,8 +289,9 @@
     },
     {
       "id": "keys_left",
-      "label": "Left stick",
+      "label": "Left stick (restart required)",
       "group": "Keyboard & Mouse",
+      "help": "Requires restarting UNO to apply.",
       "bindings": {
         "separator": ",",
         "max": 2,
@@ -311,8 +313,9 @@
     },
     {
       "id": "keys_right",
-      "label": "Right stick",
+      "label": "Right stick (restart required)",
       "group": "Keyboard & Mouse",
+      "help": "Requires restarting UNO to apply.",
       "bindings": {
         "separator": ",",
         "max": 2,
@@ -334,8 +337,9 @@
     },
     {
       "id": "keys_menu",
-      "label": "D-pad and menu",
+      "label": "D-pad and menu (restart required)",
       "group": "Keyboard & Mouse",
+      "help": "Requires restarting UNO to apply.",
       "bindings": {
         "separator": ",",
         "max": 2,
