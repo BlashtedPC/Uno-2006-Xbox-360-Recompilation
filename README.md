@@ -89,12 +89,19 @@ These decks are optional and are not included with the recompilation. If you hav
 <p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, version, and log data. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
 <p align="center"><a href="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
 
-<p align="center">### Where to find logs</p>
+<h3 align="center">Where to find logs</h3>
 
-<p align="center">- **RecompLauncher:** Open UNO’s settings in RecompLauncher and click **Open Logs Folder**. Attach `uno_2006.log`. If **Easy Setup** failed before the game launched, click **Open Full Log** on the error screen instead.</p>
-<p align="center">- **Standalone:** Paste `%LOCALAPPDATA%\UNO-Recomp-<version>\bin\logs` into File Explorer and attach the newest `uno_2006*.log`. If UNO installed a standalone update, check `%LOCALAPPDATA%\UNO-Recomp-<version>\.standalone-updates` and open the newest installed version’s `prepared\bin\logs` folder. For update failures, attach `update.log` from `.standalone-updates`.</p>
+<p align="center">
+  <strong>RecompLauncher:</strong> Open UNO’s settings in RecompLauncher and click <strong>Open Logs Folder</strong>. Attach <code>uno_2006.log</code>. If <strong>Easy Setup</strong> failed before the game launched, click <strong>Open Full Log</strong> on the error screen instead.
+</p>
 
-<p align="center">Attach the log to your GitHub issue and include your UNO version and what you were doing when the problem happened. Redact any personal information before posting.</p>
+<p align="center">
+  <strong>Standalone:</strong> Paste <code>%LOCALAPPDATA%\UNO-Recomp-v&lt;version&gt;\bin\logs</code> into File Explorer, replacing <code>&lt;version&gt;</code> with the version you originally installed (for example, <code>1.3.2</code>). Attach the newest <code>uno_2006*.log</code>. If UNO installed a standalone update, look in <code>.standalone-updates</code> under that same install folder, then open the newest installed version’s <code>prepared\bin\logs</code> folder. For update failures, attach <code>update.log</code> from <code>.standalone-updates</code>.
+</p>
+
+<p align="center">
+  Attach the log to your GitHub issue and include your UNO version and what you were doing when the problem happened. Redact any personal information before posting.
+</p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
