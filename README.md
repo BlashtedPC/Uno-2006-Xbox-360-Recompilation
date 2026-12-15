@@ -86,9 +86,6 @@ These decks are optional and are not included with the recompilation. If you hav
 
 -------------------
 
-<p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, version, and log data. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
-<p align="center"><a href="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
-
 <h3 align="center">Where to find logs</h3>
 
 <p align="center">
@@ -99,9 +96,8 @@ These decks are optional and are not included with the recompilation. If you hav
   <strong>Standalone:</strong> Paste <code>%LOCALAPPDATA%\UNO-Recomp-v&lt;version&gt;\bin\logs</code> into File Explorer, replacing <code>&lt;version&gt;</code> with the version you originally installed (for example, <code>1.3.2</code>). Attach the newest <code>uno_2006*.log</code>. If UNO installed a standalone update, look in <code>.standalone-updates</code> under that same install folder, then open the newest installed version’s <code>prepared\bin\logs</code> folder. For update failures, attach <code>update.log</code> from <code>.standalone-updates</code>.
 </p>
 
-<p align="center">
-  Attach the log to your GitHub issue and include your UNO version and what you were doing when the problem happened. Redact any personal information before posting.
-</p>
+<p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, UNO version, and log data. Please redact any personal information if desired. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
+<p align="center"><a href="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
