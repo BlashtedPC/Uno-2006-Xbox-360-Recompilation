@@ -77,7 +77,7 @@ These decks are optional and are not included with the recompilation. If you hav
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-<h1 align="center">Recommended Installation</h1>
+<h1 align="center">Recommended Installation via RecompLauncher</h1>
 
 <p align="center">Install via RecompLauncher's Catalog via Easy Setup. Just search for UNO (Xbox 360) in the Catalog, click Install, then click Easy Setup, then select the game file and the update file from your local folder. The build process will automatically download and install any missing tools on your local machine via PowerShell (CMake, Ninja, LLVM/Clang, Windows C++ Tools, SDK) so you do not have to! Once that is done, any of my recompilation projects in the future will install even quicker on your machine! Done! 
 </p>
@@ -88,6 +88,8 @@ These decks are optional and are not included with the recompilation. If you hav
 <p align="center"><a href="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+<p align="center"><strong>Standalone Installation:</strong></p>
 
 <p align="center">
 If you want to play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click <code>Start UNO.cmd</code>, and select your own Xbox 360 UNO game file and Title Update #5. If any required build tools are missing, setup will ask whether to install them. Once UNO finishes building, click <strong>OK</strong> to play. For future sessions, use the <strong>UNO (2006)</strong> desktop shortcut that setup creates, or double-click <code>Start UNO.cmd</code> again. Both launch UNO and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. To edit the game settings for a standalone install, run <code>UNO Settings.cmd</code> from your install folder or click the desktop shortcut the install created for you. You should have two desktop shortcuts ready to go: one for the game, one for the settings. 
