@@ -25,17 +25,17 @@
 
 <h2 align="center">Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
-- Share live webcam video with local preview. Toggle video chat in RecompLauncher to get started.
+- Share live webcam video with local preview. Toggle video chat in the game settings to get started.
 - Check your compatible official DLC decks or your unofficial deck mods from the in-game **Download Content** menu.
-- Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off completely via the RecompLauncher game settings if you prefer the original look.
+- Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off completely via the game settings if you prefer the original look.
 - Bring your own music to the table. Drop WAV tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the music in both menus and matches. Choose **Off** to restore the original soundtrack.
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
-- Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in RecompLauncher.
+- Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in the game settings.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
-- Enable HDR in RecompLauncher, with adjustable HDR brightness and automatic SDR fallback.
+- Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
 
 <h2 align="center">Miscellaneous Additions</h2>
@@ -46,7 +46,7 @@
 - Track your progress in the current seasonal challenge right from the main menu. 
 - Keep track of your local time with a small clock in the top-right corner of the screen. It follows your Windows 12- or 24-hour clock format.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
-- Install through RecompLauncher Easy Setup. Copy Verification checks that your UNO game file is compatible. 
+- Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your UNO game file is compatible, or install via the standalone option.  
 
 <h2 align="center">Original Xbox 360 DLC</h2>
 
@@ -57,7 +57,7 @@ The original Xbox 360 release of UNO had four downloadable theme decks:
 - Kameo Theme Deck
 - Street Fighter Theme Deck
 
-These decks are optional and are not included with the recompilation. If you have a lawfully acquired copy of a deck, you can enable it from UNO’s in-game **Download Content** menu once you add the files to the DLC folder. Click Open DLC Folder in RecompLauncher's game settings for UNO. No DLC is required to play the base game.
+These decks are optional and are not included with the recompilation. If you have a lawfully acquired copy of a deck, you can enable it from UNO’s in-game **Download Content** menu once you add the files to the DLC folder. Click Open DLC Folder in RecompLauncher's game settings for UNO or manually open the DLC folder found under <code>C:\Users\<username>\Documents\uno_2006\DLC</code>. No DLC is required to play the base game.
 
 <h2 align="center">What’s Ahead in 2027</h2>
 
@@ -73,7 +73,7 @@ These decks are optional and are not included with the recompilation. If you hav
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of UNO along with the game's Title Update #5 file</p> 
 
-<p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Manual)</p>
+<p align="center">~ RecompLauncher (Preferred Method) or ZIP download from Releases Section (Standalone)</p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -100,7 +100,7 @@ If you want to play without RecompLauncher, download the latest Windows ZIP from
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue or RexLiveless teams. UNO is a trademark of Mattel, Inc.
+This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, or RecompLauncher teams. UNO is a trademark of Mattel, Inc.
 </p>
 
 <p align="center">
