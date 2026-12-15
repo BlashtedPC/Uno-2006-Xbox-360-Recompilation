@@ -87,6 +87,13 @@ These decks are optional and are not included with the recompilation. If you hav
 <p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, version, and log data. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
 <p align="center"><a href="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
 
+### Where to find logs
+
+- **RecompLauncher:** Open UNO’s settings in RecompLauncher and click **Open Logs Folder**. Attach `uno_2006.log`. If **Easy Setup** failed before the game launched, click **Open Full Log** on the error screen instead.
+- **Standalone:** Paste `%LOCALAPPDATA%\UNO-Recomp-<version>\bin\logs` into File Explorer and attach the newest `uno_2006*.log`. If UNO installed a standalone update, check `%LOCALAPPDATA%\UNO-Recomp-<version>\.standalone-updates` and open the newest installed version’s `prepared\bin\logs` folder. For update failures, attach `update.log` from `.standalone-updates`.
+
+Attach the log to your GitHub issue and include your UNO version and what you were doing when the problem happened. Redact any personal information before posting.
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <p align="center"><strong>Standalone Installation:</strong></p>
