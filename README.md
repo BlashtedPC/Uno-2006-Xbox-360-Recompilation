@@ -93,7 +93,7 @@ These decks are optional and are not included with the recompilation. If you hav
 </p>
 
 <p align="center">
-  <strong>Standalone:</strong> Paste <code>%LOCALAPPDATA%\UNO-Recomp-v&lt;version&gt;\bin\logs</code> into File Explorer, replacing <code>&lt;version&gt;</code> with the version you originally installed (for example, <code>1.3.2</code>). Attach the newest <code>uno_2006*.log</code>. If UNO installed a standalone update, look in <code>.standalone-updates</code> under that same install folder, then open the newest installed version’s <code>prepared\bin\logs</code> folder. For update failures, attach <code>update.log</code> from <code>.standalone-updates</code>.
+  <strong>Standalone:</strong> Paste <code>%LOCALAPPDATA%\UNO-Recomp-&lt;version&gt;\bin\logs</code> into File Explorer, replacing <code>&lt;version&gt;</code> with the version you originally installed (for example, <code>1.3.2</code>). Attach the newest <code>uno_2006*.log</code>. If UNO installed a standalone update, look in <code>.standalone-updates</code> under that same install folder, then open the newest installed version’s <code>prepared\bin\logs</code> folder. For update failures, attach <code>update.log</code> from <code>.standalone-updates</code>.
 </p>
 
 <p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, UNO version, and log data. Please redact any personal information if desired. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
