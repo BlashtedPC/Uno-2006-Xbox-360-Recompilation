@@ -23,8 +23,9 @@
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique badge and frame. Reach level 100 at Prestige 10 to earn **Master Prestige**.
 - Completing challenges or having a play streak will unlock cosmetics to show off. Special frames and badges will be unlockable after reaching certain levels or completing certain challenges. Special holiday and seasonal themed cosmetics can be acquired throughout the year. Additionally, flag badges allow you to optionally show off where you hail from. Play before Jan. 1, 2027 to receive a special Founder's badge and frame!
 
-<h2 align="center">Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
+<h2 align="center">Avatars, Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
+- Bring your own **Xbox 360 Avatar** by dropping an Avatar Aura `.glb` into the **Avatars** folder. Your avatar moves and reacts during matches, and you can hide other players’ avatars in the game settings.
 - Share live webcam video with local preview. Toggle video chat in the game settings to get started.
 - Check your compatible official DLC decks or your unofficial deck mods from the in-game **Download Content** menu.
 - Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off completely via the game settings if you prefer the original look.
