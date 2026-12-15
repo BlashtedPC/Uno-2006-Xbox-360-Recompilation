@@ -26,7 +26,7 @@
     "args": [
       "--play",
       "--launcher-play",
-      "--out={data}/uno-local-v140"
+      "--out={data}/uno-local-v150-r2"
     ]
   },
   "saves": ["{data}/userdata", "{data}/uno_2006.toml"],
@@ -35,14 +35,16 @@
     "cache": [{ "path": "{data}/cache" }],
     "logs": [{ "path": "{data}/logs" }],
     "dlc": [{ "path": "{data}/DLC" }],
+    "avatars": [{ "path": "{data}/Avatars" }],
     "music": [{ "path": "{data}/Music" }],
-    "game": [{ "path": "{data}/uno-local-v140/game" }],
-    "update": [{ "path": "{data}/uno-local-v140/update" }]
+    "game": [{ "path": "{data}/uno-local-v150-r2/game" }],
+    "update": [{ "path": "{data}/uno-local-v150-r2/update" }]
   },
   "actions": [
     { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
     { "id": "logs", "label": "Open Logs Folder", "open": "logs" },
     { "id": "dlc", "label": "Open DLC Folder", "open": "dlc" },
+    { "id": "avatars", "label": "Open Avatars Folder", "open": "avatars" },
     { "id": "music", "label": "Open Music Folder", "open": "music" }
   ],
   "prepare": {
@@ -51,7 +53,7 @@
       "--recomplauncher-setup",
       "--game={input:game}",
       "--content={input:update}",
-      "--out={data}/uno-local-v140"
+      "--out={data}/uno-local-v150-r2"
     ],
     "label": "Verifying your game and building UNO (may take a few minutes to complete)",
     "options": [
@@ -68,7 +70,7 @@
         }
       }
     ],
-    "done": ["{data}/uno-local-v140/install-ready.txt", "{data}/uno-local-v140/bin/uno_2006.exe"]
+    "done": ["{data}/uno-local-v150-r2/install-ready.txt", "{data}/uno-local-v150-r2/bin/uno_2006.exe"]
   },
   "settings": [
     {
@@ -188,6 +190,29 @@
         { "label": "16×", "set": { "anisotropic_override": "5" } }
       ],
       "defaults": { "anisotropic_override": "3" }
+    },
+    {
+      "id": "show_other_avatars",
+      "label": "Show Other Players’ Avatars (applies live)",
+      "group": "Online",
+      "help": "Show compatible players’ avatar portraits in your match, even if you don’t use an avatar yourself. Turn off to see their gamerpics instead. Webcam is separate.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "uno_show_other_avatars": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "uno_show_other_avatars": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "uno_show_other_avatars": "true"
+      }
     },
     {
       "id": "video_chat",
