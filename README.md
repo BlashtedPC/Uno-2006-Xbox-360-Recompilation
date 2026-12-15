@@ -26,7 +26,7 @@
 <h2 align="center">Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
 - Share live webcam video with local preview. Toggle video chat in RecompLauncher to get started.
-- Enable compatible official DLC or unofficial deck customization mods from the in-game **Download Content** menu.
+- Check your compatible official DLC decks or your unofficial deck mods from the in-game **Download Content** menu.
 - Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off completely via the RecompLauncher game settings if you prefer the original look.
 - Bring your own music to the table. Drop WAV tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the music in both menus and matches. Choose **Off** to restore the original soundtrack.
 
