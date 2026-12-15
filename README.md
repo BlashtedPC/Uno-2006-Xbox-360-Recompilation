@@ -86,7 +86,7 @@ These decks are optional and are not included with the recompilation. If you hav
 
 -------------------
 
-<h3 align="center">Where to find logs</h3>
+<h3 align="center">Where to find error logs</h3>
 
 <p align="center">
   <strong>RecompLauncher:</strong> Open UNO’s settings in RecompLauncher and click <strong>Open Logs Folder</strong>. Attach <code>uno_2006.log</code>. If <strong>Easy Setup</strong> failed before the game launched, click <strong>Open Full Log</strong> on the error screen instead.
