@@ -37,7 +37,7 @@
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in the game settings.
 - Steam Deck is officially supported. **Use the current Linux build for Steam Deck**, with an included optional helper to add UNO to Steam as a non-Steam game.
 - On Android phones, tap cards to play or switch to Slide controls to browse your hand. On Android TV, navigate and play with your remote, with on-screen prompts that switch between the remote or a connected controller.
-- Prompts switch automatically between your current keybinds and **Xbox, PlayStation, Nintendo Switch, or Steam Deck** button icons.
+- Prompts switch automatically between your current keybinds and **Xbox, PlayStation, Nintendo Switch, Steam Deck, or Android TV Remote** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
 - Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
