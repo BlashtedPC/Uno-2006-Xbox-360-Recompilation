@@ -139,7 +139,7 @@ If you want to play without RecompLauncher, download the <code>UNO Setup APK</co
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-<h3 align="center">Where to find error logs</h3>
+<h3 align="center">Where to find error logs for troubleshooting</h3>
 
 <p align="center">
   <strong>RecompLauncher:</strong> Open UNO’s settings in RecompLauncher and click <strong>Open Logs Folder</strong>. Attach <code>uno_2006.log</code>. If <strong>Easy Setup</strong> failed before the game launched, click <strong>Open Full Log</strong> on the error screen instead.
