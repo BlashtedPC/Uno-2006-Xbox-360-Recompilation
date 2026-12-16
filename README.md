@@ -73,16 +73,16 @@ These decks are optional and are not included with the recompilation. If you hav
 
 <h2 align="center">Requirements</h2>
 
-**Supported platforms**
-- **Windows:** Windows 10 (64-bit) or later recommended.
-- **Linux:** x86-64, a Vulkan-capable graphics driver, glibc 2.38 or later, and `libstdc++` with `GLIBCXX_3.4.32` support.
-- **Steam Deck (preview):** Use the Linux build. SteamOS 3.9.8 Stable or a newer Stable release is recommended.
+<p align="center">**Supported platforms**</p>
+<p align="center">- **Windows:** Windows 10 (64-bit) or later recommended.</p>
+<p align="center">- **Linux:** x86-64, a Vulkan-capable graphics driver, glibc 2.38 or later, and `libstdc++` with `GLIBCXX_3.4.32` support.</p>
+<p align="center">- **Steam Deck (preview):** Use the Linux build. SteamOS 3.9.8 Stable or a newer Stable release is recommended.</p>
 
-**What you need to install**
-- Your own legally acquired Xbox 360 copy of UNO and the Title Update #5 file.
-- RecompLauncher (recommended) or the standalone ZIP from the Releases section.
+<p align="center">**What you need to install**</p>
+<p align="center">- Your own legally acquired Xbox 360 copy of UNO and the Title Update #5 file.</p>
+<p align="center">- RecompLauncher (recommended) or the standalone ZIP from the Releases section.</p>
 
-*macOS and Android support are planned.*
+<p align="center">*macOS and Android support are planned.*</p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
