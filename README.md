@@ -16,7 +16,7 @@
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
-- Windows and Linux builds use the same matchmaking pool, allowing for live cross-play between platforms. 
+- Windows, Linux, and Android builds use the same matchmaking pool, allowing for live cross-play between platforms. 
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration. 
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher. 
 - Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6 p.m. to 12 a.m. Local Time** for that extra weekend task. Look to the top right of the main menu to see what’s coming up or live now. 
@@ -96,7 +96,7 @@ These decks are optional and aren’t included with the recompilation. If you ha
   RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
 
-<p align="center"><em>macOS and Android support are planned.</em></p>
+<p align="center"><em>Android support is planned. macOS is not planned due to technical constraints by Apple.</em></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
