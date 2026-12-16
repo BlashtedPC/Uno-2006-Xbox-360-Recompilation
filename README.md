@@ -114,7 +114,7 @@ If you want to play without RecompLauncher, download the latest Windows ZIP from
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, RecompLauncher, Avatar Aura, or AvatarEditorRecomp teams. This project is not endorsed by the makers of CMake, Ninja, LLVM/Clang, or FFmpeg. UNO is a trademark of Mattel, Inc.
+This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, RecompLauncher, Avatar Aura, or AvatarEditorRecomp teams. This project is not endorsed by the makers of CMake, Ninja, LLVM/Clang, or FFmpeg. UNO is a trademark of Mattel, Inc. See <code>Licensing Docs.zip</code> for details regardind licensing. 
 </p>
 
 <p align="center">
