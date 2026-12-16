@@ -35,8 +35,8 @@
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in the game settings.
-- Steam Deck is officially supported. **Use the current Linux build for Steam Deck**, with integrated Steam Deck button prompts and an optional helper to add UNO to Steam as a non-Steam game.
-- Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
+- Steam Deck is officially supported. **Use the current Linux build for Steam Deck**, with an optional helper to add UNO to Steam as a non-Steam game.
+- Prompts switch automatically between your current keybinds and **Xbox, PlayStation, Nintendo Switch, or Steam Deck** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
 - Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
