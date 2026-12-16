@@ -132,7 +132,7 @@ If you want to play without RecompLauncher, download the latest Linux ZIP from R
 </p>
 
 <p align="center">
-  <strong>Standalone on Windows:</strong> Paste <code>%LOCALAPPDATA%\UNO-Recomp-&lt;version&gt;\bin\logs</code> into File Explorer, replacing <code>&lt;version&gt;</code> with the version you originally installed (for example, <code>1.3.2</code>). Attach the newest <code>uno_2006*.log</code>. If UNO installed a standalone update, look in <code>.standalone-updates</code> under that same install folder, then open the newest installed version’s <code>prepared\bin\logs</code> folder. For update failures, attach <code>update.log</code> from <code>.standalone-updates</code>.
+  <strong>Standalone on Windows:</strong> Paste <code>%LOCALAPPDATA%\UNO-Recomp-&lt;version&gt;\bin\logs</code> into File Explorer, replacing <code><version></code> with the version you originally installed (for example, <code>1.3.2</code>). Attach the newest <code>uno_2006*.log</code>. If UNO installed a standalone update, look in <code>.standalone-updates</code> under that same install folder, then open the newest installed version’s <code>prepared\bin\logs</code> folder. For update failures, attach <code>update.log</code> from <code>.standalone-updates</code>.
 </p>
 
 <p align="center">
