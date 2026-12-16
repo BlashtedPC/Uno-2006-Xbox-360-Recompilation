@@ -102,7 +102,7 @@ Be sure to check the Download Content menu in-game  to see whether the deck was 
   <strong>Windows, Linux, Steam Deck, Android Phone, and Android TV:</strong> RecompLauncher (recommended) or the standalone ZIP (or APK) from the Releases section.<br>
 </p>
 
-<p align="center"><em>macOS, iOS, and Roku support are not planned due to technical constraints forced by Apple & Roku.</em></p>
+<p align="center"><em>Support for macOS, iOS, and Roku is not planned. I'm focusing on platforms that give players more freedom to build, install, and run UNO on their own terms, not platforms that restrict your technical freedoms.</em></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
