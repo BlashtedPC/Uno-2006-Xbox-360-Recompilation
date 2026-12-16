@@ -147,7 +147,7 @@ If you want to play without RecompLauncher, download the latest Linux ZIP from R
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation, Xbox, Google, or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, RecompLauncher, Avatar Aura, or AvatarEditorRecomp teams. This project is not endorsed by the developers or maintainers of the third-party tools it uses, including CMake, Ninja, LLVM/Clang, FFmpeg, Python, Google’s Android SDK and NDK, and Termux. UNO is a trademark of Mattel, Inc. See <code>Windows.Licensing.zip</code> and <code>Linux.Sources.zip</code> for details regarding licensing for respective operating systems.
+This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation, Xbox, Google, or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, RecompLauncher, Avatar Aura, or AvatarEditorRecomp teams. This independent fan project is not affiliated with or endorsed by the developers or maintainers of the third-party tools it uses, including CMake, Ninja, LLVM/Clang, FFmpeg, Python, Microsoft’s Visual Studio Build Tools and Windows SDK, Google’s Android SDK and NDK, and Termux. UNO is a trademark of Mattel, Inc. See <code>Windows.Licensing.zip</code> and <code>Linux.Sources.zip</code> for details regarding licensing for respective operating systems.
 </p>
 
 <p align="center">
