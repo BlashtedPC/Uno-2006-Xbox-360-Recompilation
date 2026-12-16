@@ -25,7 +25,7 @@
 
 <h2 align="center">Avatars, Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
-- Bring your own **Xbox 360 Avatar** by dropping an Avatar Aura `.glb` into the **Avatars** folder. Your avatar moves and reacts during matches, and you can hide other players’ avatars in the game settings.
+- Bring your own **Xbox 360 Avatar** by dropping an Avatar Aura `.glb` into the **Avatars** folder. Your avatar moves and reacts during matches, and you can hide other players’ avatars in the game settings. Open RexLiveless Guide → Settings → Avatars to preview, choose, or rescan without rebuilding UNO.
 - Share live webcam video with local preview. Toggle video chat in the game settings to get started.
 - Check your compatible official DLC decks or your unofficial deck mods from the in-game **Download Content** menu.
 - Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off completely via the game settings if you prefer the original look.
@@ -59,6 +59,13 @@ The original Xbox 360 release of UNO had four downloadable theme decks:
 - Street Fighter Theme Deck
 
 These decks are optional and are not included with the recompilation. If you have a lawfully acquired copy of a deck, you can enable it from UNO’s in-game **Download Content** menu once you add the files to the DLC folder. For RecompLaucher installs, click Open DLC Folder in RecompLauncher's game settings for UNO. For standalone installs, manually open the DLC folder found under <code>C:\Users\yourusername\Documents\uno_2006\DLC</code> and add the files there. No DLC is required to play the base game.
+
+<h2 align="center">Xbox 360 Avatars</h2>
+
+Drop your own compatible Avatar Aura .glb in the new Avatars folder, next to DLC. Open RexLiveless Guide → Settings → Avatars to preview, choose, or rescan without rebuilding UNO.
+If you already have a compatible avatar .glb, that is the only additional file UNO needs. Copy it directly into Avatars.
+To make one, use AvatarEditorRecomp with your own copy of the original editor and assets. Its setup guide lists the supported 2010 preview dashboard build (2.0.12581.0) and required files.
+Open the saved avatar in Avatar Aura, select GLB on the Export tab, then copy the resulting .glb from the export’s glb folder. Use the avatar export, not an animation-only file. UNO does not bundle either tool, Microsoft avatar assets, or avatar files.
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -107,7 +114,7 @@ If you want to play without RecompLauncher, download the latest Windows ZIP from
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, or RecompLauncher teams. UNO is a trademark of Mattel, Inc.
+This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, or RecompLauncher teams. This project is not endorsed by the makers of CMake, Ninja, LLVM/Clang, or FF UNO is a trademark of Mattel, Inc.
 </p>
 
 <p align="center">
