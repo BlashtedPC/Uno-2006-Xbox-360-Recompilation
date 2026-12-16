@@ -25,7 +25,7 @@
 
 <h2 align="center">Avatars, Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
-- Bring your own **Xbox 360 Avatar** by dropping an Avatar Aura `.glb` into the **Avatars** folder. Your avatar moves and reacts during matches, and you can hide other players’ avatars in the game settings. Open RexLiveless Guide → Settings → Avatars to preview, choose, or rescan without rebuilding UNO.
+- Bring your own **Xbox 360 Avatar** by dropping an Avatar Aura `.glb` into the **Avatars** folder. Your avatar moves and reacts during matches, and you can hide other players’ avatars in the game settings.
 - Share live webcam video with local preview. Toggle video chat in the game settings to get started.
 - Check your compatible official DLC decks or your unofficial deck mods from the in-game **Download Content** menu.
 - Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off completely via the game settings if you prefer the original look.
@@ -62,10 +62,10 @@ These decks are optional and are not included with the recompilation. If you hav
 
 <h2 align="center">Xbox 360 Avatars</h2>
 
-Drop your own compatible Avatar Aura .glb in the new Avatars folder, next to DLC. Open RexLiveless Guide → Settings → Avatars to preview, choose, or rescan without rebuilding UNO.
-If you already have a compatible avatar .glb, that is the only additional file UNO needs. Copy it directly into Avatars.
-To make one, use AvatarEditorRecomp with your own copy of the original editor and assets. Its setup guide lists the supported 2010 preview dashboard build (2.0.12581.0) and required files.
-Open the saved avatar in Avatar Aura, select GLB on the Export tab, then copy the resulting .glb from the export’s glb folder. Use the avatar export, not an animation-only file. UNO does not bundle either tool, Microsoft avatar assets, or avatar files.
+- Drop your own compatible Avatar Aura `.glb` in the new Avatars folder, next to DLC. Open RexLiveless Guide → Settings → Avatars to preview, choose, or rescan without rebuilding UNO.
+- If you already have a compatible avatar `.glb`, that is the only additional file UNO needs. Copy it directly into **Avatars**.
+- To make one, use [AvatarEditorRecomp](https://github.com/panedivitasei/AvatarEditorRecomp) with your own copy of the original editor and assets. Its [setup guide](https://github.com/panedivitasei/AvatarEditorRecomp/blob/main/BUILDING.md) lists the supported 2010 preview dashboard build (2.0.12581.0) and required files.
+- Open the saved avatar in [Avatar Aura](https://github.com/panedivitasei/avatar-aura), select **GLB** on the **Export** tab, then copy the resulting `.glb` from the export’s `glb` folder. Use the avatar export, not an animation-only file. **UNO does not bundle either tool, Microsoft avatar assets, or avatar files.**
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
