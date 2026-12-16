@@ -16,6 +16,7 @@
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
 - Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
+- Windows and Linux builds use the same matchmaking pool, allowing for live cross-play between platforms. 
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration. 
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher. 
 - Participate in optional rotating challenges **Friday, Saturday, and Sunday, 6 p.m. to 12 a.m. Local Time** for that extra weekend task. Look to the top right of the main menu to see what’s coming up or live now. 
@@ -34,6 +35,7 @@
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in the game settings.
+- Steam Deck support is officially support. Use the current Linux build, with integrated Steam Deck button prompts and an optional helper to add UNO to Steam as a non-Steam game.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
 - Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
