@@ -81,6 +81,12 @@ These decks are optional and are not included with the recompilation. If you hav
 </p>
 
 <p align="center">
+  <strong>Recommended free space for setup</strong><br><br>
+  <strong>Windows:</strong> 2 GB if the build tools are already installed; 20 GB if setup needs to install Visual Studio Build Tools and the Windows SDK.<br>
+  <strong>Linux and Steam Deck:</strong> 3 GB, including missing build tools and temporary build files. On Steam Deck, leave this space available in your home storage.
+</p>
+
+<p align="center">
   <strong>What you need to install</strong><br><br>
   Your own legally acquired Xbox 360 copy of UNO and the Title Update #5 file.<br>
   RecompLauncher (recommended) or the standalone ZIP from the Releases section.
