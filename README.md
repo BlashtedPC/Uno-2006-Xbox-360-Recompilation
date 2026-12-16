@@ -36,6 +36,7 @@
 
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in the game settings.
 - Steam Deck is officially supported. **Use the current Linux build for Steam Deck**, with an included optional helper to add UNO to Steam as a non-Steam game.
+- On Android phones, tap cards to play or switch to Slide controls to browse your hand. On Android TV, navigate and play with your remote, with on-screen prompts that switch between the remote or a connected controller.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, Nintendo Switch, or Steam Deck** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
 - Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
@@ -65,6 +66,9 @@ These decks are optional and aren’t included with the recompilation. If you ha
 - **RecompLauncher:** Open UNO’s game settings and click **Open DLC Folder**.
 - **Standalone on Windows:** Add the files to `C:\Users\yourusername\Documents\uno_2006\DLC`.
 - **Standalone on Linux and Steam Deck:** Open **UNO Settings → Open Folder → DLC**. The default path is `~/.local/share/uno-recomp/DLC`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/uno-recomp/DLC` instead. On Steam Deck, use **Desktop Mode** to copy the files.
+- **Android phones and Android TV:** Open RexLiveless Guide → Game Settings → Import content. Choose Import a DLC deck for a deck file, or Import an unpacked deck folder if you’ve already extracted it. Select it in Android’s file picker, then close and reopen UNO. 
+
+Be sure to check the Download Content menu in-game  to see whether the deck was detected.
 
 <h2 align="center">Xbox 360 Avatars</h2>
 
@@ -81,19 +85,21 @@ These decks are optional and aren’t included with the recompilation. If you ha
   <strong>Supported platforms</strong><br><br>
   <strong>Windows:</strong> Windows 10 (64-bit) or later recommended.<br>
   <strong>Linux:</strong> x86-64, a Vulkan-capable graphics driver, glibc 2.38 or later, and <code>libstdc++</code> with <code>GLIBCXX_3.4.32</code> support.<br>
-  <strong>Steam Deck:</strong> Use the Linux build. SteamOS 3.9.8 Stable or a newer Stable release is recommended.
+  <strong>Steam Deck:</strong> Use the Linux build. SteamOS 3.9.8 Stable or a newer Stable release is recommended.<br>
+  <strong>Android Phones and Android TV:</strong> Android 10 or later, a 64-bit ARM Android OS (<code>arm64-v8a</code>), and Vulkan 1.1 or later. Devices running a 32-bit Android OS are not supported.
 </p>
 
 <p align="center">
   <strong>Recommended free space for setup</strong><br><br>
   <strong>Windows:</strong> 2 GB if the build tools are already installed; 20 GB if setup needs to install Visual Studio Build Tools and the Windows SDK.<br>
-  <strong>Linux and Steam Deck:</strong> 3 GB, including missing build tools and temporary build files. On Steam Deck, leave this space available in your home storage.
+  <strong>Linux and Steam Deck:</strong> 3 GB, including missing build tools and temporary build files. On Steam Deck, leave this space available in your home storage.<br>
+  <strong>Android:</strong> 3 GB of free internal storage for first-time setup, including build dependencies and temporary files.
 </p>
 
 <p align="center">
   <strong>What you need to install</strong><br><br>
   Your own legally acquired Xbox 360 copy of UNO and the Title Update #5 file.<br>
-  RecompLauncher (recommended) or the standalone ZIP from the Releases section.
+  <strong>Windows, Linux, Steam Deck, Android Phone and Android TV:</strong> RecompLauncher (recommended) or the standalone ZIP (or APK) from the Releases section.<br>
 </p>
 
 <p align="center"><em>macOS, iOS, and Roku TV support are not planned due to technical constraints forced by Apple & Roku.</em></p>
@@ -125,6 +131,14 @@ If you want to play without RecompLauncher, download the latest Linux ZIP from R
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+<p align="center"><strong>Standalone Installation for Android Phones and 64-bit Android TV:</strong></p>
+
+<p align="center">
+If you want to play without RecompLauncher, download the <strong>UNO Setup APK</strong> from Releases and open it on your Android device. If Android prompts you, allow installation from the app you used to open the APK. In <strong>UNO Setup</strong>, select the folder with your own Xbox 360 copy of UNO and Title Update #5, or choose the two files separately. Select <strong>Build UNO</strong>. The first build may take a few minutes and may need an internet connection to download build dependencies. When it finishes, select <strong>Install UNO</strong> and confirm in Android’s installer. After that, open <strong>UNO</strong> from your apps list to play and use <strong>Game Settings</strong> inside the game to change your options. No PC or Google Play is required. <code>Android.Licensing.zip</code> isn’t needed to install or play.
+</p>
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 <h3 align="center">Where to find error logs</h3>
 
 <p align="center">
@@ -139,6 +153,10 @@ If you want to play without RecompLauncher, download the latest Linux ZIP from R
   <strong>Standalone on Linux and Steam Deck:</strong> Attach <code>~/.local/share/uno-recomp/logs/uno_2006.log</code>. For a setup failure, attach <code>~/.local/share/uno-recomp/logs/setup.log</code> if present. For an update failure, attach <code>~/.local/share/uno-recomp/standalone-updates/update.log</code>. If you set <code>XDG_DATA_HOME</code>, use <code>$XDG_DATA_HOME/uno-recomp</code> instead of <code>~/.local/share/uno-recomp</code>. On Steam Deck, open these folders in <strong>Desktop Mode</strong>.
 </p>
 
+<p align="center">
+  <strong>Standalone on Android phones and Android TV:</strong> If setup fails, attach a screenshot of the error shown in <strong>UNO Setup</strong>. If UNO crashes and you have <a href="https://developer.android.com/tools/logcat">ADB</a> connected, reproduce the crash, then run <code>adb logcat -b crash -d</code>. Attach only the crash entry for <code>com.blashted.unorecomp.android</code>, not the full device log. Include your device model, Android version, and what you were doing when it happened.
+</p>
+
 <p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, UNO version, and log data. Please redact any personal information if desired. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
 <p align="center"><a href="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
 
@@ -147,7 +165,7 @@ If you want to play without RecompLauncher, download the latest Linux ZIP from R
 <p align="center"><strong>LEGAL NOTICE</strong></p>
 
 <p align="center">
-This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation, Xbox, Google, or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, RecompLauncher, Avatar Aura, or AvatarEditorRecomp teams. This independent fan project is not affiliated with or endorsed by the developers or maintainers of the third-party tools it uses, including CMake, Ninja, LLVM/Clang, FFmpeg, Python, Microsoft’s Visual Studio Build Tools and Windows SDK, Google’s Android SDK and NDK, and Termux. UNO is a trademark of Mattel, Inc. See <code>Windows.Licensing.zip</code> and <code>Linux.Sources.zip</code> for details regarding licensing for respective operating systems.
+This is an independent, noncommercial, fan-made research project created with the help of Codex AI tools. It is not affiliated with or endorsed by Microsoft Corporation, Xbox, Google, or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, RecompLauncher, Avatar Aura, or AvatarEditorRecomp teams. This independent fan project is not affiliated with or endorsed by the developers or maintainers of the third-party tools it uses, including CMake, Ninja, LLVM/Clang, FFmpeg, Python, Microsoft’s Visual Studio Build Tools and Windows SDK, Google’s Android SDK and NDK, and Termux. UNO is a trademark of Mattel, Inc. See <code>Windows.Licensing.zip</code>, <code>Linux.Sources.zip</code>, and <code>Android.Licensing.zip</code> for details regarding licensing for respective operating systems.
 </p>
 
 <p align="center">
