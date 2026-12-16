@@ -76,12 +76,14 @@ These decks are optional and are not included with the recompilation. If you hav
 <p align="center">
   <strong>Supported platforms</strong><br>
   <strong>Windows:</strong> Windows 10 (64-bit) or later recommended.<br>
+  
   <strong>Linux:</strong> x86-64, a Vulkan-capable graphics driver, glibc 2.38 or later, and <code>libstdc++</code> with <code>GLIBCXX_3.4.32</code> support.<br>
   <strong>Steam Deck:</strong> Use the Linux build. SteamOS 3.9.8 Stable or a newer Stable release is recommended.
 </p>
 
 <p align="center">
   <strong>What you need to install</strong><br>
+  
   Your own legally acquired Xbox 360 copy of UNO and the Title Update #5 file.<br>
   RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
