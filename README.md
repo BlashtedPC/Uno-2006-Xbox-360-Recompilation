@@ -96,7 +96,7 @@ These decks are optional and aren’t included with the recompilation. If you ha
   RecompLauncher (recommended) or the standalone ZIP from the Releases section.
 </p>
 
-<p align="center"><em>Android support is planned. macOS is not planned due to technical constraints forced by Apple.</em></p>
+<p align="center"><em>macOS, iOS, and Roku TV support are not planned due to technical constraints forced by Apple & Roku.</em></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
