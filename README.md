@@ -105,13 +105,21 @@ These decks are optional and are not included with the recompilation. If you hav
 
 -------------------
 
-<p align="center"><strong>Standalone Installation:</strong></p>
+<p align="center"><strong>Standalone Installation for Windows:</strong></p>
 
 <p align="center">
 If you want to play without RecompLauncher, download the latest Windows ZIP from Releases and extract it. Open the extracted folder, double-click <code>Start UNO.cmd</code>, and select your own Xbox 360 UNO game file and Title Update #5. If any required build tools are missing, setup will ask whether to install them. Once UNO finishes building, click <strong>OK</strong> to play. For future sessions, use the <strong>UNO (2006)</strong> desktop shortcut that setup creates, or double-click <code>Start UNO.cmd</code> again. Both launch UNO and handle standalone updates. Keep the extracted folder in place so the shortcut can find it. To edit the game settings for a standalone install, run <code>UNO Settings.cmd</code> from your install folder or click the desktop shortcut the install created for you. You should have two desktop shortcuts ready to go: one for the game, one for the settings. 
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+<p align="center"><strong>Standalone Installation for Linux and Steam Deck:</strong></p>
+
+<p align="center">
+If you want to play without RecompLauncher, download the latest Linux ZIP from Releases and extract it. On Steam Deck, do this in <strong>Desktop Mode</strong>. Open <strong>Start UNO</strong> and select your own Xbox 360 UNO game file and Title Update #5. Setup checks for compatible build tools and downloads and caches only what’s missing, without using <code>sudo</code>. The first build may take a few minutes. For future sessions, open <strong>Start UNO</strong> again. To change your standalone game settings, open <strong>UNO Settings</strong> from the same folder. If you prefer the terminal, use <code>Start UNO.sh</code> or <code>UNO Settings.sh</code>. On Steam Deck, you can add UNO to Steam as a non-Steam game to access it from Gaming Mode. <code>Linux.Sources.zip</code> isn’t needed to install or play.
+</p>
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <h3 align="center">Where to find error logs</h3>
 
