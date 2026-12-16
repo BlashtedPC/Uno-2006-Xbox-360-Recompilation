@@ -35,7 +35,7 @@
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
 - Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in the game settings.
-- Steam Deck support is officially support. Use the current Linux build, with integrated Steam Deck button prompts and an optional helper to add UNO to Steam as a non-Steam game.
+- Steam Deck support is officially support. **Use the current Linux build for Steam Deck**, with integrated Steam Deck button prompts and an optional helper to add UNO to Steam as a non-Steam game.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, or Nintendo Switch** button icons.
 - Fine-tune the picture with full screen and windowed modes, FXAA, anisotropic filtering, VSync, variable refresh rate, and resolutions up to 8K.
 - Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
@@ -71,9 +71,13 @@ These decks are optional and are not included with the recompilation. If you hav
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-<p align="center"> <strong>Requirements:</strong></p>
-                                          
-<p align="center">~ Windows 10 (64-bit) or later</p>
+<p align="center"><strong>OS Requirements:</strong></p>
+
+<p align="center">~ Windows 10 (64-bit) or later recommended</p>
+<p align="center">~ Linux x86-64, a Vulkan-capable graphics driver, glibc 2.38 or later, and libstdc++ with <code>GLIBCXX_3.4.32</code> support</p>
+<p align="center">~ SteamOS 3.9.8 Stable or newer is recommended.</p>
+<p align="center">~ macOS Support Coming Soon</p>
+<p align="center">~ Android Support Coming Soon</p>
   
 <p align="center">~ Your own legally acquired Xbox 360 copy of UNO along with the game's Title Update #5 file</p> 
 
