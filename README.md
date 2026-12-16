@@ -66,7 +66,7 @@ These decks are optional and aren’t included with the recompilation. If you ha
 - **RecompLauncher:** Open UNO’s game settings and click **Open DLC Folder**.
 - **Standalone on Windows:** Add the files to `C:\Users\yourusername\Documents\uno_2006\DLC`.
 - **Standalone on Linux and Steam Deck:** Open **UNO Settings → Open Folder → DLC**. The default path is `~/.local/share/uno-recomp/DLC`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/uno-recomp/DLC` instead. On Steam Deck, use **Desktop Mode** to copy the files.
-- **Android Phones and Android TV:** Open RexLiveless Guide → Game Settings → Import content. Choose Import a DLC deck for a deck file, or Import an unpacked deck folder if you’ve already extracted it. Select it in Android’s file picker, then close and reopen UNO. 
+- **Standalone on Android Phones and Android TV:** Open RexLiveless Guide → Game Settings → Import content. Choose Import a DLC deck for a deck file, or Import an unpacked deck folder if you’ve already extracted it. Select it in Android’s file picker, then close and reopen UNO. 
 
 Be sure to check the Download Content menu in-game  to see whether the deck was detected.
 
@@ -154,7 +154,7 @@ If you want to play without RecompLauncher, download the <strong>UNO Setup APK</
 </p>
 
 <p align="center">
-  <strong>Standalone on Android phones and Android TV:</strong> If setup fails, attach a screenshot of the error shown in <strong>UNO Setup</strong>. If UNO crashes and you have <a href="https://developer.android.com/tools/logcat">ADB</a> connected, reproduce the crash, then run <code>adb logcat -b crash -d</code>. Attach only the crash entry for <code>com.blashted.unorecomp.android</code>, not the full device log. Include your device model, Android version, and what you were doing when it happened.
+  <strong>Standalone on Android Phones and Android TV:</strong> If setup fails, attach a screenshot of the error shown in <strong>UNO Setup</strong>. If UNO crashes and you have <a href="https://developer.android.com/tools/logcat">ADB</a> connected, reproduce the crash, then run <code>adb logcat -b crash -d</code>. Attach only the crash entry for <code>com.blashted.unorecomp.android</code>, not the full device log. Include your device model, Android version, and what you were doing when it happened.
 </p>
 
 <p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, UNO version, and log data. Please redact any personal information if desired. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
