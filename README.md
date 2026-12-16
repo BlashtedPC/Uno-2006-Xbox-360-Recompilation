@@ -49,7 +49,7 @@
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
 - Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your UNO game file is compatible, or install via the standalone option.  
 
-<h2 align="center">Original Xbox 360 DLC</h2>
+<h2 align="center">Official Xbox 360 DLC</h2>
 
 The original Xbox 360 release of UNO had four downloadable theme decks:
 
