@@ -26,7 +26,7 @@
     "args": [
       "--play",
       "--launcher-play",
-      "--out={data}/uno-local-v150-r2"
+      "--out={data}/uno-local-v160-r1"
     ]
   },
   "saves": ["{data}/userdata", "{data}/uno_2006.toml"],
@@ -37,8 +37,8 @@
     "dlc": [{ "path": "{data}/DLC" }],
     "avatars": [{ "path": "{data}/Avatars" }],
     "music": [{ "path": "{data}/Music" }],
-    "game": [{ "path": "{data}/uno-local-v150-r2/game" }],
-    "update": [{ "path": "{data}/uno-local-v150-r2/update" }]
+    "game": [{ "path": "{data}/uno-local-v160-r1/game" }],
+    "update": [{ "path": "{data}/uno-local-v160-r1/update" }]
   },
   "actions": [
     { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
@@ -53,7 +53,7 @@
       "--recomplauncher-setup",
       "--game={input:game}",
       "--content={input:update}",
-      "--out={data}/uno-local-v150-r2"
+      "--out={data}/uno-local-v160-r1"
     ],
     "label": "Verifying your game and building UNO (may take a few minutes to complete)",
     "options": [
@@ -70,7 +70,7 @@
         }
       }
     ],
-    "done": ["{data}/uno-local-v150-r2/install-ready.txt", "{data}/uno-local-v150-r2/bin/uno_2006.exe"]
+    "done": ["{data}/uno-local-v160-r1/install-ready.txt", "{data}/uno-local-v160-r1/bin/uno_2006.exe"]
   },
   "settings": [
     {
@@ -83,6 +83,29 @@
         { "label": "Off", "set": { "uno_show_cosmetics": "false" } }
       ],
       "defaults": { "uno_show_cosmetics": "true" }
+    },
+    {
+      "id": "show_fps",
+      "label": "Show FPS",
+      "group": "Display",
+      "help": "Show UNO's game frame rate next to the clock. Applies live.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "uno_show_fps": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "uno_show_fps": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "uno_show_fps": "true"
+      }
     },
     {
       "id": "render_resolution",
@@ -171,25 +194,9 @@
       "help": "Requires restarting UNO to apply. Smooth edges in the finished game image.",
       "choices": [
         { "label": "Off", "set": { "swap_post_effect": "\"none\"" } },
-        { "label": "FXAA", "set": { "swap_post_effect": "\"fxaa\"" } },
-        { "label": "FXAA High", "set": { "swap_post_effect": "\"fxaa_extreme\"" } }
+        { "label": "FXAA", "set": { "swap_post_effect": "\"fxaa\"" } }
       ],
       "defaults": { "swap_post_effect": "\"none\"" }
-    },
-    {
-      "id": "anisotropic_filtering",
-      "label": "Anisotropic filtering (restart required)",
-      "group": "Display",
-      "help": "Requires restarting UNO to apply. Keep eligible textures sharper when viewed at an angle.",
-      "choices": [
-        { "label": "Game setting", "set": { "anisotropic_override": "-1" } },
-        { "label": "Off", "set": { "anisotropic_override": "0" } },
-        { "label": "2×", "set": { "anisotropic_override": "2" } },
-        { "label": "4×", "set": { "anisotropic_override": "3" } },
-        { "label": "8×", "set": { "anisotropic_override": "4" } },
-        { "label": "16×", "set": { "anisotropic_override": "5" } }
-      ],
-      "defaults": { "anisotropic_override": "3" }
     },
     {
       "id": "show_other_avatars",
