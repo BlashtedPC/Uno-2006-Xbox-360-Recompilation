@@ -26,7 +26,7 @@
     "args": [
       "--play",
       "--launcher-play",
-      "--out={data}/uno-local-v162-r1"
+      "--out={data}/uno-local-v163"
     ]
   },
   "saves": ["{data}/userdata", "{data}/uno_2006.toml"],
@@ -37,8 +37,8 @@
     "dlc": [{ "path": "{data}/DLC" }],
     "avatars": [{ "path": "{data}/Avatars" }],
     "music": [{ "path": "{data}/Music" }],
-    "game": [{ "path": "{data}/uno-local-v162-r1/game" }],
-    "update": [{ "path": "{data}/uno-local-v162-r1/update" }]
+    "game": [{ "path": "{data}/uno-local-v163/game" }],
+    "update": [{ "path": "{data}/uno-local-v163/update" }]
   },
   "actions": [
     { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
@@ -53,7 +53,7 @@
       "--recomplauncher-setup",
       "--game={input:game}",
       "--content={input:update}",
-      "--out={data}/uno-local-v162-r1"
+      "--out={data}/uno-local-v163"
     ],
     "label": "Verifying your game and building UNO (may take a few minutes to complete)",
     "options": [
@@ -70,7 +70,7 @@
         }
       }
     ],
-    "done": ["{data}/uno-local-v162-r1/install-ready.txt", "{data}/uno-local-v162-r1/bin/uno_2006.exe"]
+    "done": ["{data}/uno-local-v163/install-ready.txt", "{data}/uno-local-v163/bin/uno_2006.exe"]
   },
   "settings": [
     {
@@ -289,6 +289,49 @@
       "defaults": { "mnk_mode": "true" }
     },
     {
+      "id": "keys_guide",
+      "label": "RexLiveless Guide (restart required)",
+      "group": "Keyboard & Mouse",
+      "help": "Default: the Backtick / Tilde key below Esc (no Shift). Choose one key, then restart UNO.",
+      "bindings": {
+        "separator": ",",
+        "max": 1,
+        "actions": [
+          {
+            "label": "Open RexLiveless Guide",
+            "key": "bind_guide"
+          }
+        ],
+        "names": {
+          "Backquote": "Backtick",
+          "Equal": "Plus",
+          "BracketLeft": "LBracket",
+          "BracketRight": "RBracket",
+          "NumpadAdd": "NumpadPlus",
+          "NumpadSubtract": "NumpadMinus",
+          "NumpadMultiply": "NumpadStar",
+          "NumpadDivide": "NumpadSlash",
+          "Page Up": "PageUp",
+          "Page Down": "PageDown",
+          "Caps Lock": "CapsLock",
+          "Ctrl": "Control",
+          "Numpad 0": "Numpad0",
+          "Numpad 1": "Numpad1",
+          "Numpad 2": "Numpad2",
+          "Numpad 3": "Numpad3",
+          "Numpad 4": "Numpad4",
+          "Numpad 5": "Numpad5",
+          "Numpad 6": "Numpad6",
+          "Numpad 7": "Numpad7",
+          "Numpad 8": "Numpad8",
+          "Numpad 9": "Numpad9"
+        }
+      },
+      "defaults": {
+        "bind_guide": "Backtick"
+      }
+    },
+    {
       "id": "keys_buttons",
       "label": "Buttons (restart required)",
       "group": "Keyboard & Mouse",
@@ -407,6 +450,7 @@
       "ensure": {
         "license_mask": "1",
         "mnk_mode": "true",
+        "bind_guide": "\"Backtick\"",
         "keybind_a": "\"Space\"",
         "keybind_b": "\"R,Backspace\"",
         "keybind_x": "\"U\"",
