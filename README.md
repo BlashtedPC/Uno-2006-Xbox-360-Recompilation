@@ -178,7 +178,7 @@ This project does not distribute proprietary UNO game files, updates, code, or D
 </p>
 
 <p align="center">
-This project does not connect to Xbox Live. Certain online features rely on services independently operated by the RexLiveless project. Use of these services is optional and at your own risk. This project is provided “as is,” without warranty. By using it, you acknowledge that you do so at your own risk. To the extent permitted by applicable law, the project creator is not liable for any loss, damage, or harm arising from its use.
+This project does not connect to Xbox Live. Certain online features rely on services independently operated by the RexLiveless project. Use of these services is optional and at your own risk. The recompilation is provided “as is,” without warranty. To the extent permitted by applicable law, the project creator is not liable for loss, damage, or harm arising from its use.
 
   <p align="center">
 <strong>Online Interactions:</strong> This fan-made recompilation has not been rated by the ESRB. Online play may expose players to content shared by other users, including RexLiveless messages and optional webcam video. This content may be inappropriate for younger players.
