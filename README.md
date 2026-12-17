@@ -7,7 +7,7 @@
 <h1 align="center">Twenty years later, the better UNO is back.</h1>
 
 <p align="center">
-  Originally developed by Carbonated Games, the Xbox Live Arcade classic returns as a native PC experience.
+  Originally developed by Carbonated Games, the Xbox Live Arcade classic returns as a native experience on Windows, Linux, and Android.
 </p>
 
 ---
@@ -15,7 +15,8 @@
 <h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide.
-- Play with bots on your local PC, find players through online matchmaking, create your own match, or join a ranked lobby.
+- Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your level, ranked placement when available, match record, and achievement progress.
+- Play locally with bots, find players through online matchmaking, create your own match, or join a ranked lobby.
 - Windows, Linux, and Android builds use the same matchmaking pool, allowing for live cross-play between platforms. 
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration. 
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher. 
@@ -30,7 +31,7 @@
 - Share live webcam video with local preview. Toggle video chat in the game settings to get started.
 - Check your compatible official DLC decks or your unofficial deck mods from the in-game **Download Content** menu.
 - Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off completely via the game settings if you prefer the original look.
-- Bring your own music to the table. Drop WAV tracks into the dedicated **Music** folder, then pick one from the in-game Download Content menu to replace the music in both menus and matches. Choose **Off** to restore the original soundtrack.
+- Bring your own music to the table. Drop individual WAV tracks into **Music**, or create one folder per playlist under **Music/Playlists**. Open **RexLiveless Guide → Settings → Custom Music** to pick a track, play a playlist, or shuffle. Choose **Off** to restore the original soundtrack.
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
@@ -38,7 +39,7 @@
 - Steam Deck is officially supported. **Use the current Linux build for Steam Deck**, with an included optional helper to add UNO to Steam as a non-Steam game.
 - On Android phones, tap cards to play or switch to Slide controls to browse your hand. On Android TV, navigate and play with your remote, with on-screen prompts that switch between the remote or a connected controller.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, Nintendo Switch, Steam Deck, or Android TV Remote** button icons.
-- Fine-tune the picture with full screen and windowed modes, VSync, variable refresh rate, and resolutions up to 8K.
+- Fine-tune the picture with full screen and windowed modes, standard FXAA, VSync, variable refresh rate, and resolutions up to 8K.
 - Enable HDR in the game settings, with adjustable HDR brightness and automatic SDR fallback.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
 
@@ -48,7 +49,7 @@
 - Check the **Active Matches** count above the message of the day. It includes waiting lobbies and games in progress.
 - See UNO facts and history in the scrolling ticker at the top of the main menu.
 - Track your progress in the current seasonal challenge right from the main menu. 
-- Keep track of your local time with a small clock in the top-right corner of the screen. It follows your Windows 12- or 24-hour clock format.
+- Check the local clock and FPS counter in the top-right corner. The FPS counter is on by default; turn it off under **RexLiveless Guide → Settings → Game Settings → Show FPS**.
 - Back up supported saves and settings with RecompLauncher Cloud Saves.
 - Install through RecompLauncher Easy Setup for the easiest flow while Copy Verification checks that your UNO game file is compatible, or install via the standalone option.  
 
@@ -66,13 +67,13 @@ These decks are optional and aren’t included with the recompilation. If you ha
 - **RecompLauncher:** Open UNO’s game settings and click **Open DLC Folder**.
 - **Standalone on Windows:** Add the files to `C:\Users\yourusername\Documents\uno_2006\DLC`.
 - **Standalone on Linux and Steam Deck:** Open **UNO Settings → Open Folder → DLC**. The default path is `~/.local/share/uno-recomp/DLC`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/uno-recomp/DLC` instead. On Steam Deck, use **Desktop Mode** to copy the files.
-- **Standalone on Android Phones and Android TV:** Open RexLiveless Guide → Game Settings → Import content. Choose Import a DLC deck for a deck file, or Import an unpacked deck folder if you’ve already extracted it. Select it in Android’s file picker, then close and reopen UNO. 
+- **Android phones and Android TV:** Open **RexLiveless Guide → Settings → Game Settings → Import content**. Choose Import a DLC deck for a deck file, or Import an unpacked deck folder if you’ve already extracted it. Select it in Android’s file picker, then close and reopen UNO. 
 
-Be sure to check the Download Content menu in-game  to see whether the deck was detected.
 
 <h2 align="center">Xbox 360 Avatars</h2>
 
-- Drop your own compatible Avatar Aura `.glb` in the new Avatars folder. Open RexLiveless Guide → Settings → Avatars to preview, choose, or rescan without rebuilding UNO. Open **RexLiveless Guide → Settings → Avatars** to preview, choose, or rescan without rebuilding UNO.
+- Drop a compatible Avatar Aura `.glb` into **Avatars**. Open **RexLiveless Guide → Games & Apps → My Avatars** to preview, choose, or rescan without rebuilding UNO.
+- **Gamerpic** is the default. Choose **Avatar** in UNO’s **Player Settings** to use your avatar. If no usable avatar is installed, UNO shows your gamerpic.
 - If you already have a compatible avatar `.glb`, that is the only additional file UNO needs. Copy it directly into **Avatars**.
 - To make one, use [AvatarEditorRecomp](https://github.com/panedivitasei/AvatarEditorRecomp) with your own copy of the original editor and assets. Its [setup guide](https://github.com/panedivitasei/AvatarEditorRecomp/blob/main/BUILDING.md) lists the supported 2010 preview dashboard build (2.0.12581.0) and required files.
 - Open the saved avatar in [Avatar Aura](https://github.com/panedivitasei/avatar-aura), select **GLB** on the **Export** tab, then copy the resulting `.glb` from the export’s `glb` folder. Use the avatar export, not an animation-only file. **UNO does not bundle either tool, Microsoft avatar assets, or avatar files.**
@@ -99,7 +100,8 @@ Be sure to check the Download Content menu in-game  to see whether the deck was 
 <p align="center">
   <strong>What you need to install</strong><br><br>
   Your own legally acquired Xbox 360 copy of UNO and the Title Update #5 file.<br>
-  <strong>Windows, Linux, Steam Deck, Android Phone, and Android TV:</strong> RecompLauncher (recommended) or the standalone ZIP (or APK) from the Releases section.<br>
+  <strong>Windows, Linux, and Steam Deck:</strong> Use RecompLauncher or the ZIP for your platform from Releases.<br>
+  <strong>Android phones and Android TV:</strong> Open UNO Setup through the RecompLauncher catalog or download the signed UNO Setup APK from Releases.
 </p>
 
 <p align="center"><em>Support for macOS, iOS, and Roku is not planned. I'm focusing on platforms that give players more freedom to build, install, and run UNO on their own terms, not platforms that restrict your technical freedoms.</em></p>
@@ -108,7 +110,11 @@ Be sure to check the Download Content menu in-game  to see whether the deck was 
 
 <h1 align="center">Recommended Installation via RecompLauncher</h1>
 
-<p align="center">Install via RecompLauncher's Catalog via Easy Setup. Just search for UNO (Xbox 360) in the Catalog, click Install, then click Easy Setup, then select the game file and the update file from your local folder. The build process will automatically download and install any missing tools on your local machine (CMake, Ninja, LLVM/Clang, C++ Tools, SDK, etc.) so you do not have to! Once that is done, any of my recompilation projects in the future will install even quicker on your machine! Done! 
+<p align="center">
+  <strong>Windows, Linux, and Steam Deck:</strong> Search for UNO (Xbox 360) in the catalog, select <strong>Install</strong>, then <strong>Easy Setup</strong>. Select your UNO game file and Title Update #5. Setup checks for compatible build tools and downloads what’s missing. The first build may take a few minutes.
+</p>
+<p align="center">
+  <strong>Android phones and Android TV:</strong> Open the UNO Setup APK from the RecompLauncher catalog, then follow the same on-device setup steps as the standalone APK below.
 </p>
 
 <p align="center"><a href="https://recomplauncher.com/game/uno-2006-xbox-360-recompilation"><strong>View UNO on RecompLauncher</strong></a></p>
@@ -157,7 +163,7 @@ If you want to play without RecompLauncher, download the <code>UNO Setup APK</co
   <strong>Standalone on Android Phones and Android TV:</strong> If setup fails, attach a screenshot of the error shown in <strong>UNO Setup</strong>. If UNO crashes and you have <a href="https://developer.android.com/tools/logcat">ADB</a> connected, reproduce the crash, then run <code>adb logcat -b crash -d</code>. Attach only the crash entry for <code>com.blashted.unorecomp.android</code>, not the full device log. Include your device model, Android version, and what you were doing when it happened.
 </p>
 
-<p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, UNO version, and log data. Please redact any personal information if desired. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue. 
+<p align="center">If you encounter any issues or bugs, please raise an issue on the Issues tab with appropriate information, UNO version, and log data. Please redact any personal information if desired. Please ensure you check the Issues list for known issues before leaving feedback or filing a new issue.</p>
 <p align="center"><a href="https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/issues"><strong>Raise Issue Here</strong></a></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
