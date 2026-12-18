@@ -99,7 +99,7 @@ These decks are optional and aren’t included with the recompilation. If you ha
 
 <p align="center">
   <strong>What you need to install</strong><br><br>
-  Your own legally acquired Xbox 360 copy of UNO and the Title Update #5 file.<br>
+  Your own legally acquired Xbox 360 UNO game file (<code>.stfs</code>) and the Title Update #5 file.<br> 
   <strong>Windows, Linux, and Steam Deck:</strong> Use RecompLauncher or the ZIP for your platform from Releases.<br>
   <strong>Android phones and Android TV:</strong> Open UNO Setup through the RecompLauncher catalog or download the signed UNO Setup APK from Releases.
 </p>
