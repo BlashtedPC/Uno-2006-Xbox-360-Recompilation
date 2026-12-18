@@ -18,8 +18,8 @@
 - Play locally with bots, find players through online matchmaking, create your own match, or join a ranked lobby.
 - Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your level, ranked placement when available, match record, and achievement progress.
 - Windows, Linux, and Android builds use the same matchmaking and hosting pool, allowing for live cross-play between platforms. 
-- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration. 
-- Unlock the original UNO achievements through RexLiveless and RecompLauncher. 
+- Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration (if used). 
+- Unlock the original UNO achievements through RexLiveless and RecompLauncher (if used). 
 - Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the top right of the main menu to see what’s live or coming up next.
 - Progress from level 1 to 100 and show off your level next to your gamerpic during matches.
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique badge and frame. Reach level 100 at Prestige 10 to earn **Master Prestige**.
@@ -67,7 +67,7 @@ These decks are optional and aren’t included with the recompilation. If you ha
 - **RecompLauncher:** Open UNO’s game settings and click **Open DLC Folder**.
 - **Standalone on Windows:** Add the files to `C:\Users\yourusername\Documents\uno_2006\DLC`.
 - **Standalone on Linux and Steam Deck:** Open **UNO Settings → Open Folder → DLC**. The default path is `~/.local/share/uno-recomp/DLC`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/uno-recomp/DLC` instead. On Steam Deck, use **Desktop Mode** to copy the files.
-- **Android phones and Android TV:** Open **RexLiveless Guide → Settings → Game Settings → Import content**. Choose Import a DLC deck for a deck file, or Import an unpacked deck folder if you’ve already extracted it. Select it in Android’s file picker, then close and reopen UNO. 
+- **Standalone on Android phones and Android TV:** Open **RexLiveless Guide → Settings → Game Settings → Import content**. Choose Import a DLC deck for a deck file, or Import an unpacked deck folder if you’ve already extracted it. Select it in Android’s file picker, then close and reopen UNO. 
 
 
 <h2 align="center">Xbox 360 Avatars</h2>
