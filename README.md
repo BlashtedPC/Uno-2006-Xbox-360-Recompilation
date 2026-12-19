@@ -66,7 +66,7 @@ These decks are optional and aren’t included with the recompilation. If you ha
 
 - **RecompLauncher:** Open UNO’s game settings and click **Open DLC/Mods Folder**.
 - **Standalone on Windows:** Add the files to `C:\Users\yourusername\Documents\uno_2006\DLC/Mods`.
-- **Standalone on Linux and Steam Deck:** Open **UNO Settings → Open Folder → DLC/Mods**. The default path is `~/.local/share/uno-recomp/DLC`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/uno-recomp/DLC` instead. On Steam Deck, use **Desktop Mode** to copy the files.
+- **Standalone on Linux and Steam Deck:** Open **UNO Settings → Open Folder → DLC/Mods**. The default path is `~/.local/share/uno-recomp/DLC_Mods`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/uno-recomp/DLC_Mods` instead. On Steam Deck, use **Desktop Mode** to copy the files.
 - **Standalone on Android phones and Android TV:** Open **RexLiveless Guide → Settings → Game Settings → Import content**. Choose Import a DLC deck for a deck file, or Import an unpacked deck folder if you’ve already extracted it. Select it in Android’s file picker, then close and reopen UNO. 
 
 <h2 align="center">Xbox 360 Avatars</h2>
