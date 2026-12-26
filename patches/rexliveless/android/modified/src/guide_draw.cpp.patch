@@ -1,0 +1,72 @@
+--- a/src/guide_draw.cpp
++++ b/src/guide_draw.cpp
+@@ -1,4 +1,5 @@
+ // Drawing the blades: the blurred game, blade stack, header and legend, sign-in.
++#include "deck_glyphs.h"
+ 
+ #include <algorithm>
+ #include <cmath>
+@@ -254,7 +255,7 @@
+ }
+ 
+ void GuideDialog::DrawLegend(ImDrawList* dl, ImVec2 pos, float a) {
+-  std::vector<LegendHint> hints = {{'A', "Enter", "Select"}, {'B', "Esc", Stack().size() > 1 ? "Back" : "Close"}};
++  std::vector<LegendHint> hints = {{'A', "Space", "Select"}, {'B', "Esc", Stack().size() > 1 ? "Back" : "Close"}};
+   if (screen_ == Screen::kGuide && Current().kind == PageKind::kHome && backend_->signed_in()) {
+     hints.push_back({'X', "X", "Sign Out"});
+   }
+@@ -269,7 +270,11 @@
+   if (screen_ == Screen::kGuide) {
+     // The app's key binds take Q / E when it has a keyboard pad (its bumper
+     // keys switch then, like a pad's).
+-    const char* switch_label = pad_ ? "LB / RB  Switch"
++    const bool tv_remote = TvRemotePlatform() &&
++        (pad_ ? legend_pad_style_.family == PadFamily::kTvRemote
++              : TitlePromptInput().style.family == PadFamily::kTvRemote);
++    const char* switch_label = tv_remote ? "Menu: switch blade" : pad_ ? (legend_pad_style_.family == PadFamily::kSteamDeck
++                                          ? "L1 / R1  Switch" : "LB / RB  Switch")
+                                : Input::KeyboardPlayer() >= 0 ? "PgUp / PgDn  Switch"
+                                                               : "Q / E  Switch";
+     Caps(dl, Semibold(), Px(14), ImVec2(x, pos.y - Px(8)), WithAlpha(color::kTextDim, a), switch_label, Px(1.2f));
+@@ -279,14 +284,28 @@
+ float GuideDialog::DrawHints(ImDrawList* dl, ImVec2 pos, const std::vector<LegendHint>& hints, float a) {
+   float x = pos.x;
+   const float y = pos.y;
++  const bool tv_remote = TvRemotePlatform() &&
++      (pad_ ? legend_pad_style_.family == PadFamily::kTvRemote
++            : TitlePromptInput().style.family == PadFamily::kTvRemote);
+   for (const LegendHint& h : hints) {
+-    if (pad_) {
+-      FaceButton(dl, ImVec2(x + Px(12), y), Px(12), h.button);
++    if (pad_ && !tv_remote) {
++      const auto name = legend_pad_style_.family == PadFamily::kSteamDeck
++                            ? deck_glyphs::FaceIcon(h.button) : std::string_view{};
++      const auto icon = name.empty() ? ImTextureID_Invalid : textures_.KeyIcon(name);
++      if (icon != ImTextureID_Invalid) {
++        dl->AddImage(icon, ImVec2(x, y - Px(12)), ImVec2(x + Px(24), y + Px(12)),
++                     ImVec2(0.125f, 0.125f), ImVec2(0.875f, 0.875f), WithAlpha(color::kWhite, a));
++      } else {
++        FaceButton(dl, ImVec2(x + Px(12), y), Px(12), h.button);
++      }
+       x += Px(30);
+     } else {
+-      const ImVec2 ks = Measure(Semibold(), Px(14), h.key);
++      const std::string_view key = tv_remote ?
++          (h.button == 'A' ? "OK" : h.button == 'B' ? "Back" : "Menu") :
++          std::string_view(h.key);
++      const ImVec2 ks = Measure(Semibold(), Px(14), key);
+       dl->AddRect(ImVec2(x, y - Px(12)), ImVec2(x + ks.x + Px(14), y + Px(12)), WithAlpha(color::kText, a), Px(4), 0, Px(1.5f));
+-      Text(dl, Semibold(), Px(14), ImVec2(x + Px(7), y - ks.y * 0.5f), WithAlpha(color::kText, a), h.key);
++      Text(dl, Semibold(), Px(14), ImVec2(x + Px(7), y - ks.y * 0.5f), WithAlpha(color::kText, a), key);
+       x += ks.x + Px(22);
+     }
+     Caps(dl, Semibold(), Px(14), ImVec2(x, y - Px(8)), WithAlpha(color::kText, a), h.label, Px(1.2f));
+@@ -316,7 +335,7 @@
+   if (signin_stack_.size() == 1) {
+     Text(dl, Light(), Px(34), ImVec2(l0.x + Px(14), l0.y), WithAlpha(color::kText, a), "RexLiveless");
+     Text(dl, Regular(), Px(19), ImVec2(l0.x + Px(16), l0.y + Px(44)), WithAlpha(color::kTextDim, a),
+-         "Sign in to play online, add friends and send crates.");
++           config_.sign_in_description);
+     DrawList(dl, ImVec2(l0.x, l0.y + Px(84)), l1, a);
+   } else {
+     DrawList(dl, l0, l1, a);

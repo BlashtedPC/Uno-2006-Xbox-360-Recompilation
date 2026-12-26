@@ -191,3 +191,8 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 <p align="center">- https://github.com/BlashtedPC/Call-of-Duty-3-Xbox-360-Recompilation</p>
 <p align="center">- https://github.com/BlashtedPC/Tom-Clancys-Ghost-Recon-Advanced-Warfighter-Xbox-360-Recompilation</p>
 <p align="center">- https://github.com/BlashtedPC/Heavy-Weapon-Xbox-360-Recompilation</p>
+
+
+## Building from repository source
+
+The v1.6.3 port source, platform-specific sources, Guide patches, and source-build procedure are in [BUILDING.md](BUILDING.md). The original UNO game and Title Update 5 are required from the player; they are not included.

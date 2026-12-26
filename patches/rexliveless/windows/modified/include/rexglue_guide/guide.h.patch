@@ -1,0 +1,73 @@
+--- a/include/rexglue_guide/guide.h
++++ b/include/rexglue_guide/guide.h
+@@ -28,6 +28,8 @@
+ #include <vector>
+ 
+ struct ImFontAtlas;
++struct ImDrawList;
++namespace rexglue_guide::ui { class Textures; }
+ 
+ namespace rex {
+ class ReXApp;
+@@ -102,6 +104,8 @@
+   // Optional: this build's name (e.g. its version), sent with leaderboard
+   // scores and replays so the server can refuse ones from old builds.
+   std::string build;
++  // Description on the sign-in screen, tailored to the title's features.
++  std::string sign_in_description = "Sign in to play online, add friends and send crates.";
+ };
+ 
+ // Adds a line to Settings > Credits. Call before or after Install; credits show
+@@ -123,6 +127,16 @@
+ // True when a player (user index 0-3) has a Guide account signed in. Any
+ // thread.
+ bool SignedIn(int user);
++
++struct OnlineActivity {
++  bool signed_in = false;
++  std::optional<size_t> matches;
++  std::optional<uint64_t> players_in_matches;
++};
++
++// Advertised matches and their players for the running title. Counts are
++// unavailable before the server answers or when the listing is out of date.
++OnlineActivity GetOnlineActivity();
+ 
+ // A keyboard playing a controller (the app's own key binds): its
+ // XINPUT_GAMEPAD buttons (0x0400 the Guide button) and left stick (-1..1, y
+@@ -158,7 +172,7 @@
+ //     if (m.Button("Take Picture")) TakePicture();
+ //   }});
+ 
+-enum class MenuPlace { kLeftBlade, kRightBlade, kDetached };
++enum class MenuPlace { kLeftBlade, kRightBlade, kDetached, kGamesRow, kSettingsRow };
+ 
+ // Where a detached menu sits on the screen.
+ enum class MenuAnchor { kTopLeft, kTop, kTopRight, kLeft, kCenter, kRight, kBottomLeft, kBottom, kBottomRight };
+@@ -213,6 +227,8 @@
+  public:
+   enum class Tone { kNormal, kDim, kError };
+ 
++  using PreviewPainter = std::function<void(ui::Textures&, ImDrawList&, float, float, float, bool)>;
++
+   // How a Button or Page row looks past its label.
+   struct Look {
+     std::string detail;  // small caps on the right
+@@ -225,6 +241,8 @@
+     // Greyed, and choosing it does nothing. The row keeps its place, so rows
+     // below it don't move under the player's selection.
+     bool disabled = false;
++    std::string hint;  // shown when the mouse hovers over the row
++    PreviewPainter preview;
+   };
+ 
+   // A row that does something: true the frame it's chosen.
+@@ -235,6 +253,8 @@
+   // One of `options`: left and right step through them, choosing it lists them
+   // (with a search when there are many). True when it changed.
+   bool Choice(std::string_view label, int* index, const std::vector<std::string>& options);
++  // A pinned category bar. Left and right switch it from anywhere on the list.
++  void Tabs(std::string_view label, int* index, const std::vector<std::string>& tabs);
+   // A whole number in [min, max]: left and right step it, choosing it types one
+   // in. True when it changed.
+   bool Number(std::string_view label, int* value, int min, int max, int step = 1);

@@ -1,0 +1,27 @@
+--- a/src/live.h
++++ b/src/live.h
+@@ -3,6 +3,7 @@
+ // which run on the game's threads.
+ 
+ #include <functional>
++#include <memory>
+ 
+ #include "backend.h"
+ 
+@@ -30,6 +31,16 @@
+ void RequestGamercard(uint64_t xuid);
+ // The title asked to sign in (XamShowSigninUI): opens the Guide's sign-in screen.
+ void RequestSignIn();
++// Open this title's achievements page on the Guide's UI thread.
++void RequestAchievements(int user);
++void RequestFriends(int user);
++// UI thread: prepare the local account's picture for UNO's next tile request.
++void RefreshUnoGamerpic(Backend& backend);
++std::shared_ptr<const std::vector<uint8_t>> LocalUnoGamerpicRgba();
++std::shared_ptr<const UnoPortraitSnapshot> UnoPortraitView();
++std::shared_ptr<const std::vector<uint8_t>> OtherUnoGamerpicRgba(const UnoPortraitSnapshot& profile,
++                                                                uint64_t owner);
++void RecordUnoLeaderboardGamerpic(uint64_t viewer, uint64_t xuid, int id);
+ 
+ // Why leaderboard scores and replays can't be posted now (Config::
+ // leaderboard_block), empty when they can. Any thread.

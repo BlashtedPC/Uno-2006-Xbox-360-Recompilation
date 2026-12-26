@@ -1,0 +1,10 @@
+Private redistribution working set for the UNO Linux setup tools. No original
+UNO files, translated game code, title update, DLC or playable game is here.
+The two source tarballs are public upstream source snapshots. Local SDK patch
+and added files are for the redistributable UNO-specific runtime only.
+For review: reconstruct all pinned SDK submodules, apply this source patch
+and add the staged source files. The build uses Clang 19, x86-64-v2, Vulkan,
+SDL camera on, Tracy off, and the matching private Debian development sysroot.
+Provide required notices and usable exact corresponding source/patch and
+relink materials with the actual public binary release as applicable.
+This working set is not a legal opinion or a release clearance.

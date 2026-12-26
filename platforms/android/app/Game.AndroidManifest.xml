@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.blashted.unorecomp.android" android:versionCode="106301" android:versionName="1.6.3">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36" />
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x00401000" android:required="true" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <application android:icon="@mipmap/uno_app_icon" android:roundIcon="@mipmap/uno_app_icon" android:label="UNO (2006)" android:banner="@drawable/uno_tv_banner" android:allowBackup="false" android:usesCleartextTraffic="false" android:extractNativeLibs="false">
+        <activity android:name=".UnoActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|smallestScreenSize|density|locale|layoutDirection|fontScale" android:process=":game" android:launchMode="singleTask" android:icon="@mipmap/uno_app_icon" android:label="UNO (2006)">
+            </activity>
+    <activity-alias android:name=".GameLauncher" android:targetActivity=".UnoActivity" android:exported="true" android:icon="@mipmap/uno_app_icon" android:label="UNO (2006)" /><activity-alias android:name=".GameEntryActivity" android:targetActivity=".UnoActivity" android:exported="true" android:icon="@mipmap/uno_app_icon" android:label="UNO (2006)" /></application>
+<queries><package android:name="com.blashted.unorecomp.setup" /></queries></manifest>

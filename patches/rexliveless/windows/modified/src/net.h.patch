@@ -1,0 +1,58 @@
+--- a/src/net.h
++++ b/src/net.h
+@@ -2,9 +2,14 @@
+ // Sockets and XNet for titles (net.cpp). Exposed to the rest of the Guide for
+ // LIVE sessions, the relay and the title server.
+ 
++#include <array>
+ #include <cstdint>
+ #include <functional>
++#include <memory>
++#include <span>
++#include <optional>
+ #include <string>
++#include <string_view>
+ 
+ namespace rexglue_guide::net {
+ 
+@@ -29,4 +34,40 @@
+ // 0, 10, ... 70 so copies on one PC don't collide.
+ uint16_t PortOffset();
+ 
++inline constexpr std::array<uint8_t, 7> kUnoNameplatePrestige{0, 1, 2, 4, 6, 8, 10};
++inline constexpr unsigned kUnoNameplateCount = kUnoNameplatePrestige.size() + 4;
++
++struct UnoCosmetics {
++  uint8_t level = 1;
++  uint8_t badge = 0;
++  uint8_t frame = 0;
++  uint8_t prestige = 0;
++  uint8_t prestige_badge = 0;
++  uint8_t country_flag = 0;
++  uint8_t nameplate = 0;
++};
++
++struct UnoAvatarFrame {
++  static constexpr unsigned kSide = 48;
++  std::array<uint8_t,kSide*kSide*4> rgba{};
++};
++
++void PublishUnoAvatar(std::span<const uint8_t> rgba, unsigned width, unsigned height);
++void ClearUnoAvatar();
++std::shared_ptr<const UnoAvatarFrame> FindUnoPeerAvatar(uint64_t xuid);
++
++void SetUnoCosmetics(UnoCosmetics appearance);
++void SetUnoCosmeticMember(uint64_t xuid, bool present);
++std::optional<UnoCosmetics> FindUnoCosmetics(std::string_view gamertag);
++std::optional<UnoCosmetics> FindUnoCosmeticsForXuid(uint64_t xuid);
++std::string UnoPeerGamertag(uint64_t xuid);
++std::optional<uint64_t> UnoPeerXuid(std::string_view gamertag);
++bool UnoVoiceMuted(uint64_t xuid);
++void SetUnoVoiceMuted(uint64_t xuid, bool muted);
++bool UnoVideoHidden(uint64_t xuid);
++void SetUnoVideoHidden(uint64_t xuid, bool hidden);
++void StartUnoPeerFeatures(const std::array<uint8_t, 8>& kid);
++void StopUnoPeerFeatures(const std::array<uint8_t, 8>& kid);
++void ShutdownUnoPeerFeatures();
++
+ }  // namespace rexglue_guide::net

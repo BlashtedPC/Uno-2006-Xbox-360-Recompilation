@@ -1,0 +1,3611 @@
+{
+  "scope": "v1.6.3 published release source export; ordinary authored source, exact published asset identities, pinned Guide patches and build source. Full independent title/SDK rebuild and launcher approval not established. Android artwork excluded; no original game assets or compiled title included.",
+  "published_release_sha256": {
+    "windows": "62434c13822f2946a0690e2a4d2afbd7b74f7d5e6867d8f9c181ade7d587bb16",
+    "linux": "c97ee1f226a021246c7b01a04ba3a539a3d6e8b6ade332e8bb82f65f680be46a",
+    "android": "87c9aecdf876c8aa53dd934a6c395ebc6e57c32963b51073db8b7130637fa7e3"
+  },
+  "licensing_archive_sha256": {
+    "Windows": "f150b82a506c6fb083309e77acdd7564093bf998360517fa06ad9fcb0d0c31ec",
+    "Linux": "032b1c7e2d7b4a7480f23682855b895e21d6f0c95e1ef1bb7410af107f8ce2b7",
+    "Android": "42f45d2571428c2ddc4721cbcc013adc9689254058d91fa997bd197cd4de5205"
+  },
+  "desktop_source_bearing_entries_matched": {
+    "windows": 93,
+    "linux": 96
+  },
+  "guide_files_restored_and_hash_checked": {
+    "windows": 165,
+    "linux": 164,
+    "android": 164
+  },
+  "windows_preparer_recompiled": {
+    "bytes": 632320,
+    "sha256": "4548f6b4e0f65e20b0bcc7f181d5dc322c1cfb2722bf50c5b0106790c19f239d",
+    "compile_exit": 0,
+    "byte_identical_to_release_not_claimed": true
+  },
+  "android_setup_dex_rebuilt_identical": {
+    "classes.dex": "f7a63229f16285ac7893477c5f8dc61d361bd568dd10a33dffe8879a34380e6e"
+  },
+  "android_exact_public_version_code": 106301,
+  "full_clean_title_build_not_tested": true,
+  "source_tree": [
+    {
+      "path": ".gitattributes",
+      "sha256": "be018a8e76dd34ddebd3d52d9c1c3e36745b94609233af9ca180fe55c8ffa82d",
+      "bytes": 82
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "54caf1cf07381d7de34d6fb313464702191c246976b63654f22c4a4eed0fc06c",
+      "bytes": 242
+    },
+    {
+      "path": ".recomp.json",
+      "sha256": "fbeea9dd818679409440deb2f0b8298623c2f7de14540d7894fcad0e03e6b42b",
+      "bytes": 970
+    },
+    {
+      "path": "BUILDING.md",
+      "sha256": "6236e8fc27ac628a6f4d17a4937cbe7d67972c8bd36b073c42eb590f6cd3a1cc",
+      "bytes": 7177
+    },
+    {
+      "path": "CommunityEvents.txt",
+      "sha256": "a77047b2e903d1c971ca19725d403320b6aeef78400e5481ab9b227e07d82400",
+      "bytes": 3981
+    },
+    {
+      "path": "INSTALL.txt",
+      "sha256": "1068c3560b654f7162109cb306956d0e944e562aaf3473e352dacb1a7a6ad03b",
+      "bytes": 6296
+    },
+    {
+      "path": "README.md",
+      "sha256": "f56945fe3ea9d312f115fde077ad80fae68d75b201161c56935f684ed3c89326",
+      "bytes": 20761
+    },
+    {
+      "path": "Start UNO.cmd",
+      "sha256": "624aef8d7b8680d1f1d7f80d0be2e18faf531bf7d34966d1fd5b9afededfc557",
+      "bytes": 349
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "ccd94558b96ddde88b3f131632baebaf665fe06a088106192288a4e3350eacc6",
+      "bytes": 2120
+    },
+    {
+      "path": "UNO Settings.cmd",
+      "sha256": "3bc90ad088c6f41a875974009196b691cb9c9ce2619676227f1314c21331ba67",
+      "bytes": 195
+    },
+    {
+      "path": "UNO-Country-Flags.png",
+      "sha256": "8387de45a61ba34dc72c4e61139b39fa6739bf9f74f3c9a4771818d88b1fc46f",
+      "bytes": 154001
+    },
+    {
+      "path": "UNO-Country-Flags.txt",
+      "sha256": "7d796a5bd961c9b00911a6c7284df29f57597bbb217beb462ae88968a94c9ea9",
+      "bytes": 138
+    },
+    {
+      "path": "UNO-Daily-Notes.txt",
+      "sha256": "dbd6c9d4c86921d37b3a6ecd0054920b43b5c5e5193bac170868ff223b27e05d",
+      "bytes": 31098
+    },
+    {
+      "path": "licenses/LLVM-MinGW.txt",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "bytes": 15141
+    },
+    {
+      "path": "licenses/ReXGlue.txt",
+      "sha256": "8e065be1da2ff9a16b1f063d4636d8b67e6a654bb90583ea4332e66ac421bb18",
+      "bytes": 1659
+    },
+    {
+      "path": "licenses/RecompAchievements.txt",
+      "sha256": "944f29dc9f176e144627e37b0dea875fc6fd7e35bb419fa6422909b5acdd8b2d",
+      "bytes": 3360
+    },
+    {
+      "path": "licenses/nlohmann-json-MIT.txt",
+      "sha256": "a4544d00cc2661f6011e5550c7191b5d0c80eada8dcdc0615e705dc3ed078539",
+      "bytes": 1160
+    },
+    {
+      "path": "licenses/stb_image.h.txt",
+      "sha256": "3632b9067290c92a64006dc2f1dc1127e8d43c4de32da98933bd623ce4fe91b6",
+      "bytes": 2627
+    },
+    {
+      "path": "licenses/stb_image_write.h.txt",
+      "sha256": "3632b9067290c92a64006dc2f1dc1127e8d43c4de32da98933bd623ce4fe91b6",
+      "bytes": 2627
+    },
+    {
+      "path": "patches/rexliveless/android/added/src/deck_glyphs.h",
+      "sha256": "c1c1e699c41d0c6e4ca158bbcd81e8703d6f84e03046c59c23437a66af297afd",
+      "bytes": 1493
+    },
+    {
+      "path": "patches/rexliveless/android/added/src/own_achievement_cache.h",
+      "sha256": "3f234d9bf92ef2fe3ab9157e0504ec8615bde8bf9bf43ec74699f502b0dcc3a1",
+      "bytes": 2115
+    },
+    {
+      "path": "patches/rexliveless/android/added/src/sign_in_friends.h",
+      "sha256": "c84b32184059c2651fbd72e90309bf149465d95c5e440311575da799d2e73176",
+      "bytes": 10838
+    },
+    {
+      "path": "patches/rexliveless/android/added/src/uno_avatar_wire.h",
+      "sha256": "85df15402e521a92b99930b8bdd932c16ca77c2a1c7343d742987dfdbe97e556",
+      "bytes": 3990
+    },
+    {
+      "path": "patches/rexliveless/android/added/src/uno_gamerpic.cpp",
+      "sha256": "717e52412acb65ec5f9077b86a5509a740e3012cee85a9f3bb4e0f652acffb4c",
+      "bytes": 12637
+    },
+    {
+      "path": "patches/rexliveless/android/added/src/uno_online_version.h",
+      "sha256": "25971057b871f74522db8681c42e3d9cc50c76cfba567bb809958bb777825236",
+      "bytes": 3681
+    },
+    {
+      "path": "patches/rexliveless/android/added/src/uno_online_wire.h",
+      "sha256": "53947a97e8f95932d21c255af07823ea2bccc4f5f1603675c8ff43c25df099a8",
+      "bytes": 502
+    },
+    {
+      "path": "patches/rexliveless/android/added/src/uno_picture_owner.h",
+      "sha256": "32ef60578f38756b40d2ec01543a8f1ef90c90f3346b35920fa91aab140e197f",
+      "bytes": 474
+    },
+    {
+      "path": "patches/rexliveless/android/modified/CMakeLists.txt.patch",
+      "sha256": "523da5cba3e836a16c08e6006f3c9b4534ca9cd64f978229b1983c474936485b",
+      "bytes": 277
+    },
+    {
+      "path": "patches/rexliveless/android/modified/include/rexglue_guide/guide.h.patch",
+      "sha256": "a5baa8d0e7267502f8fcb016c0663a87989c0384f66853092af47553ad562a3d",
+      "bytes": 3191
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/backend.h.patch",
+      "sha256": "db2e3395c6dff29411ece0f1ab0ee5b155948834c57909aeadac6e9a52535630",
+      "bytes": 2752
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/file_picker.cpp.patch",
+      "sha256": "24b8e1512ef14d86ddfaaa961d14df1f326e995190742acf3f01a26cac902cdf",
+      "bytes": 2818
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide.cpp.patch",
+      "sha256": "552067fbd0b8c8c8d8e1d23343fdbba83aa7b517bf6d5615c2b4ea56ae311e37",
+      "bytes": 9523
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_account.cpp.patch",
+      "sha256": "6aaf7ec361ac0c247e38887278d99e7e36352f62bf9f21f379ff1907f65bb0a2",
+      "bytes": 5451
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_common.h.patch",
+      "sha256": "fd140ef776cfcc629b1b1700b094dd1973e85700c24e731e2eb4675cdba4ca60",
+      "bytes": 2456
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_dialog.h.patch",
+      "sha256": "330fe8de2faa0dabc2610de6580c4d79d4ac187228616d2c0731e5643f07dd55",
+      "bytes": 3052
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_draw.cpp.patch",
+      "sha256": "3fe6637ddd70402e2d83e74285c8dee7733a9989950f9f4ff1223646f51ff409",
+      "bytes": 3946
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_draw_list.cpp.patch",
+      "sha256": "651c47a78182823ae17adf0952cb42bca7284c0b3d7fc58146b2fdb79969b1d5",
+      "bytes": 12323
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_friends.cpp.patch",
+      "sha256": "b49d71e0e96f88f04c9c4eb92aa2dab77cb21825098aa9d357702dfc119dbf6e",
+      "bytes": 4981
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_games.cpp.patch",
+      "sha256": "984256f72d6a9a9cda74ee3b761516b75e1bff906e75c7566002a18a1cefc782",
+      "bytes": 12385
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_input.cpp.patch",
+      "sha256": "43419dfae02aa20fc1f85f76c04dbd08af5e3c9cf830477ffc42957a427f5443",
+      "bytes": 6809
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_menus.cpp.patch",
+      "sha256": "2ab1ed09f85a6f3cd97862151ec8fab75192d13223488049ea1dc82567ca4824",
+      "bytes": 3582
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_pages.cpp.patch",
+      "sha256": "49258f8a5c6e9203eefff3150f3e1703c9719842a6955a2b0ef0bc678511383c",
+      "bytes": 7011
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/guide_popups.cpp.patch",
+      "sha256": "2d6bfaf47c1e6288203ca84fcd60de9ee824d3d24c870790ead027e82648dfe4",
+      "bytes": 5932
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/http.cpp.patch",
+      "sha256": "e6eabe852b10b67d8a62a12e93f5fe6a2f7a1fc8887ffe6a065cf74084b5d801",
+      "bytes": 42070
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/image.cpp.patch",
+      "sha256": "f782fdfea95d1dcce1c1934823ac22b0c4661051fb070415a84b99229f625bdf",
+      "bytes": 2056
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/image.h.patch",
+      "sha256": "e1e07029151e1ca9d38ace1b8cdbfa13a3a0ffbf58ccb2186499b8c669b18040",
+      "bytes": 689
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/input.cpp.patch",
+      "sha256": "441962a8bf765961cff9d12c5a8b9b001e330667b2391dd4384818f6862a0a05",
+      "bytes": 15005
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/input.h.patch",
+      "sha256": "12f94696ff2a731b2655aaf5adf6f632ff8cc3872f8949656f624b2639cca079",
+      "bytes": 1335
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/live.h.patch",
+      "sha256": "38ead3ec034c163dd7a4307add723f7c33a5f3e73650067220e4821a1660cfa6",
+      "bytes": 1101
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/live_sessions.cpp.patch",
+      "sha256": "0e4850b5b14459249a6245438a905174cb6eda04e76bfcfc8578d0ab9dd482cc",
+      "bytes": 39077
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/live_sessions.h.patch",
+      "sha256": "bf5258fb428e4955e575b335a418abc8d02ec2750f73b0cb0167a3566d3ec092",
+      "bytes": 905
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/live_stats.cpp.patch",
+      "sha256": "5ae9fdf24ee55313b74fa7f9f8c8b98190acbb32e7b395d6dc2433384d03fef1",
+      "bytes": 19455
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/live_stats.h.patch",
+      "sha256": "f1235cb71e116316d0fa9d2e73ca691728cd6be7adf7c8a5500fa4875cb3a724",
+      "bytes": 1502
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/mock_backend.cpp.patch",
+      "sha256": "77e4b1aa1556de3606c8cd1abde20fed9df5308a983bd3864a4c9d1cabaa83a8",
+      "bytes": 1300
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/net.cpp.patch",
+      "sha256": "a98ae06140d499287466272403a56fcce000c25aef7be47825c54c8b3040571b",
+      "bytes": 31415
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/net.h.patch",
+      "sha256": "23c313366e2c7d3928914ff7b31cc75669c62559a9956f3e4f78482bc3aa523b",
+      "bytes": 1888
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/server_backend.cpp.patch",
+      "sha256": "9c88d7f43f80e105d4ccce84585ea93826e747b757b6e27f262c3002bd4f64ad",
+      "bytes": 26125
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/themes.cpp.patch",
+      "sha256": "ce859ec20ea2ea41ae75d5218a912a4b63ef88656eec231add388e56a2ac95d0",
+      "bytes": 1376
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/ui.cpp.patch",
+      "sha256": "fdc499f255e19a431d123864a6b87f334d220539b9c755e8be97971ecf58244e",
+      "bytes": 1808
+    },
+    {
+      "path": "patches/rexliveless/android/modified/src/xam_live.cpp.patch",
+      "sha256": "314eee7b8db72ee1529c4a8e39bf31498feedb776523b8e970edf95791c3073d",
+      "bytes": 3294
+    },
+    {
+      "path": "patches/rexliveless/linux/added/src/deck_glyphs.h",
+      "sha256": "c1c1e699c41d0c6e4ca158bbcd81e8703d6f84e03046c59c23437a66af297afd",
+      "bytes": 1493
+    },
+    {
+      "path": "patches/rexliveless/linux/added/src/own_achievement_cache.h",
+      "sha256": "3f234d9bf92ef2fe3ab9157e0504ec8615bde8bf9bf43ec74699f502b0dcc3a1",
+      "bytes": 2115
+    },
+    {
+      "path": "patches/rexliveless/linux/added/src/sign_in_friends.h",
+      "sha256": "c84b32184059c2651fbd72e90309bf149465d95c5e440311575da799d2e73176",
+      "bytes": 10838
+    },
+    {
+      "path": "patches/rexliveless/linux/added/src/uno_avatar_wire.h",
+      "sha256": "85df15402e521a92b99930b8bdd932c16ca77c2a1c7343d742987dfdbe97e556",
+      "bytes": 3990
+    },
+    {
+      "path": "patches/rexliveless/linux/added/src/uno_gamerpic.cpp",
+      "sha256": "741a052e76e080c2a01cc7e6462bcef8daba77cff55b6572967906b683a95ab8",
+      "bytes": 10998
+    },
+    {
+      "path": "patches/rexliveless/linux/added/src/uno_online_version.h",
+      "sha256": "25971057b871f74522db8681c42e3d9cc50c76cfba567bb809958bb777825236",
+      "bytes": 3681
+    },
+    {
+      "path": "patches/rexliveless/linux/added/src/uno_online_wire.h",
+      "sha256": "53947a97e8f95932d21c255af07823ea2bccc4f5f1603675c8ff43c25df099a8",
+      "bytes": 502
+    },
+    {
+      "path": "patches/rexliveless/linux/added/src/uno_picture_owner.h",
+      "sha256": "32ef60578f38756b40d2ec01543a8f1ef90c90f3346b35920fa91aab140e197f",
+      "bytes": 474
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/CMakeLists.txt.patch",
+      "sha256": "523da5cba3e836a16c08e6006f3c9b4534ca9cd64f978229b1983c474936485b",
+      "bytes": 277
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/include/rexglue_guide/guide.h.patch",
+      "sha256": "80f43ff8100a998a7bbcbc8070ae4597a65920fd87e4b4e0d954f245707a9b58",
+      "bytes": 2972
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/backend.h.patch",
+      "sha256": "fbe254558796498e2c2560fe383230109083d3e3e2b8f3e6591a37f3cbf86956",
+      "bytes": 1146
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide.cpp.patch",
+      "sha256": "5c4188d728cb58c016c0af6a13eee4a371b61d4c24e1d79a7cdb041d7a14d164",
+      "bytes": 6516
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_account.cpp.patch",
+      "sha256": "6aaf7ec361ac0c247e38887278d99e7e36352f62bf9f21f379ff1907f65bb0a2",
+      "bytes": 5451
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_common.h.patch",
+      "sha256": "1bde6ae7567db31e6625edd5f2ead142efae260ab33aa800a15a15de8ca23980",
+      "bytes": 1977
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_dialog.h.patch",
+      "sha256": "330fe8de2faa0dabc2610de6580c4d79d4ac187228616d2c0731e5643f07dd55",
+      "bytes": 3052
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_draw.cpp.patch",
+      "sha256": "64dd1d2a8e918eb7a0bbcc76b345bb2f96b013a9c158a3e46f16ff9f30f17944",
+      "bytes": 2676
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_draw_list.cpp.patch",
+      "sha256": "651c47a78182823ae17adf0952cb42bca7284c0b3d7fc58146b2fdb79969b1d5",
+      "bytes": 12323
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_friends.cpp.patch",
+      "sha256": "b49d71e0e96f88f04c9c4eb92aa2dab77cb21825098aa9d357702dfc119dbf6e",
+      "bytes": 4981
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_games.cpp.patch",
+      "sha256": "984256f72d6a9a9cda74ee3b761516b75e1bff906e75c7566002a18a1cefc782",
+      "bytes": 12385
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_input.cpp.patch",
+      "sha256": "cc47d43b1512e6ca2b6e8b3ee09720c5681bb21368216c560c9e0a059f8b9541",
+      "bytes": 1896
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_menus.cpp.patch",
+      "sha256": "2ab1ed09f85a6f3cd97862151ec8fab75192d13223488049ea1dc82567ca4824",
+      "bytes": 3582
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_pages.cpp.patch",
+      "sha256": "49258f8a5c6e9203eefff3150f3e1703c9719842a6955a2b0ef0bc678511383c",
+      "bytes": 7011
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/guide_popups.cpp.patch",
+      "sha256": "2d6bfaf47c1e6288203ca84fcd60de9ee824d3d24c870790ead027e82648dfe4",
+      "bytes": 5932
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/http.cpp.patch",
+      "sha256": "b801736641137e7edc515c5a8bbdf5a20797d1880a8fb9bb09956f8a8a20bc7f",
+      "bytes": 41954
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/image.cpp.patch",
+      "sha256": "f782fdfea95d1dcce1c1934823ac22b0c4661051fb070415a84b99229f625bdf",
+      "bytes": 2056
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/image.h.patch",
+      "sha256": "e1e07029151e1ca9d38ace1b8cdbfa13a3a0ffbf58ccb2186499b8c669b18040",
+      "bytes": 689
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/input.cpp.patch",
+      "sha256": "832f1d3ebe71f7f86d5b1c9be09e503649d60a65d8e4a5f0fc8ef468c6413971",
+      "bytes": 12068
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/input.h.patch",
+      "sha256": "5b72fe67bdad3d4cad91c784e8e376985e7887255da37d1d276b918965033486",
+      "bytes": 846
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/live.h.patch",
+      "sha256": "ee34405fb9b7aa6e6e26e872b70cfa6ff1ec0fbb1eb15a5143c11bf020935624",
+      "bytes": 854
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/live_sessions.cpp.patch",
+      "sha256": "0e4850b5b14459249a6245438a905174cb6eda04e76bfcfc8578d0ab9dd482cc",
+      "bytes": 39077
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/live_sessions.h.patch",
+      "sha256": "bf5258fb428e4955e575b335a418abc8d02ec2750f73b0cb0167a3566d3ec092",
+      "bytes": 905
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/live_stats.cpp.patch",
+      "sha256": "5ae9fdf24ee55313b74fa7f9f8c8b98190acbb32e7b395d6dc2433384d03fef1",
+      "bytes": 19455
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/live_stats.h.patch",
+      "sha256": "f1235cb71e116316d0fa9d2e73ca691728cd6be7adf7c8a5500fa4875cb3a724",
+      "bytes": 1502
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/mock_backend.cpp.patch",
+      "sha256": "77e4b1aa1556de3606c8cd1abde20fed9df5308a983bd3864a4c9d1cabaa83a8",
+      "bytes": 1300
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/net.cpp.patch",
+      "sha256": "8e36a26a7af812b8499be8a9a1bf74cd538b15d756c4b94c8b42405cc121fd82",
+      "bytes": 30727
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/net.h.patch",
+      "sha256": "23c313366e2c7d3928914ff7b31cc75669c62559a9956f3e4f78482bc3aa523b",
+      "bytes": 1888
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/server_backend.cpp.patch",
+      "sha256": "84f3b929aa3f4890bf597fa0950988da9f9e19bd7efe86af66d8e27a3ae0a3c1",
+      "bytes": 22319
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/themes.cpp.patch",
+      "sha256": "ce859ec20ea2ea41ae75d5218a912a4b63ef88656eec231add388e56a2ac95d0",
+      "bytes": 1376
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/ui.cpp.patch",
+      "sha256": "fdc499f255e19a431d123864a6b87f334d220539b9c755e8be97971ecf58244e",
+      "bytes": 1808
+    },
+    {
+      "path": "patches/rexliveless/linux/modified/src/xam_live.cpp.patch",
+      "sha256": "aa059a22144b6e5b3d5aa7fdd0a45d09c1aad20ea3c0183a49b005f4a6376047",
+      "bytes": 2964
+    },
+    {
+      "path": "patches/rexliveless/windows/added/src/own_achievement_cache.h",
+      "sha256": "3f234d9bf92ef2fe3ab9157e0504ec8615bde8bf9bf43ec74699f502b0dcc3a1",
+      "bytes": 2115
+    },
+    {
+      "path": "patches/rexliveless/windows/added/src/sign_in_friends.h",
+      "sha256": "c84b32184059c2651fbd72e90309bf149465d95c5e440311575da799d2e73176",
+      "bytes": 10838
+    },
+    {
+      "path": "patches/rexliveless/windows/added/src/uno_avatar_wire.h",
+      "sha256": "85df15402e521a92b99930b8bdd932c16ca77c2a1c7343d742987dfdbe97e556",
+      "bytes": 3990
+    },
+    {
+      "path": "patches/rexliveless/windows/added/src/uno_gamerpic.cpp",
+      "sha256": "741a052e76e080c2a01cc7e6462bcef8daba77cff55b6572967906b683a95ab8",
+      "bytes": 10998
+    },
+    {
+      "path": "patches/rexliveless/windows/added/src/uno_online_version.h",
+      "sha256": "25971057b871f74522db8681c42e3d9cc50c76cfba567bb809958bb777825236",
+      "bytes": 3681
+    },
+    {
+      "path": "patches/rexliveless/windows/added/src/uno_online_wire.h",
+      "sha256": "53947a97e8f95932d21c255af07823ea2bccc4f5f1603675c8ff43c25df099a8",
+      "bytes": 502
+    },
+    {
+      "path": "patches/rexliveless/windows/added/src/uno_picture_owner.h",
+      "sha256": "32ef60578f38756b40d2ec01543a8f1ef90c90f3346b35920fa91aab140e197f",
+      "bytes": 474
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/CMakeLists.txt.patch",
+      "sha256": "523da5cba3e836a16c08e6006f3c9b4534ca9cd64f978229b1983c474936485b",
+      "bytes": 277
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/include/rexglue_guide/guide.h.patch",
+      "sha256": "80f43ff8100a998a7bbcbc8070ae4597a65920fd87e4b4e0d954f245707a9b58",
+      "bytes": 2972
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/backend.h.patch",
+      "sha256": "fbe254558796498e2c2560fe383230109083d3e3e2b8f3e6591a37f3cbf86956",
+      "bytes": 1146
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide.cpp.patch",
+      "sha256": "4b4f2ea0d30d69b714b603efdf2c4fe13c7dcac289def7d051585c36509ee023",
+      "bytes": 6238
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_account.cpp.patch",
+      "sha256": "6aaf7ec361ac0c247e38887278d99e7e36352f62bf9f21f379ff1907f65bb0a2",
+      "bytes": 5451
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_common.h.patch",
+      "sha256": "1bde6ae7567db31e6625edd5f2ead142efae260ab33aa800a15a15de8ca23980",
+      "bytes": 1977
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_dialog.h.patch",
+      "sha256": "3861a0247f524abcaa3d3783752744e39d9d379fbb5f792ebbdb59ea67d01bd4",
+      "bytes": 2853
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_draw.cpp.patch",
+      "sha256": "24d7ec0e3c28d41bfa883717082e3bf0723e58bf3035d13c56a057db2040ada2",
+      "bytes": 993
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_draw_list.cpp.patch",
+      "sha256": "651c47a78182823ae17adf0952cb42bca7284c0b3d7fc58146b2fdb79969b1d5",
+      "bytes": 12323
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_friends.cpp.patch",
+      "sha256": "b49d71e0e96f88f04c9c4eb92aa2dab77cb21825098aa9d357702dfc119dbf6e",
+      "bytes": 4981
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_games.cpp.patch",
+      "sha256": "984256f72d6a9a9cda74ee3b761516b75e1bff906e75c7566002a18a1cefc782",
+      "bytes": 12385
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_input.cpp.patch",
+      "sha256": "cc47d43b1512e6ca2b6e8b3ee09720c5681bb21368216c560c9e0a059f8b9541",
+      "bytes": 1896
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_menus.cpp.patch",
+      "sha256": "2ab1ed09f85a6f3cd97862151ec8fab75192d13223488049ea1dc82567ca4824",
+      "bytes": 3582
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_pages.cpp.patch",
+      "sha256": "49258f8a5c6e9203eefff3150f3e1703c9719842a6955a2b0ef0bc678511383c",
+      "bytes": 7011
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/guide_popups.cpp.patch",
+      "sha256": "2d6bfaf47c1e6288203ca84fcd60de9ee824d3d24c870790ead027e82648dfe4",
+      "bytes": 5932
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/http.cpp.patch",
+      "sha256": "b801736641137e7edc515c5a8bbdf5a20797d1880a8fb9bb09956f8a8a20bc7f",
+      "bytes": 41954
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/image.cpp.patch",
+      "sha256": "f782fdfea95d1dcce1c1934823ac22b0c4661051fb070415a84b99229f625bdf",
+      "bytes": 2056
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/image.h.patch",
+      "sha256": "e1e07029151e1ca9d38ace1b8cdbfa13a3a0ffbf58ccb2186499b8c669b18040",
+      "bytes": 689
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/input.cpp.patch",
+      "sha256": "b0a2c010ac62fb06cee97e5e0adc6901cc3c23622f26148a44e1bcde5a5192ad",
+      "bytes": 11077
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/input.h.patch",
+      "sha256": "5b72fe67bdad3d4cad91c784e8e376985e7887255da37d1d276b918965033486",
+      "bytes": 846
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/live.h.patch",
+      "sha256": "ee34405fb9b7aa6e6e26e872b70cfa6ff1ec0fbb1eb15a5143c11bf020935624",
+      "bytes": 854
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/live_sessions.cpp.patch",
+      "sha256": "0e4850b5b14459249a6245438a905174cb6eda04e76bfcfc8578d0ab9dd482cc",
+      "bytes": 39077
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/live_sessions.h.patch",
+      "sha256": "bf5258fb428e4955e575b335a418abc8d02ec2750f73b0cb0167a3566d3ec092",
+      "bytes": 905
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/live_stats.cpp.patch",
+      "sha256": "5ae9fdf24ee55313b74fa7f9f8c8b98190acbb32e7b395d6dc2433384d03fef1",
+      "bytes": 19455
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/live_stats.h.patch",
+      "sha256": "f1235cb71e116316d0fa9d2e73ca691728cd6be7adf7c8a5500fa4875cb3a724",
+      "bytes": 1502
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/mock_backend.cpp.patch",
+      "sha256": "77e4b1aa1556de3606c8cd1abde20fed9df5308a983bd3864a4c9d1cabaa83a8",
+      "bytes": 1300
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/net.cpp.patch",
+      "sha256": "f33356860857d11753c82e40b990f77e4b8b1a60feb2346978732a99bdccb9ea",
+      "bytes": 30640
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/net.h.patch",
+      "sha256": "23c313366e2c7d3928914ff7b31cc75669c62559a9956f3e4f78482bc3aa523b",
+      "bytes": 1888
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/server_backend.cpp.patch",
+      "sha256": "84f3b929aa3f4890bf597fa0950988da9f9e19bd7efe86af66d8e27a3ae0a3c1",
+      "bytes": 22319
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/themes.cpp.patch",
+      "sha256": "ce859ec20ea2ea41ae75d5218a912a4b63ef88656eec231add388e56a2ac95d0",
+      "bytes": 1376
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/ui.cpp.patch",
+      "sha256": "fdc499f255e19a431d123864a6b87f334d220539b9c755e8be97971ecf58244e",
+      "bytes": 1808
+    },
+    {
+      "path": "patches/rexliveless/windows/modified/src/xam_live.cpp.patch",
+      "sha256": "aa059a22144b6e5b3d5aa7fdd0a45d09c1aad20ea3c0183a49b005f4a6376047",
+      "bytes": 2964
+    },
+    {
+      "path": "platforms/android/app/Game.AndroidManifest.xml",
+      "sha256": "af0f62855f0c2e7df51bd5b4b70591f42986d77f7ca06ea658409869115afec0",
+      "bytes": 2196
+    },
+    {
+      "path": "platforms/android/app/Setup.AndroidManifest.xml",
+      "sha256": "040fedc4d110ec441bdaefb86a42969809c75579c2f4220cd2e3ae2b219f17e7",
+      "bytes": 3538
+    },
+    {
+      "path": "platforms/android/app/game/java/com/blashted/unorecomp/android/GameEntryActivity.java",
+      "sha256": "44d50d4e3c96f10a4dc8a15738be3a1fc77f4a7501db641e2970251cbac3a966",
+      "bytes": 788
+    },
+    {
+      "path": "platforms/android/app/game/java/com/blashted/unorecomp/android/OwnedContent.java",
+      "sha256": "ac5df238c6567b065aece01e084e01c27371d63157bf8d4e0cad86df0aceedda",
+      "bytes": 8575
+    },
+    {
+      "path": "platforms/android/app/game/java/com/blashted/unorecomp/android/PlayerImport.java",
+      "sha256": "baa2b7f8e60d63743a055862058c4f02adb34be482a4d6404e2414be84cd7066",
+      "bytes": 6801
+    },
+    {
+      "path": "platforms/android/app/game/java/com/blashted/unorecomp/android/UnoActivity.java",
+      "sha256": "6e15de9607fdfde4f0c20e78e9339801124b55bd9ff86ae382eae1559e953aab",
+      "bytes": 24482
+    },
+    {
+      "path": "platforms/android/app/game/java/com/blashted/unorecomp/android/UnoHttps.java",
+      "sha256": "7ea6d1a7bd04e7c22f6489723f00644e9a75b880d69aa3111e4f352cfdbbac77",
+      "bytes": 4385
+    },
+    {
+      "path": "platforms/android/app/game/java/com/blashted/unorecomp/android/UnoUpdates.java",
+      "sha256": "a4e0a739f7b1ade7debb0fdaa0ec277eb31dff9bf793dd1e7fafa3971738249b",
+      "bytes": 5364
+    },
+    {
+      "path": "platforms/android/app/resources/mipmap-anydpi-v26/uno_app_icon.xml",
+      "sha256": "9613d76340f16cb9b1677d68c6d0874330d5c8447d8a1ecdb6e5a251e4d1959a",
+      "bytes": 249
+    },
+    {
+      "path": "platforms/android/app/resources/values/uno_app_icon.xml",
+      "sha256": "df1014dc78ec15aba4cf6e617472a587d35d55f2184e17030f6f00c6e5950574",
+      "bytes": 65
+    },
+    {
+      "path": "platforms/android/app/setup/builder/CatalogLaunch.java",
+      "sha256": "a5d8d774917a68dd314aab95401e8dba30c4d05e60f938c2d94c9d435b439476",
+      "bytes": 5670
+    },
+    {
+      "path": "platforms/android/app/setup/builder/CompilerWorkerClient.java",
+      "sha256": "dcaf1f3213df01d8659ba4ce87b2ea6eeee953e3adbb5a6197b00a87c1e654d2",
+      "bytes": 4056
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LauncherStateProvider.java",
+      "sha256": "aee4d822413f461f6267f20516f27697f52d80cb593331e293e1008b085d8bea",
+      "bytes": 1648
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalApkIdentity.java",
+      "sha256": "00fb09880d56d303055b5daa4a66e782cd5daa907dceacd84f981a06b16d9622",
+      "bytes": 2091
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalApkSigning.java",
+      "sha256": "edfd2ef59269351463f8e1fbcc65c486f16d1c65efb93855dc71cca752282a97",
+      "bytes": 2898
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalUnoBuild.java",
+      "sha256": "4b0f1ca7f51158039c482fd9435c738c3f4411de706a48dde5233d34c5866e15",
+      "bytes": 3322
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalUnoCodegen.java",
+      "sha256": "eeeaa594702d5dd1fba218ddad871c9df95dd3fbab0eef7c595708dd071555fc",
+      "bytes": 3471
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalUnoCompilePolicy.java",
+      "sha256": "57d5560e9b33a1a77995e04f9f0a119ca3531839303d1d5708174f92f9ca3301",
+      "bytes": 565
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalUnoCompiler.java",
+      "sha256": "1076dd2c9cafbcb341e9df613dab94acf4e5eb31dc53c409e0bd8d467591e28c",
+      "bytes": 18554
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalUnoInputs.java",
+      "sha256": "96537b31d4f57ea0909d4ec1d0da83add2c99d749d1be87a46f4d91cdfdba283",
+      "bytes": 2762
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalUnoMenuAudio.java",
+      "sha256": "48d78656ca997a2b48ee190e6c09a3176eaa7695c885f346ef23ecc4d90c8069",
+      "bytes": 2406
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalUnoObjectCache.java",
+      "sha256": "110a6a806ea1977f21c30110d46327809a3e5c43967d171f7107a3c426673586",
+      "bytes": 9270
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalUnoPackage.java",
+      "sha256": "194b8d53312c05492734c84d607163afc7e5be8e2b6512167739fb39b6a62ccc",
+      "bytes": 10344
+    },
+    {
+      "path": "platforms/android/app/setup/builder/LocalVerifiedToolset.java",
+      "sha256": "0315d7941cb71e876eb867308f9db55c126b374ef14c5bf1a1e9337db034fe7f",
+      "bytes": 8487
+    },
+    {
+      "path": "platforms/android/app/setup/builder/NativeCompilerProof.java",
+      "sha256": "aeb231ee5bbae8d27580722d51d23a219b05373ead0db850f3e50fb48b1f333d",
+      "bytes": 359
+    },
+    {
+      "path": "platforms/android/app/setup/builder/NativeSetupActivity.java",
+      "sha256": "e5826cf36d9c548d00951ea3938653c658faa9d0fe03f7eb1a186463c0579851",
+      "bytes": 3318
+    },
+    {
+      "path": "platforms/android/app/setup/builder/SetupActivity.java",
+      "sha256": "f9cd1385617bad13583d23e2d6263c12338a6ca52ca7fc27ba4cb5ab8324a06c",
+      "bytes": 28331
+    },
+    {
+      "path": "platforms/android/app/setup/builder/SetupLauncherRecovery.java",
+      "sha256": "acf67f81f55c9e75e5f877722da21d2e4b9e979307d08ab345ff7a77b947b3f8",
+      "bytes": 862
+    },
+    {
+      "path": "platforms/android/app/setup/builder/SetupStorageMeter.java",
+      "sha256": "7a012d55db62137b094a3aad3c1094ab87766535d9cd7e2ee878632c7ae8859e",
+      "bytes": 1948
+    },
+    {
+      "path": "platforms/android/app/setup/builder/UnoCompileWorker.java",
+      "sha256": "22ad83b2148be979fb2b98cbcc57e9474cf14fc592b99f357a7da6fbf0eee453",
+      "bytes": 2362
+    },
+    {
+      "path": "platforms/android/app/setup/builder/UpdateInputs.java",
+      "sha256": "7e68e64cc546adf0f8cc7f4333ef0a9a37febdc2608b92afcfcd026c91ef51dc",
+      "bytes": 5533
+    },
+    {
+      "path": "platforms/android/app/setup/java/com/blashted/unorecomp/setup/PhoneBridge.java",
+      "sha256": "50c31039a5a3d9d69a0b385c70dd98662083c8dd692eff33dc3e6b89f0b22fa4",
+      "bytes": 5427
+    },
+    {
+      "path": "platforms/android/app/setup/java/com/blashted/unorecomp/setup/ReadyApkProvider.java",
+      "sha256": "e32473c76d7a1851739c6382ea244d98caa9eb76944bf85ed1ea79d1eb26f45d",
+      "bytes": 2642
+    },
+    {
+      "path": "platforms/android/app/setup/java/com/blashted/unorecomp/setup/SetupFiles.java",
+      "sha256": "a2476542d3df9bf1fd2c2e68c6d28ceed37afb1c562ee697b29bebdb5c78b4d1",
+      "bytes": 4687
+    },
+    {
+      "path": "platforms/android/native-builder/uno_prepare.cpp",
+      "sha256": "634f6ee0014adc46948033b1e73b0f99004a5c5f087711b821fd122036262ee6",
+      "bytes": 9316
+    },
+    {
+      "path": "platforms/android/native-builder/uno_setup_codegen.cpp",
+      "sha256": "08d0aae8425d41ee0a16e8bc657632602a53d49be5795e00ff8f0c65685f3d0b",
+      "bytes": 2774
+    },
+    {
+      "path": "platforms/android/native-builder/uno_setup_compiler.cpp",
+      "sha256": "f99a77621f1958b508a07e1124cddb6777ba2485e2a6946f0e26e66f4fed2342",
+      "bytes": 7721
+    },
+    {
+      "path": "platforms/android/native-builder/uno_stfs.h",
+      "sha256": "66e89dbe99108607099e89538404ae0a147235681e534aedb8647e480414c602",
+      "bytes": 12650
+    },
+    {
+      "path": "platforms/android/port/CMakeLists.txt",
+      "sha256": "657fa677fa59d6e40e710e78d11c3eb5928a66eb02db6a7f93aefd312dda148a",
+      "bytes": 4425
+    },
+    {
+      "path": "platforms/android/port/src/main.cpp",
+      "sha256": "ff328b3e0042c1d9fcee799eff65194cc7a5dca31f717bdc48e098bd63890cdc",
+      "bytes": 179
+    },
+    {
+      "path": "platforms/android/port/src/uno_2006_tu5_app.h",
+      "sha256": "7aa103c7aa3c2744c209f0e20c1e3f29c83ac18b849c030e7cf91a61003506e2",
+      "bytes": 13303
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_action_hit.h",
+      "sha256": "896759d44c95c5461adb5b05b29556cf2f7cc3896ada37f084c9f6fbeb69988b",
+      "bytes": 1898
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_camera_gate.h",
+      "sha256": "27dac0b1a72c0e9ed4a5412f26af9e32071fc7c51399b5d0ca46c4255c28e03c",
+      "bytes": 1391
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_guide_button.h",
+      "sha256": "74ac6bf6a324e67d935d75977f0291494d72d6ee7dafcc4cb1209ebdbdf2505d",
+      "bytes": 3564
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_hand_slide.h",
+      "sha256": "627d1c78a6962daff45365b967c1dc83e1dc4e5fc4b81cca1ea2b7b0a40b1bd8",
+      "bytes": 3725
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_imports.h",
+      "sha256": "ec567a774ec89a4dcd53ec2cb284bb4fafadb788a95a5135f81fbb6982278eae",
+      "bytes": 2095
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_resolution.h",
+      "sha256": "ab0a54190b43205c191764ca5b6dc6c6a932bf0f0ec5c952931421bb06dd9a3d",
+      "bytes": 1248
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_tv_remote.cpp",
+      "sha256": "3f2d9de6e5149afc815a68ccfc75f30620441a54db8170c443e8b511b0cee240",
+      "bytes": 3299
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_voice.h",
+      "sha256": "449d9fc5a1b64bcb68553de1aa877f15b4b9d2dcb3ac752a538a3721e969d31b",
+      "bytes": 851
+    },
+    {
+      "path": "platforms/android/port/src/uno_android_voice_touch_ui.h",
+      "sha256": "d0d376338c2ffeee7382c7e798a79d3662695f1c57bdb949bc3a19ebf06982ac",
+      "bytes": 1658
+    },
+    {
+      "path": "platforms/android/port/src/uno_avatar_model.cpp",
+      "sha256": "f5ef3230292899143d2132531ebf254ec58c9c2a98afb96e4dcd0834121347d3",
+      "bytes": 21377
+    },
+    {
+      "path": "platforms/android/port/src/uno_avatar_model.h",
+      "sha256": "4ce33a5a1a4be29b365c56a47f8fbd4f6c57cc85bcc52bce17616cbb9281ce57",
+      "bytes": 950
+    },
+    {
+      "path": "platforms/android/port/src/uno_avatar_preferences.h",
+      "sha256": "ec9eb4264a174e141af17f24c06adf87771293998d4408d27cfbe7694535e111",
+      "bytes": 663
+    },
+    {
+      "path": "platforms/android/port/src/uno_avatar_reactions.h",
+      "sha256": "d42330d93a13ae6151368c7d18de6cfdc7606023fb1106420ec3ab063453fcb9",
+      "bytes": 5475
+    },
+    {
+      "path": "platforms/android/port/src/uno_avatars.cpp",
+      "sha256": "c3f929e22573a4792f658a209d79dc74cf48a9be4bca7cdd4aefed959a0b01c4",
+      "bytes": 17779
+    },
+    {
+      "path": "platforms/android/port/src/uno_avatars.h",
+      "sha256": "f3e228581db63c1c887e032c908174b4886c650abb58fc2f7270ad1dd152e3b5",
+      "bytes": 763
+    },
+    {
+      "path": "platforms/android/port/src/uno_country_flag_atlas.inc",
+      "sha256": "02e5ceacb173d7a1b301d5f6903a983bbc8bda059d09ca1300d37f288406f309",
+      "bytes": 798961
+    },
+    {
+      "path": "platforms/android/port/src/uno_country_flags.h",
+      "sha256": "865250180ba1b52f19e54b73699160d2a64a8bbbeb83fb489408c52d11bbf3cf",
+      "bytes": 6373
+    },
+    {
+      "path": "platforms/android/port/src/uno_credit_text.h",
+      "sha256": "6b0eef66f71bd1ec7e583d0cc125adc4193b513f8852f9cd1884785c3a595e06",
+      "bytes": 257
+    },
+    {
+      "path": "platforms/android/port/src/uno_custom_music.cpp",
+      "sha256": "855fb6a058f5c96565db214e61c0785c885df192fc3ab1cc9038003ec66ac380",
+      "bytes": 20399
+    },
+    {
+      "path": "platforms/android/port/src/uno_custom_music.h",
+      "sha256": "35a768fa44c7921afba0144064d8059bf75c7fc48170ba021cb85d4f24a39520",
+      "bytes": 1316
+    },
+    {
+      "path": "platforms/android/port/src/uno_deck_payload.h",
+      "sha256": "8e96d2285d4790c6fba5144bdace337ad8de384950416da0b899ee86732b71a0",
+      "bytes": 3003
+    },
+    {
+      "path": "platforms/android/port/src/uno_download_content.cpp",
+      "sha256": "c9ab1036cd48e846f98cead45f44d50afbf31b2a1bc60a14402007dabd820337",
+      "bytes": 17069
+    },
+    {
+      "path": "platforms/android/port/src/uno_download_content.h",
+      "sha256": "09693ee5fe07754508601b418d336ab0f21c94a0454dc5e13e7aadd8831a34f2",
+      "bytes": 838
+    },
+    {
+      "path": "platforms/android/port/src/uno_fact_rotation.h",
+      "sha256": "223231652bcd037343fe39d2332512e94a3c2fc820aea475b5865193dba274b9",
+      "bytes": 805
+    },
+    {
+      "path": "platforms/android/port/src/uno_fps_counter.h",
+      "sha256": "76269e437326a0951010c3defffca2ab66b3eb11de746a39d778593bae6fbb65",
+      "bytes": 1012
+    },
+    {
+      "path": "platforms/android/port/src/uno_gamerpic_migration.h",
+      "sha256": "200a3c2e16561d675e853b64384f5a48407c7fb08225d692ebc25109ac6d5cd9",
+      "bytes": 2326
+    },
+    {
+      "path": "platforms/android/port/src/uno_guide_profile.h",
+      "sha256": "b2c7b8b9c3a018ba93ebe530336237cec30c7920ae60e9a4cb7f6d91f127034f",
+      "bytes": 8491
+    },
+    {
+      "path": "platforms/android/port/src/uno_guide_settings.h",
+      "sha256": "4c4034d55716c367b8424a81afc8ac5f12c744a6cefb0906344665e28856f67b",
+      "bytes": 16147
+    },
+    {
+      "path": "platforms/android/port/src/uno_linux_camera_bridge.cpp",
+      "sha256": "2f9e49ea1a2ac2b04457cd7be0b00a0d92b2f333bc9456ceae3019b22ac68681",
+      "bytes": 14392
+    },
+    {
+      "path": "platforms/android/port/src/uno_linux_function_table.cpp",
+      "sha256": "a5bab46cb2c2d145f474695ea3ea1153b53d0fdf8ed06c5035aa054bb2a44868",
+      "bytes": 1961
+    },
+    {
+      "path": "platforms/android/port/src/uno_linux_mono_music.h",
+      "sha256": "748f7bbe13cb305935c91d794d2985e5c9085e1f0b7aa9816812ce2e9d241e38",
+      "bytes": 1288
+    },
+    {
+      "path": "platforms/android/port/src/uno_linux_platform.h",
+      "sha256": "396cd741940810521410e2fee3043bda5c5213239b2aaf5dc79e07d67e630f38",
+      "bytes": 2704
+    },
+    {
+      "path": "platforms/android/port/src/uno_linux_prepare.cpp",
+      "sha256": "e05198ceb57c7eea59dac1086432f1959d99222cebe3d6afbfbe1c3272e0563c",
+      "bytes": 6679
+    },
+    {
+      "path": "platforms/android/port/src/uno_linux_runtime.h",
+      "sha256": "3027a0d7f3a2367c8a68ad77e47deb42131ababd617df501758cf09c8ee2a61b",
+      "bytes": 1978
+    },
+    {
+      "path": "platforms/android/port/src/uno_live_settings.h",
+      "sha256": "17c2b460aacf46078925fb958569f1ab4a30da521d47fd781e6b50eac39bf3e6",
+      "bytes": 4811
+    },
+    {
+      "path": "platforms/android/port/src/uno_main_menu.cpp",
+      "sha256": "621763b8f9b84ebc9c87da29207000f651210c101aa249d55f2c6bc6c8132625",
+      "bytes": 264363
+    },
+    {
+      "path": "platforms/android/port/src/uno_main_menu.h",
+      "sha256": "bbb0ca5cfd9b0daddd6221985a846a4bf3a4dbea4aee27dafd998de1bc11ba45",
+      "bytes": 1385
+    },
+    {
+      "path": "platforms/android/port/src/uno_progression.cpp",
+      "sha256": "401d91088b3ab1f677d9120514737183c02f9833b1c4c6bd8de62ca91fef5b90",
+      "bytes": 44076
+    },
+    {
+      "path": "platforms/android/port/src/uno_progression.h",
+      "sha256": "184e0755b5abc8cd08d052df951e98ac68264ef07fa39559ce871fa57dec5a85",
+      "bytes": 3457
+    },
+    {
+      "path": "platforms/android/port/src/uno_recent_players.h",
+      "sha256": "ebac17be09916a90f989ee7c8b60ea1f53f7bbaed204f2659e9ba585a7f2102c",
+      "bytes": 4944
+    },
+    {
+      "path": "platforms/android/port/src/uno_stfs.h",
+      "sha256": "5a32a139766f3032cb81eb3f918cdc6e9f7e57352f705dd61b4fd1f21ca9acfa",
+      "bytes": 12462
+    },
+    {
+      "path": "platforms/android/port/src/uno_tu5_prepare.cpp",
+      "sha256": "a067b4d632790353acc91098bd811edd505135ef5d184e49ac19f83925d1dfee",
+      "bytes": 18260
+    },
+    {
+      "path": "platforms/android/port/src/uno_update_check.h",
+      "sha256": "fcfbd253bbb5a03605091f72ab64367d466328efed47d3cdfb8629b7925c9489",
+      "bytes": 6247
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/LICENSE",
+      "sha256": "944f29dc9f176e144627e37b0dea875fc6fd7e35bb419fa6422909b5acdd8b2d",
+      "bytes": 3360
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/CMakeLists.txt",
+      "sha256": "d9db20209c9633c1497847267a3c536fe488ef09da457de71a79f4bf8741c9d4",
+      "bytes": 3167
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/include/rl_achievements.h",
+      "sha256": "e6a4149e5c2311091d680572d5f9e4d9fe7cd8eeb3c0e89923448245bf3b3d03",
+      "bytes": 5217
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/include/rl_retroachievements.h",
+      "sha256": "653980f1244afe9bd23658260a95fc50b546519725d7a48d2ea1b0da1e3afa29",
+      "bytes": 10722
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/src/rl_achievements.c",
+      "sha256": "b52818265b1bafa06e75fd54928b149fe1a56142f3a4643b93b7bd13787f29a6",
+      "bytes": 33278
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/src/rl_internal.h",
+      "sha256": "b3756d6433253fb96583deef688923b596020c6abcb105d8f92558ebfd2e14af",
+      "bytes": 534
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/src/rl_ra.c",
+      "sha256": "bb2b32e67781b33c25ae486a7f13576e9b9d58c6fb8be2c8323b4380204a7d92",
+      "bytes": 29866
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/src/rl_ra_http.c",
+      "sha256": "c1f5a659ed1b345ca23da042c422822748ab2264d6d5e6d7df30dc8baf8af00f",
+      "bytes": 10300
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/cjson/LICENSE",
+      "sha256": "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c",
+      "bytes": 1084
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/cjson/cJSON.c",
+      "sha256": "607e756460fa0de37d20a7a9181f2de29c97bfb7ce5a0e6c2f548243836cd852",
+      "bytes": 80692
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/cjson/cJSON.h",
+      "sha256": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee",
+      "bytes": 16394
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/LICENSE",
+      "sha256": "bf820c034966a3b6be050bb85f94ec841a0b972bd5d477e362337d0574b5c219",
+      "bytes": 1078
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/VERSION",
+      "sha256": "e119015d52392d617fddc0c9550cf72709eefd561a21dbd4cd7975ec9f47f988",
+      "bytes": 52
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/module.modulemap",
+      "sha256": "34c639d6d41252c49a6fdbf298669b7826baeac3412770ccdf967d12cd235f70",
+      "bytes": 1282
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_editor.h",
+      "sha256": "fee5ef463ec2595a71a5bfb325a798153877f885c9cad1de6ee1891a521139a1",
+      "bytes": 14236
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_info.h",
+      "sha256": "5c553b7dd109e854b3d3bfbecb9fb69b56cf922c25f88d04d9fe9bb162410f2a",
+      "bytes": 11489
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_request.h",
+      "sha256": "2d27109deb502ed447cb821815a04c30bec37b90b1016f805960efc056a2d9bc",
+      "bytes": 2133
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_runtime.h",
+      "sha256": "34d22b460b8ac02c9d66d5f6e14020d815d00954a811ba9ae41c0d3a0c05a8ab",
+      "bytes": 16451
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_user.h",
+      "sha256": "bdb866fe0a865eea2697fda384c724e42bb496a417104d8654aab45f9b3a5c67",
+      "bytes": 10306
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client.h",
+      "sha256": "debe8bdaaabe767929f4bdae25f6e93e816ca3030363b22097f79e6bb69c07fa",
+      "bytes": 36930
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client_callbacks.h",
+      "sha256": "9c87c09a9b0ef8dd3575d9d13b6b10ce4d9073f49addad4cad04000f8db8ef6a",
+      "bytes": 1702
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client_raintegration.h",
+      "sha256": "8b4f9eaa7b16f024e5616cc32aecad7bb6be69bdf011a95ea63871c872509d91",
+      "bytes": 4403
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_consoles.h",
+      "sha256": "73c1178e501692a11fb702eb1d90d25a7c47ed1d02678c619bc087c9755b132b",
+      "bytes": 4517
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_error.h",
+      "sha256": "b8d8214fe7ed4c0bb86420f1bfc4c4cb63548907b2c1001fea2083a55554763a",
+      "bytes": 1610
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_export.h",
+      "sha256": "9683f979bb152781677ffd952a68fdddcb5d951eb227e96a2d1f7fd0feb3be62",
+      "bytes": 3081
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_hash.h",
+      "sha256": "b2eeb7eb928ed07094463eefd8111ecc69a2f8aeb04e63b23172dcf3663a271b",
+      "bytes": 8794
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_runtime.h",
+      "sha256": "d10863351b73cbfac8de324571075297654062dad126d677c81cc1d717d0a994",
+      "bytes": 5968
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_util.h",
+      "sha256": "12840744dcca64ffd2e5f0a1c92fca2e235236edd5a66d8787d1d26189254344",
+      "bytes": 1445
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rcheevos.h",
+      "sha256": "793d0d3a84d0f91507cfd606e0d69b4bcf431db0c3f8c3416a8473c76e54b3a7",
+      "bytes": 113
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_common.c",
+      "sha256": "63b370fcb7c7e14d40960fa17ac20eb09838df36a3b577b0bcaf857cb172cb80",
+      "bytes": 47060
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_common.h",
+      "sha256": "0e5a049b8dd87273d8a824fa38596b7e925a0973024ad2d1318e5565f7525d5e",
+      "bytes": 5826
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_editor.c",
+      "sha256": "dc9d66594ac20f4815eea8f7f90952a91d07d9f37bb7034606eea9ae6e28931f",
+      "bytes": 28545
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_info.c",
+      "sha256": "267eeb040b5674512a02f96147bd377df5a0cdfea49276828914c55d57a54608",
+      "bytes": 25261
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_runtime.c",
+      "sha256": "596a057c277cc62624325f53176d0b5bcf53aa197043a21cf612cd73c58e92d0",
+      "bytes": 39488
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_user.c",
+      "sha256": "87594e65944d367b873db17879c05f161fe4d5a5f9ea9251d6b12a13e9fa19dc",
+      "bytes": 19703
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client.c",
+      "sha256": "603a10d660bdcc3de775f2fa2924a7ddab6bc75d50e1c773b4457cc40e829551",
+      "bytes": 20739
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_async.c",
+      "sha256": "ce665f3a5e36c0c77b1aa49290aabb015c4f4861be6d9d5542a280bde236ca79",
+      "bytes": 2722
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_async.h",
+      "sha256": "29fff40dca25f46171c2fc0b630addfe4acd5300aff009877e8d77568ccc1149",
+      "bytes": 2387
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_do_frame.c",
+      "sha256": "dfec91eeab70e0e9754ec238ed818df50eaecf2e30806917f648b3a0c1d3603c",
+      "bytes": 74558
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_do_frame.h",
+      "sha256": "44ab9b7100ad30dbbfab938880983dce721e6f5b2fb7eacce4bbeec47f262870",
+      "bytes": 4514
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external.c",
+      "sha256": "a7e479db74d6d82ca95eae49c9113ea240f4a5b379c79187c2f1e71649fe5c0a",
+      "bytes": 16690
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external.h",
+      "sha256": "cc3ef167537227c7d39c440249b3b08f28d5025300e786ed0df419e0b1badae0",
+      "bytes": 11269
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external_versions.h",
+      "sha256": "f5967b43b8920e0ca74931975c74909802c56233839800c5861f0600a359a129",
+      "bytes": 5853
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_game.c",
+      "sha256": "b44e4101529e2dc82aefae28c65949ff3e643bca95fbb614c171f88a58ccfe56",
+      "bytes": 61270
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_game.h",
+      "sha256": "ab68bc9eb457ae7b1fe60b6a558cf70221caefc3508b6e35307b3df9c9c0741c",
+      "bytes": 13465
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_info.c",
+      "sha256": "41ec5032f04684bbcf43bcfab8a9cd66b8fdbfa2c7ed627000492181fa07f100",
+      "bytes": 22081
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_internal.h",
+      "sha256": "d7cb2ed2ea78cd048f6b4e6968d6f84a0ac47bbd293db414e032b679363891ad",
+      "bytes": 9777
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_load.c",
+      "sha256": "d24a9ee73ea26466c0482bc433566e491cc809276ad4d8ebe1f58e937a2c044a",
+      "bytes": 69825
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_load.h",
+      "sha256": "6b9cbc1333f74fb40113f30b2dfed2a8d82e977c8e35c706e98c65b755ec8ec2",
+      "bytes": 3555
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_server.c",
+      "sha256": "72f936dfd8734ec043c3129b33d84521aa0d90d22633cd09f0954c45603145a6",
+      "bytes": 5091
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_server.h",
+      "sha256": "5c0e884f3052af8ffbf522ff02eb99f59efd622db5f144417c14eb7f43a99d5b",
+      "bytes": 2305
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_user.c",
+      "sha256": "4702ec187d82b6ea735c6d48a88b28839bcfc92c07845e46b976ff03c1c7e9c1",
+      "bytes": 9583
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_cdreader.c",
+      "sha256": "ac6ee3abda9efe3b855b2562f6135b1bf9d999166f121aad42a53d37c18ac630",
+      "bytes": 25517
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash.c",
+      "sha256": "6772335128b3cf78ea0dbe1664139969821bb7a6277f2e2a920db181417d3787",
+      "bytes": 49224
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_disc.c",
+      "sha256": "af7cedefcc2d087a57a41322138e4ccc60fd855b33914c43bf52f7dafe4baf3f",
+      "bytes": 63182
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_internal.h",
+      "sha256": "290938f1a8fb507045d9ade7993ba151ddd699f41ab98247429fdcdab48076ce",
+      "bytes": 5511
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_rom.c",
+      "sha256": "d35a44d8df2d4b2214b34c87098fde488774a8f898cc628cf3b33913b8c4d4e0",
+      "bytes": 18481
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_alloc.c",
+      "sha256": "af007681af7e05593a4daffb403d77f59022ebcac2fb8f5fb38649c5a562b559",
+      "bytes": 13621
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_alloc.h",
+      "sha256": "3ed6e731c5d911d83d51cda00a5de8a79b78830cbef4728eef40b713c7a1e0e1",
+      "bytes": 4011
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condition.c",
+      "sha256": "0a63b7ab9a6e179f44ccced31284e9c2f890cc30a06b3f27019296d992a9a309",
+      "bytes": 29329
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condition.h",
+      "sha256": "f7ee5424423fa1251b0dbe3a9cf9e62cacb9f8e19b089dd5dce312e0e3f0bad8",
+      "bytes": 4727
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condset.c",
+      "sha256": "2623a61792d2c44fcc7f8b464bdee8a64dd93e672edb6334b9366a1a01b745ce",
+      "bytes": 28346
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condset.h",
+      "sha256": "97daa9c79bb3b1a3f5999982335f1a9c9eb6a59f5a3eac3e9afaa1ef2920cf3c",
+      "bytes": 3144
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_consoleinfo.c",
+      "sha256": "ea191584518488a3b9ecb6f663c3924a57cf8e816387b0deac493c9c005ea5a9",
+      "bytes": 62370
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_eval_state.h",
+      "sha256": "153db30809da34f587fbb02018dcaa87453cfabb0d170ee13aaf0538fb5fda75",
+      "bytes": 3391
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_format.c",
+      "sha256": "8458dc2a0e555420646bf2f80f10277f949a17917628af4c921f920f0c87f769",
+      "bytes": 9889
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_format.h",
+      "sha256": "9ab273596d7c1e93559274c68d7d694346a31f16e916f934b62687b2511ea61f",
+      "bytes": 2226
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_lboard.c",
+      "sha256": "f93480541b8292e6a965d23bcf148a75dbf386da45562f8848c2dbf23e93cb40",
+      "bytes": 9832
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_lboard.h",
+      "sha256": "9be96b45ad291ca4ba18e843fdd4b7dc3620ad5cdf04db975bcddc82b3a8b840",
+      "bytes": 3675
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_memref.c",
+      "sha256": "818555a31d16f956007bb1c6e9ba784a16381541451943ee4395adc7fd377baa",
+      "bytes": 30111
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_memref.h",
+      "sha256": "dc1635a8025507eac68cbb63791471c070781cb173c0896b037d3745c8c2a82c",
+      "bytes": 4063
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_modified_memref.h",
+      "sha256": "4f1de1226041060fd7ae32d89dd701c36e7151f25781233edbf11a40214e45b3",
+      "bytes": 3952
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operand.c",
+      "sha256": "574aa0e44c6ce363e9d2724d89cf8f9429839b056f51321253a0eeebf0bba8d6",
+      "bytes": 15136
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operand.h",
+      "sha256": "1707259c0c9e9d09a3b8466ad3fd55373591dd57e5a95ff3cc151a38995dc2ca",
+      "bytes": 4098
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operator.h",
+      "sha256": "9601518d53b7649daef827c256f247f3867b06015d67c2398a88f16c7e8b1333",
+      "bytes": 1385
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_parse_state.h",
+      "sha256": "0345416698347d1e450a9060c2124375d9e533cbd1e9093b849bb7f3c85f7956",
+      "bytes": 4788
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_richpresence.c",
+      "sha256": "7a5bd76e1f93a2428f3edc34802e639f2a60917422d1400f6b3d427e41479f9f",
+      "bytes": 30768
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_richpresence.h",
+      "sha256": "8e7e094c0fa6a96b877a51e295300e31efae8253aa2a28232689eb05e29b863a",
+      "bytes": 5592
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_runtime.c",
+      "sha256": "93b1ae3b3a7af3faef66d1c919896d5ed3c8db90a4637f832c4590a657f925a6",
+      "bytes": 31952
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_runtime_progress.c",
+      "sha256": "4f1b82b7ff5f42a1d5f50dfa41e5f9ecee42817368535601c8e4b812a6721229",
+      "bytes": 37472
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_trigger.c",
+      "sha256": "9836cc5701b1eb536a7d2c1ef9b50f63c249dfabbf1f6849ed60272c4c2aa832",
+      "bytes": 10487
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_trigger.h",
+      "sha256": "d23a48d73879c23cfc8807768909c9c453e27a65a4fa07ed75ddc9b980500b84",
+      "bytes": 3757
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_typed_value.c",
+      "sha256": "21829bff83b799781bddbc06ac8bc78914b5600151f34c95b4909005ede43083",
+      "bytes": 12859
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_typed_value.h",
+      "sha256": "7b7b86406af72bc2cd834a3fa2e91e971d728430327aa41dabcfb777fffb14ef",
+      "bytes": 3111
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_validate.c",
+      "sha256": "9280284a494e8b37515124eb819a64185287818f08a933dee3b6db516388a6c0",
+      "bytes": 55602
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_validate.h",
+      "sha256": "f1b84f301bc326da292461276768857af497d91df5ba9fb243ff55b8d063b4b1",
+      "bytes": 1695
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_value.c",
+      "sha256": "344157dfededc75131afba5a5781996d03ab8eae03bc1ade82aab280f3b95033",
+      "bytes": 15538
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_value.h",
+      "sha256": "a34ed5d955b6b284773c45b95be8b264712853f3a82b6104a3713e8cfca2d1c4",
+      "bytes": 3929
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/md5.c",
+      "sha256": "fd38ee6a43316007d4aa816f23c24a8355c58df106b4c54e43ec44afc55df521",
+      "bytes": 12439
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/md5.h",
+      "sha256": "8341e2a307d7cfaeb816b261d92ce87a07be62e3eb58c98d2c769e75a6e2b959",
+      "bytes": 3392
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_compat.c",
+      "sha256": "0ff1eb764859e63ac1e3376265b5cb9a31d5bc33db35beb7d9f9667473ef04c8",
+      "bytes": 7438
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_compat.h",
+      "sha256": "fd0f4e98a30ad80d5c44514302036fd8072f13479b3e2e00d4f31f875f1c04b6",
+      "bytes": 3444
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_util.c",
+      "sha256": "8e7a44443c9062054ee97bb9c60148ea7f14116a42d525d8abe3835a0a5c9666",
+      "bytes": 6648
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_version.c",
+      "sha256": "210091300446cf20bcbfc8f80c747c543a5a99e143887cf6aff16ab5f5a245a3",
+      "bytes": 157
+    },
+    {
+      "path": "platforms/android/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_version.h",
+      "sha256": "99db64703fd642b32812efe3b6fefb4843a2f1da6352aed3cb0d89cefcaafe0d",
+      "bytes": 1148
+    },
+    {
+      "path": "platforms/android/port/uno_2006_tu5_functions.toml",
+      "sha256": "e92ae19f125a2b09703a2f04d53f581844fdc17a186973ec1a544fd92e050b28",
+      "bytes": 4181
+    },
+    {
+      "path": "platforms/android/port/uno_2006_tu5_manifest.toml",
+      "sha256": "0f6617d6e73c76251a1c4d8e348d2d52aed79b22bb0af803a8ee71d80a9e372c",
+      "bytes": 326
+    },
+    {
+      "path": "platforms/android/runtime-source/accessibility-overlay/include/rex/audio/uno_mono_output.h",
+      "sha256": "0fe2b23ec62b74b407d6e531caa054e45775251724671b039e77bf4262cb2b7d",
+      "bytes": 510
+    },
+    {
+      "path": "platforms/android/runtime-source/accessibility-overlay/src/ui/shaders/vulkan_spirv/uno_guest_output_bilinear_ps.h",
+      "sha256": "6f58551fafc57ea41514cf4d514545af7bb9d85e6a6f7b42467f516df1e580ab",
+      "bytes": 61000
+    },
+    {
+      "path": "platforms/android/runtime-source/fiber_android.cpp",
+      "sha256": "5c40d430fb1b378f4d8dd775f29fb98c1cfedaae18e8939757ee5628a126c060",
+      "bytes": 2688
+    },
+    {
+      "path": "platforms/android/runtime-source/stage-android-entry.py",
+      "sha256": "e253a2b2f48fa0ffe2d530ceb8eab7421d9d2766460e3777822349c1cb606a9d",
+      "bytes": 4943
+    },
+    {
+      "path": "platforms/android/runtime-source/stage-camera-integration.py",
+      "sha256": "f058014e75dd90513c22edbce2e2413cb6a5936e3ab75de5645f4300edc0970f",
+      "bytes": 4859
+    },
+    {
+      "path": "platforms/android/runtime-source/stage-fiber-integration.py",
+      "sha256": "28c82cfa73a70a081a4650227afcc25bedb9248e8de076831f1f3936f25a463f",
+      "bytes": 2371
+    },
+    {
+      "path": "platforms/android/runtime-source/stage-surface-integration.py",
+      "sha256": "fcddc961d56b879299afa3a5ae97f2c025978548ab9dcec52c0f975b919d568c",
+      "bytes": 4921
+    },
+    {
+      "path": "platforms/android/runtime-source/stage-touch-integration.py",
+      "sha256": "96e4dba1a2f526914ba00fbcc457d343cb215241dea1879b17d5aed3af1ffb8f",
+      "bytes": 5417
+    },
+    {
+      "path": "platforms/android/runtime-source/surface_android.h",
+      "sha256": "a803aeb3968dc0a0bf2cbcf853e7fc330a9825c7cee10cb2feeb102b71e3c57a",
+      "bytes": 1051
+    },
+    {
+      "path": "platforms/android/runtime-source/uno_android_fiber_context.h",
+      "sha256": "29e2f76f4202c329b73ea960887c473ae42ae9713e4d8b493d059fc2e47bfe15",
+      "bytes": 782
+    },
+    {
+      "path": "platforms/android/runtime-source/uno_android_touch.h",
+      "sha256": "646179c2010316966d299b686da60904f4c49745c17c37861517fd97b06cf62d",
+      "bytes": 3461
+    },
+    {
+      "path": "platforms/linux/CommunityEvents.txt",
+      "sha256": "a77047b2e903d1c971ca19725d403320b6aeef78400e5481ab9b227e07d82400",
+      "bytes": 3981
+    },
+    {
+      "path": "platforms/linux/Start UNO.sh",
+      "sha256": "dde05be4b3c1cdc8735ffa5c0e99251eb94af9fbca73d405393234ec1eb95e3b",
+      "bytes": 298
+    },
+    {
+      "path": "platforms/linux/SteamOS Setup.sh",
+      "sha256": "849669b67b19016453ae61e195fba2668c8ed8dbfd4ae19ff68b5258cebcaef6",
+      "bytes": 2151
+    },
+    {
+      "path": "platforms/linux/UNO Settings.sh",
+      "sha256": "515ce052f3f6f609224b56d90cb91a03525268afe78a3836e6a5497185620f5d",
+      "bytes": 218
+    },
+    {
+      "path": "platforms/linux/UNO-Country-Flags.png",
+      "sha256": "8387de45a61ba34dc72c4e61139b39fa6739bf9f74f3c9a4771818d88b1fc46f",
+      "bytes": 154001
+    },
+    {
+      "path": "platforms/linux/UNO-Country-Flags.txt",
+      "sha256": "7d796a5bd961c9b00911a6c7284df29f57597bbb217beb462ae88968a94c9ea9",
+      "bytes": 138
+    },
+    {
+      "path": "platforms/linux/UNO-Daily-Notes.txt",
+      "sha256": "dbd6c9d4c86921d37b3a6ecd0054920b43b5c5e5193bac170868ff223b27e05d",
+      "bytes": 31098
+    },
+    {
+      "path": "platforms/linux/licenses/LLVM-MinGW.txt",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "bytes": 15141
+    },
+    {
+      "path": "platforms/linux/licenses/ReXGlue.txt",
+      "sha256": "8e065be1da2ff9a16b1f063d4636d8b67e6a654bb90583ea4332e66ac421bb18",
+      "bytes": 1659
+    },
+    {
+      "path": "platforms/linux/licenses/RecompAchievements.txt",
+      "sha256": "944f29dc9f176e144627e37b0dea875fc6fd7e35bb419fa6422909b5acdd8b2d",
+      "bytes": 3360
+    },
+    {
+      "path": "platforms/linux/licenses/nlohmann-json-MIT.txt",
+      "sha256": "f90760c65c2307fd535e21b410926860bfad4eb704a25f07e8f2eb45079b9966",
+      "bytes": 1137
+    },
+    {
+      "path": "platforms/linux/licenses/stb_image.h.txt",
+      "sha256": "0459bce8ce9b9b045d20d9c48192226d302f0cce81b151ba71189b2a10c8a8fc",
+      "bytes": 2589
+    },
+    {
+      "path": "platforms/linux/licenses/stb_image_write.h.txt",
+      "sha256": "0459bce8ce9b9b045d20d9c48192226d302f0cce81b151ba71189b2a10c8a8fc",
+      "bytes": 2589
+    },
+    {
+      "path": "platforms/linux/port/CMakeLists.txt",
+      "sha256": "5e54d47f44a27fdbb8f0c947358252dc24211a3493c926c2f3992fc16248691d",
+      "bytes": 3541
+    },
+    {
+      "path": "platforms/linux/port/generated/rexglue.cmake",
+      "sha256": "089d0ee52611bff70b63f0093b481e19f32e592fcb286ae348047a08c925357f",
+      "bytes": 6372
+    },
+    {
+      "path": "platforms/linux/port/generated/uno_linux_align.py",
+      "sha256": "cc1625b264d6c1f327b131fc067f157cd2abd9f45eff5d984a8f4d2a042b029e",
+      "bytes": 527
+    },
+    {
+      "path": "platforms/linux/port/src/main.cpp",
+      "sha256": "ff328b3e0042c1d9fcee799eff65194cc7a5dca31f717bdc48e098bd63890cdc",
+      "bytes": 179
+    },
+    {
+      "path": "platforms/linux/port/src/uno_2006_tu5_app.h",
+      "sha256": "d20e264d7b6a72b6e2637675fa4f61f93b61b57b9e3d4c990a74f19b24a4c442",
+      "bytes": 11322
+    },
+    {
+      "path": "platforms/linux/port/src/uno_avatar_model.cpp",
+      "sha256": "f5ef3230292899143d2132531ebf254ec58c9c2a98afb96e4dcd0834121347d3",
+      "bytes": 21377
+    },
+    {
+      "path": "platforms/linux/port/src/uno_avatar_model.h",
+      "sha256": "4ce33a5a1a4be29b365c56a47f8fbd4f6c57cc85bcc52bce17616cbb9281ce57",
+      "bytes": 950
+    },
+    {
+      "path": "platforms/linux/port/src/uno_avatar_preferences.h",
+      "sha256": "ec9eb4264a174e141af17f24c06adf87771293998d4408d27cfbe7694535e111",
+      "bytes": 663
+    },
+    {
+      "path": "platforms/linux/port/src/uno_avatar_reactions.h",
+      "sha256": "d42330d93a13ae6151368c7d18de6cfdc7606023fb1106420ec3ab063453fcb9",
+      "bytes": 5475
+    },
+    {
+      "path": "platforms/linux/port/src/uno_avatars.cpp",
+      "sha256": "c3f929e22573a4792f658a209d79dc74cf48a9be4bca7cdd4aefed959a0b01c4",
+      "bytes": 17779
+    },
+    {
+      "path": "platforms/linux/port/src/uno_avatars.h",
+      "sha256": "f3e228581db63c1c887e032c908174b4886c650abb58fc2f7270ad1dd152e3b5",
+      "bytes": 763
+    },
+    {
+      "path": "platforms/linux/port/src/uno_country_flag_atlas.inc",
+      "sha256": "02e5ceacb173d7a1b301d5f6903a983bbc8bda059d09ca1300d37f288406f309",
+      "bytes": 798961
+    },
+    {
+      "path": "platforms/linux/port/src/uno_country_flags.h",
+      "sha256": "865250180ba1b52f19e54b73699160d2a64a8bbbeb83fb489408c52d11bbf3cf",
+      "bytes": 6373
+    },
+    {
+      "path": "platforms/linux/port/src/uno_credit_text.h",
+      "sha256": "6b0eef66f71bd1ec7e583d0cc125adc4193b513f8852f9cd1884785c3a595e06",
+      "bytes": 257
+    },
+    {
+      "path": "platforms/linux/port/src/uno_custom_music.cpp",
+      "sha256": "855fb6a058f5c96565db214e61c0785c885df192fc3ab1cc9038003ec66ac380",
+      "bytes": 20399
+    },
+    {
+      "path": "platforms/linux/port/src/uno_custom_music.h",
+      "sha256": "35a768fa44c7921afba0144064d8059bf75c7fc48170ba021cb85d4f24a39520",
+      "bytes": 1316
+    },
+    {
+      "path": "platforms/linux/port/src/uno_deck_payload.h",
+      "sha256": "8e96d2285d4790c6fba5144bdace337ad8de384950416da0b899ee86732b71a0",
+      "bytes": 3003
+    },
+    {
+      "path": "platforms/linux/port/src/uno_download_content.cpp",
+      "sha256": "c9ab1036cd48e846f98cead45f44d50afbf31b2a1bc60a14402007dabd820337",
+      "bytes": 17069
+    },
+    {
+      "path": "platforms/linux/port/src/uno_download_content.h",
+      "sha256": "09693ee5fe07754508601b418d336ab0f21c94a0454dc5e13e7aadd8831a34f2",
+      "bytes": 838
+    },
+    {
+      "path": "platforms/linux/port/src/uno_fact_rotation.h",
+      "sha256": "223231652bcd037343fe39d2332512e94a3c2fc820aea475b5865193dba274b9",
+      "bytes": 805
+    },
+    {
+      "path": "platforms/linux/port/src/uno_fps_counter.h",
+      "sha256": "76269e437326a0951010c3defffca2ab66b3eb11de746a39d778593bae6fbb65",
+      "bytes": 1012
+    },
+    {
+      "path": "platforms/linux/port/src/uno_gamerpic_migration.h",
+      "sha256": "57290906a2eb90526942de6eb67fc09f53b2e1f0a394c52e8e90f5d5dcd78cea",
+      "bytes": 2319
+    },
+    {
+      "path": "platforms/linux/port/src/uno_guide_profile.h",
+      "sha256": "b2c7b8b9c3a018ba93ebe530336237cec30c7920ae60e9a4cb7f6d91f127034f",
+      "bytes": 8491
+    },
+    {
+      "path": "platforms/linux/port/src/uno_guide_settings.h",
+      "sha256": "9d8e2f369337cc752414d546c3bf61dc52ec9b111dc92e399d128735e9a60d1e",
+      "bytes": 14754
+    },
+    {
+      "path": "platforms/linux/port/src/uno_linux_camera_bridge.cpp",
+      "sha256": "0a9ee21cc6521855c13840e690259df9c4d29293ff9cda1f2f85e9c689887650",
+      "bytes": 10973
+    },
+    {
+      "path": "platforms/linux/port/src/uno_linux_function_table.cpp",
+      "sha256": "a5bab46cb2c2d145f474695ea3ea1153b53d0fdf8ed06c5035aa054bb2a44868",
+      "bytes": 1961
+    },
+    {
+      "path": "platforms/linux/port/src/uno_linux_mono_music.h",
+      "sha256": "748f7bbe13cb305935c91d794d2985e5c9085e1f0b7aa9816812ce2e9d241e38",
+      "bytes": 1288
+    },
+    {
+      "path": "platforms/linux/port/src/uno_linux_platform.h",
+      "sha256": "396cd741940810521410e2fee3043bda5c5213239b2aaf5dc79e07d67e630f38",
+      "bytes": 2704
+    },
+    {
+      "path": "platforms/linux/port/src/uno_linux_prepare.cpp",
+      "sha256": "e05198ceb57c7eea59dac1086432f1959d99222cebe3d6afbfbe1c3272e0563c",
+      "bytes": 6679
+    },
+    {
+      "path": "platforms/linux/port/src/uno_linux_runtime.h",
+      "sha256": "28e31670d296c92c9de05bc044a6100435bea6073814ad1b779b6c3dca3706c9",
+      "bytes": 1593
+    },
+    {
+      "path": "platforms/linux/port/src/uno_live_settings.h",
+      "sha256": "d1f3f2dac28d0c45a76962cec10ce0439717584d6e2586565eadee2145ee00e4",
+      "bytes": 4307
+    },
+    {
+      "path": "platforms/linux/port/src/uno_main_menu.cpp",
+      "sha256": "7fea2fd7ea3f3a5b4dc6290ebf123bf464eac4be755ae88544727c1176c8c5c1",
+      "bytes": 212240
+    },
+    {
+      "path": "platforms/linux/port/src/uno_main_menu.h",
+      "sha256": "bbb0ca5cfd9b0daddd6221985a846a4bf3a4dbea4aee27dafd998de1bc11ba45",
+      "bytes": 1385
+    },
+    {
+      "path": "platforms/linux/port/src/uno_progression.cpp",
+      "sha256": "401d91088b3ab1f677d9120514737183c02f9833b1c4c6bd8de62ca91fef5b90",
+      "bytes": 44076
+    },
+    {
+      "path": "platforms/linux/port/src/uno_progression.h",
+      "sha256": "184e0755b5abc8cd08d052df951e98ac68264ef07fa39559ce871fa57dec5a85",
+      "bytes": 3457
+    },
+    {
+      "path": "platforms/linux/port/src/uno_recent_players.h",
+      "sha256": "ebac17be09916a90f989ee7c8b60ea1f53f7bbaed204f2659e9ba585a7f2102c",
+      "bytes": 4944
+    },
+    {
+      "path": "platforms/linux/port/src/uno_stfs.h",
+      "sha256": "5a32a139766f3032cb81eb3f918cdc6e9f7e57352f705dd61b4fd1f21ca9acfa",
+      "bytes": 12462
+    },
+    {
+      "path": "platforms/linux/port/src/uno_tu5_prepare.cpp",
+      "sha256": "a067b4d632790353acc91098bd811edd505135ef5d184e49ac19f83925d1dfee",
+      "bytes": 18260
+    },
+    {
+      "path": "platforms/linux/port/src/uno_update_check.h",
+      "sha256": "fcfbd253bbb5a03605091f72ab64367d466328efed47d3cdfb8629b7925c9489",
+      "bytes": 6247
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/LICENSE",
+      "sha256": "944f29dc9f176e144627e37b0dea875fc6fd7e35bb419fa6422909b5acdd8b2d",
+      "bytes": 3360
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/CMakeLists.txt",
+      "sha256": "d9db20209c9633c1497847267a3c536fe488ef09da457de71a79f4bf8741c9d4",
+      "bytes": 3167
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/include/rl_achievements.h",
+      "sha256": "e6a4149e5c2311091d680572d5f9e4d9fe7cd8eeb3c0e89923448245bf3b3d03",
+      "bytes": 5217
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/include/rl_retroachievements.h",
+      "sha256": "653980f1244afe9bd23658260a95fc50b546519725d7a48d2ea1b0da1e3afa29",
+      "bytes": 10722
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/src/rl_achievements.c",
+      "sha256": "b52818265b1bafa06e75fd54928b149fe1a56142f3a4643b93b7bd13787f29a6",
+      "bytes": 33278
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/src/rl_internal.h",
+      "sha256": "b3756d6433253fb96583deef688923b596020c6abcb105d8f92558ebfd2e14af",
+      "bytes": 534
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/src/rl_ra.c",
+      "sha256": "bb2b32e67781b33c25ae486a7f13576e9b9d58c6fb8be2c8323b4380204a7d92",
+      "bytes": 29866
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/src/rl_ra_http.c",
+      "sha256": "c1f5a659ed1b345ca23da042c422822748ab2264d6d5e6d7df30dc8baf8af00f",
+      "bytes": 10300
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/cjson/LICENSE",
+      "sha256": "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c",
+      "bytes": 1084
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/cjson/cJSON.c",
+      "sha256": "607e756460fa0de37d20a7a9181f2de29c97bfb7ce5a0e6c2f548243836cd852",
+      "bytes": 80692
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/cjson/cJSON.h",
+      "sha256": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee",
+      "bytes": 16394
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/LICENSE",
+      "sha256": "bf820c034966a3b6be050bb85f94ec841a0b972bd5d477e362337d0574b5c219",
+      "bytes": 1078
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/VERSION",
+      "sha256": "e119015d52392d617fddc0c9550cf72709eefd561a21dbd4cd7975ec9f47f988",
+      "bytes": 52
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/module.modulemap",
+      "sha256": "34c639d6d41252c49a6fdbf298669b7826baeac3412770ccdf967d12cd235f70",
+      "bytes": 1282
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_editor.h",
+      "sha256": "fee5ef463ec2595a71a5bfb325a798153877f885c9cad1de6ee1891a521139a1",
+      "bytes": 14236
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_info.h",
+      "sha256": "5c553b7dd109e854b3d3bfbecb9fb69b56cf922c25f88d04d9fe9bb162410f2a",
+      "bytes": 11489
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_request.h",
+      "sha256": "2d27109deb502ed447cb821815a04c30bec37b90b1016f805960efc056a2d9bc",
+      "bytes": 2133
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_runtime.h",
+      "sha256": "34d22b460b8ac02c9d66d5f6e14020d815d00954a811ba9ae41c0d3a0c05a8ab",
+      "bytes": 16451
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_user.h",
+      "sha256": "bdb866fe0a865eea2697fda384c724e42bb496a417104d8654aab45f9b3a5c67",
+      "bytes": 10306
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client.h",
+      "sha256": "debe8bdaaabe767929f4bdae25f6e93e816ca3030363b22097f79e6bb69c07fa",
+      "bytes": 36930
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client_callbacks.h",
+      "sha256": "9c87c09a9b0ef8dd3575d9d13b6b10ce4d9073f49addad4cad04000f8db8ef6a",
+      "bytes": 1702
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client_raintegration.h",
+      "sha256": "8b4f9eaa7b16f024e5616cc32aecad7bb6be69bdf011a95ea63871c872509d91",
+      "bytes": 4403
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_consoles.h",
+      "sha256": "73c1178e501692a11fb702eb1d90d25a7c47ed1d02678c619bc087c9755b132b",
+      "bytes": 4517
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_error.h",
+      "sha256": "b8d8214fe7ed4c0bb86420f1bfc4c4cb63548907b2c1001fea2083a55554763a",
+      "bytes": 1610
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_export.h",
+      "sha256": "9683f979bb152781677ffd952a68fdddcb5d951eb227e96a2d1f7fd0feb3be62",
+      "bytes": 3081
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_hash.h",
+      "sha256": "b2eeb7eb928ed07094463eefd8111ecc69a2f8aeb04e63b23172dcf3663a271b",
+      "bytes": 8794
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_runtime.h",
+      "sha256": "d10863351b73cbfac8de324571075297654062dad126d677c81cc1d717d0a994",
+      "bytes": 5968
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_util.h",
+      "sha256": "12840744dcca64ffd2e5f0a1c92fca2e235236edd5a66d8787d1d26189254344",
+      "bytes": 1445
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rcheevos.h",
+      "sha256": "793d0d3a84d0f91507cfd606e0d69b4bcf431db0c3f8c3416a8473c76e54b3a7",
+      "bytes": 113
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_common.c",
+      "sha256": "63b370fcb7c7e14d40960fa17ac20eb09838df36a3b577b0bcaf857cb172cb80",
+      "bytes": 47060
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_common.h",
+      "sha256": "0e5a049b8dd87273d8a824fa38596b7e925a0973024ad2d1318e5565f7525d5e",
+      "bytes": 5826
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_editor.c",
+      "sha256": "dc9d66594ac20f4815eea8f7f90952a91d07d9f37bb7034606eea9ae6e28931f",
+      "bytes": 28545
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_info.c",
+      "sha256": "267eeb040b5674512a02f96147bd377df5a0cdfea49276828914c55d57a54608",
+      "bytes": 25261
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_runtime.c",
+      "sha256": "596a057c277cc62624325f53176d0b5bcf53aa197043a21cf612cd73c58e92d0",
+      "bytes": 39488
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_user.c",
+      "sha256": "87594e65944d367b873db17879c05f161fe4d5a5f9ea9251d6b12a13e9fa19dc",
+      "bytes": 19703
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client.c",
+      "sha256": "603a10d660bdcc3de775f2fa2924a7ddab6bc75d50e1c773b4457cc40e829551",
+      "bytes": 20739
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_async.c",
+      "sha256": "ce665f3a5e36c0c77b1aa49290aabb015c4f4861be6d9d5542a280bde236ca79",
+      "bytes": 2722
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_async.h",
+      "sha256": "29fff40dca25f46171c2fc0b630addfe4acd5300aff009877e8d77568ccc1149",
+      "bytes": 2387
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_do_frame.c",
+      "sha256": "dfec91eeab70e0e9754ec238ed818df50eaecf2e30806917f648b3a0c1d3603c",
+      "bytes": 74558
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_do_frame.h",
+      "sha256": "44ab9b7100ad30dbbfab938880983dce721e6f5b2fb7eacce4bbeec47f262870",
+      "bytes": 4514
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external.c",
+      "sha256": "a7e479db74d6d82ca95eae49c9113ea240f4a5b379c79187c2f1e71649fe5c0a",
+      "bytes": 16690
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external.h",
+      "sha256": "cc3ef167537227c7d39c440249b3b08f28d5025300e786ed0df419e0b1badae0",
+      "bytes": 11269
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external_versions.h",
+      "sha256": "f5967b43b8920e0ca74931975c74909802c56233839800c5861f0600a359a129",
+      "bytes": 5853
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_game.c",
+      "sha256": "b44e4101529e2dc82aefae28c65949ff3e643bca95fbb614c171f88a58ccfe56",
+      "bytes": 61270
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_game.h",
+      "sha256": "ab68bc9eb457ae7b1fe60b6a558cf70221caefc3508b6e35307b3df9c9c0741c",
+      "bytes": 13465
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_info.c",
+      "sha256": "41ec5032f04684bbcf43bcfab8a9cd66b8fdbfa2c7ed627000492181fa07f100",
+      "bytes": 22081
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_internal.h",
+      "sha256": "d7cb2ed2ea78cd048f6b4e6968d6f84a0ac47bbd293db414e032b679363891ad",
+      "bytes": 9777
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_load.c",
+      "sha256": "d24a9ee73ea26466c0482bc433566e491cc809276ad4d8ebe1f58e937a2c044a",
+      "bytes": 69825
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_load.h",
+      "sha256": "6b9cbc1333f74fb40113f30b2dfed2a8d82e977c8e35c706e98c65b755ec8ec2",
+      "bytes": 3555
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_server.c",
+      "sha256": "72f936dfd8734ec043c3129b33d84521aa0d90d22633cd09f0954c45603145a6",
+      "bytes": 5091
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_server.h",
+      "sha256": "5c0e884f3052af8ffbf522ff02eb99f59efd622db5f144417c14eb7f43a99d5b",
+      "bytes": 2305
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_user.c",
+      "sha256": "4702ec187d82b6ea735c6d48a88b28839bcfc92c07845e46b976ff03c1c7e9c1",
+      "bytes": 9583
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_cdreader.c",
+      "sha256": "ac6ee3abda9efe3b855b2562f6135b1bf9d999166f121aad42a53d37c18ac630",
+      "bytes": 25517
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash.c",
+      "sha256": "6772335128b3cf78ea0dbe1664139969821bb7a6277f2e2a920db181417d3787",
+      "bytes": 49224
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_disc.c",
+      "sha256": "af7cedefcc2d087a57a41322138e4ccc60fd855b33914c43bf52f7dafe4baf3f",
+      "bytes": 63182
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_internal.h",
+      "sha256": "290938f1a8fb507045d9ade7993ba151ddd699f41ab98247429fdcdab48076ce",
+      "bytes": 5511
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_rom.c",
+      "sha256": "d35a44d8df2d4b2214b34c87098fde488774a8f898cc628cf3b33913b8c4d4e0",
+      "bytes": 18481
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_alloc.c",
+      "sha256": "af007681af7e05593a4daffb403d77f59022ebcac2fb8f5fb38649c5a562b559",
+      "bytes": 13621
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_alloc.h",
+      "sha256": "3ed6e731c5d911d83d51cda00a5de8a79b78830cbef4728eef40b713c7a1e0e1",
+      "bytes": 4011
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condition.c",
+      "sha256": "0a63b7ab9a6e179f44ccced31284e9c2f890cc30a06b3f27019296d992a9a309",
+      "bytes": 29329
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condition.h",
+      "sha256": "f7ee5424423fa1251b0dbe3a9cf9e62cacb9f8e19b089dd5dce312e0e3f0bad8",
+      "bytes": 4727
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condset.c",
+      "sha256": "2623a61792d2c44fcc7f8b464bdee8a64dd93e672edb6334b9366a1a01b745ce",
+      "bytes": 28346
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condset.h",
+      "sha256": "97daa9c79bb3b1a3f5999982335f1a9c9eb6a59f5a3eac3e9afaa1ef2920cf3c",
+      "bytes": 3144
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_consoleinfo.c",
+      "sha256": "ea191584518488a3b9ecb6f663c3924a57cf8e816387b0deac493c9c005ea5a9",
+      "bytes": 62370
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_eval_state.h",
+      "sha256": "153db30809da34f587fbb02018dcaa87453cfabb0d170ee13aaf0538fb5fda75",
+      "bytes": 3391
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_format.c",
+      "sha256": "8458dc2a0e555420646bf2f80f10277f949a17917628af4c921f920f0c87f769",
+      "bytes": 9889
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_format.h",
+      "sha256": "9ab273596d7c1e93559274c68d7d694346a31f16e916f934b62687b2511ea61f",
+      "bytes": 2226
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_lboard.c",
+      "sha256": "f93480541b8292e6a965d23bcf148a75dbf386da45562f8848c2dbf23e93cb40",
+      "bytes": 9832
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_lboard.h",
+      "sha256": "9be96b45ad291ca4ba18e843fdd4b7dc3620ad5cdf04db975bcddc82b3a8b840",
+      "bytes": 3675
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_memref.c",
+      "sha256": "818555a31d16f956007bb1c6e9ba784a16381541451943ee4395adc7fd377baa",
+      "bytes": 30111
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_memref.h",
+      "sha256": "dc1635a8025507eac68cbb63791471c070781cb173c0896b037d3745c8c2a82c",
+      "bytes": 4063
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_modified_memref.h",
+      "sha256": "4f1de1226041060fd7ae32d89dd701c36e7151f25781233edbf11a40214e45b3",
+      "bytes": 3952
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operand.c",
+      "sha256": "574aa0e44c6ce363e9d2724d89cf8f9429839b056f51321253a0eeebf0bba8d6",
+      "bytes": 15136
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operand.h",
+      "sha256": "1707259c0c9e9d09a3b8466ad3fd55373591dd57e5a95ff3cc151a38995dc2ca",
+      "bytes": 4098
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operator.h",
+      "sha256": "9601518d53b7649daef827c256f247f3867b06015d67c2398a88f16c7e8b1333",
+      "bytes": 1385
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_parse_state.h",
+      "sha256": "0345416698347d1e450a9060c2124375d9e533cbd1e9093b849bb7f3c85f7956",
+      "bytes": 4788
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_richpresence.c",
+      "sha256": "7a5bd76e1f93a2428f3edc34802e639f2a60917422d1400f6b3d427e41479f9f",
+      "bytes": 30768
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_richpresence.h",
+      "sha256": "8e7e094c0fa6a96b877a51e295300e31efae8253aa2a28232689eb05e29b863a",
+      "bytes": 5592
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_runtime.c",
+      "sha256": "93b1ae3b3a7af3faef66d1c919896d5ed3c8db90a4637f832c4590a657f925a6",
+      "bytes": 31952
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_runtime_progress.c",
+      "sha256": "4f1b82b7ff5f42a1d5f50dfa41e5f9ecee42817368535601c8e4b812a6721229",
+      "bytes": 37472
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_trigger.c",
+      "sha256": "9836cc5701b1eb536a7d2c1ef9b50f63c249dfabbf1f6849ed60272c4c2aa832",
+      "bytes": 10487
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_trigger.h",
+      "sha256": "d23a48d73879c23cfc8807768909c9c453e27a65a4fa07ed75ddc9b980500b84",
+      "bytes": 3757
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_typed_value.c",
+      "sha256": "21829bff83b799781bddbc06ac8bc78914b5600151f34c95b4909005ede43083",
+      "bytes": 12859
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_typed_value.h",
+      "sha256": "7b7b86406af72bc2cd834a3fa2e91e971d728430327aa41dabcfb777fffb14ef",
+      "bytes": 3111
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_validate.c",
+      "sha256": "9280284a494e8b37515124eb819a64185287818f08a933dee3b6db516388a6c0",
+      "bytes": 55602
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_validate.h",
+      "sha256": "f1b84f301bc326da292461276768857af497d91df5ba9fb243ff55b8d063b4b1",
+      "bytes": 1695
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_value.c",
+      "sha256": "344157dfededc75131afba5a5781996d03ab8eae03bc1ade82aab280f3b95033",
+      "bytes": 15538
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_value.h",
+      "sha256": "a34ed5d955b6b284773c45b95be8b264712853f3a82b6104a3713e8cfca2d1c4",
+      "bytes": 3929
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/md5.c",
+      "sha256": "fd38ee6a43316007d4aa816f23c24a8355c58df106b4c54e43ec44afc55df521",
+      "bytes": 12439
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/md5.h",
+      "sha256": "8341e2a307d7cfaeb816b261d92ce87a07be62e3eb58c98d2c769e75a6e2b959",
+      "bytes": 3392
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_compat.c",
+      "sha256": "0ff1eb764859e63ac1e3376265b5cb9a31d5bc33db35beb7d9f9667473ef04c8",
+      "bytes": 7438
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_compat.h",
+      "sha256": "fd0f4e98a30ad80d5c44514302036fd8072f13479b3e2e00d4f31f875f1c04b6",
+      "bytes": 3444
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_util.c",
+      "sha256": "8e7a44443c9062054ee97bb9c60148ea7f14116a42d525d8abe3835a0a5c9666",
+      "bytes": 6648
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_version.c",
+      "sha256": "210091300446cf20bcbfc8f80c747c543a5a99e143887cf6aff16ab5f5a245a3",
+      "bytes": 157
+    },
+    {
+      "path": "platforms/linux/port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_version.h",
+      "sha256": "99db64703fd642b32812efe3b6fefb4843a2f1da6352aed3cb0d89cefcaafe0d",
+      "bytes": 1148
+    },
+    {
+      "path": "platforms/linux/port/uno_2006_tu5_functions.toml",
+      "sha256": "452ccde77a013a45875adacc0f9f963aac81da4591beb83937e622b7b76bbaab",
+      "bytes": 4365
+    },
+    {
+      "path": "platforms/linux/port/uno_2006_tu5_manifest.toml",
+      "sha256": "0f6617d6e73c76251a1c4d8e348d2d52aed79b22bb0af803a8ee71d80a9e372c",
+      "bytes": 326
+    },
+    {
+      "path": "platforms/linux/recomplauncher-achievements.json",
+      "sha256": "df607b9533461305cb47c1f7ca6f924191a5479dce3317ba98f2cce19c049970",
+      "bytes": 2121
+    },
+    {
+      "path": "platforms/linux/recomplauncher.json",
+      "sha256": "786a8052d9577484f2a7242f6e5e929ce104fc4ca6f41eadb0f9c6a71640abd7",
+      "bytes": 20318
+    },
+    {
+      "path": "platforms/linux/tools/linux-toolchain/debian-lock.json",
+      "sha256": "d7289b403e9c71f1b97e6ccc1c46101e10f2b455ba0444604e1f850d97fbdefc",
+      "bytes": 6966
+    },
+    {
+      "path": "platforms/linux/tools/uno_deck.py",
+      "sha256": "66dcef41297da232cf5dff8f1ac5e32cb8311fcfefeeb43969abe878725344d2",
+      "bytes": 6665
+    },
+    {
+      "path": "platforms/linux/tools/uno_linux.py",
+      "sha256": "cdb6e064442c487ea8c52f8187817080a09bc51ec0dea1d4c9ca75740c3fcb9d",
+      "bytes": 15584
+    },
+    {
+      "path": "platforms/linux/tools/uno_linux_launcher.c",
+      "sha256": "d73aca3db1a795b4badb9f584030fc1bdd1e54db8f1d1976f8051cec0cc92e93",
+      "bytes": 1579
+    },
+    {
+      "path": "platforms/linux/tools/uno_linux_picker.py",
+      "sha256": "c9ee3859bb7d48a4e496cd81b62695110b8e966827507b16c3b56810d0cf443f",
+      "bytes": 7954
+    },
+    {
+      "path": "platforms/linux/tools/uno_linux_settings.py",
+      "sha256": "26b25e5057c6dd09c286e9f2642c3ecc11d02e845f548d01be7b9bdddb9f02bf",
+      "bytes": 18685
+    },
+    {
+      "path": "platforms/linux/tools/uno_linux_update.py",
+      "sha256": "a9a2ddf84411cc1bf6186c333d50f5f2037f7e156c87bcd568c7d1a874c7bdae",
+      "bytes": 13521
+    },
+    {
+      "path": "platforms/linux/tools/uno_toolchain.py",
+      "sha256": "23356bfc1afde4d25b4cd69ab847b49efd4c9f21d9e21dbfca8edaf4e0669422",
+      "bytes": 15537
+    },
+    {
+      "path": "port/CMakeLists.txt",
+      "sha256": "39682fd978a98b9cf06a7678bc5ab37221b50d04f061772ad68b241e861754a4",
+      "bytes": 2744
+    },
+    {
+      "path": "port/generated/rexglue.cmake",
+      "sha256": "c7f72194ca35742a1c7f7fd1e3fc5e6474f3e34e152f92dd810d71d1d1d2b6ec",
+      "bytes": 6009
+    },
+    {
+      "path": "port/src/main.cpp",
+      "sha256": "ff328b3e0042c1d9fcee799eff65194cc7a5dca31f717bdc48e098bd63890cdc",
+      "bytes": 179
+    },
+    {
+      "path": "port/src/uno_2006_tu5_app.h",
+      "sha256": "c920a1e70997309796f88224ae207ac7bd957adbcc2651f2747b75a09370f41f",
+      "bytes": 10684
+    },
+    {
+      "path": "port/src/uno_avatar_model.cpp",
+      "sha256": "f5ef3230292899143d2132531ebf254ec58c9c2a98afb96e4dcd0834121347d3",
+      "bytes": 21377
+    },
+    {
+      "path": "port/src/uno_avatar_model.h",
+      "sha256": "4ce33a5a1a4be29b365c56a47f8fbd4f6c57cc85bcc52bce17616cbb9281ce57",
+      "bytes": 950
+    },
+    {
+      "path": "port/src/uno_avatar_preferences.h",
+      "sha256": "ec9eb4264a174e141af17f24c06adf87771293998d4408d27cfbe7694535e111",
+      "bytes": 663
+    },
+    {
+      "path": "port/src/uno_avatar_reactions.h",
+      "sha256": "d42330d93a13ae6151368c7d18de6cfdc7606023fb1106420ec3ab063453fcb9",
+      "bytes": 5475
+    },
+    {
+      "path": "port/src/uno_avatars.cpp",
+      "sha256": "c7bed1a282ae346e6e37b30144527e901c4c921d9143982038f2224129f02fe3",
+      "bytes": 17745
+    },
+    {
+      "path": "port/src/uno_avatars.h",
+      "sha256": "f3e228581db63c1c887e032c908174b4886c650abb58fc2f7270ad1dd152e3b5",
+      "bytes": 763
+    },
+    {
+      "path": "port/src/uno_country_flag_atlas.inc",
+      "sha256": "02e5ceacb173d7a1b301d5f6903a983bbc8bda059d09ca1300d37f288406f309",
+      "bytes": 798961
+    },
+    {
+      "path": "port/src/uno_country_flags.h",
+      "sha256": "865250180ba1b52f19e54b73699160d2a64a8bbbeb83fb489408c52d11bbf3cf",
+      "bytes": 6373
+    },
+    {
+      "path": "port/src/uno_credit_text.h",
+      "sha256": "6b0eef66f71bd1ec7e583d0cc125adc4193b513f8852f9cd1884785c3a595e06",
+      "bytes": 257
+    },
+    {
+      "path": "port/src/uno_custom_music.cpp",
+      "sha256": "dc5db528ec7aa88169cf6be11156292029440cd1583dd8c5480dc07056d45d6d",
+      "bytes": 20117
+    },
+    {
+      "path": "port/src/uno_custom_music.h",
+      "sha256": "35a768fa44c7921afba0144064d8059bf75c7fc48170ba021cb85d4f24a39520",
+      "bytes": 1316
+    },
+    {
+      "path": "port/src/uno_deck_payload.h",
+      "sha256": "8e96d2285d4790c6fba5144bdace337ad8de384950416da0b899ee86732b71a0",
+      "bytes": 3003
+    },
+    {
+      "path": "port/src/uno_download_content.cpp",
+      "sha256": "c9ab1036cd48e846f98cead45f44d50afbf31b2a1bc60a14402007dabd820337",
+      "bytes": 17069
+    },
+    {
+      "path": "port/src/uno_download_content.h",
+      "sha256": "09693ee5fe07754508601b418d336ab0f21c94a0454dc5e13e7aadd8831a34f2",
+      "bytes": 838
+    },
+    {
+      "path": "port/src/uno_fact_rotation.h",
+      "sha256": "223231652bcd037343fe39d2332512e94a3c2fc820aea475b5865193dba274b9",
+      "bytes": 805
+    },
+    {
+      "path": "port/src/uno_fps_counter.h",
+      "sha256": "76269e437326a0951010c3defffca2ab66b3eb11de746a39d778593bae6fbb65",
+      "bytes": 1012
+    },
+    {
+      "path": "port/src/uno_gamerpic_migration.h",
+      "sha256": "57290906a2eb90526942de6eb67fc09f53b2e1f0a394c52e8e90f5d5dcd78cea",
+      "bytes": 2319
+    },
+    {
+      "path": "port/src/uno_guide_profile.h",
+      "sha256": "aa0877e8d60f941445715b87cc992a0116c345f00ab4754cdc6112040c9a2d69",
+      "bytes": 8120
+    },
+    {
+      "path": "port/src/uno_guide_settings.h",
+      "sha256": "9d8e2f369337cc752414d546c3bf61dc52ec9b111dc92e399d128735e9a60d1e",
+      "bytes": 14754
+    },
+    {
+      "path": "port/src/uno_live_settings.h",
+      "sha256": "708d1d4cab609c87958849d7926cd8396af9fb33e41064751a935d1236a27539",
+      "bytes": 4188
+    },
+    {
+      "path": "port/src/uno_main_menu.cpp",
+      "sha256": "0e1040e4fc9d6f506793028a5f0cc14ee6aa4a4c969a27710279b79ef931a661",
+      "bytes": 211375
+    },
+    {
+      "path": "port/src/uno_main_menu.h",
+      "sha256": "bbb0ca5cfd9b0daddd6221985a846a4bf3a4dbea4aee27dafd998de1bc11ba45",
+      "bytes": 1385
+    },
+    {
+      "path": "port/src/uno_progression.cpp",
+      "sha256": "401d91088b3ab1f677d9120514737183c02f9833b1c4c6bd8de62ca91fef5b90",
+      "bytes": 44076
+    },
+    {
+      "path": "port/src/uno_progression.h",
+      "sha256": "184e0755b5abc8cd08d052df951e98ac68264ef07fa39559ce871fa57dec5a85",
+      "bytes": 3457
+    },
+    {
+      "path": "port/src/uno_recent_players.h",
+      "sha256": "ebac17be09916a90f989ee7c8b60ea1f53f7bbaed204f2659e9ba585a7f2102c",
+      "bytes": 4944
+    },
+    {
+      "path": "port/src/uno_stfs.h",
+      "sha256": "5a32a139766f3032cb81eb3f918cdc6e9f7e57352f705dd61b4fd1f21ca9acfa",
+      "bytes": 12462
+    },
+    {
+      "path": "port/src/uno_tu5_prepare.cpp",
+      "sha256": "a067b4d632790353acc91098bd811edd505135ef5d184e49ac19f83925d1dfee",
+      "bytes": 18260
+    },
+    {
+      "path": "port/src/uno_update_check.h",
+      "sha256": "b02ab8a5f167e1cdde6de2d5f579bdca980e3f46734bf599b7d6abb95362ed31",
+      "bytes": 6247
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/LICENSE",
+      "sha256": "944f29dc9f176e144627e37b0dea875fc6fd7e35bb419fa6422909b5acdd8b2d",
+      "bytes": 3360
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/README.md",
+      "sha256": "ad597cb7a90efdd0223c1e5bb92db6496c81b00bc89e438236832bbd7853d02a",
+      "bytes": 6557
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/CMakeLists.txt",
+      "sha256": "d9db20209c9633c1497847267a3c536fe488ef09da457de71a79f4bf8741c9d4",
+      "bytes": 3167
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/include/rl_achievements.h",
+      "sha256": "e6a4149e5c2311091d680572d5f9e4d9fe7cd8eeb3c0e89923448245bf3b3d03",
+      "bytes": 5217
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/include/rl_retroachievements.h",
+      "sha256": "653980f1244afe9bd23658260a95fc50b546519725d7a48d2ea1b0da1e3afa29",
+      "bytes": 10722
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/src/rl_achievements.c",
+      "sha256": "b52818265b1bafa06e75fd54928b149fe1a56142f3a4643b93b7bd13787f29a6",
+      "bytes": 33278
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/src/rl_internal.h",
+      "sha256": "b3756d6433253fb96583deef688923b596020c6abcb105d8f92558ebfd2e14af",
+      "bytes": 534
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/src/rl_ra.c",
+      "sha256": "bb2b32e67781b33c25ae486a7f13576e9b9d58c6fb8be2c8323b4380204a7d92",
+      "bytes": 29866
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/src/rl_ra_http.c",
+      "sha256": "c1f5a659ed1b345ca23da042c422822748ab2264d6d5e6d7df30dc8baf8af00f",
+      "bytes": 10300
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/cjson/LICENSE",
+      "sha256": "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c",
+      "bytes": 1084
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/cjson/cJSON.c",
+      "sha256": "607e756460fa0de37d20a7a9181f2de29c97bfb7ce5a0e6c2f548243836cd852",
+      "bytes": 80692
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/cjson/cJSON.h",
+      "sha256": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee",
+      "bytes": 16394
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/LICENSE",
+      "sha256": "bf820c034966a3b6be050bb85f94ec841a0b972bd5d477e362337d0574b5c219",
+      "bytes": 1078
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/VERSION",
+      "sha256": "e119015d52392d617fddc0c9550cf72709eefd561a21dbd4cd7975ec9f47f988",
+      "bytes": 52
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/module.modulemap",
+      "sha256": "34c639d6d41252c49a6fdbf298669b7826baeac3412770ccdf967d12cd235f70",
+      "bytes": 1282
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_editor.h",
+      "sha256": "fee5ef463ec2595a71a5bfb325a798153877f885c9cad1de6ee1891a521139a1",
+      "bytes": 14236
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_info.h",
+      "sha256": "5c553b7dd109e854b3d3bfbecb9fb69b56cf922c25f88d04d9fe9bb162410f2a",
+      "bytes": 11489
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_request.h",
+      "sha256": "2d27109deb502ed447cb821815a04c30bec37b90b1016f805960efc056a2d9bc",
+      "bytes": 2133
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_runtime.h",
+      "sha256": "34d22b460b8ac02c9d66d5f6e14020d815d00954a811ba9ae41c0d3a0c05a8ab",
+      "bytes": 16451
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_api_user.h",
+      "sha256": "bdb866fe0a865eea2697fda384c724e42bb496a417104d8654aab45f9b3a5c67",
+      "bytes": 10306
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client.h",
+      "sha256": "debe8bdaaabe767929f4bdae25f6e93e816ca3030363b22097f79e6bb69c07fa",
+      "bytes": 36930
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client_callbacks.h",
+      "sha256": "9c87c09a9b0ef8dd3575d9d13b6b10ce4d9073f49addad4cad04000f8db8ef6a",
+      "bytes": 1702
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_client_raintegration.h",
+      "sha256": "8b4f9eaa7b16f024e5616cc32aecad7bb6be69bdf011a95ea63871c872509d91",
+      "bytes": 4403
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_consoles.h",
+      "sha256": "73c1178e501692a11fb702eb1d90d25a7c47ed1d02678c619bc087c9755b132b",
+      "bytes": 4517
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_error.h",
+      "sha256": "b8d8214fe7ed4c0bb86420f1bfc4c4cb63548907b2c1001fea2083a55554763a",
+      "bytes": 1610
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_export.h",
+      "sha256": "9683f979bb152781677ffd952a68fdddcb5d951eb227e96a2d1f7fd0feb3be62",
+      "bytes": 3081
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_hash.h",
+      "sha256": "b2eeb7eb928ed07094463eefd8111ecc69a2f8aeb04e63b23172dcf3663a271b",
+      "bytes": 8794
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_runtime.h",
+      "sha256": "d10863351b73cbfac8de324571075297654062dad126d677c81cc1d717d0a994",
+      "bytes": 5968
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rc_util.h",
+      "sha256": "12840744dcca64ffd2e5f0a1c92fca2e235236edd5a66d8787d1d26189254344",
+      "bytes": 1445
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/include/rcheevos.h",
+      "sha256": "793d0d3a84d0f91507cfd606e0d69b4bcf431db0c3f8c3416a8473c76e54b3a7",
+      "bytes": 113
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_common.c",
+      "sha256": "63b370fcb7c7e14d40960fa17ac20eb09838df36a3b577b0bcaf857cb172cb80",
+      "bytes": 47060
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_common.h",
+      "sha256": "0e5a049b8dd87273d8a824fa38596b7e925a0973024ad2d1318e5565f7525d5e",
+      "bytes": 5826
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_editor.c",
+      "sha256": "dc9d66594ac20f4815eea8f7f90952a91d07d9f37bb7034606eea9ae6e28931f",
+      "bytes": 28545
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_info.c",
+      "sha256": "267eeb040b5674512a02f96147bd377df5a0cdfea49276828914c55d57a54608",
+      "bytes": 25261
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_runtime.c",
+      "sha256": "596a057c277cc62624325f53176d0b5bcf53aa197043a21cf612cd73c58e92d0",
+      "bytes": 39488
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/api/rc_api_user.c",
+      "sha256": "87594e65944d367b873db17879c05f161fe4d5a5f9ea9251d6b12a13e9fa19dc",
+      "bytes": 19703
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client.c",
+      "sha256": "603a10d660bdcc3de775f2fa2924a7ddab6bc75d50e1c773b4457cc40e829551",
+      "bytes": 20739
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_async.c",
+      "sha256": "ce665f3a5e36c0c77b1aa49290aabb015c4f4861be6d9d5542a280bde236ca79",
+      "bytes": 2722
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_async.h",
+      "sha256": "29fff40dca25f46171c2fc0b630addfe4acd5300aff009877e8d77568ccc1149",
+      "bytes": 2387
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_do_frame.c",
+      "sha256": "dfec91eeab70e0e9754ec238ed818df50eaecf2e30806917f648b3a0c1d3603c",
+      "bytes": 74558
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_do_frame.h",
+      "sha256": "44ab9b7100ad30dbbfab938880983dce721e6f5b2fb7eacce4bbeec47f262870",
+      "bytes": 4514
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external.c",
+      "sha256": "a7e479db74d6d82ca95eae49c9113ea240f4a5b379c79187c2f1e71649fe5c0a",
+      "bytes": 16690
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external.h",
+      "sha256": "cc3ef167537227c7d39c440249b3b08f28d5025300e786ed0df419e0b1badae0",
+      "bytes": 11269
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_external_versions.h",
+      "sha256": "f5967b43b8920e0ca74931975c74909802c56233839800c5861f0600a359a129",
+      "bytes": 5853
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_game.c",
+      "sha256": "b44e4101529e2dc82aefae28c65949ff3e643bca95fbb614c171f88a58ccfe56",
+      "bytes": 61270
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_game.h",
+      "sha256": "ab68bc9eb457ae7b1fe60b6a558cf70221caefc3508b6e35307b3df9c9c0741c",
+      "bytes": 13465
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_info.c",
+      "sha256": "41ec5032f04684bbcf43bcfab8a9cd66b8fdbfa2c7ed627000492181fa07f100",
+      "bytes": 22081
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_internal.h",
+      "sha256": "d7cb2ed2ea78cd048f6b4e6968d6f84a0ac47bbd293db414e032b679363891ad",
+      "bytes": 9777
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_load.c",
+      "sha256": "d24a9ee73ea26466c0482bc433566e491cc809276ad4d8ebe1f58e937a2c044a",
+      "bytes": 69825
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_load.h",
+      "sha256": "6b9cbc1333f74fb40113f30b2dfed2a8d82e977c8e35c706e98c65b755ec8ec2",
+      "bytes": 3555
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_server.c",
+      "sha256": "72f936dfd8734ec043c3129b33d84521aa0d90d22633cd09f0954c45603145a6",
+      "bytes": 5091
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_server.h",
+      "sha256": "5c0e884f3052af8ffbf522ff02eb99f59efd622db5f144417c14eb7f43a99d5b",
+      "bytes": 2305
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/client/rc_client_user.c",
+      "sha256": "4702ec187d82b6ea735c6d48a88b28839bcfc92c07845e46b976ff03c1c7e9c1",
+      "bytes": 9583
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_cdreader.c",
+      "sha256": "ac6ee3abda9efe3b855b2562f6135b1bf9d999166f121aad42a53d37c18ac630",
+      "bytes": 25517
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash.c",
+      "sha256": "6772335128b3cf78ea0dbe1664139969821bb7a6277f2e2a920db181417d3787",
+      "bytes": 49224
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_disc.c",
+      "sha256": "af7cedefcc2d087a57a41322138e4ccc60fd855b33914c43bf52f7dafe4baf3f",
+      "bytes": 63182
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_internal.h",
+      "sha256": "290938f1a8fb507045d9ade7993ba151ddd699f41ab98247429fdcdab48076ce",
+      "bytes": 5511
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/hash/rc_hash_rom.c",
+      "sha256": "d35a44d8df2d4b2214b34c87098fde488774a8f898cc628cf3b33913b8c4d4e0",
+      "bytes": 18481
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_alloc.c",
+      "sha256": "af007681af7e05593a4daffb403d77f59022ebcac2fb8f5fb38649c5a562b559",
+      "bytes": 13621
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_alloc.h",
+      "sha256": "3ed6e731c5d911d83d51cda00a5de8a79b78830cbef4728eef40b713c7a1e0e1",
+      "bytes": 4011
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condition.c",
+      "sha256": "0a63b7ab9a6e179f44ccced31284e9c2f890cc30a06b3f27019296d992a9a309",
+      "bytes": 29329
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condition.h",
+      "sha256": "f7ee5424423fa1251b0dbe3a9cf9e62cacb9f8e19b089dd5dce312e0e3f0bad8",
+      "bytes": 4727
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condset.c",
+      "sha256": "2623a61792d2c44fcc7f8b464bdee8a64dd93e672edb6334b9366a1a01b745ce",
+      "bytes": 28346
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_condset.h",
+      "sha256": "97daa9c79bb3b1a3f5999982335f1a9c9eb6a59f5a3eac3e9afaa1ef2920cf3c",
+      "bytes": 3144
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_consoleinfo.c",
+      "sha256": "ea191584518488a3b9ecb6f663c3924a57cf8e816387b0deac493c9c005ea5a9",
+      "bytes": 62370
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_eval_state.h",
+      "sha256": "153db30809da34f587fbb02018dcaa87453cfabb0d170ee13aaf0538fb5fda75",
+      "bytes": 3391
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_format.c",
+      "sha256": "8458dc2a0e555420646bf2f80f10277f949a17917628af4c921f920f0c87f769",
+      "bytes": 9889
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_format.h",
+      "sha256": "9ab273596d7c1e93559274c68d7d694346a31f16e916f934b62687b2511ea61f",
+      "bytes": 2226
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_lboard.c",
+      "sha256": "f93480541b8292e6a965d23bcf148a75dbf386da45562f8848c2dbf23e93cb40",
+      "bytes": 9832
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_lboard.h",
+      "sha256": "9be96b45ad291ca4ba18e843fdd4b7dc3620ad5cdf04db975bcddc82b3a8b840",
+      "bytes": 3675
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_memref.c",
+      "sha256": "818555a31d16f956007bb1c6e9ba784a16381541451943ee4395adc7fd377baa",
+      "bytes": 30111
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_memref.h",
+      "sha256": "dc1635a8025507eac68cbb63791471c070781cb173c0896b037d3745c8c2a82c",
+      "bytes": 4063
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_modified_memref.h",
+      "sha256": "4f1de1226041060fd7ae32d89dd701c36e7151f25781233edbf11a40214e45b3",
+      "bytes": 3952
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operand.c",
+      "sha256": "574aa0e44c6ce363e9d2724d89cf8f9429839b056f51321253a0eeebf0bba8d6",
+      "bytes": 15136
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operand.h",
+      "sha256": "1707259c0c9e9d09a3b8466ad3fd55373591dd57e5a95ff3cc151a38995dc2ca",
+      "bytes": 4098
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_operator.h",
+      "sha256": "9601518d53b7649daef827c256f247f3867b06015d67c2398a88f16c7e8b1333",
+      "bytes": 1385
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_parse_state.h",
+      "sha256": "0345416698347d1e450a9060c2124375d9e533cbd1e9093b849bb7f3c85f7956",
+      "bytes": 4788
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_richpresence.c",
+      "sha256": "7a5bd76e1f93a2428f3edc34802e639f2a60917422d1400f6b3d427e41479f9f",
+      "bytes": 30768
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_richpresence.h",
+      "sha256": "8e7e094c0fa6a96b877a51e295300e31efae8253aa2a28232689eb05e29b863a",
+      "bytes": 5592
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_runtime.c",
+      "sha256": "93b1ae3b3a7af3faef66d1c919896d5ed3c8db90a4637f832c4590a657f925a6",
+      "bytes": 31952
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_runtime_progress.c",
+      "sha256": "4f1b82b7ff5f42a1d5f50dfa41e5f9ecee42817368535601c8e4b812a6721229",
+      "bytes": 37472
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_trigger.c",
+      "sha256": "9836cc5701b1eb536a7d2c1ef9b50f63c249dfabbf1f6849ed60272c4c2aa832",
+      "bytes": 10487
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_trigger.h",
+      "sha256": "d23a48d73879c23cfc8807768909c9c453e27a65a4fa07ed75ddc9b980500b84",
+      "bytes": 3757
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_typed_value.c",
+      "sha256": "21829bff83b799781bddbc06ac8bc78914b5600151f34c95b4909005ede43083",
+      "bytes": 12859
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_typed_value.h",
+      "sha256": "7b7b86406af72bc2cd834a3fa2e91e971d728430327aa41dabcfb777fffb14ef",
+      "bytes": 3111
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_validate.c",
+      "sha256": "9280284a494e8b37515124eb819a64185287818f08a933dee3b6db516388a6c0",
+      "bytes": 55602
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_validate.h",
+      "sha256": "f1b84f301bc326da292461276768857af497d91df5ba9fb243ff55b8d063b4b1",
+      "bytes": 1695
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_value.c",
+      "sha256": "344157dfededc75131afba5a5781996d03ab8eae03bc1ade82aab280f3b95033",
+      "bytes": 15538
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/runtime/rc_value.h",
+      "sha256": "a34ed5d955b6b284773c45b95be8b264712853f3a82b6104a3713e8cfca2d1c4",
+      "bytes": 3929
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/md5.c",
+      "sha256": "fd38ee6a43316007d4aa816f23c24a8355c58df106b4c54e43ec44afc55df521",
+      "bytes": 12439
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/md5.h",
+      "sha256": "8341e2a307d7cfaeb816b261d92ce87a07be62e3eb58c98d2c769e75a6e2b959",
+      "bytes": 3392
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_compat.c",
+      "sha256": "0ff1eb764859e63ac1e3376265b5cb9a31d5bc33db35beb7d9f9667473ef04c8",
+      "bytes": 7438
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_compat.h",
+      "sha256": "fd0f4e98a30ad80d5c44514302036fd8072f13479b3e2e00d4f31f875f1c04b6",
+      "bytes": 3444
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_util.c",
+      "sha256": "8e7a44443c9062054ee97bb9c60148ea7f14116a42d525d8abe3835a0a5c9666",
+      "bytes": 6648
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_version.c",
+      "sha256": "210091300446cf20bcbfc8f80c747c543a5a99e143887cf6aff16ab5f5a245a3",
+      "bytes": 157
+    },
+    {
+      "path": "port/thirdparty/recomp_achievements/sdk/third_party/rcheevos/src/util/rc_version.h",
+      "sha256": "99db64703fd642b32812efe3b6fefb4843a2f1da6352aed3cb0d89cefcaafe0d",
+      "bytes": 1148
+    },
+    {
+      "path": "port/uno_2006_tu5_functions.toml",
+      "sha256": "e92ae19f125a2b09703a2f04d53f581844fdc17a186973ec1a544fd92e050b28",
+      "bytes": 4181
+    },
+    {
+      "path": "port/uno_2006_tu5_manifest.toml",
+      "sha256": "0f6617d6e73c76251a1c4d8e348d2d52aed79b22bb0af803a8ee71d80a9e372c",
+      "bytes": 326
+    },
+    {
+      "path": "recomplauncher-achievements.json",
+      "sha256": "d785f9fd1068e63b63254fe0c92d24c38f92a783d3500e2a1a25bca35e444063",
+      "bytes": 2121
+    },
+    {
+      "path": "recomplauncher.json",
+      "sha256": "6a6387d2a23e3b27f51e11f72f854e5185277faa6bebd2107fc68c8b4e199ba8",
+      "bytes": 18561
+    },
+    {
+      "path": "release-reference/linux/CMakeLists.host-objects.txt",
+      "sha256": "60455e040c97bf3633b5bead22dfec98acea5a92faceaed811aba4b888d55fa8",
+      "bytes": 5118
+    },
+    {
+      "path": "release-reference/windows/CMakeLists.host-objects.txt",
+      "sha256": "44cb4c0ca4d838ff899c60fafdd872ade3b2bc46ad84e9828ac53716379c3772",
+      "bytes": 4766
+    },
+    {
+      "path": "release-reference/windows/recomplauncher.json",
+      "sha256": "20a7138dba67d8dd1f01f260c42ce1675be6786072f4d27dfeac04f485faee01",
+      "bytes": 18077
+    },
+    {
+      "path": "sdk-source/android/THIRD-PARTY-NOTICES.txt",
+      "sha256": "d5b7b58bb0f9773ba4c72b47e545c6d00ff1c7855a9ee051e8cc75f7b1d8315d",
+      "bytes": 1687
+    },
+    {
+      "path": "sdk-source/android/build-references/config_android_aarch64.h",
+      "sha256": "b3f0239ae30f9be79281102d2f8e8176abab83d7fcc092185a778cef64cf74a1",
+      "bytes": 88014
+    },
+    {
+      "path": "sdk-source/android/build-references/ffmpeg-overlay/bsf_list.c",
+      "sha256": "b80789c4ea547e3d10312127571e2fd19b0a0a992c76ab6d114253b60385073e",
+      "bytes": 118
+    },
+    {
+      "path": "sdk-source/android/build-references/ffmpeg-overlay/codec_list.c",
+      "sha256": "39e40c6245e9451dd129d8c7a278ed984e822548e780defbee2fdee1f3ada583",
+      "bytes": 343
+    },
+    {
+      "path": "sdk-source/android/build-references/ffmpeg-overlay/parser_list.c",
+      "sha256": "7d6bfcedfd21e786e7c07087073874d75df111d173a7e50feb65661d6badacab",
+      "bytes": 124
+    },
+    {
+      "path": "sdk-source/android/build-references/rexglue-thirdparty-CMakeLists.txt",
+      "sha256": "40096077ba3a23f0aa37c1948e8a17d95497c5902d80aef313b20e296336fb93",
+      "bytes": 27982
+    },
+    {
+      "path": "sdk-source/android/fixture-scope.json",
+      "sha256": "745a1db3ce5d02f5a3212ce943de69d44126f131beebc40059d82fa88e3fc53d",
+      "bytes": 972
+    },
+    {
+      "path": "sdk-source/android/licenses/ReXGlue-LICENSE.txt",
+      "sha256": "8e065be1da2ff9a16b1f063d4636d8b67e6a654bb90583ea4332e66ac421bb18",
+      "bytes": 1659
+    },
+    {
+      "path": "sdk-source/android/licenses/SDL-LICENSE.txt",
+      "sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+      "bytes": 884
+    },
+    {
+      "path": "sdk-source/android/licenses/android-ndk/NOTICE",
+      "sha256": "a3c12eee897f63991da71464b690433a15d0d74a508ce0e275436279bdcaff58",
+      "bytes": 493924
+    },
+    {
+      "path": "sdk-source/android/licenses/android-ndk/NOTICE.toolchain",
+      "sha256": "6b8633011d874b75629180e60de13ebfd546a10e56dc7d0380a35f6609f30617",
+      "bytes": 777125
+    },
+    {
+      "path": "sdk-source/android/licenses/apksig/Apache-2.0.txt",
+      "sha256": "39961513f07c54e796b0fec574e8d64c75e1f0f83736061f114b6f6be1d91e6b",
+      "bytes": 11873
+    },
+    {
+      "path": "sdk-source/android/licenses/clang/LICENSE.TXT",
+      "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47",
+      "bytes": 15140
+    },
+    {
+      "path": "sdk-source/android/licenses/ffmpeg/COPYING.GPLv2",
+      "sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b",
+      "bytes": 18431
+    },
+    {
+      "path": "sdk-source/android/licenses/ffmpeg/COPYING.LGPLv2.1",
+      "sha256": "92a759ec0febde4750821736bbde642a3b835c0604fc81bee62f9e428f86981f",
+      "bytes": 27028
+    },
+    {
+      "path": "sdk-source/android/licenses/ffmpeg/LICENSE.md",
+      "sha256": "ede44cb106760b85e1773df347324d5cc29622f058f0c986ae1fa857a6febc3b",
+      "bytes": 4505
+    },
+    {
+      "path": "sdk-source/android/licenses/libmspack/COPYING.LIB",
+      "sha256": "885a03f54b157961236f46843e79972abfcd6890b6cbb368bc7eca328ff95a12",
+      "bytes": 26934
+    },
+    {
+      "path": "sdk-source/android/licenses/lld/LICENSE.TXT",
+      "sha256": "f7891568956e34643eb6a0db1462db30820d40d7266e2a78063f2fe233ece5a0",
+      "bytes": 15138
+    },
+    {
+      "path": "sdk-source/android/licenses/llvm/LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "bytes": 15141
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/aes_128/LICENSE",
+      "sha256": "756965be50afde53fe51d47da4fe180f82fdfaa5e72ed591d84d05df5bef4e3c",
+      "bytes": 1064
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/cli11/LICENSE",
+      "sha256": "551084a174f9cf71cb520c69f88271d4b2e8b61f5af2f5e18eab74397b0cac8a",
+      "bytes": 1611
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/fmt/LICENSE",
+      "sha256": "25b5db04aa6070c12ac518b91cbd0a59725c050ecb091456e6ebc3d3eeb369cf",
+      "bytes": 1458
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/glslang/LICENSE.txt",
+      "sha256": "2056a0cd1529f8774fa7944a920e1dd8717a641bf952f95033e2a6b72303ad19",
+      "bytes": 22028
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/imgui/LICENSE.txt",
+      "sha256": "55e058cc5899e6077a819ad1005d6d1f4528f65ae100795c9692f9fa6525a8ce",
+      "bytes": 1104
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/inja/LICENSE",
+      "sha256": "30dea0cf481edf517a6565bd754bc8bd0597b86e8a184baa9164afa6c9c93f31",
+      "bytes": 1097
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/o1heap/LICENSE",
+      "sha256": "5ce68de7ce0f15f934746a70ead3cf9999ed902443554648801e4230638c503a",
+      "bytes": 1092
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/simde/COPYING",
+      "sha256": "83e48417dd53d380432ca08c1aabc35af5a8b8d4cac037f066510d0bcda8f2c0",
+      "bytes": 1097
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/spdlog/LICENSE",
+      "sha256": "d8cfaae20761042ac00dff862a1a9f31a437cbe337ea9aa8c13285222b7086c5",
+      "bytes": 1348
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/spirv-headers/LICENSE",
+      "sha256": "841a6e68e16bfc98db8eca98d7002d4f2b508c56ce865fd6f1726be30ed489eb",
+      "bytes": 24005
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/spirv-tools/LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "bytes": 11560
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/tomlplusplus/LICENSE",
+      "sha256": "529bc3900a9571e49db285b0df432397e70b881cc3bf48de6667ae74ff4b06d8",
+      "bytes": 1094
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/utfcpp/LICENSE",
+      "sha256": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e",
+      "bytes": 1361
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/vulkan-headers/LICENSE.md",
+      "sha256": "a2d4407962c909f84807774cbfe9fad05a1ebe972472c08ed5ad43d482afd288",
+      "bytes": 514
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/vulkan-memory-allocator/LICENSE.txt",
+      "sha256": "e5fc8b0b0357a75d63649c8f2552576aaa6941c361a013710bb53afc64d3a8aa",
+      "bytes": 1118
+    },
+    {
+      "path": "sdk-source/android/licenses/rexglue/xxHash/LICENSE",
+      "sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a",
+      "bytes": 1389
+    },
+    {
+      "path": "sdk-source/android/source/disasm/CMakeLists.txt",
+      "sha256": "698ce589a105c2042944930b31d7b7975261094d4a2ae283034f31ef41e842e7",
+      "bytes": 216
+    },
+    {
+      "path": "sdk-source/android/source/disasm/dis-asm.h",
+      "sha256": "bde9ccfd988aeddcd044157962a03b87903ee7b714e1e0086eb84f5fc464eeb1",
+      "bytes": 20699
+    },
+    {
+      "path": "sdk-source/android/source/disasm/disasm.c",
+      "sha256": "5e40d73bc84ecec880d1aa4511c2373b6bfc171c1dcffd7db7e5852da2b35cfe",
+      "bytes": 2896
+    },
+    {
+      "path": "sdk-source/android/source/disasm/ppc-dis.c",
+      "sha256": "352a4f17cdfe95fe284653c4ba343308557d4fb16b96bed3b136d6df54c16b58",
+      "bytes": 314827
+    },
+    {
+      "path": "sdk-source/android/source/disasm/ppc-inst.h",
+      "sha256": "2a671accdbcc53980e0b56a48f1ef8f7cb923745c41571825b8a7ab83ea1cbbc",
+      "bytes": 52425
+    },
+    {
+      "path": "sdk-source/android/source/disasm/ppc.h",
+      "sha256": "569f0a373453b0a007111cd4e7e52ec4000e9b62308110a50c1e0f49836b4eaa",
+      "bytes": 1188
+    },
+    {
+      "path": "sdk-source/android/third-party-revisions.txt",
+      "sha256": "ddd9b88307859003402972b7e86d31591fce8546af97dec7e1255ec37c9c8052",
+      "bytes": 1543
+    },
+    {
+      "path": "sdk-source/linux/SOURCE-PROVENANCE.json",
+      "sha256": "a7f5ff50e3b945e02369af0fb4fe41a785f630927ddc60682118aeeadf58378f",
+      "bytes": 8801
+    },
+    {
+      "path": "sdk-source/linux/THIRD-PARTY-SOURCE-CONTENTS.txt",
+      "sha256": "c30030651434e550842dbdc65591566ff0b958da7885ae624830a6c15178038d",
+      "bytes": 1042
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/REBUILD-NOTICE.txt",
+      "sha256": "44df3860cd174d04a4142df0b5cf3fac304ac50c1ce322ffae533b12d35b8ff6",
+      "bytes": 742
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/include/rex/audio/uno_mono_output.h",
+      "sha256": "0fe2b23ec62b74b407d6e531caa054e45775251724671b039e77bf4262cb2b7d",
+      "bytes": 510
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/shaders/vulkan_spirv/uno_guest_output_bilinear_ps.h",
+      "sha256": "6f58551fafc57ea41514cf4d514545af7bb9d85e6a6f7b42467f516df1e580ab",
+      "bytes": 61000
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/shaders/vulkan_spirv/uno_hdr_compose.frag",
+      "sha256": "9da96729d6f7b057913b33195374c559cf5f1f1f5caeb891771a4f012858b7b5",
+      "bytes": 597
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/shaders/vulkan_spirv/uno_hdr_compose.h",
+      "sha256": "9d5b984d63ca88f4b05e7c6eb778453e94fcb5a98e051162f83a6e7ccd7bf570",
+      "bytes": 4929
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/vulkan/uno_hdr_composition.cpp",
+      "sha256": "6fbd8755483f090082d465ab05c2e1be4b26665f34062460af5e10bfb6b40d77",
+      "bytes": 3953
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/vulkan/uno_hdr_composition.h",
+      "sha256": "7b0d3e6ffe31c0b516222fafb9812121fd38473379a98a5ad6a2071f4c9d80ca",
+      "bytes": 1213
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/vulkan/uno_hdr_surface.h",
+      "sha256": "ee7c457bd1c5394c3a1c923666a064690fcbe7eb00958b7e45924558e4e56116",
+      "bytes": 1941
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/vulkan/uno_hdr_tone_pass.cpp",
+      "sha256": "03aca9a8279b19b09a253e3bc8ab38f62e2f4172317974ca7634781346d0da66",
+      "bytes": 9553
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/vulkan/uno_hdr_tone_pass.h",
+      "sha256": "93e51862ef25f9fdee50fb305fd9b69fffe8b57d9bfe96a6b7a7f60f1c2ff8f1",
+      "bytes": 1850
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/addition/src/ui/vulkan/uno_present_mode.h",
+      "sha256": "54b529e80c8943920f8ab2e5a7cf54e558bd46e3fb2b8915245a20452bc5860e",
+      "bytes": 710
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/build_uno_bilinear.py",
+      "sha256": "89f758508082936c7a96e9bc91faac09e5bace2d6c90a228ae5a692d2fca64fe",
+      "bytes": 2776
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/configure-camera-runtime.sh",
+      "sha256": "485923cc20a16157fece8aba433d00b74f5b9b1073147a995d7747ca67583e15",
+      "bytes": 1119
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/local-files.txt",
+      "sha256": "464eaefcd61a1a77269f688b4398140a1e6e1ad7e592da212d2d1707cbea4bb5",
+      "bytes": 399
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/pinned-dependencies.txt",
+      "sha256": "39f9272a0e71aa87ac08e8af05b2653608ae1b630a2da08266ca41418c02156d",
+      "bytes": 1573
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/pinned-sdk-dependencies/index.json",
+      "sha256": "c26024120065bdc827e75bc1fa95b0db19fd4370e15f837a7aba59e39d9ccfec",
+      "bytes": 8728
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/tracked-linux-runtime.patch",
+      "sha256": "55cd9a2d0dfd9dd76cb04b2c0135f674a3c2bffad8da845dc3a620a46a7d4c27",
+      "bytes": 34648
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/uno_accessibility.glsl",
+      "sha256": "766731cdc4490a40ab2167cdaf4401ec1a21aa46eec0c1ccdc812285d50e482c",
+      "bytes": 2428
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/uno_bilinear.frag",
+      "sha256": "7eecb5e366ddaa33ebaed460cbd8b14359460ccef8498827e757e541b77d51dd",
+      "bytes": 1028
+    },
+    {
+      "path": "sdk-source/linux/rexglue-variant/upstream-commit.txt",
+      "sha256": "1e4b1bc17858aea9d51b339437ad41f83c1bbf04b825d1462af3f8bf2fd17cd5",
+      "bytes": 41
+    },
+    {
+      "path": "sdk-source/windows/BINARY-PROVENANCE.txt",
+      "sha256": "fc47a35434eabb10537949d49e530decbceae0e543ecfe7aff0806248bd4f215",
+      "bytes": 1121
+    },
+    {
+      "path": "sdk-source/windows/BUILD-WINDOWS.md",
+      "sha256": "29fe0fbebb21da2bf44481054c99a76ac3a1cf9ba7557351698690aacc1eec91",
+      "bytes": 2376
+    },
+    {
+      "path": "sdk-source/windows/CMakeLists.txt",
+      "sha256": "7b00d510e9b853ca4df4bb9aa795766a98bea686def08472970263f14045f437",
+      "bytes": 11362
+    },
+    {
+      "path": "sdk-source/windows/COPYING.LGPLv2.1",
+      "sha256": "92a759ec0febde4750821736bbde642a3b835c0604fc81bee62f9e428f86981f",
+      "bytes": 27028
+    },
+    {
+      "path": "sdk-source/windows/Guide-Third-Party/nlohmann-json-MIT.txt",
+      "sha256": "a4544d00cc2661f6011e5550c7191b5d0c80eada8dcdc0615e705dc3ed078539",
+      "bytes": 1160
+    },
+    {
+      "path": "sdk-source/windows/Guide-Third-Party/stb_image.h.txt",
+      "sha256": "3632b9067290c92a64006dc2f1dc1127e8d43c4de32da98933bd623ce4fe91b6",
+      "bytes": 2627
+    },
+    {
+      "path": "sdk-source/windows/Guide-Third-Party/stb_image_write.h.txt",
+      "sha256": "3632b9067290c92a64006dc2f1dc1127e8d43c4de32da98933bd623ce4fe91b6",
+      "bytes": 2627
+    },
+    {
+      "path": "sdk-source/windows/REXGLUE-LICENSE.txt",
+      "sha256": "8e065be1da2ff9a16b1f063d4636d8b67e6a654bb90583ea4332e66ac421bb18",
+      "bytes": 1659
+    },
+    {
+      "path": "sdk-source/windows/THIRD-PARTY-NOTICE.txt",
+      "sha256": "7677c2381cd54dbdcfb8d41abc9be015bd2bd1cef9ead61289b8fdcef6ce0515",
+      "bytes": 591
+    },
+    {
+      "path": "sdk-source/windows/UNO-v1.6.0-Windows-Addendum.txt",
+      "sha256": "c305de9e7355c57e7fa44afa39e9381ff7d4193cfef176e0b17fbf7eb8e7d6d1",
+      "bytes": 490
+    },
+    {
+      "path": "sdk-source/windows/ffmpeg-overlay/bsf_list.c",
+      "sha256": "b80789c4ea547e3d10312127571e2fd19b0a0a992c76ab6d114253b60385073e",
+      "bytes": 118
+    },
+    {
+      "path": "sdk-source/windows/ffmpeg-overlay/codec_list.c",
+      "sha256": "39e40c6245e9451dd129d8c7a278ed984e822548e780defbee2fdee1f3ada583",
+      "bytes": 343
+    },
+    {
+      "path": "sdk-source/windows/ffmpeg-overlay/parser_list.c",
+      "sha256": "7d6bfcedfd21e786e7c07087073874d75df111d173a7e50feb65661d6badacab",
+      "bytes": 124
+    },
+    {
+      "path": "source-tools/build-android-setup-dex.py",
+      "sha256": "2960dce5a057d70a1625f15ded04bbb785f3be6fa25e3091dcd15e08e1a9e6d5",
+      "bytes": 2074
+    },
+    {
+      "path": "source-tools/materialize.py",
+      "sha256": "1bdd3b3da07f68b17cda434d01bc1eb3ddc7b8f4fb4c5363c3a36c6028719584",
+      "bytes": 5241
+    },
+    {
+      "path": "source-tools/release-source-lock.json",
+      "sha256": "5676a276584f6700cc73d5863769ffad56265570ab2c37b829d35e8712a60ef0",
+      "bytes": 358450
+    },
+    {
+      "path": "standalone-build.ps1",
+      "sha256": "4f62c68292b72718f798137ee446b7d1687b0c24c59d416d004837c50cf0c5e2",
+      "bytes": 6694
+    },
+    {
+      "path": "tools/bootstrap/rex_app.cpp",
+      "sha256": "d6d3af7bc386a52404651aac129e7a727c3d51134051b16bfd01910484ad174c",
+      "bytes": 24224
+    },
+    {
+      "path": "tools/build-uno.ps1",
+      "sha256": "019d2a1d61afa49d3c78e43a4b55c0e5c6414bf60cf4093d0d4c613852e49ab8",
+      "bytes": 5070
+    },
+    {
+      "path": "tools/sdk-overlay/rex/cvar_save.h",
+      "sha256": "2c3ede27cf478eb6f74fffa9f62ab7a8f136d95ab35924b0d1bace3314da44dd",
+      "bytes": 378
+    },
+    {
+      "path": "tools/sdk-overlay/rex/input/mnk/mnk_input_driver.h",
+      "sha256": "90784e8ab96716f98a52ffd39134450781578a945e8ad3d54075fec43df1141b",
+      "bytes": 4473
+    },
+    {
+      "path": "tools/sdk-overlay/rex/kernel/xboxkrnl/usbcam.h",
+      "sha256": "0defc89600198a6675bb7c8e4fa7a3e33b64fa5e7e8886f092f711e9d1aaf88d",
+      "bytes": 398
+    },
+    {
+      "path": "tools/sdk-overlay/rex/system/xam/content_manager.h",
+      "sha256": "42ee9cdd157805468ff8395a0ca4db2cb653b146900d54aa68ba77f8c5383e41",
+      "bytes": 8901
+    },
+    {
+      "path": "tools/standalone-settings.ps1",
+      "sha256": "14a0ad54a3755ca77758eb4a8e3dba1df42710e1be32eab7d6ee7628fc96d01c",
+      "bytes": 28969
+    },
+    {
+      "path": "tools/standalone-update.ps1",
+      "sha256": "15e0f8149fa844916f90860287debed67cd5e487ddb2077ec6d8538f8680a38b",
+      "bytes": 5707
+    },
+    {
+      "path": "tools/windows-build-tools.ps1",
+      "sha256": "3c8bfb865a0e48fe076dc393e592eb0f680b812b9d35f0d13974c2745485ac42",
+      "bytes": 7267
+    }
+  ],
+  "git_line_endings": "preserved byte-for-byte via .gitattributes"
+}

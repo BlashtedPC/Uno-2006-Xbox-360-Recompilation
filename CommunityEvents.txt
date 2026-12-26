@@ -1,0 +1,56 @@
+Friday|reverses|8|32|badge|Turn the Tables|Play eight Reverse cards.
+Friday|win_rounds|4|33|frame|Clean Sweep|Empty your hand first and win four rounds.
+Saturday|call_uno|5|34|badge|Beat the Buzzer|Call UNO five times.
+Saturday|commands|30|35|frame|Table Shaker|Play 30 action cards.
+Sunday|wilds|10|36|badge|Color Current|Play ten Wild cards of either kind.
+Sunday|cards|150|37|frame|Full Deck Shuffle|Play 150 cards.
+Friday|high_cards|40|38|badge|High Roller|Play 40 cards numbered 7 through 9.
+Friday|zeroes|10|39|frame|Zero Hour|Play ten zeroes.
+Friday|low_cards|45|40|badge|Small but Mighty|Play 45 cards numbered 1 through 3.
+Friday|reverses|16|41|frame|Counterclockwise Chain|Play 16 Reverse cards.
+Friday|finish_matches|8|42|badge|Table Regular|Finish eight matches.
+Friday|plain_wilds|14|43|frame|Palette Swap|Play 14 standard Wild cards.
+Friday|numbers|110|44|badge|Count Me In|Play 110 number cards.
+Friday|wild_draw_fours|12|45|frame|Fourcast|Play 12 Wild Draw Four cards.
+Friday|middle_cards|50|46|badge|Middle of the Pack|Play 50 cards numbered 4 through 6.
+Friday|commands|52|47|frame|House Rules|Play 52 action cards.
+Friday|call_uno|12|48|badge|Last Card Loud|Call UNO 12 times.
+Friday|cards|210|49|frame|Red Carpet Deal|Play 210 cards.
+Friday|win_rounds|11|50|badge|Friday Finisher|Win 11 rounds.
+Friday|wilds|24|51|frame|Afterimage|Play 24 Wild cards of either kind.
+Friday|high_cards|68|52|badge|Top Shelf|Play 68 cards numbered 7 through 9.
+Friday|zeroes|20|53|frame|Midnight Orbit|Play 20 zeroes.
+Friday|reverses|30|54|badge|Bend the Arrow|Play 30 Reverse cards.
+Saturday|middle_cards|34|55|frame|Center Stage|Play 34 cards numbered 4 through 6.
+Saturday|finish_matches|6|56|badge|Back for Seconds|Finish six matches.
+Saturday|wild_draw_fours|8|57|frame|Four Corners|Play eight Wild Draw Four cards.
+Saturday|low_cards|64|58|badge|Low Deck Hustle|Play 64 cards numbered 1 through 3.
+Saturday|numbers|155|59|frame|Counting House|Play 155 number cards.
+Saturday|cards|275|60|badge|Marathon Hand|Play 275 cards.
+Saturday|reverses|23|61|frame|Ivy Roundabout|Play 23 Reverse cards.
+Saturday|win_rounds|14|62|badge|Saturday Headliner|Win 14 rounds.
+Saturday|call_uno|17|63|frame|Encore|Call UNO 17 times.
+Saturday|plain_wilds|21|64|badge|Color Conductor|Play 21 standard Wild cards.
+Saturday|zeroes|14|65|frame|Total Eclipse|Play 14 zeroes.
+Saturday|commands|64|66|badge|The Action Figure|Play 64 action cards.
+Saturday|high_cards|84|67|frame|Tower of Nines|Play 84 cards numbered 7 through 9.
+Saturday|middle_cards|74|68|badge|Perfect Balance|Play 74 cards numbered 4 through 6.
+Saturday|wilds|34|69|frame|Spectrum Crown|Play 34 Wild cards of either kind.
+Saturday|finish_matches|12|70|badge|Closing Time|Finish 12 matches.
+Saturday|wild_draw_fours|19|71|frame|Royal Flush of Four|Play 19 Wild Draw Four cards.
+Sunday|low_cards|32|72|badge|First Three|Play 32 cards numbered 1 through 3.
+Sunday|middle_cards|40|73|frame|Golden Middle|Play 40 cards numbered 4 through 6.
+Sunday|high_cards|52|74|badge|Up the Ladder|Play 52 cards numbered 7 through 9.
+Sunday|zeroes|7|75|frame|Ring of Zeroes|Play seven zeroes.
+Sunday|plain_wilds|9|76|badge|Choose Wisely|Play nine standard Wild cards.
+Sunday|wild_draw_fours|15|77|frame|Prismatic Storm|Play 15 Wild Draw Four cards.
+Sunday|reverses|20|78|badge|U-Turn Artist|Play 20 Reverse cards.
+Sunday|commands|42|79|frame|Command Deck|Play 42 action cards.
+Sunday|call_uno|9|80|badge|Sunday Shout|Call UNO nine times.
+Sunday|win_rounds|8|81|frame|Sunday Crown|Win eight rounds.
+Sunday|finish_matches|10|82|badge|See It Through|Finish ten matches.
+Sunday|numbers|190|83|frame|Ledger of Legends|Play 190 number cards.
+Sunday|cards|330|84|badge|Deck of Endurance|Play 330 cards.
+Sunday|wilds|28|85|frame|Light Splitter|Play 28 Wild cards of either kind.
+Sunday|win_rounds|19|86|badge|Last Hand Standing|Win 19 rounds.
+Sunday|call_uno|25|87|frame|Last Word|Call UNO 25 times.

@@ -1,0 +1,10 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -53,6 +53,7 @@
+     ${dir}/src/server_backend.cpp
+     ${dir}/src/theme_background.cpp
+     ${dir}/src/themes.cpp
++    ${dir}/src/uno_gamerpic.cpp
+     ${dir}/src/ui.cpp
+     ${dir}/src/xam_keyboard.cpp
+     ${dir}/src/xam_live.cpp

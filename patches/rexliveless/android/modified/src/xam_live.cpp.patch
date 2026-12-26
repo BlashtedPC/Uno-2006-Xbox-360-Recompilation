@@ -1,0 +1,95 @@
+--- a/src/xam_live.cpp
++++ b/src/xam_live.cpp
+@@ -1,3 +1,5 @@
++#include <rexglue_guide/guide.h>
++
+ // XAM functions the Guide takes over from the rexglue runtime so titles see the
+ // RexLiveless account: identity, LIVE sign-in state, privileges and friends.
+ //
+@@ -17,6 +19,7 @@
+ #include <vector>
+ 
+ #include <rex/logging.h>
++#include <rex/hook.h>
+ #include <rex/memory/utils.h>
+ #include <rex/ppc/context.h>
+ #include <rex/system/kernel_state.h>
+@@ -57,6 +60,11 @@
+   return g_backends[user]->Snapshot();
+ }
+ 
++std::shared_ptr<const UnoPortraitSnapshot> UnoPortraitView() {
++  std::lock_guard lock(g_mutex);
++  return g_backends[0] ? g_backends[0]->UnoPortraitView() : nullptr;
++}
++
+ bool Online() {
+   const LiveSnapshot s = Snapshot();
+   return s.signed_in && s.connected;
+@@ -141,6 +149,8 @@
+ 
+ // The Guide account of a player (user index 0-3), if one is signed in there.
+ static rexglue_guide::LiveSnapshot UserSnapshot(uint32_t user) {
++  const auto* kernel = REX_KERNEL_STATE();
++  if (kernel && kernel->title_id() == 0x584107F3 && user != 0) return {};
+   return user < uint32_t(rexglue_guide::live::kMaxUsers) ? rexglue_guide::live::Snapshot(int(user))
+                                                          : rexglue_guide::LiveSnapshot{};
+ }
+@@ -180,6 +190,57 @@
+   GUIDE_TRACE("XamShowSigninUI");
+   rexglue_guide::live::RequestSignIn();
+   SetResult(ctx, 0);
++}
++
++// XamShowAchievementsUI(user_index, reserved)
++extern "C" REX_FUNC(__imp__XamShowAchievementsUI) {
++  uint32_t user = ctx.r3.u32;
++  if (user == 0xFF || user == UINT32_MAX) user = 0;
++  if (user >= rexglue_guide::live::kMaxUsers) {
++    SetResult(ctx, 87);  // ERROR_INVALID_PARAMETER
++    return;
++  }
++  rexglue_guide::live::RequestAchievements(static_cast<int>(user));
++  SetResult(ctx, 0);
++}
++
++extern "C" REX_FUNC(__imp__XamShowFriendsUI) {
++  uint32_t user = ctx.r3.u32;
++  if (user == 0xFF || user == UINT32_MAX) user = 0;
++  if (user >= rexglue_guide::live::kMaxUsers) {
++    SetResult(ctx, 87);  // ERROR_INVALID_PARAMETER
++    return;
++  }
++  rexglue_guide::live::RequestFriends(static_cast<int>(user));
++  SetResult(ctx, 0);
++}
++
++// Route the legacy game-invite UI to the same Guide page as Friends.
++// This opens the picker only; the player still chooses who to invite.
++extern "C" REX_FUNC(__imp__XamShowGameInviteUI) {
++  GUIDE_TRACE("XamShowGameInviteUI");
++  return __imp__XamShowFriendsUI(ctx, base);
++}
++
++REX_HOOK_RAW(sub_920A41D8) {
++  // btnPrivacySettings is at +92, next to the separate Friends control.
++  if (ctx.r3.u32 && ctx.r4.u32 && ctx.r6.u32 &&
++      ctx.r4.u32 == REX_LOAD_U32(ctx.r3.u32 + 92)) {
++    rexglue_guide::ShowMenu("uno.communication_privacy");
++    REX_STORE_U32(ctx.r6.u32, 1);
++    SetResult(ctx, 0);
++    return;
++  }
++  // The Multiplayer scene stores btnCommunityFriends at +104. Bypass its
++  // legacy player-slot submenu and open the active player's Friends list.
++  if (ctx.r3.u32 && ctx.r4.u32 && ctx.r6.u32 &&
++      ctx.r4.u32 == REX_LOAD_U32(ctx.r3.u32 + 104)) {
++    constexpr uint32_t kActiveMultiplayerUser = 0x923EDF44;
++    REX_STORE_U32(ctx.r6.u32, 1);
++    ctx.r3.u64 = REX_LOAD_U32(kActiveMultiplayerUser);
++    return __imp__XamShowFriendsUI(ctx, base);
++  }
++  __imp__sub_920A41D8(ctx, base);
+ }
+ 
+ // XamUserGetSigninState(user_index)

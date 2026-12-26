@@ -1,0 +1,419 @@
+--- a/src/live_stats.cpp
++++ b/src/live_stats.cpp
+@@ -15,9 +15,14 @@
+ #include <bit>
+ #include <cctype>
+ #include <chrono>
++#include <cmath>
++#include <charconv>
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
++#include <filesystem>
++#include <fstream>
++#include <limits>
+ #include <map>
+ #include <mutex>
+ #include <string>
+@@ -25,8 +30,10 @@
+ #include <vector>
+ 
+ #include <nlohmann/json.hpp>
++#include <rl_achievements.h>
+ #include <rex/logging.h>
+ #include <rex/system/kernel_state.h>
++#include <rex/system/xam/user_profile.h>
+ #include <rex/system/util/xdbf_utils.h>
+ #include <rex/system/xenumerator.h>
+ 
+@@ -43,6 +50,17 @@
+ constexpr uint32_t kSuccess = 0;
+ constexpr uint32_t kNoMoreFiles = 18;
+ constexpr uint32_t kFunctionFailed = 1627;
++constexpr uint32_t kUnoTitle = 0x584107F3;
++constexpr uint32_t kUnoSinglePlayerView = 1;  // TU5 XVC2: "Single Player".
++bool UnoSinglePlayerAlias(uint32_t title, uint64_t xuid, const LiveSnapshot& account) {
++  auto* kernel = REX_KERNEL_STATE();
++  const auto* profile = kernel ? kernel->user_profile() : nullptr;
++  return title == kUnoTitle && xuid && profile && xuid == profile->xuid() &&
++         account.signed_in && account.me.xuid && account.me.xuid != xuid;
++}
++
++std::mutex g_launcher_wins_mutex;
++std::filesystem::path g_launcher_wins_root;
+ 
+ constexpr uint16_t kColumnRank = 0xFFFF;
+ constexpr uint16_t kColumnRating = 0xFFFE;
+@@ -170,6 +188,11 @@
+   return t;
+ }
+ 
++// XUserReadStats and the leaderboard enumerators accept zero for this title.
++uint32_t ResolveTitleId(uint32_t title_id) {
++  return title_id ? title_id : REX_KERNEL_STATE()->title_id();
++}
++
+ http::Response Api(const std::string& path, const json& body) {
+   const LiveSnapshot s = live::Snapshot();
+   if (!s.signed_in || s.token.empty()) return {};
+@@ -185,7 +208,9 @@
+     return json::array();
+   }
+   try {
+-    return json::parse(r.body).value("views", json::array());
++    const auto body = json::parse(r.body);
++    const auto list = body.find("views");
++    return list != body.end() && list->is_array() ? *list : json::array();
+   } catch (...) {
+     return json::array();
+   }
+@@ -214,13 +239,50 @@
+ 
+ }  // namespace
+ 
++void ConfigureUnoLauncherLeaderboard(const std::filesystem::path& user_data_root) {
++  std::lock_guard lock(g_launcher_wins_mutex);
++  g_launcher_wins_root = user_data_root / "launcher-online-wins";
++}
++
++bool RecordUnoOnlineWin(uint64_t xuid) {
++  std::lock_guard lock(g_launcher_wins_mutex);
++  if (g_launcher_wins_root.empty() || xuid == 0) return false;
++  std::error_code error;
++  std::filesystem::create_directories(g_launcher_wins_root, error);
++  if (error) return false;
++
++  const std::string name = HexId(xuid, 16);
++  const auto path = g_launcher_wins_root / name;
++  int32_t wins = 0;
++  if (std::filesystem::exists(path, error)) {
++    std::ifstream saved(path);
++    if (!(saved >> wins) || wins < 0) return false;
++  }
++  if (error || wins == std::numeric_limits<int32_t>::max()) return false;
++
++  // Save the count before publishing it. A subsequent launch continues
++  // counting from the last successful write, even when launched directly.
++  const auto pending_path = g_launcher_wins_root / (name + ".pending");
++  std::ofstream pending(pending_path, std::ios::trunc);
++  if (!(pending << ++wins << '\n')) return false;
++  pending.close();
++  if (!pending) return false;
++  std::filesystem::rename(pending_path, path, error);
++  if (error) return false;
++
++  rl_ach_lboard(1, wins);
++  return true;
++}
+ // XSessionWriteStats: {session, padding, XUID (aligned, at +8), view count,
+ // XSESSION_VIEW_PROPERTIES* (view id, property count, XUSER_PROPERTY*)}, 0x18
+ // bytes (Nuts & Bolts' XSessionWriteStats, sub_82C52200, std's the XUID at +8).
+-uint32_t WriteStats(const uint8_t* buf) {
++uint32_t WriteStats(const uint8_t* buf, std::optional<bool>* uno_online_result) {
+   const LiveSnapshot s = live::Snapshot();
+   const uint64_t xuid = Load64(buf + 8);
+-  if (xuid != s.me.xuid) {
++  auto* kernel = REX_KERNEL_STATE();
++  if (!kernel || !s.signed_in || !s.me.xuid) return kSuccess;
++  const bool local_single_player = UnoSinglePlayerAlias(kernel->title_id(), xuid, s);
++  if (!local_single_player && xuid != s.me.xuid) {
+     // Only the signed-in player's own stats go to the server.
+     REXKRNL_INFO("RexLiveless: XSessionWriteStats for {:016X} skipped (not this player)", xuid);
+     return kSuccess;
+@@ -235,6 +297,9 @@
+   for (uint32_t v = 0; views && v < num_views && v < 64; ++v) {
+     const uint8_t* view = views + v * 12;
+     const uint32_t view_id = Load32(view);
++    // The offline user identity can represent this account only on UNO's own
++    // Single Player view, never Ranked, Player Match, or another user's row.
++    if (local_single_player && view_id != kUnoSinglePlayerView) continue;
+     const uint8_t* props = At(Load32(view + 8));
+     const auto* columns = ViewColumns(view_id);
+     if (!columns || !props) {
+@@ -244,12 +309,24 @@
+     json list = json::array();
+     for (uint32_t i = 0; i < Load32(view + 4) && i < 64; ++i) {
+       const uint8_t* prop = props + i * kPropertySize;
++      // TU5 writes this Boolean win result per match to both the native
++      // Ranked Match (4) and Player Match (5) views.
++      if (uno_online_result && s.signed_in && xuid && (view_id == 4 || view_id == 5) &&
++          Load32(prop) == 0x10000031 && prop[8] == kTypeInt32) {
++        const auto won = Load32(prop + 16);
++        if (won == 1 || (won == 0 && !uno_online_result->has_value())) *uno_online_result = won == 1;
++      }
+       for (const Field& f : *columns) {
+         if (f.property != Load32(prop) || f.attr == kColumnRank || f.attr == kColumnGamerName ||
+             f.attr == kColumnAttachmentSize) {
+           continue;
+         }
+         json c = PropertyValue(prop);
++        if (kernel->title_id() == kUnoTitle && f.attr == kColumnRating) {
++          const auto& score = c["value"];
++          if (!score.is_number_integer() || score.get<int64_t>() < 0 ||
++              score.get<int64_t>() > std::numeric_limits<int32_t>::max()) continue;
++        }
+         c["attr"] = f.attr;
+         c["op"] = Aggregation(f);
+         list.push_back(std::move(c));
+@@ -261,7 +338,12 @@
+   json body = {{"title_id", HexId(REX_KERNEL_STATE()->title_id(), 8)}, {"build", live::Build()}, {"views", std::move(out)}};
+   std::thread([body = std::move(body)] {
+     const auto r = Api("/api/leaderboards/write", body);
+-    if (r.status == 200) return;
++    if (r.status == 200) {
++      REXKRNL_INFO("RexLiveless: accepted leaderboard submission for title {} (build {}, {} views)",
++                   body.at("title_id").get<std::string>(), body.at("build").get<std::string>(),
++                   body.at("views").size());
++      return;
++    }
+     // Refused (an old build, too many posts): the title was already told it
+     // worked, so the player hears why from the Guide.
+     std::string why;
+@@ -392,6 +474,8 @@
+     rows_ptrs.push_back(next);
+     next += uint32_t(rows) * (kRowSize + uint32_t(specs[v].columns.size()) * kColumnSize);
+   }
++  const bool uno = REX_KERNEL_STATE()->title_id() == 0x584107F3;
++  const auto profiles = uno ? live::Snapshot() : LiveSnapshot{};
+   Space space{next, out_ptr + out_size};
+   Store32(out, uint32_t(specs.size()));
+   Store32(out + 4, specs.empty() ? 0 : views_ptr);
+@@ -408,7 +492,24 @@
+       const json& row = rows[r];
+       uint8_t* dst = At(rows_ptrs[v] + uint32_t(r) * kRowSize);
+       std::memset(dst, 0, kRowSize);
+-      Store64(dst, std::strtoull(row.value("xuid", std::string("0")).c_str(), nullptr, 16));
++      const auto text = row.value("xuid", std::string());
++      uint64_t xuid = 0;
++      const auto parsed = std::from_chars(text.data(), text.data() + text.size(), xuid, 16);
++      if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size()) xuid = 0;
++      Store64(dst, xuid);
++      if (uno && xuid && profiles.signed_in && xuid != profiles.me.xuid) {
++        int picture = -1;
++        const auto pic = row.find("gamerpic");
++        if (pic != row.end() && pic->is_number_integer()) {
++          const auto id = pic->get<int64_t>();
++          if (id >= 0 && id <= std::numeric_limits<int>::max()) picture = static_cast<int>(id);
++        } else {
++          const auto person = std::find_if(profiles.friends.begin(), profiles.friends.end(),
++                                           [xuid](const Friend& f) { return f.profile.xuid == xuid; });
++          if (person != profiles.friends.end()) picture = person->profile.gamerpic;
++        }
++        live::RecordUnoLeaderboardGamerpic(profiles.me.xuid, xuid, picture);
++      }
+       Store32(dst + 8, row.value("rank", 0u));
+       Store64(dst + 0x10, uint64_t(int64_t(row.value("rating", 0.0))));
+       const std::string gamertag = row.value("gamertag", std::string());
+@@ -446,7 +547,7 @@
+ // checked the buffer is big enough for every player having a row. Players
+ // without one come back unranked with empty columns.
+ uint32_t ReadStats(const uint8_t* buf) {
+-  const uint32_t title_id = Load32(buf);
++  const uint32_t title_id = ResolveTitleId(Load32(buf));
+   const uint32_t num_xuids = std::min<uint32_t>(Load32(buf + 4), 100);
+   const uint8_t* xuids = At(Load32(buf + 8));
+   const auto specs = ReadSpecs(Load32(buf + 16), Load32(buf + 12));
+@@ -460,22 +561,49 @@
+     players.push_back(Load64(xuids + i * 8));
+     hex.push_back(HexId(players.back(), 16));
+   }
++  const LiveSnapshot s = live::Snapshot();
++  const bool includes_single = std::any_of(specs.begin(), specs.end(),
++      [](const Spec& view) { return view.view == kUnoSinglePlayerView; });
++  const bool needs_alias = includes_single && std::any_of(players.begin(), players.end(),
++      [&](uint64_t id) { return UnoSinglePlayerAlias(title_id, id, s); });
++  if (needs_alias && std::find(players.begin(), players.end(), s.me.xuid) == players.end()) hex.push_back(HexId(s.me.xuid, 16));
+   const json found = Read({{"title_id", HexId(title_id, 8)}, {"views", ViewIds(specs)}, {"by", "players"}, {"xuids", hex}});
+ 
+-  // A row per player, in the order asked, whether or not they're ranked.
+-  const LiveSnapshot s = live::Snapshot();
++  // A row per player, in the order and identity the native game asked for.
+   json views = json::array();
+   for (size_t v = 0; v < specs.size(); ++v) {
+-    const json view = v < found.size() ? found[v] : json::object();
++    const json empty = json::object();
++    const json& view = found.is_array() && v < found.size() && found[v].is_object()
++        ? found[v] : empty;
++    const auto candidates = view.find("rows");
+     json rows = json::array();
+     for (uint64_t xuid : players) {
+       json row = {{"xuid", HexId(xuid, 16)}, {"gamertag", Gamertag(s, xuid)}, {"rank", 0}, {"rating", 0}};
+-      for (const json& r : view.value("rows", json::array())) {
+-        if (std::strtoull(r.value("xuid", std::string("0")).c_str(), nullptr, 16) == xuid) row = r;
++      const bool alias = specs[v].view == kUnoSinglePlayerView && UnoSinglePlayerAlias(title_id, xuid, s);
++      const uint64_t expected = alias ? s.me.xuid : xuid;
++      if (expected && candidates != view.end() && candidates->is_array()) {
++        for (const json& r : *candidates) {
++          const auto field = r.find("xuid");
++          if (field == r.end() || !field->is_string()) continue;
++          const auto& hex_id = field->get_ref<const std::string&>();
++          uint64_t id = 0;
++          const auto [end, err] = std::from_chars(hex_id.data(), hex_id.data() + hex_id.size(), id, 16);
++          if (err != std::errc() || end != hex_id.data() + hex_id.size() || id != expected) continue;
++          row = r;
++          if (alias) row["xuid"] = HexId(xuid, 16);
++          break;
++        }
+       }
+       rows.push_back(std::move(row));
+     }
+-    views.push_back({{"total", view.value("total", 0u)}, {"rows", std::move(rows)}});
++    uint32_t total = 0;
++    if (const auto field = view.find("total"); field != view.end() && field->is_number_integer()) {
++      if (field->is_number_unsigned() || field->get<int64_t>() >= 0) {
++        const auto value = field->get<uint64_t>();
++        if (value <= std::numeric_limits<uint32_t>::max()) total = uint32_t(value);
++      }
++    }
++    views.push_back({{"total", total}, {"rows", std::move(rows)}});
+   }
+   WriteResults(out_ptr, out_size, specs, views);
+   REXKRNL_INFO("RexLiveless: XUserReadStats {} view(s), {} player(s)", specs.size(), players.size());
+@@ -519,34 +647,85 @@
+ };
+ std::mutex g_boards_mutex;
+ std::map<uint32_t, CachedBoard> g_boards;
+-
+-BoardRow ParseRow(const json& r) {
+-  return {r.value("rank", 0u), std::strtoull(r.value("xuid", std::string("0")).c_str(), nullptr, 16),
+-          r.value("gamertag", std::string()), int64_t(r.value("rating", 0.0))};
+-}
+-
+-void ReadBoard(uint32_t view_id) {
+-  const std::string title = HexId(REX_KERNEL_STATE()->title_id(), 8);
++uint64_t g_boards_account = 0;
++std::string g_boards_host;
++uint64_t g_boards_generation = 0;
++
++std::optional<uint32_t> BoardUnsigned(const json& obj, const char* field, uint32_t limit) {
++  const auto it = obj.find(field);
++  if (it == obj.end() || !it->is_number_integer()) return {};
++  if (it->is_number_unsigned()) {
++    const auto n = it->get<uint64_t>();
++    return n <= limit ? std::optional<uint32_t>(uint32_t(n)) : std::nullopt;
++  }
++  const auto n = it->get<int64_t>();
++  return n >= 0 && uint64_t(n) <= limit ? std::optional<uint32_t>(uint32_t(n)) : std::nullopt;
++}
++
++const json* BoardRowsFromView(const json& views) {
++  if (!views.is_array() || views.empty() || !views.front().is_object()) return nullptr;
++  const auto rows = views.front().find("rows");
++  return rows != views.front().end() && rows->is_array() ? &*rows : nullptr;
++}
++
++BoardRow ParseRow(const json& r, bool uno) {
++  BoardRow row;
++  if (!r.is_object()) { row.rating_valid = false; return row; }
++  row.rank = BoardUnsigned(r, "rank", uno ? uint32_t(INT32_MAX) : UINT32_MAX).value_or(0u);
++  if (const auto p = r.find("xuid"); p != r.end() && p->is_string()) {
++    const auto& hex = p->get_ref<const std::string&>();
++    const auto [end, error] = std::from_chars(hex.data(), hex.data()+hex.size(), row.xuid, 16);
++    if (error != std::errc() || end != hex.data()+hex.size()) row.xuid = 0;
++  }
++  if (const auto p = r.find("gamertag"); p != r.end() && p->is_string()) row.gamertag = p->get<std::string>();
++  if (const auto pic = BoardUnsigned(r, "gamerpic", uint32_t(INT32_MAX))) row.gamerpic = int(*pic);
++  const auto p = r.find("rating");
++  const double rating = p != r.end() && p->is_number() ? p->get<double>() : NAN;
++  row.rating_valid = std::isfinite(rating) && rating >= -0x1p63 && rating < 0x1p63 &&
++                     (!uno || (rating >= 0 && rating <= std::numeric_limits<int32_t>::max()));
++  if (row.rating_valid) row.rating = static_cast<int64_t>(rating);
++  return row;
++}
++
++void ReadBoard(uint32_t view_id, uint32_t title_id, uint64_t account, uint64_t generation) {
++  const std::string title = HexId(title_id, 8);
++  const bool uno = title_id == 0x584107F3;
+   Board board;
+   board.loading = false;
+   const json top = Read({{"title_id", title}, {"views", json::array({view_id})}, {"by", "rank"}, {"start", 1}, {"count", kBoardRows}});
+-  if (top.empty()) {
++  const auto* rows = BoardRowsFromView(top);
++  if (!rows) {
+     board.failed = true;
+   } else {
+-    board.total = top[0].value("total", 0u);
+-    for (const json& r : top[0].value("rows", json::array())) board.rows.push_back(ParseRow(r));
++    const auto reported_total = BoardUnsigned(top.front(), "total", UINT32_MAX);
++    board.total = reported_total.value_or(0u);
++    for (const json& r : *rows) {
++      auto row = ParseRow(r, uno);
++      if (row.xuid && !row.gamertag.empty()) board.rows.push_back(std::move(row));
++    }
+     // The player's own row when it's below the top ones.
+-    const uint64_t me = live::Snapshot().me.xuid;
++    const uint64_t me = account;
+     const bool listed = std::any_of(board.rows.begin(), board.rows.end(), [&](const BoardRow& r) { return r.xuid == me; });
+-    if (me && !listed && board.total > board.rows.size()) {
++    board.own_rank_known = listed || (reported_total.has_value() && board.total <= board.rows.size());
++    if (me && !board.own_rank_known) {
+       const json mine = Read({{"title_id", title}, {"views", json::array({view_id})}, {"by", "players"}, {"xuids", json::array({HexId(me, 16)})}});
+-      if (!mine.empty()) {
+-        for (const json& r : mine[0].value("rows", json::array())) board.rows.push_back(ParseRow(r));
++      if (const auto* own_rows = BoardRowsFromView(mine)) {
++        for (const json& r : *own_rows) {
++          auto row = ParseRow(r, uno);
++          if (row.xuid == me && !row.gamertag.empty()) board.rows.push_back(std::move(row));
++        }
++        board.own_rank_known = own_rows->empty() || std::any_of(board.rows.begin(), board.rows.end(),
++            [&](const BoardRow& row) { return row.xuid == me; });
+       }
+     }
+   }
+   std::lock_guard lock(g_boards_mutex);
+-  CachedBoard& cached = g_boards[view_id];
++  const auto active = live::Snapshot();
++  if (!active.signed_in || g_boards_generation != generation || active.me.xuid != account ||
++      active.server_host != g_boards_host) return;
++  const auto found = g_boards.find(view_id);
++  if (found == g_boards.end()) return;
++  auto& cached = found->second;
+   cached.board = std::move(board);
+   cached.read_at = std::chrono::steady_clock::now();
+   cached.reading = false;
+@@ -560,14 +739,35 @@
+ }
+ 
+ Board TopRows(uint32_t view_id) {
++  const auto profile = live::Snapshot();
++  auto* kernel = REX_KERNEL_STATE();
++  if (!kernel || !profile.signed_in || !profile.me.xuid) return {.loading = false, .failed = true};
++  const auto title_id = kernel->title_id();
+   std::lock_guard lock(g_boards_mutex);
++  if (g_boards_account != profile.me.xuid || g_boards_host != profile.server_host) {
++    g_boards_account = profile.me.xuid;
++    g_boards_host = profile.server_host;
++    ++g_boards_generation;
++    g_boards.clear();
++  }
+   auto [it, added] = g_boards.try_emplace(view_id);
+   CachedBoard& cached = it->second;
+   if (!cached.reading && (added || std::chrono::steady_clock::now() - cached.read_at >= kBoardRefresh)) {
+     cached.reading = true;
+-    std::thread(ReadBoard, view_id).detach();
++    std::thread(ReadBoard, view_id, title_id, profile.me.xuid, g_boards_generation).detach();
+   }
+   return cached.board;
++}
++
++std::optional<BoardRow> CachedBoardPlayer(uint64_t xuid) {
++  const auto profile = live::Snapshot();
++  std::lock_guard lock(g_boards_mutex);
++  if (!xuid || !profile.signed_in || profile.me.xuid != g_boards_account ||
++      profile.server_host != g_boards_host) return {};
++  for (const auto& entry : g_boards) {
++    for (const auto& row : entry.second.board.rows) if (row.xuid == xuid) return row;
++  }
++  return {};
+ }
+ 
+ }  // namespace rexglue_guide::stats
+@@ -583,7 +783,7 @@
+   uint8_t* size_out = At(ctx.r9.u32);
+   uint8_t* handle_out = At(ctx.r10.u32);
+   if (!s.signed_in || !handle_out) return CallOriginal("__imp__XamUserCreateStatsEnumerator", ctx, base);
+-  const uint32_t title_id = ctx.r3.u32, kind = ctx.r4.u32;
++  const uint32_t title_id = ResolveTitleId(ctx.r3.u32), kind = ctx.r4.u32;
+   const uint64_t pivot = ctx.r5.u64;
+   const uint32_t num_rows = std::min<uint32_t>(ctx.r6.u32, 100);
+   auto specs = ReadSpecs(ctx.r8.u32, ctx.r7.u32);

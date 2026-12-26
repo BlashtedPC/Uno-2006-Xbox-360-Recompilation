@@ -1,0 +1,83 @@
+{
+  "size": 1642496,
+  "modified": 1797379226,
+  "sha256": "59b20f599ad6adeec432db533f05f752dc92c4c01e2f6d6c6b382dcf962221a7",
+  "table": {
+    "title_id": "584107F3",
+    "achievements": [
+      {
+        "id": 1,
+        "title": "UNO!",
+        "description": "Successfully call UNO! and win the game.",
+        "gamerscore": 10
+      },
+      {
+        "id": 2,
+        "title": "Bluff",
+        "description": "Successfully bluff on a Wild Draw Four twice in the same game.",
+        "gamerscore": 10
+      },
+      {
+        "id": 3,
+        "title": "Multiplayer",
+        "description": "Complete a 4-player game of UNO®, in any mode, on Xbox Live.",
+        "gamerscore": 10
+      },
+      {
+        "id": 4,
+        "title": "Quick Change Artist",
+        "description": "Change the color of the discard pile 5 or more times in a single round.",
+        "gamerscore": 15
+      },
+      {
+        "id": 5,
+        "title": "Wild Abandon",
+        "description": "Go out with a Wild or Wild Draw Four card.",
+        "gamerscore": 20
+      },
+      {
+        "id": 6,
+        "title": "Ace!",
+        "description": "Go out without ever drawing a card.",
+        "gamerscore": 20
+      },
+      {
+        "id": 7,
+        "title": "Wild Thing",
+        "description": "Successfully play 40 Wild or Wild Draw Four cards.",
+        "gamerscore": 15
+      },
+      {
+        "id": 8,
+        "title": "Skip to My Lou",
+        "description": "Play 40 Skip cards.",
+        "gamerscore": 15
+      },
+      {
+        "id": 9,
+        "title": "Twister",
+        "description": "Play 40 Reverse cards.",
+        "gamerscore": 15
+      },
+      {
+        "id": 10,
+        "title": "High Noon",
+        "description": "Play 40 Draw Two cards.",
+        "gamerscore": 15
+      },
+      {
+        "id": 11,
+        "title": "Devotee",
+        "description": "Win 40 games of UNO®.",
+        "gamerscore": 25
+      },
+      {
+        "id": 12,
+        "title": "UNO Shark",
+        "description": "Win ten 4-player games of UNO®, in any mode, on Xbox Live.",
+        "gamerscore": 30
+      }
+    ]
+  },
+  "error": null
+}

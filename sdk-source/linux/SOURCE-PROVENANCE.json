@@ -1,0 +1,122 @@
+{
+  "rexglue-variant/matching-ffmpeg-source.tar.gz": {
+    "archive": "rexglue-variant/matching-ffmpeg-source.tar.xz",
+    "sha256": "ae9b9cb4117158baa4ec2a987429272333fe60e95641921491ad1031279dea56",
+    "uncompressed_tar_sha256": "6cb233d2ff8ea355e16eca55d274430b0256a930bb2860bc6907a65ab4fd9873",
+    "original_gzip_sha256": "5c993438b33eec264345d52aaafc177ca91345f7235fbc4f1aaae1b9dd2268d7"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/cli11-bfffd37e1f80.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/cli11-bfffd37e1f80.tar.xz",
+    "sha256": "85d838e0c4b05071ce6d10cec017717e9423aea0adcd69c85715eed40f815773",
+    "uncompressed_tar_sha256": "3968ea89f12e13e0db5fd34a491b21a57d4a5e5f4a348899bd8fa43855f683dc",
+    "original_gzip_sha256": "414d89907c848bfd373359406817682ee0560d463395a295f0fa1b1bc75b6872"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/fmt-407c905e45ad.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/fmt-407c905e45ad.tar.xz",
+    "sha256": "bf252f54052165d066c809e265f9e4c2c8fddd1398b9516c277fe607338a4601",
+    "uncompressed_tar_sha256": "e15e95cc21dba4d62489a959b459c1aa51c483c2cf94d2810a3a1555b43e30ea",
+    "original_gzip_sha256": "08d3f9714214053febb86b74c83602e0220070c281966fc55d28187dcf0db936"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/glslang-f4f1d8a352ca.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/glslang-f4f1d8a352ca.tar.xz",
+    "sha256": "99b8f90b5028d3fc8ca8ad28fde0101901dd1f75723864aa32be69a25cc99d13",
+    "uncompressed_tar_sha256": "816b31d22383428745a59cd250f86265e0e3247b340ce3387b6b9f3501861751",
+    "original_gzip_sha256": "8f6595ff36445219c9520c443e0296f4a0dbc4bb1334eb38b0db6ab36220e205"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/imgui-6d910d5487d1.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/imgui-6d910d5487d1.tar.xz",
+    "sha256": "299e8d2f3f6b176357ea35d5b16947cab9ea5707b32dd0b9a837f74a24be0405",
+    "uncompressed_tar_sha256": "887789fce4e52b30e42b609dea3782b31ea0c99a66cf531dfc5f4c63d5aeab8c",
+    "original_gzip_sha256": "307860c43adb351079407e8eb5546529d7512611f069afff804ddfa5e7eb8889"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/inja-7d1b4600b685.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/inja-7d1b4600b685.tar.xz",
+    "sha256": "c0981478a53a323338f52d9f8f20ca440188bea2facffca8189677055e06275e",
+    "uncompressed_tar_sha256": "1162ce16134b409fdd381b8899dbce3b172d2874b1f0a08e06feb9d31b3ea40d",
+    "original_gzip_sha256": "2d09c32f673190a233fbad8683b509161187fd97df4561feddc81012d00ff962"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/libmspack-305907723a4e.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/libmspack-305907723a4e.tar.xz",
+    "sha256": "7e0f07cefe1b426558e36cecc47f10aa44f37dab254bce5fc3e25b2cca3aedc3",
+    "uncompressed_tar_sha256": "8772ea127d0e09f6ae60e7780634fbf0467e26fa0dc429bc207395b0117c447a",
+    "original_gzip_sha256": "e864029de1b541a526f0e5c7562da6c3df16029afb31b34f2f2a120100e4f9ef"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/o1heap-388a73fd9007.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/o1heap-388a73fd9007.tar.xz",
+    "sha256": "482341d3eed1b4861cc69a166fe40ca0b4d7329abdd8ddd0b0c016001c18357f",
+    "uncompressed_tar_sha256": "d2b40740aadb7de465113140dd674fb8be3e79f995fee0f309e8a6f00767eec9",
+    "original_gzip_sha256": "1022fbae4506deaa33a994c77cc6accafef44592ecaa57457a9765ab179f6af6"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/sdl3-8bf3b7215ad9.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/sdl3-8bf3b7215ad9.tar.xz",
+    "sha256": "fe8be7f487c5b300c698741f872686a8bff4e066927ebe42289f1b1dbdac1a16",
+    "uncompressed_tar_sha256": "f94b071ff0b1deceb5dd923671c3f526cdefb4d7ab08e7fd30ecaee4e7d57eda",
+    "original_gzip_sha256": "f61fa08efd60b84efe7a1298aa801e64bd16993c97bf1fb13896bc3785e3e663"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/simde-71fd833d9666.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/simde-71fd833d9666.tar.xz",
+    "sha256": "e4825429f147477a012efdc542946865d2050c842b2e1a5787453f83ff5841b3",
+    "uncompressed_tar_sha256": "4ee6ec58eeec9b895f049cfbde9a9233f0803e2f92be903a32a4716bd075ed17",
+    "original_gzip_sha256": "88bff38dcb74234442aac366628096ecf72e080462a6835fcd2098975d50c7de"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/spdlog-79524ddd08a4.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/spdlog-79524ddd08a4.tar.xz",
+    "sha256": "ad3f483834e286c977708ec77982fd6b0c620a4e26204575b7deed1448056fbf",
+    "uncompressed_tar_sha256": "c62402f7e83d1ca5cab47687c0950d17b420ef2e149390a91f64df5a437ba9be",
+    "original_gzip_sha256": "ae07e5de994741b5392c3997aabedc4e912a472950c81b8569d9dcf6ed539750"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/spirv-headers-29981f652416.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/spirv-headers-29981f652416.tar.xz",
+    "sha256": "b1fc87088b6f526b249fe807785d82c28399f0cbbf8a5edfc146e071f26e919f",
+    "uncompressed_tar_sha256": "bd77e8d5e6b94302c1aa9b83b802e22296e596c9971a17c339259cfb5d9bb9d9",
+    "original_gzip_sha256": "3d55876fc1b14585b5926ca14abd8030f8e8df31b264b3665c73389344a58208"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/spirv-tools-9a49b0883b9b.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/spirv-tools-9a49b0883b9b.tar.xz",
+    "sha256": "e13951b1975054f8d9a8a424898f1c2fb29db4ab4fe9649df36aa471130d8a12",
+    "uncompressed_tar_sha256": "74c00539c4aa2615b563a833503e59e37da5a0155f8f29425730fc2527b834d8",
+    "original_gzip_sha256": "e0cb4f3d1d63dfc19e584be8e8d4fb5d095f91d5d63dea5cae8f338358c0f02f"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/tomlplusplus-30172438cee6.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/tomlplusplus-30172438cee6.tar.xz",
+    "sha256": "3c1033d2b69a3db39aa4a1ec34ddc9e86387ec1fda4ae47385f979f1922de752",
+    "uncompressed_tar_sha256": "e95cfbddaf265bfb32d3dcecfe5912fc89c41aa0bad74e3a058fd9af2d4b6a2a",
+    "original_gzip_sha256": "07cb75666649497798cb7353c5493d77d9eb16d79b276a0c4c245eb875dc1fd4"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/utfcpp-63d64de49fd6.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/utfcpp-63d64de49fd6.tar.xz",
+    "sha256": "9863b10f4858d1dcc585b00a3503ed4fc6939e0a29b93611576304f3d3a3f4fd",
+    "uncompressed_tar_sha256": "e2efffba88d390943731954ea914eaae071cae1be73cb990852d47cf72c33b5c",
+    "original_gzip_sha256": "ef988ec99f99e63553f3be15b2c14f380d7139031fdbfcf52e57749f2e2a7c27"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/vulkan-headers-e3b1eec08173.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/vulkan-headers-e3b1eec08173.tar.xz",
+    "sha256": "05b8687cc9b04d327d299e1278fa18dc06a9dbeaab1bd8e2122651a1c8ff3279",
+    "uncompressed_tar_sha256": "da95210f0a5e68e434e24dd3db51e7904890caaf39dcda12272ee9caae19730b",
+    "original_gzip_sha256": "1048fb5c054e39275e0c0a40e7a7c35ca92b3350cc4d2f2bebd46db2f131e9c5"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/vulkan-loader-5f157b62e333.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/vulkan-loader-5f157b62e333.tar.xz",
+    "sha256": "e3c70930a138344561573ec471308407a26507d5cc11eb8ebaf88bc2bcc04f9a",
+    "uncompressed_tar_sha256": "494786d52ffd1e3fc59308ef1c57982e0c29edce63ca2509115b1530f94a2c50",
+    "original_gzip_sha256": "98fb581fafee8c5ae880b1999e67784710167c5b8120b1d73f45e19ebb2dfab1"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/vulkan-memory-allocator-1d8f600fd424.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/vulkan-memory-allocator-1d8f600fd424.tar.xz",
+    "sha256": "5f72eb5d1ef632a415f13e914027671b1085fcf7619a08b75cf8e1f887418374",
+    "uncompressed_tar_sha256": "393694c4a83b7f6cc8e3a369ef20b95328e9c30e52c323af131887123211a432",
+    "original_gzip_sha256": "0c9ddbaf3462d0fee0825e5cb1fe8942201c7a2319df0120a56d5e93e35b3e1c"
+  },
+  "rexglue-variant/pinned-sdk-dependencies/xxHash-e626a72bc232.tar.gz": {
+    "archive": "rexglue-variant/pinned-sdk-dependencies/xxHash-e626a72bc232.tar.xz",
+    "sha256": "1571498f04c35d8e11e6b966b79c1a457c052b8e85fcdab143abf71139abf188",
+    "uncompressed_tar_sha256": "e776118585772cdec089191339575ac706e34bc795ce505f370be4e704c69435",
+    "original_gzip_sha256": "a71d283d7ae7af8f4fbd8c6c3675e4aaf2d0ef396f4d821e99eebea5667b4fd0"
+  },
+  "rexglue-variant/upstream-sdk-source.tar.gz": {
+    "archive": "rexglue-variant/upstream-sdk-source.tar.xz",
+    "sha256": "a66e1107fe09f5df5b37cb54a43eb17b9c5c8241ff21edf0a78e5633ffa43400",
+    "uncompressed_tar_sha256": "ebd708c8f2f39809d667f8abc34ebcf326957549278f3ee26837bffcfe31a6f8",
+    "original_gzip_sha256": "b632485544ef329b93b7a4198f80f7e0ad44b0cf481a105128afc682d14f1d41"
+  }
+}

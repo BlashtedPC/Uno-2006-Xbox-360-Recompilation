@@ -1,0 +1,77 @@
+--- a/src/guide_common.h
++++ b/src/guide_common.h
+@@ -1,4 +1,6 @@
+ #pragma once
++
++#include <rexglue_guide/guide.h>
+ // What the Guide's parts share: its pages and rows, prompts and toasts, and
+ // small helpers.
+ 
+@@ -25,12 +27,14 @@
+ enum class PageKind {
+   kHome,
+   kSocial,
++  kRecentPlayers,
+   kGames,
+   kSettings,
+   kFriends,
+   kRequests,
+   kNotifications,
+   kAchievements,
++  kUnoProgression,
+   kLeaderboards,
+   kLeaderboard,  // arg: the view id
+   kGamercard,
+@@ -95,6 +99,9 @@
+   // doesn't move what's under the pointer. Pad and keys hand it back.
+   bool free_scroll = false;
+   float scroll_goal = 0.0f;
++  uint64_t profile_xuid = 0;
++  int profile_gamerpic = -1;
++  bool profile_name_verified = true;
+ };
+ 
+ inline void HoldScroll(Page& page) {
+@@ -151,6 +158,11 @@
+   std::string label;
+   std::string sub;     // second line; makes the row tall
+   std::string detail;  // small caps on the right
++  std::string hint;    // shown on mouse hover
++  Menu::PreviewPainter preview;
++  std::vector<std::string> tabs;
++  int tab_index = 0;
++  std::function<void(int)> select_tab;
+   int gamerpic = -1;   // avatar on the left
+   ImTextureID icon = 0;
+   // The icon, asked for only while the row is on screen (one that downloads,
+@@ -158,6 +170,7 @@
+   // *loading.
+   std::function<ImTextureID(bool* loading)> lazy_icon;
+   bool icon_dim = false;
++  bool gold_star = false;
+   std::optional<ui::Glyph> glyph;  // drawn on the right
+   std::vector<int> avatars;        // small avatars on the right
+   bool unread = false;
+@@ -209,8 +222,22 @@
+   std::vector<Row> rows;
+   std::vector<InnerHit> inner_hits;
+   std::vector<std::pair<ImVec2, ImVec2>> row_hits;
++  std::pair<ImVec2, ImVec2> scroll_down_hit{};
++  std::vector<std::pair<ImVec2, ImVec2>> tab_hits;
+   std::vector<std::pair<ImVec2, ImVec2>> slider_hits;  // per row; empty unless a slider
+   int dragging_slider = -1;
++#if defined(UNO_ANDROID_PORT)
++  int touch_slider = -1;
++  uint64_t touch_device = 0, touch_finger = 0;
++  bool touch_seen = false;
++  enum class TouchDrag { kNone, kPending, kVertical, kConsumed };
++  TouchDrag touch_drag = TouchDrag::kNone;
++  const Page* touch_page = nullptr;
++  ImVec2 touch_origin{};
++  float touch_last_y = 0.0f;
++  float touch_slider_x = 0.0f;
++  std::string touch_slider_label;
++#endif
+   // The scroll bar as last drawn, and its knob being dragged (dragging_scroll,
+   // held drag_grab below the knob's top).
+   struct ScrollBar {

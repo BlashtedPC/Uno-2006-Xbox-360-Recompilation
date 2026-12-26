@@ -1,0 +1,25 @@
+--- a/src/input.h
++++ b/src/input.h
+@@ -17,6 +17,14 @@
+   int type = 0;             // SDL_GamepadType
+   int face_labels[4] = {};  // SDL_GamepadButtonLabel of south, east, west, north
+ };
++
++struct PromptInput {
++  bool keyboard = false;
++  PadStyle style;
++};
++
++// Called from UNO's render thread so the prompts follow the player's input.
++PromptInput TitlePromptInput();
+ 
+ // The pads together as one: buttons held (SDL_GamepadButton indices), the
+ // left stick (y down) and the triggers (0..1).
+@@ -101,6 +109,7 @@
+   bool prev_sdl_guide_ = false;
+   bool prev_keyboard_guide_ = false;
+   double last_game_guide_ = -1.0;  // seconds (Poll's clock) of a title-read Guide press
++  double last_sdl_guide_ = -1.0;  // only SDL presses accepted as toggles
+   double clock_ = 0.0;
+   float prev_lt_ = 0.0f;
+   Repeat up_, down_, left_, right_;

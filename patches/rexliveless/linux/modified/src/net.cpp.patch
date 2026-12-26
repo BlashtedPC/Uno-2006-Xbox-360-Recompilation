@@ -1,0 +1,692 @@
+--- a/src/net.cpp
++++ b/src/net.cpp
+@@ -10,6 +10,14 @@
+ // broadcasts go to every slot, so System Link works between them too.
+ 
+ #include "net.h"
++#include "uno_online_wire.h"
++#if defined(UNO_LINUX_STOCK_SDK)
++#include "../../../src/uno_linux_runtime.h"
++#endif
++#include "uno_avatar_wire.h"
++#include "../../../src/uno_avatar_preferences.h"
++#include "../../../src/uno_recent_players.h"
++#include <ctime>
+ 
+ #include <algorithm>
+ #include <array>
+@@ -28,6 +36,9 @@
+ #include <unordered_set>
+ #include <vector>
+ 
++#include <SDL3/SDL.h>
++#include <rex/cvar.h>
++#include <rex/input/mnk/mnk_input_driver.h>
+ #include <rex/logging.h>
+ #include <rex/system/xevent.h>
+ 
+@@ -75,6 +86,12 @@
+ constexpr int kSendFlags = MSG_NOSIGNAL;
+ #endif
+ 
++REXCVAR_DEFINE_BOOL(uno_voice_chat, true, "UNO", "Enable online microphone and voice playback");
++REXCVAR_DEFINE_BOOL(uno_voice_open_mic, false, "UNO", "Transmit voice without holding the talk key");
++REXCVAR_DEFINE_BOOL(uno_voice_friends_only, false, "UNO",
++                   "Limit online voice chat to RexLiveless friends");
++REXCVAR_DEFINE_INT32(uno_voice_chat_volume, 100, "UNO", "Incoming online voice volume (0–100)");
++
+ using namespace rexglue_guide::guest;
+ 
+ namespace rexglue_guide::net {
+@@ -309,6 +326,7 @@
+   Kid kid{};
+   uint32_t observed_ip = 0;  // where its datagrams actually come from
+   std::array<ObservedPort, 4> observed_ports{};
++  std::chrono::steady_clock::time_point voice_last_game_packet{};
+ };
+ 
+ // The outside port a peer's title socket was heard from, or 0.
+@@ -333,6 +351,7 @@
+   std::lock_guard lock(g_peers_mutex);
+   uint32_t observed_ip = 0;
+   std::array<ObservedPort, 4> observed_ports{};
++  std::chrono::steady_clock::time_point voice_last_game_packet{};
+   for (auto& [token, peer] : g_peers) {
+     if (!peer.addr.SameMachine(addr)) continue;
+     if (peer.kid == kid) {
+@@ -805,12 +824,25 @@
+     uint16_t sender_title_port = 0;
+     const size_t header_size = ParseHeader(payload, payload_size, &sender, &kid, &sequence, &sender_title_port);
+     const bool from_peer = header_size != 0;
+-    bool deliver = from_peer || !relayed;
++    // A stock timeout event has different rules in older UNO builds.
++    // Never admit their online-session packets into the revised game, even
++    // if the old client reaches this host through an invite or old listing.
++    const bool needs_uno_rules = from_peer && uno_online_wire::IsOnlineKid(kid[0]) &&
++        REX_KERNEL_STATE() && REX_KERNEL_STATE()->title_id() == 0x584107F3;
++    bool deliver = (from_peer || !relayed) &&
++        (!needs_uno_rules || (sender.Xuid() && uno_online_wire::HasCurrentRules(sender.online)));
+     if (deliver && from_peer) {
+       if (sender.SameMachine(local)) {
+         deliver = false;  // our own broadcast
+       } else {
+         const uint32_t token = TokenForReceived(sender, kid);
++        if (kid[0] && sender.Xuid()) {
++          std::lock_guard lock(g_peers_mutex);
++          const auto peer = g_peers.find(token);
++          if (peer != g_peers.end() && peer->second.kid == kid) {
++            peer->second.voice_last_game_packet = std::chrono::steady_clock::now();
++          }
++        }
+         // Noted even for a copy the relay already delivered: it still shows
+         // where the peer's socket is reached directly.
+         if (!relayed && !IsLocalAddress(src.sin_addr.s_addr)) {
+@@ -846,6 +878,440 @@
+   }
+ }
+ 
++// Auxiliary UDP packets stay off the title's sockets and can be ignored by old clients.
++constexpr uint16_t kUnoPeerPort = 61001;
++constexpr std::array<uint8_t, 4> kVoiceHello{'U', 'N', 'V', '1'};
++constexpr std::array<uint8_t, 4> kWideVoiceHello{'U', 'N', 'V', '2'};
++constexpr std::array<uint8_t, 4> kCosmeticsTag{'U', 'N', 'P', '4'};
++constexpr size_t kCosmeticsHeader = kCosmeticsTag.size() + 8;
++constexpr size_t kMaxGamertagBytes = 15;
++constexpr int kVoiceFrameHz = 50;  // One packet per 20 ms.
++constexpr SDL_AudioSpec kLegacyVoiceFormat{SDL_AUDIO_S16LE, 1, 16000};
++constexpr SDL_AudioSpec kWideVoiceFormat{SDL_AUDIO_S16LE, 1, 24000};
++constexpr int kLegacyVoiceBytes = kLegacyVoiceFormat.freq * 2 / kVoiceFrameHz;
++constexpr int kWideVoiceBytes = kWideVoiceFormat.freq * 2 / kVoiceFrameHz;
++constexpr int kVoiceDatagramCapacity = 1200;
++static_assert(kWideVoiceBytes + kWideVoiceHello.size() + kHeaderSize + kRelayHeaderSize <=
++              kVoiceDatagramCapacity);
++constexpr auto kVoicePeerTimeout = std::chrono::seconds(8);
++constexpr auto kVoiceGameplayTimeout = std::chrono::seconds(30);
++
++using VoiceTime = std::chrono::steady_clock::time_point;
++using AudioStream = std::unique_ptr<SDL_AudioStream, decltype(&SDL_DestroyAudioStream)>;
++
++struct PeerCosmetics {
++  std::string gamertag;
++  UnoCosmetics appearance;
++  VoiceTime last_seen;
++};
++std::atomic<uint64_t> g_local_cosmetics{1};
++std::mutex g_cosmetics_mutex;
++std::unordered_map<uint64_t, PeerCosmetics> g_peer_cosmetics;
++std::unordered_set<uint64_t> g_departed_cosmetic_peers;
++static_assert(UnoAvatarFrame::kSide == avatar_wire::kSide);
++static_assert(avatar_wire::Packet{}.size() + kHeaderSize + kRelayHeaderSize <= kVoiceDatagramCapacity);
++struct AvatarPeer {
++  avatar_wire::Assembly assembly;
++  VoiceTime wants{}, last_seen{}, completed{};
++  std::shared_ptr<const UnoAvatarFrame> frame;
++};
++std::unordered_map<uint64_t, AvatarPeer> g_avatar_peers;
++std::optional<avatar_wire::Pixels> g_avatar_outbound;
++VoiceTime g_avatar_touched{};
++constexpr auto kAvatarTimeout = std::chrono::milliseconds(1200);
++constexpr auto kAvatarAcceptTimeout = std::chrono::seconds(3);
++
++void ReceiveAvatar(uint64_t xuid, const avatar_wire::Data& packet, VoiceTime now) {
++  using avatar_wire::Kind;
++  if (!xuid || (packet.kind != Kind::kReceive && !uno::ShowOtherAvatarsEnabled())) return;
++  std::lock_guard lock(g_cosmetics_mutex);
++  if (g_departed_cosmetic_peers.contains(xuid)) return;
++  auto at = g_avatar_peers.find(xuid);
++  if (at == g_avatar_peers.end()) {
++    if (g_avatar_peers.size() >= 4 || packet.kind == Kind::kClear) return;
++    at = g_avatar_peers.try_emplace(xuid).first;
++  }
++  auto& peer = at->second;
++  peer.last_seen = now;
++  if (packet.kind == Kind::kReceive) peer.wants = now;
++  if (packet.kind == Kind::kClear && peer.assembly.Clear(packet.frame)) {
++    peer.frame.reset();
++    peer.completed = {};
++  }
++  if (packet.kind == Kind::kPixels && peer.assembly.Add(packet) &&
++      now - peer.completed >= std::chrono::milliseconds(75)) {
++    peer.frame = std::make_shared<const UnoAvatarFrame>(
++        UnoAvatarFrame{avatar_wire::Expand(peer.assembly.pixels)});
++    peer.completed = now;
++  }
++}
++
++void SendAvatar(Sock& socket, const std::vector<uint32_t>& tokens,
++                VoiceTime now, VoiceTime& next_frame, uint32_t& serial, int& clears) {
++  using avatar_wire::Kind;
++  if (now < next_frame) return;
++  next_frame = now + std::chrono::milliseconds(135);
++  avatar_wire::Packet packet{};
++  std::optional<avatar_wire::Pixels> frame;
++  std::vector<std::pair<uint32_t,uint64_t>> peers;
++  for (const uint32_t token : tokens) {
++    Peer peer;
++    if (LookupToken(token, &peer)) peers.emplace_back(token, peer.addr.Xuid());
++  }
++  std::unordered_map<uint64_t,unsigned> counts;
++  for (const auto& pair : peers) ++counts[pair.second];
++  std::erase_if(peers, [&](const auto& pair){ return !pair.second || counts[pair.second] != 1; });
++  {
++    std::lock_guard lock(g_cosmetics_mutex);
++    if (now - g_avatar_touched < kAvatarTimeout)
++      frame = g_avatar_outbound;
++    std::erase_if(g_avatar_peers, [&](const auto& entry) {
++      return now - entry.second.last_seen >= kVoicePeerTimeout;
++    });
++    std::erase_if(peers, [&](const auto& pair) {
++      if (g_departed_cosmetic_peers.contains(pair.second)) return true;
++      const auto found = g_avatar_peers.find(pair.second);
++      return found == g_avatar_peers.end() || now - found->second.wants >= kAvatarAcceptTimeout;
++    });
++  }
++  if (!frame && !clears) return;
++  if (frame) clears = 3;
++  else --clears;
++  if (++serial == 0) ++serial;
++  for (size_t i=0; i<(frame ? avatar_wire::kChunks : 1); ++i) {
++    const auto bytes = avatar_wire::Write(packet, frame ? Kind::kPixels : Kind::kClear,
++                                           serial, i, frame ? &*frame : nullptr);
++    for (const auto& [token, xuid] : peers) {
++      (void)xuid;
++      SendDatagram(socket, packet.data(), static_cast<uint32_t>(bytes), {kUnoPeerPort, token});
++    }
++  }
++}
++std::mutex g_voice_mutes_mutex;
++std::unordered_set<uint64_t> g_voice_mutes;
++std::mutex g_hidden_video_mutex;
++std::unordered_set<uint64_t> g_hidden_video;
++
++struct VoicePeer {
++  VoiceTime last_hello{};
++  VoiceTime last_wide_hello{};
++  AudioStream playback{nullptr, &SDL_DestroyAudioStream};
++  bool wide_playback = false;
++  VoiceTime next_playback_try{};
++
++  bool SupportsWide(VoiceTime now) const { return now - last_wide_hello < kVoicePeerTimeout; }
++};
++
++std::vector<uint32_t> RecentUnoPeers(const Kid& kid, VoiceTime now) {
++  std::vector<uint32_t> tokens;
++  std::lock_guard lock(g_peers_mutex);
++  for (const auto& [token, peer] : g_peers) {
++    if (peer.kid == kid && peer.addr.Xuid() &&
++        now - peer.voice_last_game_packet < kVoiceGameplayTimeout) tokens.push_back(token);
++  }
++  return tokens;
++}
++
++AudioStream OpenVoiceAudio(SDL_AudioDeviceID device, const SDL_AudioSpec& format) {
++  AudioStream stream{SDL_OpenAudioDeviceStream(device, &format, nullptr, nullptr),
++                     &SDL_DestroyAudioStream};
++  if (stream && !SDL_ResumeAudioStreamDevice(stream.get())) stream.reset();
++  return stream;
++}
++
++void PlayVoice(VoicePeer& peer, const uint8_t* data, bool wide, int volume, VoiceTime now) {
++  auto& stream = peer.playback;
++  if (!volume) return;
++  if (peer.wide_playback != wide) {
++    stream.reset();
++    peer.wide_playback = wide;
++    peer.next_playback_try = {};
++  }
++  if (!stream && now >= peer.next_playback_try) {
++    stream = OpenVoiceAudio(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,
++                            wide ? kWideVoiceFormat : kLegacyVoiceFormat);
++    peer.next_playback_try = now + std::chrono::seconds(3);
++  }
++  if (stream) {
++    SDL_SetAudioStreamGain(stream.get(), volume / 100.0f);
++    const int bytes = wide ? kWideVoiceBytes : kLegacyVoiceBytes;
++    if (SDL_GetAudioStreamQueued(stream.get()) > 5 * bytes) {
++      SDL_ClearAudioStream(stream.get());
++    }
++    SDL_PutAudioStreamData(stream.get(), data, bytes);
++  }
++}
++
++void ReceiveUnoPeerPackets(Sock& socket, const Kid& current, const std::vector<uint32_t>& tokens,
++                           std::unordered_map<uint32_t, VoicePeer>& voice, VoiceTime now,
++                           const std::vector<uint32_t>& voice_tokens, int volume, uint64_t account,
++                           std::unordered_map<uint64_t, std::pair<std::string, VoiceTime>>& recorded_peers) {
++  for (int frame = 0; frame < 24; ++frame) {
++    std::array<uint8_t, kVoiceDatagramCapacity> buffer;
++    sockaddr_in source{};
++    socklen_t source_size = sizeof(source);
++    const int bytes = int(recvfrom(socket.fd, reinterpret_cast<char*>(buffer.data()),
++                                   static_cast<int>(buffer.size()), 0,
++                                   reinterpret_cast<sockaddr*>(&source), &source_size));
++    if (bytes <= 0) return;
++    const auto* payload = buffer.data();
++    size_t size = bytes;
++    const bool relayed = size >= kRelayHeaderSize && std::memcmp(payload, "RXRL", 4) == 0;
++    if (relayed) {
++      const auto relay = CurrentRelay();
++      if (!relay.ok || source.sin_addr.s_addr != relay.addr.sin_addr.s_addr ||
++          source.sin_port != relay.addr.sin_port) continue;
++      payload += kRelayHeaderSize;
++      size -= kRelayHeaderSize;
++    }
++    XnAddr sender;
++    Kid kid{};
++    uint32_t sequence = 0;
++    uint16_t port = 0;
++    const auto header = ParseHeader(payload, size, &sender, &kid, &sequence, &port);
++    if (!header || kid != current || port != kUnoPeerPort) continue;
++    payload += header;
++    size -= header;
++    if (size < kVoiceHello.size()) continue;
++    if (avatar_wire::IsAvatar({payload,size})) {
++      avatar_wire::Data data{};
++      if (!avatar_wire::Read({payload,size},data)) continue;
++      for (uint32_t token : tokens) {
++        Peer known;
++        if (!LookupToken(token, &known) || known.kid != current ||
++            !sender.SameMachine(known.addr) || sender.Xuid() != known.addr.Xuid()) continue;
++        if (!relayed && (!known.observed_ip || source.sin_addr.s_addr != known.observed_ip)) continue;
++        ReceiveAvatar(known.addr.Xuid(), data, now);
++        break;
++      }
++      continue;
++    }
++    const bool cosmetics = std::equal(kCosmeticsTag.begin(), kCosmeticsTag.end(), payload);
++    if (cosmetics) {
++      if (size <= kCosmeticsHeader || size > kCosmeticsHeader + kMaxGamertagBytes ||
++          !payload[4] || payload[4] > 100 || payload[7] > 11 || payload[8] > payload[7] ||
++          payload[9] > 1 || payload[10] > 254 || payload[11] >= kUnoNameplateCount ||
++          (payload[11] < kUnoNameplatePrestige.size() && kUnoNameplatePrestige[payload[11]] > payload[7]) ||
++          (payload[7] == 11 && payload[4] != 100) ||
++          (payload[6] >= 7 && payload[6] <= 17 && payload[7] < payload[6] - 6)) continue;
++    } else if (voice_tokens.empty()) {
++      continue;
++    }
++    const bool wide = std::equal(kWideVoiceHello.begin(), kWideVoiceHello.end(), payload);
++    if (!cosmetics && !wide && !std::equal(kVoiceHello.begin(), kVoiceHello.end(), payload)) continue;
++    const auto frame_bytes = wide ? kWideVoiceBytes : kLegacyVoiceBytes;
++    if (!cosmetics && size != kVoiceHello.size() && size != kVoiceHello.size() + frame_bytes) continue;
++
++    for (uint32_t token : tokens) {
++      Peer known;
++      if (!LookupToken(token, &known) || !sender.SameMachine(known.addr) ||
++          sender.Xuid() != known.addr.Xuid()) continue;
++      if (!relayed && known.observed_ip && source.sin_addr.s_addr != known.observed_ip) continue;
++      if (!cosmetics &&
++          std::find(voice_tokens.begin(), voice_tokens.end(), token) == voice_tokens.end()) continue;
++      if (IsDuplicate(token, sequence)) break;
++      if (cosmetics) {
++        std::string gamertag(reinterpret_cast<const char*>(payload + kCosmeticsHeader),
++                             size - kCosmeticsHeader);
++        if (std::none_of(gamertag.begin(), gamertag.end(), [](unsigned char c) { return c < ' '; })) {
++          const auto xuid = known.addr.Xuid();
++          {
++            std::lock_guard lock(g_cosmetics_mutex);
++            if (g_departed_cosmetic_peers.contains(xuid)) break;
++            g_peer_cosmetics[xuid] = {
++                gamertag, {payload[4], payload[5], payload[6], payload[7], payload[8], payload[10], payload[11]},
++                now};
++          }
++          // Use only peers bound to this online session and its observed address/relay.
++          // Ordinary heartbeats do not create repeat entries; returning peers do.
++          if (known.kid == current && (relayed || known.observed_ip) &&
++              uno::recent_players::IsOnlineXuid(account) && uno::recent_players::IsOnlineXuid(xuid) &&
++              xuid != account && uno::recent_players::ValidTag(gamertag)) {
++            if (!recorded_peers.contains(xuid) && recorded_peers.size() >= uno::recent_players::History::kLimit) {
++              const auto oldest = std::min_element(recorded_peers.begin(), recorded_peers.end(),
++                  [](const auto& a, const auto& b) { return a.second.second < b.second.second; });
++              recorded_peers.erase(oldest);
++            }
++            if (uno::recent_players::ObservePresence(recorded_peers[xuid], gamertag, now))
++              uno::recent_players::Store().Observe(account, xuid, gamertag, std::time(nullptr));
++          }
++        }
++        break;
++      }
++      auto& peer = voice[token];
++      if (size == kVoiceHello.size()) {
++        peer.last_hello = now;
++        if (wide) peer.last_wide_hello = now;
++      } else if (!UnoVoiceMuted(known.addr.Xuid()) &&
++                 now - peer.last_hello < kVoicePeerTimeout && (!wide || peer.SupportsWide(now))) {
++        PlayVoice(peer, payload + kVoiceHello.size(), wide, volume, now);
++      }
++      break;
++    }
++  }
++}
++
++void UnoPeerWorker(std::stop_token stop, Kid kid) {
++  EnsureWinsock();
++  struct AudioSubsystem {
++    bool ready;
++    ~AudioSubsystem() { if (ready) SDL_QuitSubSystem(SDL_INIT_AUDIO); }
++  } audio{false};
++  Sock socket;
++  socket.fd = ::socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
++  if (socket.fd == kBadNative) return;
++  const auto close_socket = std::unique_ptr<Sock, void(*)(Sock*)>{
++      &socket, [](Sock* handle) { CloseNative(handle->fd); }};
++  socket.title_port = kUnoPeerPort;
++  socket.host_port = static_cast<uint16_t>(kUnoPeerPort + PortOffset());
++  SetNonBlocking(socket.fd, true);
++  const auto address = Native(htonl(INADDR_ANY), socket.host_port);
++  if (bind(socket.fd, reinterpret_cast<const sockaddr*>(&address), sizeof(address)) != 0) {
++    REXKRNL_WARN("UNO could not bind its auxiliary match port ({})", NativeError());
++    return;
++  }
++
++  std::unordered_map<uint32_t, VoicePeer> voice;
++  AudioStream capture{nullptr, &SDL_DestroyAudioStream};
++  AudioStream legacy{nullptr, &SDL_DestroyAudioStream};
++  VoiceTime next_hello{}, next_register{}, next_capture_try{}, next_avatar_frame{};
++  uint64_t last_sent_appearance = 0;
++  uint64_t recent_account = 0;
++  std::unordered_map<uint64_t, std::pair<std::string, VoiceTime>> recorded_recent_peers;
++  uint32_t avatar_serial = 0;
++  int avatar_clears = 0;
++  std::array<uint8_t, kWideVoiceHello.size() + kWideVoiceBytes> wide_packet;
++  std::array<uint8_t, kVoiceHello.size() + kLegacyVoiceBytes> legacy_packet;
++  std::copy(kWideVoiceHello.begin(), kWideVoiceHello.end(), wide_packet.begin());
++  std::copy(kVoiceHello.begin(), kVoiceHello.end(), legacy_packet.begin());
++  while (!stop.stop_requested()) {
++    const auto profile = live::Snapshot();
++    if (!profile.signed_in) break;
++    const auto now = std::chrono::steady_clock::now();
++    const auto tokens = RecentUnoPeers(kid, now);
++    const bool voice_configured = rex::cvar::GetFlagByName("uno_voice_chat") == "true";
++    if (voice_configured && !audio.ready && now >= next_capture_try) {
++      audio.ready = SDL_InitSubSystem(SDL_INIT_AUDIO);
++      if (audio.ready) legacy.reset(SDL_CreateAudioStream(&kWideVoiceFormat, &kLegacyVoiceFormat));
++      next_capture_try = audio.ready ? VoiceTime{} : now + std::chrono::seconds(3);
++    }
++    const bool voice_enabled = audio.ready && voice_configured;
++    auto voice_tokens = voice_enabled ? tokens : std::vector<uint32_t>{};
++    if (rex::cvar::GetFlagByName("uno_voice_friends_only") == "true") {
++      std::erase_if(voice_tokens, [&](uint32_t token) {
++        Peer peer;
++        if (!LookupToken(token, &peer)) return true;
++        return std::none_of(profile.friends.begin(), profile.friends.end(),
++                            [&](const Friend& person) { return person.profile.xuid == peer.addr.Xuid(); });
++      });
++    }
++    const auto allowed_voice = [&](uint32_t token) {
++      return std::find(voice_tokens.begin(), voice_tokens.end(), token) != voice_tokens.end();
++    };
++    std::erase_if(voice, [&](const auto& item) {
++      return !allowed_voice(item.first) || now - item.second.last_hello >= kVoicePeerTimeout;
++    });
++    const int volume = voice_enabled ? std::clamp(REXCVAR_GET(uno_voice_chat_volume), 0, 100) : 0;
++    for (auto& [token, peer] : voice) {
++      Peer address;
++      if (!volume || (LookupToken(token, &address) && UnoVoiceMuted(address.addr.Xuid()))) {
++        peer.playback.reset();
++      }
++    }
++    if (now >= next_register) {
++      const Relay relay = CurrentRelay();
++      if (relay.ok) RegisterWithRelay(socket.fd, socket.title_port, relay);
++      next_register = now + std::chrono::seconds(4);
++    }
++    const bool heartbeat_due = now >= next_hello;
++    const auto appearance = g_local_cosmetics.load(std::memory_order_relaxed);
++    const bool changed_appearance = appearance != last_sent_appearance;
++    if (heartbeat_due || (changed_appearance && !tokens.empty())) {
++      const auto gamertag = std::string_view(profile.me.gamertag).substr(0, kMaxGamertagBytes);
++      std::array<uint8_t, kCosmeticsHeader + kMaxGamertagBytes> packet{};
++      std::copy(kCosmeticsTag.begin(), kCosmeticsTag.end(), packet.begin());
++      packet[4] = uint8_t(appearance);
++      packet[5] = uint8_t(appearance >> 8);
++      packet[6] = uint8_t(appearance >> 16);
++      packet[7] = uint8_t(appearance >> 24);
++      packet[8] = uint8_t(appearance >> 32);
++      packet[9] = 0;  // Reserved for wire compatibility with older peers.
++      packet[10] = uint8_t(appearance >> 48);
++      packet[11] = uint8_t(appearance >> 56);
++      std::copy(gamertag.begin(), gamertag.end(), packet.begin() + kCosmeticsHeader);
++      avatar_wire::Packet avatar_hello{};
++      const size_t avatar_hello_len = avatar_wire::Write(avatar_hello, avatar_wire::Kind::kReceive);
++      for (uint32_t token : tokens) {
++        if (heartbeat_due && uno::ShowOtherAvatarsEnabled())
++          SendDatagram(socket, avatar_hello.data(), static_cast<uint32_t>(avatar_hello_len), {kUnoPeerPort, token});
++        if (!gamertag.empty()) {
++          SendDatagram(socket, packet.data(), static_cast<uint32_t>(kCosmeticsHeader + gamertag.size()),
++                       {kUnoPeerPort, token});
++        }
++        if (heartbeat_due && allowed_voice(token)) {
++          SendDatagram(socket, kVoiceHello.data(), static_cast<uint32_t>(kVoiceHello.size()),
++                       {kUnoPeerPort, token});
++          SendDatagram(socket, kWideVoiceHello.data(), static_cast<uint32_t>(kWideVoiceHello.size()),
++                       {kUnoPeerPort, token});
++        }
++      }
++      if (!tokens.empty()) last_sent_appearance = appearance;
++      if (heartbeat_due) {
++        std::lock_guard lock(g_cosmetics_mutex);
++        std::erase_if(g_peer_cosmetics, [&](const auto& item) {
++          return now - item.second.last_seen >= kVoicePeerTimeout;
++        });
++        next_hello = now + std::chrono::seconds(1);
++      }
++    }
++    if (recent_account != profile.me.xuid) {
++      recent_account = profile.me.xuid;
++      recorded_recent_peers.clear();
++    }
++    ReceiveUnoPeerPackets(socket, kid, tokens, voice, now, voice_tokens, volume,
++                          recent_account, recorded_recent_peers);
++    SendAvatar(socket, tokens, now, next_avatar_frame, avatar_serial, avatar_clears);
++
++    const bool ready = voice_enabled && std::any_of(voice.begin(), voice.end(), [&](const auto& entry) {
++      return now - entry.second.last_hello < kVoicePeerTimeout;
++    });
++    const bool transmit = ready && (REXCVAR_GET(uno_voice_open_mic) ||
++                                    rex::input::mnk::IsUnoPushToTalkHeld());
++    if (!transmit) {
++      capture.reset();
++      if (legacy) SDL_ClearAudioStream(legacy.get());
++    }
++    if (transmit && !capture && now >= next_capture_try) {
++      capture = OpenVoiceAudio(SDL_AUDIO_DEVICE_DEFAULT_RECORDING, kWideVoiceFormat);
++      if (!capture) next_capture_try = now + std::chrono::seconds(3);
++    }
++    if (capture && SDL_GetAudioStreamAvailable(capture.get()) >= kWideVoiceBytes &&
++        SDL_GetAudioStreamData(capture.get(), wide_packet.data() + kWideVoiceHello.size(),
++                               kWideVoiceBytes) == kWideVoiceBytes) {
++      const bool have_legacy_frame = legacy &&
++          SDL_PutAudioStreamData(legacy.get(), wide_packet.data() + kWideVoiceHello.size(),
++                                 kWideVoiceBytes) &&
++          SDL_GetAudioStreamAvailable(legacy.get()) >= kLegacyVoiceBytes &&
++          SDL_GetAudioStreamData(legacy.get(), legacy_packet.data() + kVoiceHello.size(),
++                                 kLegacyVoiceBytes) == kLegacyVoiceBytes;
++      for (const auto& [token, peer] : voice) {
++        if (now - peer.last_hello >= kVoicePeerTimeout) continue;
++        if (peer.SupportsWide(now)) {
++          SendDatagram(socket, wide_packet.data(), static_cast<uint32_t>(wide_packet.size()),
++                       {kUnoPeerPort, token});
++        } else if (have_legacy_frame) {
++          SendDatagram(socket, legacy_packet.data(), static_cast<uint32_t>(legacy_packet.size()),
++                       {kUnoPeerPort, token});
++        }
++      }
++    }
++    std::this_thread::sleep_for(std::chrono::milliseconds(10));
++  }
++}
++
++std::mutex g_voice_mutex;
++std::jthread g_voice_worker;
++Kid g_voice_session{};
+ // ----------------------------------------------------- overlapped (TCP) --
+ 
+ // Completes overlapped requests: XOVERLAPPED is InternalLow (status),
+@@ -1027,10 +1493,167 @@
+   if (live.signed_in) {
+     std::memcpy(a.online, "RXLV", 4);
+     for (int i = 0; i < 8; ++i) a.online[4 + i] = uint8_t(live.me.xuid >> (56 - 8 * i));
++    if (REX_KERNEL_STATE() && REX_KERNEL_STATE()->title_id() == 0x584107F3)
++      uno_online_wire::MarkCurrentRules(a.online);
+   }
+   return a;
+ }
+ 
++void SetUnoCosmetics(UnoCosmetics appearance) {
++  g_local_cosmetics.store(uint64_t(appearance.level) | (uint64_t(appearance.badge) << 8) |
++                              (uint64_t(appearance.frame) << 16) | (uint64_t(appearance.prestige) << 24) |
++                              (uint64_t(appearance.prestige_badge) << 32) |
++                              (uint64_t(appearance.country_flag) << 48) |
++                              (uint64_t(appearance.nameplate) << 56),
++                          std::memory_order_relaxed);
++}
++
++void PublishUnoAvatar(std::span<const uint8_t> rgba, unsigned width, unsigned height) {
++  std::lock_guard lock(g_cosmetics_mutex);
++  avatar_wire::Pixels pixels{};
++  if (!avatar_wire::Pack(rgba, width, height, pixels)) {
++    g_avatar_outbound.reset();
++    return;
++  }
++  g_avatar_outbound = std::move(pixels);
++  g_avatar_touched = std::chrono::steady_clock::now();
++}
++
++void ClearUnoAvatar() {
++  std::lock_guard lock(g_cosmetics_mutex);
++  g_avatar_outbound.reset();
++  g_avatar_touched = {};
++}
++
++std::shared_ptr<const UnoAvatarFrame> FindUnoPeerAvatar(uint64_t xuid) {
++  if (!xuid || !uno::ShowOtherAvatarsEnabled()) return {};
++  std::lock_guard lock(g_cosmetics_mutex);
++  const auto it = g_avatar_peers.find(xuid);
++  if (it == g_avatar_peers.end() || std::chrono::steady_clock::now() -
++      it->second.completed >= kAvatarTimeout) return {};
++  return it->second.frame;
++}
++
++void SetUnoCosmeticMember(uint64_t xuid, bool present) {
++  if (!xuid) return;
++  std::lock_guard lock(g_cosmetics_mutex);
++  if (present) {
++    if (g_departed_cosmetic_peers.erase(xuid)) g_peer_cosmetics.erase(xuid);
++  } else {
++    g_peer_cosmetics.erase(xuid);
++    g_departed_cosmetic_peers.insert(xuid);
++    g_avatar_peers.erase(xuid);
++  }
++}
++
++std::optional<UnoCosmetics> FindUnoCosmetics(std::string_view gamertag) {
++  std::optional<UnoCosmetics> appearance;
++  const auto now = std::chrono::steady_clock::now();
++  std::lock_guard lock(g_cosmetics_mutex);
++  for (const auto& [xuid, peer] : g_peer_cosmetics) {
++    if (peer.gamertag != gamertag || now - peer.last_seen >= kVoicePeerTimeout) continue;
++    if (appearance) return std::nullopt;
++    appearance = peer.appearance;
++  }
++  return appearance;
++}
++
++std::optional<UnoCosmetics> FindUnoCosmeticsForXuid(uint64_t xuid) {
++   if (!xuid) return {};
++   const auto now = std::chrono::steady_clock::now();
++   std::lock_guard lock(g_cosmetics_mutex);
++   const auto peer = g_peer_cosmetics.find(xuid);
++   if (peer == g_peer_cosmetics.end() || now - peer->second.last_seen >= kVoicePeerTimeout) return {};
++   return peer->second.appearance;
++}
++
++std::string UnoPeerGamertag(uint64_t xuid) {
++  std::lock_guard lock(g_cosmetics_mutex);
++  const auto peer = g_peer_cosmetics.find(xuid);
++  if (peer == g_peer_cosmetics.end() ||
++      std::chrono::steady_clock::now() - peer->second.last_seen >= kVoicePeerTimeout) return {};
++  return peer->second.gamertag;
++}
++
++std::optional<uint64_t> UnoPeerXuid(std::string_view gamertag) {
++  std::lock_guard lock(g_cosmetics_mutex);
++  const auto now = std::chrono::steady_clock::now();
++  std::optional<uint64_t> result;
++  for (const auto& [xuid, peer] : g_peer_cosmetics) {
++    if (!xuid || peer.gamertag != gamertag || now - peer.last_seen >= kVoicePeerTimeout) continue;
++    if (result) return std::nullopt;
++    result = xuid;
++  }
++  return result;
++}
++
++bool UnoVoiceMuted(uint64_t xuid) {
++  std::lock_guard lock(g_voice_mutes_mutex);
++  return g_voice_mutes.contains(xuid);
++}
++
++void SetUnoVoiceMuted(uint64_t xuid, bool muted) {
++  if (!xuid) return;
++  std::lock_guard lock(g_voice_mutes_mutex);
++  if (muted) g_voice_mutes.insert(xuid);
++  else g_voice_mutes.erase(xuid);
++}
++
++bool UnoVideoHidden(uint64_t xuid) {
++  std::lock_guard lock(g_hidden_video_mutex);
++  return g_hidden_video.contains(xuid);
++}
++
++void SetUnoVideoHidden(uint64_t xuid, bool hidden) {
++  if (!xuid) return;
++  std::lock_guard lock(g_hidden_video_mutex);
++  if (hidden) g_hidden_video.insert(xuid);
++  else g_hidden_video.erase(xuid);
++}
++
++void StartUnoPeerFeatures(const std::array<uint8_t, 8>& kid) {
++  if ((kid[0] & 0xF0) != 0x80) return;
++  std::lock_guard lock(g_voice_mutex);
++  if (g_voice_worker.joinable() && g_voice_session == kid) return;
++  g_voice_worker = std::jthread{};
++  {
++    std::lock_guard cosmetics_lock(g_cosmetics_mutex);
++    g_peer_cosmetics.clear();
++    g_departed_cosmetic_peers.clear();
++    g_avatar_peers.clear();
++    g_avatar_outbound.reset();
++    g_avatar_touched = {};
++  }
++  g_voice_session = kid;
++  g_voice_worker = std::jthread(UnoPeerWorker, kid);
++}
++
++void StopUnoPeerFeatures(const std::array<uint8_t, 8>& kid) {
++  std::lock_guard lock(g_voice_mutex);
++  if (g_voice_session != kid) return;
++  g_voice_worker = std::jthread{};
++  std::lock_guard cosmetics_lock(g_cosmetics_mutex);
++  g_peer_cosmetics.clear();
++  g_departed_cosmetic_peers.clear();
++    g_avatar_peers.clear();
++    g_avatar_outbound.reset();
++    g_avatar_touched = {};
++  g_voice_session = {};
++}
++
++void ShutdownUnoPeerFeatures() {
++  std::lock_guard lock(g_voice_mutex);
++  g_voice_worker = std::jthread{};
++  std::lock_guard cosmetics_lock(g_cosmetics_mutex);
++  g_peer_cosmetics.clear();
++  g_departed_cosmetic_peers.clear();
++    g_avatar_peers.clear();
++    g_avatar_outbound.reset();
++    g_avatar_touched = {};
++  g_voice_session = {};
++  std::lock_guard mute_lock(g_voice_mutes_mutex);
++  g_voice_mutes.clear();
++}
+ }  // namespace rexglue_guide::net
+ 
+ // ===================================================================== imports

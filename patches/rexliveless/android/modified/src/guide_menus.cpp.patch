@@ -1,0 +1,77 @@
+--- a/src/guide_menus.cpp
++++ b/src/guide_menus.cpp
+@@ -49,7 +49,7 @@
+ 
+ // A Button or Page row as its Look asks: everything but what choosing it does.
+ Row LookRow(std::string_view label, const Menu::Look& look) {
+-  Row row{.label = Shown(label), .sub = look.sub, .detail = look.detail};
++  Row row{.label = Shown(label), .sub = look.sub, .detail = look.detail, .hint = look.hint, .preview = look.preview};
+   if (look.icon) {
+     row.lazy_icon = [icon = look.icon](bool* loading) { return reinterpret_cast<ImTextureID>(icon(loading)); };
+   }
+@@ -265,6 +265,20 @@
+   };
+   s.Add(std::move(row), id);
+   return *index != was;
++}
++
++void Menu::Tabs(std::string_view label, int* index, const std::vector<std::string>& tabs) {
++  State& s = *state_;
++  if (!s.Here() || tabs.empty()) return;
++  const auto id = s.Id(label);
++  const auto event = s.Take(id);
++  if (event.index && *event.index >= 0 && *event.index < int(tabs.size())) *index = *event.index;
++  Row row{.label = Shown(label), .tabs = tabs, .tab_index = *index};
++  row.select_tab = [events = s.events, key = s.Key(id)](int index) {
++    State::Post(events, key, {.index = index});
++  };
++  row.header = true;
++  s.Add(std::move(row), id);
+ }
+ 
+ bool Menu::Number(std::string_view label, int* value, int min, int max, int step) {
+@@ -539,6 +553,24 @@
+       }
+       continue;
+     }
++    if (menu->place == MenuPlace::kGamesRow || menu->place == MenuPlace::kSettingsRow) {
++      const auto target = menu->place == MenuPlace::kGamesRow ? kGamesBlade : kSettingsBlade;
++      const int slot = BladeOf(target);
++      const std::string_view key = screen_ == Screen::kGuide && !closing_ ? std::string_view(Current().arg) : std::string_view{};
++      const bool there = screen_ == Screen::kGuide && !closing_ && blade_ == slot &&
++          Current().kind == PageKind::kMenu &&
++          (key == id || (key.size() > id.size() && key.starts_with(id) && key[id.size()] == kMenuPath));
++      if ((want > 0 || (want < 0 && !there)) && !there) {
++        if (screen_ != Screen::kGuide || closing_) OpenGuide();
++        blade_ = BladeOf(target);
++        Stack() = {RootPage(blade_)};
++        Push({PageKind::kMenu, menu->title, id});
++      } else if (there && want <= 0) {
++        Stack() = {RootPage(blade_)};
++        slide_ = -1.0f;
++      }
++      continue;
++    }
+     const bool there = screen_ == Screen::kGuide && !closing_ && size_t(blade_) < blades_.size() &&
+                        blades_[size_t(blade_)].menu == id;
+     const bool show = want < 0 ? !there : want > 0;
+@@ -572,6 +604,10 @@
+   }
+   if (screen_ == Screen::kGuide && !closing_ && size_t(blade_) < blades_.size() && !blades_[size_t(blade_)].menu.empty()) {
+     g_menus_shown.insert(blades_[size_t(blade_)].menu);
++  }
++  if (screen_ == Screen::kGuide && !closing_ && Current().kind == PageKind::kMenu) {
++    const auto& key = Current().arg;
++    g_menus_shown.insert(key.substr(0, key.find(kMenuPath)));
+   }
+ }
+ 
+@@ -769,7 +805,7 @@
+     const bool hints = layout.hold_input && lists;
+     DrawList(dl, drawn.list, drawn.stack, l0, hints ? ImVec2(l1.x, l1.y - Px(40)) : l1, a, drawn.slide);
+     if (hints) {
+-      std::vector<LegendHint> line = {{'A', "Enter", "Select"}, {'B', "Esc", drawn.stack.size() > 1 ? "Back" : "Close"}};
++      std::vector<LegendHint> line = {{'A', "Space", "Select"}, {'B', "Esc", drawn.stack.size() > 1 ? "Back" : "Close"}};
+       for (LegendHint& hint : InnerHints(drawn.list, drawn.stack.back())) line.push_back(std::move(hint));
+       DrawHints(dl, ImVec2(l0.x + Px(10), l1.y - Px(16)), line, a);
+     }

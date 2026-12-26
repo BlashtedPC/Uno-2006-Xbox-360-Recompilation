@@ -1,0 +1,11 @@
+UNO Recompilation 1.5.0 Windows x64: FFmpeg notice
+
+The two rexruntime.dll files carry libavcodec and libavutil code from
+the FFmpeg project under the GNU Lesser General Public License,
+version 2.1 or later. See COPYING.LGPLv2.1 and the copyright and license
+headers in FFmpeg/. FFmpeg project: https://ffmpeg.org/
+
+Matching FFmpeg source, platform configuration, the ReXGlue FFmpeg
+overlay, and the Windows build recipe are included in this companion
+source archive. The ReXGlue portions retain their separate license
+in REXGLUE-LICENSE.txt. No UNO game files or game source are included.

@@ -1,0 +1,28 @@
+--- a/src/backend.h
++++ b/src/backend.h
+@@ -23,6 +23,7 @@
+   int gamerpic = 0;  // 0..8 embedded, kFirstServerGamerpic+ uploaded to the server
+   uint32_t gamerscore = 0;
+   std::string motto;
++  int64_t created_at = 0;  // Account creation, Unix seconds; zero if not reported.
+   // The systems they've played on, from the first: "windows", "linux",
+   // "macos", "android", "ios", "switch", "playstation".
+   std::vector<std::string> platforms;
+@@ -166,6 +167,8 @@
+ 
+   // Account
+   virtual bool signed_in() const = 0;
++  // Non-secret authentication generation used to reject stale own-profile reads.
++  virtual uint64_t auth_generation() const = 0;
+   virtual const Profile& me() const = 0;
+   virtual std::string remembered_gamertag() const = 0;  // empty if none
+   virtual int remembered_gamerpic() const = 0;
+@@ -175,7 +178,7 @@
+                       Callback done) = 0;
+   virtual void SignInRemembered(Callback done) = 0;
+   virtual void SignOut() = 0;
+-  virtual void SetGamerpic(int gamerpic) = 0;
++  virtual void SetGamerpic(int gamerpic, Callback done) = 0;
+   virtual void SetMotto(const std::string& motto) = 0;
+ 
+   // Social

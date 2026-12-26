@@ -1,0 +1,20 @@
+--- a/src/guide_draw.cpp
++++ b/src/guide_draw.cpp
+@@ -254,7 +254,7 @@
+ }
+ 
+ void GuideDialog::DrawLegend(ImDrawList* dl, ImVec2 pos, float a) {
+-  std::vector<LegendHint> hints = {{'A', "Enter", "Select"}, {'B', "Esc", Stack().size() > 1 ? "Back" : "Close"}};
++  std::vector<LegendHint> hints = {{'A', "Space", "Select"}, {'B', "Esc", Stack().size() > 1 ? "Back" : "Close"}};
+   if (screen_ == Screen::kGuide && Current().kind == PageKind::kHome && backend_->signed_in()) {
+     hints.push_back({'X', "X", "Sign Out"});
+   }
+@@ -316,7 +316,7 @@
+   if (signin_stack_.size() == 1) {
+     Text(dl, Light(), Px(34), ImVec2(l0.x + Px(14), l0.y), WithAlpha(color::kText, a), "RexLiveless");
+     Text(dl, Regular(), Px(19), ImVec2(l0.x + Px(16), l0.y + Px(44)), WithAlpha(color::kTextDim, a),
+-         "Sign in to play online, add friends and send crates.");
++           config_.sign_in_description);
+     DrawList(dl, ImVec2(l0.x, l0.y + Px(84)), l1, a);
+   } else {
+     DrawList(dl, l0, l1, a);

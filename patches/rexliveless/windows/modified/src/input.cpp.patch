@@ -1,0 +1,305 @@
+--- a/src/input.cpp
++++ b/src/input.cpp
+@@ -3,6 +3,7 @@
+ #include <algorithm>
+ #include <cmath>
+ #include <cstdlib>
++#include <cstring>
+ #include <utility>
+ #include <vector>
+ 
+@@ -11,12 +12,15 @@
+ #include <chrono>
+ #include <mutex>
+ 
++#include <rex/cvar.h>
+ #include <rex/ui/windowed_app_context.h>
++#include <rex/system/xtypes.h>
+ 
+ #include <rexglue_guide/guide.h>
+ 
+ #include "guest.h"
+ #include "imgui.h"
++#include "uno_main_menu.h"
+ 
+ namespace rexglue_guide {
+ namespace {
+@@ -34,6 +38,8 @@
+ };
+ std::mutex g_game_pads_mutex;
+ GameRead g_game_pads[4];
++PadStyle g_prompt_pad;
++uint64_t g_prompt_pad_revision = 0;
+ 
+ // The app's keyboard pad (SetKeyboardPad), under g_game_pads_mutex.
+ struct KeyboardRead {
+@@ -59,7 +65,22 @@
+ // gamepads nothing else opens; polling them here works either way. Events
+ // stay off since nobody drains this copy's queue. Called on one thread only
+ // (the UI thread when the app has one, see Input::Latest).
+-SDL_Gamepad* ActivePad() {
++uint64_t MeaningfulPadInput(SDL_Gamepad* pad) {
++  uint64_t state = 0;
++  for (int button = 0; button < SDL_GAMEPAD_BUTTON_COUNT && button < 32; ++button) {
++    if (SDL_GetGamepadButton(pad, SDL_GamepadButton(button))) state |= uint64_t{1} << button;
++  }
++  constexpr int threshold = 18000;
++  for (int axis = 0; axis < SDL_GAMEPAD_AXIS_COUNT; ++axis) {
++    const auto value = SDL_GetGamepadAxis(pad, SDL_GamepadAxis(axis));
++    if (value > threshold) state |= uint64_t{1} << (32 + 2 * axis);
++    if (value < -threshold) state |= uint64_t{1} << (33 + 2 * axis);
++  }
++  return state;
++}
++
++SDL_Gamepad* ActivePad(uint64_t* revision = nullptr) {
++  static uint64_t activity_revision = 0;
+   static const bool started = [] {
+     if (SDL_WasInit(SDL_INIT_GAMEPAD)) return true;
+     SDL_SetHint(SDL_HINT_JOYSTICK_HIDAPI, "0");
+@@ -71,38 +92,41 @@
+   if (!started) return nullptr;
+   SDL_UpdateGamepads();
+ 
+-  static std::vector<SDL_Gamepad*> open;
++  struct ConnectedPad {
++    SDL_Gamepad* handle;
++    uint64_t previous = 0;
++  };
++  static std::vector<ConnectedPad> open;
+   static SDL_Gamepad* active = nullptr;
+   for (auto it = open.begin(); it != open.end();) {
+-    if (SDL_GamepadConnected(*it)) {
++    if (SDL_GamepadConnected(it->handle)) {
+       ++it;
+       continue;
+     }
+-    if (*it == active) active = nullptr;
+-    SDL_CloseGamepad(*it);
++    if (it->handle == active) active = nullptr;
++    SDL_CloseGamepad(it->handle);
+     it = open.erase(it);
+   }
+   int count = 0;
+   SDL_JoystickID* ids = SDL_GetGamepads(&count);
+   for (int i = 0; ids && i < count; ++i) {
+     const bool known = std::any_of(open.begin(), open.end(),
+-                                   [&](SDL_Gamepad* g) { return SDL_GetGamepadID(g) == ids[i]; });
++                                   [&](const ConnectedPad& pad) { return SDL_GetGamepadID(pad.handle) == ids[i]; });
+     if (!known) {
+-      if (SDL_Gamepad* g = SDL_OpenGamepad(ids[i])) open.push_back(g);
++      if (SDL_Gamepad* g = SDL_OpenGamepad(ids[i])) open.push_back({g});
+     }
+   }
+   SDL_free(ids);
+-  // Follow whichever pad was touched last.
+-  for (SDL_Gamepad* g : open) {
+-    if (g == active) continue;
+-    for (int b = 0; b < SDL_GAMEPAD_BUTTON_COUNT; ++b) {
+-      if (SDL_GetGamepadButton(g, SDL_GamepadButton(b))) {
+-        active = g;
+-        break;
+-      }
+-    }
+-  }
+-  if (!active && !open.empty()) active = open.front();
++  for (auto& pad : open) {
++    const auto now = MeaningfulPadInput(pad.handle);
++    if (now & ~pad.previous) {
++      active = pad.handle;
++      ++activity_revision;
++    }
++    pad.previous = now;
++  }
++  if (!active && !open.empty()) active = open.front().handle;
++  if (revision) *revision = activity_revision;
+   return active;
+ }
+ 
+@@ -124,6 +148,8 @@
+   }
+   // Steam Deck controls, or Steam's virtual pad on one.
+   if (SDL_GetGamepadVendor(pad) == 0x28DE && (SDL_GetGamepadProduct(pad) == 0x1205 || SDL_getenv("SteamDeck"))) {
++    const auto* kernel = REX_KERNEL_STATE();
++    if (kernel && kernel->title_id() == 0x584107F3) return {};
+     style.family = PadFamily::kSteamDeck;
+   }
+   const SDL_GamepadButton faces[4] = {SDL_GAMEPAD_BUTTON_SOUTH, SDL_GAMEPAD_BUTTON_EAST, SDL_GAMEPAD_BUTTON_WEST,
+@@ -134,9 +160,33 @@
+ 
+ }  // namespace
+ 
++PromptInput TitlePromptInput() {
++  static PromptInput prompt{.keyboard = rex::cvar::GetFlagByName("mnk_mode") == "true"};
++  static uint64_t previous_revision = 0;
++  {
++    std::lock_guard lock(g_game_pads_mutex);
++    if (g_prompt_pad_revision != previous_revision) {
++      prompt = {.keyboard = false, .style = g_prompt_pad};
++      previous_revision = g_prompt_pad_revision;
++    }
++  }
++
++  const ImGuiIO& io = ImGui::GetIO();
++  bool keyboard = io.MouseDelta.x * io.MouseDelta.x + io.MouseDelta.y * io.MouseDelta.y > 9.0f ||
++                  ImGui::IsMouseClicked(ImGuiMouseButton_Left) ||
++                  ImGui::IsMouseClicked(ImGuiMouseButton_Right);
++  if (rex::cvar::GetFlagByName("mnk_mode") == "true") {
++    for (int key = ImGuiKey_Tab; key < ImGuiKey_GamepadStart && !keyboard; ++key) {
++      keyboard = ImGui::IsKeyPressed(static_cast<ImGuiKey>(key), false);
++    }
++  }
++  if (keyboard) prompt.keyboard = true;
++  return prompt;
++}
+ Input::Pad Input::Sample() {
+   Pad p;
+-  SDL_Gamepad* pad = ActivePad();
++  uint64_t revision = 0;
++  SDL_Gamepad* pad = ActivePad(&revision);
+   if (!pad) return p;
+   for (int b = 0; b < SDL_GAMEPAD_BUTTON_COUNT && b < 32; ++b) {
+     p.buttons[b] = SDL_GetGamepadButton(pad, SDL_GamepadButton(b));
+@@ -146,6 +196,11 @@
+   p.lt = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) / 32767.0f;
+   p.rt = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) / 32767.0f;
+   p.style = StyleOf(pad);
++  {
++    std::lock_guard lock(g_game_pads_mutex);
++    g_prompt_pad = p.style;
++    g_prompt_pad_revision = revision;
++  }
+   return p;
+ }
+ 
+@@ -235,10 +290,21 @@
+     game_held |= down;
+     prev_guide_[c] = down;
+   }
+-  if (from >= 0) last_game_guide_ = clock_;
+   const bool sdl_down = sdl.buttons[SDL_GAMEPAD_BUTTON_GUIDE];
++  if (from >= 0) {
++    last_game_guide_ = clock_;
++    // SDL can report the press first during a match. A later game-read edge
++    // from that same press must not immediately close the Guide.
++    const bool duplicate_sdl = last_sdl_guide_ >= 0.0 &&
++        ((sdl_down && prev_sdl_guide_) || clock_ - last_sdl_guide_ < kSamePress);
++    if (duplicate_sdl) from = -1;
++    else last_sdl_guide_ = -1.0;
++  }
+   const bool recent = last_game_guide_ >= 0.0 && clock_ - last_game_guide_ < kSamePress;
+-  if (from < 0 && sdl_down && !prev_sdl_guide_ && !game_held && !recent) from = kGuideFromSdl;
++  if (from < 0 && sdl_down && !prev_sdl_guide_ && !game_held && !recent) {
++    from = kGuideFromSdl;
++    last_sdl_guide_ = clock_;
++  }
+   prev_sdl_guide_ = sdl_down;
+   const bool keyboard_down = KeyboardPad().buttons[SDL_GAMEPAD_BUTTON_GUIDE];
+   if (from < 0 && keyboard_down && !prev_keyboard_guide_) from = kGuideFromKeyboard;
+@@ -313,7 +379,10 @@
+                           key(ImGuiKey_RightArrow)};
+   if (key_pressed(ImGuiKey_Escape)) in.back = true;
+   if (!text_entry) {
+-    if (key_pressed(ImGuiKey_Enter) || key_pressed(ImGuiKey_KeypadEnter)) in.accept = true;
++    if (key_pressed(ImGuiKey_Space) || key_pressed(ImGuiKey_Enter) ||
++        key_pressed(ImGuiKey_KeypadEnter)) {
++      in.accept = true;
++    }
+     if (key_pressed(ImGuiKey_Backspace)) in.back = true;
+     if (key_pressed(ImGuiKey_PageUp)) in.lb = true;
+     if (key_pressed(ImGuiKey_PageDown)) in.rb = true;
+@@ -339,7 +408,8 @@
+   in.pad_used = pad_used_;
+   // Held keys keep the game's input held too, so a key that closed the Guide
+   // doesn't reach the game.
+-  in.pad_held = pad_any || keys_any || lt > 0.3f || pad.rt > 0.3f;
++  in.pad_held = pad_any || keys_any || lt > 0.3f || pad.rt > 0.3f ||
++                (!text_entry && key(ImGuiKey_Space));
+   std::copy(now, now + 32, std::begin(in.pad.buttons));
+   in.pad.lx = lx;
+   in.pad.ly = ly;
+@@ -364,23 +434,72 @@
+ 
+ }  // namespace rexglue_guide
+ 
++namespace {
++
++using rex::X_RESULT;
++constexpr auto kUnoDeviceNotConnected = X_ERROR_DEVICE_NOT_CONNECTED;
++
++bool UnoSecondaryController(uint32_t user, uint32_t flags) {
++  constexpr uint32_t kAnyUser = 1u << 30;
++  const auto* kernel = REX_KERNEL_STATE();
++  return kernel && kernel->title_id() == 0x584107F3 &&
++         user > 0 && user < 4 && !(flags & kAnyUser);
++}
++
++}  // namespace
++
++extern "C" REX_FUNC(__imp__XamInputGetCapabilities) {
++  using namespace rexglue_guide::guest;
++  if (UnoSecondaryController(ctx.r3.u32, ctx.r4.u32)) {
++    return Return(ctx, kUnoDeviceNotConnected);
++  }
++  CallOriginal("__imp__XamInputGetCapabilities", ctx, base);
++}
+ // XamInputGetState(user, flags, XINPUT_STATE*): the runtime's, with what each
+ // user's pad read kept for the Guide (Input::RuntimePad). XINPUT_STATE:
+ // packet number, then XINPUT_GAMEPAD (buttons, triggers, sticks, big-endian).
+ extern "C" REX_FUNC(__imp__XamInputGetState) {
+   using namespace rexglue_guide::guest;
+   const uint32_t user = ctx.r3.u32;
++  if (UnoSecondaryController(user, ctx.r4.u32)) {
++    return Return(ctx, kUnoDeviceNotConnected);
++  }
+   const uint32_t state_ptr = ctx.r5.u32;
+   CallOriginal("__imp__XamInputGetState", ctx, base);
+-  const uint8_t* state = At(state_ptr);
+-  if (ctx.r3.u32 != 0 || !state || user >= 4) return;
+-  using rexglue_guide::g_game_pads;
+-  std::lock_guard lock(rexglue_guide::g_game_pads_mutex);
+-  auto& pad = g_game_pads[user];
+-  pad.buttons = Load16(state + 4);
+-  pad.lt = state[6];
+-  pad.rt = state[7];
+-  pad.lx = int16_t(Load16(state + 8));
+-  pad.ly = int16_t(Load16(state + 10));
+-  pad.read_at = std::chrono::steady_clock::now();
+-}
++  uno::ObserveMenuScene();
++  uint8_t* state = At(state_ptr);
++  if (ctx.r3.u32 != 0 || !state) return;
++  if (user < 4) {
++    std::lock_guard lock(rexglue_guide::g_game_pads_mutex);
++    auto& pad = rexglue_guide::g_game_pads[user];
++    pad.buttons = Load16(state + 4);
++    pad.lt = state[6];
++    pad.rt = state[7];
++    pad.lx = int16_t(Load16(state + 8));
++    pad.ly = int16_t(Load16(state + 10));
++    pad.read_at = std::chrono::steady_clock::now();
++  }
++  if (rexglue_guide::IsOpen()) {
++    // Keep the packet number and connection status. Clear XINPUT_GAMEPAD
++    // after recording the real pad state for the Guide.
++    std::memset(state + 4, 0, 12);
++  }
++}
++
++extern "C" REX_FUNC(__imp__XamInputGetKeystrokeEx) {
++  using rex::X_RESULT;
++  using namespace rexglue_guide::guest;
++  auto* requested_user = At(ctx.r3.u32);
++  if (requested_user && UnoSecondaryController(Load32(requested_user), ctx.r4.u32)) {
++    return Return(ctx, kUnoDeviceNotConnected);
++  }
++  auto* user = rexglue_guide::IsOpen() ? requested_user : nullptr;
++  const auto previous_user = user ? Load32(user) : 0;
++  CallOriginal("__imp__XamInputGetKeystrokeEx", ctx, base);
++  uno::ObserveMenuScene();
++  if (user && ctx.r3.u32 == 0) {
++    // Drain the queued keystroke so closing the Guide can't replay it in UNO.
++    Store32(user, previous_user);
++    Return(ctx, X_ERROR_EMPTY);
++  }
++}

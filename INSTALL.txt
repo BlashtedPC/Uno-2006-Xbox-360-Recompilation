@@ -1,0 +1,115 @@
+UNO (2006) Xbox 360 Recompilation v1.6.0
+Windows x64 setup tools
+
+You need your own lawfully acquired Xbox 360 copy of UNO and Title Update 5.
+This download doesn't contain the original game or a playable game EXE.
+Setup builds the EXE on your PC.
+
+RecompLauncher
+1. Install UNO and open Easy Setup.
+2. Select your own UNO and TU5 files.
+3. Review the Microsoft terms and check Install missing Microsoft Visual
+   Studio Build Tools. Setup reuses compatible tools if they're installed.
+4. Let setup finish, then select Play.
+
+Deck packs
+Copy your own compatible deck packs into the DLC folder and start UNO.
+Decks load automatically; pick them in Theme Decks. Restart after adding
+or removing a pack. Only the host needs a recognized official pack. For
+an unofficial deck lobby, each player needs the exact same deck.
+
+Optional local avatars
+If you already have your own compatible .glb, skip to step 4. Otherwise
+bring your own copy of the Xbox 360 Avatar Editor and the required
+dashboard assets. The editor documents preview build 2.0.12581.0 and
+lists the exact files to obtain from your own dashboard copy.
+1. Set up AvatarEditorRecomp, then create or edit your avatar:
+   https://github.com/panedivitasei/AvatarEditorRecomp/blob/main/BUILDING.md
+2. Set up Avatar Aura separately and open your saved avatar:
+   https://github.com/panedivitasei/avatar-aura
+3. In Aura's Export tab, enable GLB, choose an output directory, and
+   select Export. Find the .glb inside the export's glb folder. Use the
+   standard avatar export rather than a separate animation-only file.
+4. In RecompLauncher, open UNO's Settings and choose Open Avatars Folder.
+   In standalone UNO, open UNO Settings > Folders > Open Avatars Folder.
+   The folder sits next to DLC. Run Easy Setup first if needed.
+5. Copy your own compatible .glb directly into Avatars (not into a
+   subfolder). Open RexLiveless Guide > Settings > Avatars to preview or rescan.
+   For matches, select Avatar in UNO's native Player Settings. If it still does not load, re-export the
+   avatar in Aura rather than renaming a different file type to .glb.
+   UNO plays supported animation clips from your export and supplies
+   portrait motion when a matching clip is missing.
+
+Your GLB stays on your PC. Choosing Avatar in UNO's Player Settings
+shares only its rendered portrait with compatible players in the current
+match. Choose Gamerpic if you don't want to share an avatar. Webcam use
+is separate and remains explicitly opt-in.
+
+Show Other Players' Avatars is on by default for everyone, including
+players who use a gamerpic or don't have an avatar. Turn it off in
+RecompLauncher, UNO Settings, or the RexLiveless Guide's game settings
+to see their gamerpics instead. This applies while UNO is running.
+
+Standalone from File Explorer
+1. Extract the entire ZIP, then open the extracted folder.
+2. Double-click Start UNO.cmd. Select your own Xbox 360 UNO and Title Update 5
+   packages. For already extracted inputs, select default.xex for the game
+   and default.xexp for TU5.
+3. If build tools are missing, review the prompt to install them. After setup
+   finishes, click OK to play. Setup adds two desktop shortcuts:
+   UNO (2006) to play, and UNO Settings to change options.
+4. On later launches, use the desktop shortcut or Start UNO.cmd. This uses
+   the same prepared copy and runs the standalone updater. Keep the extracted
+   folder in place so the shortcut can find Start UNO.cmd.
+
+Standalone game settings
+1. Open the UNO Settings desktop shortcut. You can also double-click
+   UNO Settings.cmd in the extracted Windows ZIP folder.
+2. Open a tab (Display, Audio, Online, Controls or Keyboard & Mouse).
+   Use the menus for options, or select a key box and press a key.
+   Use the menu beside a binding to pick Unassigned or a different key.
+3. Click Save Settings. Show Cosmetics applies while UNO is running.
+   The panel lists any changed settings that need a restart before it
+   saves them. Restart UNO for those changes; no rebuild is needed.
+4. To undo unsaved edits, click Cancel. To reset, use Restore Defaults
+   and then Save Settings.
+5. The Folders tab opens the existing Saves, Logs, DLC, Music, and Avatars
+   folders for standalone play.
+
+The RexLiveless Guide has a Settings blade with the same controls. Its
+Save Settings button writes to the profile used by your current install:
+RecompLauncher's game settings file or the standalone settings profile.
+An already open RecompLauncher settings page may need refreshing.
+Show Cosmetics applies live; restart-only settings are marked before
+saving. Standalone settings stay outside the versioned build folders.
+
+Advanced manual setup with PowerShell
+Extract the entire ZIP. Open PowerShell in the extracted folder and replace
+the two example paths in the commands below. The output folder must be new
+the first time. Reuse the same path when launching.
+
+$game = 'C:\Path\To\UNO'
+$tu5 = 'C:\Path\To\TitleUpdate5'
+$out = Join-Path $env:LOCALAPPDATA 'UNO-Recomp-v1.6.0'
+& .\uno_2006_prepare.exe "--game=$game" "--content=$tu5" "--out=$out"
+
+If compatible tools are missing, setup will show Microsoft's license link
+and ask whether to install them. Approve the Microsoft installer prompt
+if you choose to continue. After setup succeeds, use:
+
+& .\uno_2006_prepare.exe --play "--out=$out"
+
+Switch back to the extracted folder before using this Play command.
+
+Standalone automatic updates
+Manual Play checks for newer stable GitHub releases at most once a day.
+It verifies the published SHA-256 of the Windows tools ZIP, stages it next
+to the current install, and recompiles using the game and TU5 already on
+your PC. The updated EXE is selected on the next launch if setup succeeds.
+No administrator prompt or Build Tools install is started by the updater.
+No user settings or saves are overwritten. The old copy stays in place.
+RecompLauncher manages its own updates; this feature is skipped there.
+
+Check for a release now: .\uno_2006_prepare.exe --check-update
+Play the original prepared install without updating: .\uno_2006_prepare.exe --play "--out=$out" --no-update-check
+Update log: .standalone-updates\update.log inside your prepared output folder.
