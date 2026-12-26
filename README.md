@@ -196,4 +196,4 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 
 <p align="center">Building from repository source</p>
 
-<p align="center">The v1.6.3 port source, platform-specific sources, Guide patches, and source-build procedure are in [BUILDING.md](BUILDING.md). The original UNO game and Title Update 5 are required from the player; they are not included.</p>
+<p align="center">The v1.6.3 port source, platform-specific sources, Guide patches, and source-build procedure are in <code>BUILDING.md</code>. The original UNO game and Title Update 5 are required from the player; they are not included.</p>
