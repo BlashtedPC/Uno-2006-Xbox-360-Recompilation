@@ -1,0 +1,43 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "UNO",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "project": "UNO (2006) Xbox 360 Recompilation",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "Linux",
+    "Android"
+  ],
+  "toolchain": "ReXGlue",
+  "approach": "Static recompilation of the Xbox Live Arcade version.",
+  "original": {
+    "serial": "584107F3",
+    "files": [
+      {
+        "name": "Title Update #5"
+      }
+    ]
+  },
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "in": "repo",
+      "format": "RecompLauncher"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "BlashtedPC",
+      "link": "https://github.com/BlashtedPC"
+    }
+  ],
+  "links": [
+    {
+      "label": "Public releases",
+      "url": "https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/releases"
+    }
+  ],
+  "notes": "Requires the player's own Xbox 360 UNO STFS package and Title Update #5. Steam Deck uses the Linux build. Version 2.0 uses ReXGlue SDK 0.16.0."
+}

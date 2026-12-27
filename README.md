@@ -195,4 +195,4 @@ This project does not connect to Xbox Live. Certain online features rely on serv
 
 <p align="center">Building from repository source</p>
 
-<p align="center">The latest port source, platform-specific sources, Guide patches, and source-build procedure are in <code>BUILDING.md</code>. The original UNO game and Title Update 5 are required from the player; they are not included.</p>
+<p align="center">The latest port source, platform-specific sources, Guide patches, and source-build procedure are in the <a href="source/">source</a> folder; start with <a href="source/BUILDING.md">BUILDING.md</a>. The original UNO game and Title Update 5 are required from the player; they are not included.</p>

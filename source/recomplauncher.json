@@ -1,0 +1,1066 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "UNO (Xbox 360)",
+  "repo": "BlashtedPC/Uno-2006-Xbox-360-Recompilation",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your original Xbox 360 copy of UNO",
+      "help": "Select your original UNO STFS package or extracted game folder.",
+      "formats": [
+        {
+          "type": "file"
+        },
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "ids": [
+          "584107F3"
+        ]
+      }
+    },
+    {
+      "id": "update",
+      "role": "update",
+      "label": "UNO Title Update 5",
+      "help": "Select your own UNO Title Update 5 STFS package. You can keep it in the same folder as your original UNO game file.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "584107F3"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "program": [
+      "uno_2006_prepare.exe"
+    ],
+    "args": [
+      "--play",
+      "--launcher-play",
+      "--out={data}/uno-local-v200"
+    ],
+    "opens": "game"
+  },
+  "saves": [
+    "{data}/userdata"
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{data}/userdata"
+      }
+    ],
+    "cache": [
+      {
+        "path": "{data}/cache-v2"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "dlc": [
+      {
+        "path": "{data}/DLC/Mods"
+      }
+    ],
+    "avatars": [
+      {
+        "path": "{data}/Avatars"
+      }
+    ],
+    "music": [
+      {
+        "path": "{data}/Music"
+      }
+    ],
+    "game": [
+      {
+        "path": "{data}/uno-local-v200/game"
+      }
+    ],
+    "update": [
+      {
+        "path": "{data}/uno-local-v200/update"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Open Saves Folder",
+      "open": "saves"
+    },
+    {
+      "id": "logs",
+      "label": "Open Logs Folder",
+      "open": "logs"
+    },
+    {
+      "id": "dlc",
+      "label": "Open DLC/Mods Folder",
+      "open": "dlc"
+    },
+    {
+      "id": "avatars",
+      "label": "Open Avatars Folder",
+      "open": "avatars"
+    },
+    {
+      "id": "music",
+      "label": "Open Music Folder",
+      "open": "music"
+    }
+  ],
+  "prepare": {
+    "program": [
+      "uno_2006_prepare.exe"
+    ],
+    "args": [
+      "--recomplauncher-setup",
+      "--game={input:game}",
+      "--content={input:update}",
+      "--out={data}/uno-local-v200"
+    ],
+    "label": "Verifying your game and building UNO (may take a few minutes to complete)",
+    "options": [
+      {
+        "id": "vs_build_tools",
+        "required": true,
+        "label": "Install missing Microsoft Visual Studio Build Tools",
+        "note": "Uses existing compatible tools when available. A first-time install may take several minutes and ask for administrator approval. If it fails, setup lists the tools to install manually.",
+        "os": [
+          "windows"
+        ],
+        "args": [
+          "--accept-vs-license"
+        ],
+        "license": {
+          "name": "Microsoft Visual Studio Build Tools license terms",
+          "url": "https://visualstudio.microsoft.com/license-terms/"
+        }
+      }
+    ],
+    "done": [
+      "{data}/uno-local-v200/install-ready.txt",
+      "{data}/uno-local-v200/bundle-7c9dcf8e5b9f465bede5df2c807800b0c896bc52b60fd12784bee3a8de7b53a4.ready",
+      "{data}/uno-local-v200/bin/uno_2006_tu5.exe",
+      "{data}/uno-local-v200/bin/rexapp.dll",
+      "{data}/uno-local-v200/bin/rexapu-sdl3.dll",
+      "{data}/uno-local-v200/bin/rexapu.dll",
+      "{data}/uno-local-v200/bin/rexbase.dll",
+      "{data}/uno-local-v200/bin/rexfilesystem.dll",
+      "{data}/uno-local-v200/bin/rexgpu-xenos-d3d12.dll",
+      "{data}/uno-local-v200/bin/rexgpu-xenos-null.dll",
+      "{data}/uno-local-v200/bin/rexgpu-xenos-vulkan.dll",
+      "{data}/uno-local-v200/bin/rexgpu.dll",
+      "{data}/uno-local-v200/bin/rexhid-sdl3.dll",
+      "{data}/uno-local-v200/bin/rexhid-xinput.dll",
+      "{data}/uno-local-v200/bin/rexhid.dll",
+      "{data}/uno-local-v200/bin/rexkernel.dll",
+      "{data}/uno-local-v200/bin/rexppc.dll",
+      "{data}/uno-local-v200/bin/rexui-sdl3.dll",
+      "{data}/uno-local-v200/bin/rexui.dll",
+      "{data}/uno-local-v200/bin/rexxam.dll",
+      "{data}/uno-local-v200/bin/rexxbdm.dll",
+      "{data}/uno-local-v200/bin/SDL3.dll",
+      "{data}/uno-local-v200/game/default.xex",
+      "{data}/uno-local-v200/game/default.xexp",
+      "{data}/uno-local-v200/game/Uno.xzp",
+      "{data}/uno-local-v200/update/default.xexp",
+      "{data}/uno-local-v200/update/Uno.xzp"
+    ]
+  },
+  "settings": [
+    {
+      "id": "show_cosmetics",
+      "label": "Show Cosmetics (applies live)",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_cosmetics": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_cosmetics": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_cosmetics": "true"
+      }
+    },
+    {
+      "id": "show_fps",
+      "label": "Show FPS",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_fps": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_fps": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_fps": "true"
+      }
+    },
+    {
+      "id": "card_counter",
+      "label": "Card Counter",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/card_counter": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/card_counter": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/card_counter": "false"
+      },
+      "help": "Show the local hand count during a match."
+    },
+    {
+      "id": "fullscreen",
+      "label": "Fullscreen",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "ui/fullscreen": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "ui/fullscreen": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "ui/fullscreen": "true"
+      }
+    },
+    {
+      "id": "renderer",
+      "label": "Renderer (restart required)",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "DirectX 12",
+          "set": {
+            "gpu/driver": "\"d3d12\""
+          }
+        },
+        {
+          "label": "Vulkan",
+          "set": {
+            "gpu/driver": "\"vulkan\""
+          }
+        }
+      ],
+      "defaults": {
+        "gpu/driver": "\"d3d12\""
+      }
+    },
+    {
+      "id": "vrr",
+      "label": "Variable Refresh Rate",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu.d3d12/allow_tearing": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "gpu.d3d12/allow_tearing": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu.d3d12/allow_tearing": "true"
+      }
+    },
+    {
+      "id": "color_vision",
+      "label": "Color-Vision Support",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu.d3d12/color_vision": "0",
+            "gpu.vulkan/color_vision": "0"
+          }
+        },
+        {
+          "label": "Deuteranopia",
+          "set": {
+            "gpu.d3d12/color_vision": "1",
+            "gpu.vulkan/color_vision": "1"
+          }
+        },
+        {
+          "label": "Protanopia",
+          "set": {
+            "gpu.d3d12/color_vision": "2",
+            "gpu.vulkan/color_vision": "2"
+          }
+        },
+        {
+          "label": "Tritanopia",
+          "set": {
+            "gpu.d3d12/color_vision": "3",
+            "gpu.vulkan/color_vision": "3"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu.d3d12/color_vision": "0",
+        "gpu.vulkan/color_vision": "0"
+      },
+      "help": "Applies to DirectX 12 or Vulkan SDR presentation."
+    },
+    {
+      "id": "high_contrast",
+      "label": "High-Contrast Mode",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gpu.d3d12/high_contrast": "false",
+            "gpu.vulkan/high_contrast": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "gpu.d3d12/high_contrast": "true",
+            "gpu.vulkan/high_contrast": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "gpu.d3d12/high_contrast": "false",
+        "gpu.vulkan/high_contrast": "false"
+      },
+      "help": "Applies to DirectX 12 or Vulkan SDR presentation."
+    },
+    {
+      "id": "show_other_avatars",
+      "label": "Show Other Players' Avatars (applies live)",
+      "group": "Online",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_other_avatars": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_other_avatars": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_other_avatars": "true"
+      }
+    },
+    {
+      "id": "mono_audio",
+      "label": "Mono Audio",
+      "group": "Audio",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "apu.sdl/mono": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "apu.sdl/mono": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "apu.sdl/mono": "false"
+      }
+    },
+    {
+      "id": "mute_audio",
+      "label": "Mute audio",
+      "group": "Audio",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "apu/mute": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "apu/mute": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "apu/mute": "false"
+      }
+    },
+    {
+      "id": "card_lightbar",
+      "label": "PS4/PS5 card-color light bar",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/card_lightbar": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/card_lightbar": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/card_lightbar": "true"
+      }
+    },
+    {
+      "id": "controller_vibration",
+      "label": "Controller vibration",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "hid/vibration": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "hid/vibration": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "hid/vibration": "true"
+      }
+    },
+    {
+      "id": "gamecube_controller",
+      "label": "GameCube / WaveBird Support (restart required)",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/gamecube_enabled": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/gamecube_enabled": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/gamecube_enabled": "true"
+      }
+    },
+    {
+      "id": "wii_remote",
+      "label": "Wii Remote Support (restart required)",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/wii_enabled": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/wii_enabled": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/wii_enabled": "true"
+      }
+    },
+    {
+      "id": "steam_trackpad",
+      "label": "Steam trackpad mouse",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Auto",
+          "set": {
+            "uno/steam_trackpad": "\"auto\""
+          }
+        },
+        {
+          "label": "Steam Input",
+          "set": {
+            "uno/steam_trackpad": "\"steam-input\""
+          }
+        },
+        {
+          "label": "Native left trackpad",
+          "set": {
+            "uno/steam_trackpad": "\"native-left\""
+          }
+        },
+        {
+          "label": "Native right trackpad",
+          "set": {
+            "uno/steam_trackpad": "\"native-right\""
+          }
+        }
+      ],
+      "defaults": {
+        "uno/steam_trackpad": "\"auto\""
+      }
+    },
+    {
+      "id": "guide",
+      "label": "Guide button",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "hid/guide_button": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "hid/guide_button": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "hid/guide_button": "true"
+      }
+    },
+    {
+      "id": "mnk",
+      "label": "Keyboard and mouse",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "hid/mnk_mode": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "hid/mnk_mode": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "hid/mnk_mode": "true"
+      }
+    },
+    {
+      "id": "keys_guide",
+      "label": "RexLiveless Guide (restart required)",
+      "group": "Keyboard & Mouse",
+      "help": "Default: the Backtick / Tilde key below Esc (no Shift). Choose one key, then restart UNO.",
+      "bindings": {
+        "separator": ",",
+        "max": 1,
+        "actions": [
+          {
+            "label": "Open RexLiveless Guide",
+            "key": "uno/guide_key"
+          }
+        ],
+        "names": {
+          "Backquote": "Backtick",
+          "Equal": "Plus",
+          "BracketLeft": "LBracket",
+          "BracketRight": "RBracket",
+          "NumpadAdd": "NumpadPlus",
+          "NumpadSubtract": "NumpadMinus",
+          "NumpadMultiply": "NumpadStar",
+          "NumpadDivide": "NumpadSlash",
+          "Page Up": "PageUp",
+          "Page Down": "PageDown",
+          "Caps Lock": "CapsLock",
+          "Ctrl": "Control",
+          "Numpad 0": "Numpad0",
+          "Numpad 1": "Numpad1",
+          "Numpad 2": "Numpad2",
+          "Numpad 3": "Numpad3",
+          "Numpad 4": "Numpad4",
+          "Numpad 5": "Numpad5",
+          "Numpad 6": "Numpad6",
+          "Numpad 7": "Numpad7",
+          "Numpad 8": "Numpad8",
+          "Numpad 9": "Numpad9"
+        }
+      },
+      "defaults": {
+        "uno/guide_key": "Backtick"
+      }
+    },
+    {
+      "id": "keys_buttons",
+      "label": "Buttons (restart required)",
+      "group": "Keyboard & Mouse",
+      "help": "Requires restarting UNO to apply.",
+      "bindings": {
+        "separator": ",",
+        "max": 3,
+        "names": {
+          "Ctrl": "Ctrl+Control"
+        },
+        "actions": [
+          {
+            "label": "Select / Play card",
+            "key": "hid/keybind_a"
+          },
+          {
+            "label": "Back / Draw card",
+            "key": "hid/keybind_b"
+          },
+          {
+            "label": "Call UNO (X)",
+            "key": "hid/keybind_x"
+          },
+          {
+            "label": "Challenge (Y)",
+            "key": "hid/keybind_y"
+          },
+          {
+            "label": "Left bumper",
+            "key": "hid/keybind_left_shoulder"
+          },
+          {
+            "label": "Right bumper",
+            "key": "hid/keybind_right_shoulder"
+          },
+          {
+            "label": "Left trigger",
+            "key": "hid/keybind_left_trigger"
+          },
+          {
+            "label": "Right trigger",
+            "key": "hid/keybind_right_trigger"
+          }
+        ]
+      },
+      "defaults": {
+        "hid/keybind_a": "Space",
+        "hid/keybind_b": "R,Backspace",
+        "hid/keybind_x": "U",
+        "hid/keybind_y": "H",
+        "hid/keybind_left_shoulder": "Q",
+        "hid/keybind_right_shoulder": "E",
+        "hid/keybind_left_trigger": "1",
+        "hid/keybind_right_trigger": "3"
+      }
+    },
+    {
+      "id": "keys_left",
+      "label": "Left stick (restart required)",
+      "group": "Keyboard & Mouse",
+      "help": "Requires restarting UNO to apply.",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "actions": [
+          {
+            "label": "Up",
+            "key": "hid/keybind_lstick_up"
+          },
+          {
+            "label": "Down",
+            "key": "hid/keybind_lstick_down"
+          },
+          {
+            "label": "Left",
+            "key": "hid/keybind_lstick_left"
+          },
+          {
+            "label": "Right",
+            "key": "hid/keybind_lstick_right"
+          },
+          {
+            "label": "Press",
+            "key": "hid/keybind_lstick_press"
+          }
+        ]
+      },
+      "defaults": {
+        "hid/keybind_lstick_up": "W",
+        "hid/keybind_lstick_down": "S",
+        "hid/keybind_lstick_left": "A",
+        "hid/keybind_lstick_right": "D",
+        "hid/keybind_lstick_press": "F"
+      }
+    },
+    {
+      "id": "keys_right",
+      "label": "Right stick (restart required)",
+      "group": "Keyboard & Mouse",
+      "help": "Requires restarting UNO to apply.",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "actions": [
+          {
+            "label": "Up",
+            "key": "hid/keybind_rstick_up"
+          },
+          {
+            "label": "Down",
+            "key": "hid/keybind_rstick_down"
+          },
+          {
+            "label": "Left",
+            "key": "hid/keybind_rstick_left"
+          },
+          {
+            "label": "Right",
+            "key": "hid/keybind_rstick_right"
+          },
+          {
+            "label": "Press",
+            "key": "hid/keybind_rstick_press"
+          }
+        ]
+      },
+      "defaults": {
+        "hid/keybind_rstick_up": "I",
+        "hid/keybind_rstick_down": "K",
+        "hid/keybind_rstick_left": "J",
+        "hid/keybind_rstick_right": "L",
+        "hid/keybind_rstick_press": "G"
+      }
+    },
+    {
+      "id": "keys_menu",
+      "label": "D-pad and menu (restart required)",
+      "group": "Keyboard & Mouse",
+      "help": "Requires restarting UNO to apply.",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "actions": [
+          {
+            "label": "D-pad up",
+            "key": "hid/keybind_dpad_up"
+          },
+          {
+            "label": "D-pad down",
+            "key": "hid/keybind_dpad_down"
+          },
+          {
+            "label": "D-pad left",
+            "key": "hid/keybind_dpad_left"
+          },
+          {
+            "label": "D-pad right",
+            "key": "hid/keybind_dpad_right"
+          },
+          {
+            "label": "Pause",
+            "key": "hid/keybind_start"
+          },
+          {
+            "label": "Start game in lobby",
+            "key": "uno/lobby_start_key"
+          },
+          {
+            "label": "Push to Talk",
+            "key": "uno/push_to_talk_key"
+          },
+          {
+            "label": "Back button",
+            "key": "hid/keybind_back"
+          }
+        ]
+      },
+      "defaults": {
+        "hid/keybind_dpad_up": "Up",
+        "hid/keybind_dpad_down": "Down",
+        "hid/keybind_dpad_left": "Left",
+        "hid/keybind_dpad_right": "Right",
+        "hid/keybind_start": "Escape",
+        "uno/lobby_start_key": "Return",
+        "uno/push_to_talk_key": "T",
+        "hid/keybind_back": "Tab"
+      }
+    },
+    {
+      "id": "streamer_mode",
+      "label": "Streamer Mode",
+      "group": "Privacy",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/streamer_mode": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/streamer_mode": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/streamer_mode": "false"
+      }
+    },
+    {
+      "id": "obs_overlay",
+      "label": "Local OBS Overlay",
+      "group": "Privacy",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/obs_overlay": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/obs_overlay": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/obs_overlay": "false"
+      }
+    },
+    {
+      "id": "discord_presence",
+      "label": "Discord Rich Presence",
+      "group": "Privacy",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/discord_presence": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/discord_presence": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/discord_presence": "true"
+      },
+      "help": "Uses the title-specific Discord client where configured; respects Streamer Mode."
+    },
+    {
+      "id": "vr_screen",
+      "label": "VR Virtual Screen (restart required)",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/vr_enabled": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/vr_enabled": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/vr_enabled": "false"
+      },
+      "help": "Optional compatible Windows OpenXR runtime; off by default."
+    },
+    {
+      "id": "vr_input",
+      "label": "VR Input Mode (restart required)",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Controllers",
+          "set": {
+            "uno/vr_input_mode": "\"controller\""
+          }
+        },
+        {
+          "label": "Hand Point and Pinch",
+          "set": {
+            "uno/vr_input_mode": "\"hands\""
+          }
+        },
+        {
+          "label": "Eye Gaze and Dwell",
+          "set": {
+            "uno/vr_input_mode": "\"gaze\""
+          }
+        }
+      ],
+      "defaults": {
+        "uno/vr_input_mode": "\"controller\""
+      }
+    },
+    {
+      "id": "vr_dwell",
+      "label": "VR Gaze Dwell Time (ms) (restart required)",
+      "group": "Controls",
+      "slider": {
+        "key": "uno/vr_gaze_dwell_ms",
+        "min": 750,
+        "max": 5000,
+        "step": 250,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "uno/vr_gaze_dwell_ms": "1250"
+      }
+    }
+  ],
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{data}/uno_2006-v2.toml"
+        }
+      ],
+      "always": {
+        "ui/video_mode_refresh_rate": "60.0",
+        "gpu/vblank_rate": "60.0",
+        "gpu/frame_limit": "60.0"
+      },
+      "ensure": {
+        "uno/show_cosmetics": "true",
+        "uno/show_fps": "true",
+        "uno/card_counter": "false",
+        "ui/fullscreen": "true",
+        "gpu/driver": "\"d3d12\"",
+        "gpu/resolution_scale_x": "1",
+        "gpu/resolution_scale_y": "1",
+        "gpu.d3d12/hdr": "false",
+        "gpu.d3d12/hdr_brightness": "200",
+        "gpu.d3d12/hdr_black_millinits": "0",
+        "gpu.d3d12/allow_tearing": "true",
+        "gpu/vsync": "true",
+        "gpu.d3d12/color_vision": "0",
+        "gpu.d3d12/high_contrast": "false",
+        "gpu.xenos/swap_post_effect": "\"fxaa\"",
+        "uno/show_other_avatars": "true",
+        "apu.sdl/mono": "false",
+        "apu/mute": "false",
+        "uno/voice_chat": "false",
+        "uno/card_lightbar": "true",
+        "hid/vibration": "true",
+        "uno/gamecube_enabled": "true",
+        "uno/wii_enabled": "true",
+        "uno/steam_trackpad": "\"auto\"",
+        "hid/guide_button": "true",
+        "hid/mnk_mode": "true",
+        "uno/guide_key": "\"Backtick\"",
+        "hid/keybind_a": "\"Space\"",
+        "hid/keybind_b": "\"R,Backspace\"",
+        "hid/keybind_x": "\"U\"",
+        "hid/keybind_y": "\"H\"",
+        "hid/keybind_left_shoulder": "\"Q\"",
+        "hid/keybind_right_shoulder": "\"E\"",
+        "hid/keybind_left_trigger": "\"1\"",
+        "hid/keybind_right_trigger": "\"3\"",
+        "hid/keybind_lstick_up": "\"W\"",
+        "hid/keybind_lstick_down": "\"S\"",
+        "hid/keybind_lstick_left": "\"A\"",
+        "hid/keybind_lstick_right": "\"D\"",
+        "hid/keybind_lstick_press": "\"F\"",
+        "hid/keybind_rstick_up": "\"I\"",
+        "hid/keybind_rstick_down": "\"K\"",
+        "hid/keybind_rstick_left": "\"J\"",
+        "hid/keybind_rstick_right": "\"L\"",
+        "hid/keybind_rstick_press": "\"G\"",
+        "hid/keybind_dpad_up": "\"Up\"",
+        "hid/keybind_dpad_down": "\"Down\"",
+        "hid/keybind_dpad_left": "\"Left\"",
+        "hid/keybind_dpad_right": "\"Right\"",
+        "hid/keybind_start": "\"Escape\"",
+        "uno/lobby_start_key": "\"Return\"",
+        "uno/push_to_talk_key": "\"T\"",
+        "hid/keybind_back": "\"Tab\"",
+        "uno/streamer_mode": "false",
+        "uno/obs_overlay": "false",
+        "uno/discord_presence": "true",
+        "uno/vr_enabled": "false",
+        "uno/vr_input_mode": "\"controller\"",
+        "uno/vr_gaze_dwell_ms": "1250",
+        "uno/voice_friends_only": "false",
+        "uno/voice_open_mic": "false",
+        "uno/voice_chat_volume": "100",
+        "gpu.vulkan/color_vision": "0",
+        "gpu.vulkan/high_contrast": "false"
+      }
+    }
+  ],
+  "android_saves_shared": true
+}

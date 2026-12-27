@@ -31,6 +31,6 @@
 **/user/
 
 # Guide assets the Windows build needs (generated from the files in rexglue_guide/assets)
-!port/build/
-!port/build/rexglue_guide_assets/
-!port/build/rexglue_guide_assets/**
+!source/port/build/
+!source/port/build/rexglue_guide_assets/
+!source/port/build/rexglue_guide_assets/**
