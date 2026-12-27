@@ -1,7 +1,0 @@
-UNO v1.6.0 Windows licensing addendum
-
-This ZIP repeats the existing matching FFmpeg materials. The two bundled ReXGlue DLLs listed below match the v1.5.0 DLLs in BINARY-PROVENANCE.txt byte for byte.
-
-d543d10b09129ade53c0ddbba08fa0033fa91bcbdcce9045dab7ca028fe56f3e  UnoRecomp-v1.6.0-Windows-x64.zip
-0fb5ed6a6ecb1d05f5b02aedb98b973821f20325ab15f06321f60e56093caf48  tools/codegen/rexruntime.dll
-ea09226b591eb900f2545c1cda12a21189a866798c410ceca5047be3367cd9b1  tools/sdk/bin/rexruntime.dll
