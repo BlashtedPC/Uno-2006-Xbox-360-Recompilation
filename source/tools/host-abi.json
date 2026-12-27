@@ -5,7 +5,7 @@
   "sdk": "0.16.0",
   "qualification": {
     "kind": "actual-sdk016-native-build-runtime-setup",
-    "sha256": "fb2c759da3e1e20407fbb209b8bbe0c3d6e920f06cbc71e53965d7623483badd"
+    "sha256": "85f13444874920ff9b1c190ee70edb2a6ec7aece00a86ba2a7d3a622bbc8df12"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "path": "port/CMakeLists.txt",
-      "sha256": "b9bcc70e5e18338a10d84f3b21cfde1e12423af1ef615f91473822b8a320e82e"
+      "sha256": "81a431db327ae8df043287a27d0a036043c1f7aa5001852d0c562f7c438f6628"
     },
     {
       "path": "port/build/rexglue_guide_assets/fonts/OFL.txt.inc",
@@ -442,7 +442,7 @@
     },
     {
       "path": "port/host/src/title_app015.cpp",
-      "sha256": "d6128bc7e5ea42523f833a169d4f83f39c6437db671cc12b21ca804b1e3a1d16"
+      "sha256": "bbd237cd956e5245fefb74e1e1a45aa0e4ebfcd73ef34992ab168a3baa9bf494"
     },
     {
       "path": "port/host/src/uno_2006_tu5_app.h",
@@ -626,7 +626,7 @@
     },
     {
       "path": "port/host/src/uno_update_check.h",
-      "sha256": "76e5d8081f9e21acb2a584a10f399a9686576d11576084747ec10be71adfc868"
+      "sha256": "4e847c969201ada729e9c8b1dd39feb4a75fc41e77bd59eb19e0974618ffa233"
     },
     {
       "path": "port/host/src/uno_vr_startup.h",
@@ -2114,7 +2114,7 @@
     },
     {
       "path": "tools/prepare-src/uno_update_check.h",
-      "sha256": "220145592c9a012979d48629d09e18369bdfb9e3a1d588c50b08f69d60c2a6c5"
+      "sha256": "a4cf3206a17b4bda118747cfe9527ed1613bd685561b1a138f69205c8d41826f"
     },
     {
       "path": "tools/sdk/bin/SDL3.dll",
@@ -5274,7 +5274,7 @@
     },
     {
       "path": "tools/sdk016-runtime-qualification.json",
-      "sha256": "fb2c759da3e1e20407fbb209b8bbe0c3d6e920f06cbc71e53965d7623483badd"
+      "sha256": "85f13444874920ff9b1c190ee70edb2a6ec7aece00a86ba2a7d3a622bbc8df12"
     },
     {
       "path": "tools/uno-build-preflight.ps1",
@@ -5286,7 +5286,7 @@
     },
     {
       "path": "uno_2006_prepare.exe",
-      "sha256": "d948b0397deb066977f2a0c7ec0078f088bf3f6721027c6b7e5dd59b68c46c5e"
+      "sha256": "f37982ac1f2a323dc9eabb698828d5148285503456e51aaf846d221f5bd78e5b"
     },
     {
       "path": "vr/UnoVrScreen.exe",
