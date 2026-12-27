@@ -1,4 +1,4 @@
-UNO (2006) Xbox 360 Recompilation v1.6.0
+UNO (2006) Xbox 360 Recompilation v2.0.0
 Windows x64 setup tools
 
 You need your own lawfully acquired Xbox 360 copy of UNO and Title Update 5.
@@ -12,8 +12,15 @@ RecompLauncher
    Studio Build Tools. Setup reuses compatible tools if they're installed.
 4. Let setup finish, then select Play.
 
+Setup verifies the MSVC C++ runtime and linker before compiling. If it
+reports a missing or incompatible runtime, allow the verified Build Tools
+setup or update your installed Visual Studio C++ workload. If a build fails,
+copy the first specific CMake/Ninja/linker error and the log path shown
+in the setup output when reporting the issue; Code 6 alone may not identify
+the underlying cause. Keep existing prepared folders and use a fresh ZIP.
+
 Deck packs
-Copy your own compatible deck packs into the DLC folder and start UNO.
+Copy your own compatible deck packs into the DLC/Mods folder and start UNO.
 Decks load automatically; pick them in Theme Decks. Restart after adding
 or removing a pack. Only the host needs a recognized official pack. For
 an unofficial deck lobby, each player needs the exact same deck.
@@ -73,7 +80,7 @@ Standalone game settings
    saves them. Restart UNO for those changes; no rebuild is needed.
 4. To undo unsaved edits, click Cancel. To reset, use Restore Defaults
    and then Save Settings.
-5. The Folders tab opens the existing Saves, Logs, DLC, Music, and Avatars
+5. The Folders tab opens the existing Saves, Logs, DLC/Mods, Music, and Avatars
    folders for standalone play.
 
 The RexLiveless Guide has a Settings blade with the same controls. Its
@@ -90,7 +97,7 @@ the first time. Reuse the same path when launching.
 
 $game = 'C:\Path\To\UNO'
 $tu5 = 'C:\Path\To\TitleUpdate5'
-$out = Join-Path $env:LOCALAPPDATA 'UNO-Recomp-v1.6.0'
+$out = Join-Path $env:LOCALAPPDATA 'UNO-Recomp-v2.0.0'
 & .\uno_2006_prepare.exe "--game=$game" "--content=$tu5" "--out=$out"
 
 If compatible tools are missing, setup will show Microsoft's license link
@@ -113,3 +120,4 @@ RecompLauncher manages its own updates; this feature is skipped there.
 Check for a release now: .\uno_2006_prepare.exe --check-update
 Play the original prepared install without updating: .\uno_2006_prepare.exe --play "--out=$out" --no-update-check
 Update log: .standalone-updates\update.log inside your prepared output folder.
+

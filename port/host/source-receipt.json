@@ -1,0 +1,7 @@
+{
+  "baseline": "UNO v1.6.0 Windows local QA source snapshot (2026-12-16)",
+  "overlay": "combined/Windows",
+  "materialized_files": 226,
+  "generated_game_code": false,
+  "binaries": false
+}

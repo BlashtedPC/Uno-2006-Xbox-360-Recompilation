@@ -1,394 +1,74 @@
-# UNO Daily. F is a fact and L is reserved for February 29.
-# UNO FLIP: https://m.service.mattel.com/us/Technical/productDetail?prodno=GDR44&siteid=27
-# UNO All Wild: https://m.service.mattel.com/us/Technical/productDetail?prodno=HHL33&siteid=27
-# UNO Roboto: https://service.mattel.com/instruction_sheets/T8220-0920.pdf
-# UNO Flip Attack: https://service.mattel.com/instruction_sheets/GAMES_HXT54%20UNO%20Flip%20Attack_IS%20DOM.pdf
-# 2026 Championship: https://corporate.mattel.com/news/romario-beckford-of-dallas-texas-crowned-2026-uno-champion-earns-50000-grand-prize
-# UNO origins and 50th anniversary: https://corporate.mattel.com/history
-# Classic rules and scoring: https://service.mattel.com/instruction_sheets/B0001-Eng.pdf
-# Variants: https://shop.mattel.com/collections/uno-with-a-twist-card-games
-# UNO Ultimate: https://shop.mattel.com/pages/games-uno-ultimate-faqs
-# UNO No Mercy: https://shop.mattel.com/products/uno-show-em-no-mercy-hwv18
-# UNO Dice: https://service.mattel.com/instruction_sheets/41028%20UNO%20Dice.PDF
-# Xbox E3 2006: https://news.xbox.com/en-us/2006/05/02/e3-marketplace-content/
-# Vision pack: https://news.microsoft.com/source/2006/08/23/microsoft-offers-more-ways-to-play-games-for-windows-and-xbox-360-at-german-games-convention-2/
-# 35th Anniversary and Xbox review: https://www.gamespot.com/reviews/uno-review/1900-6151364/
-# UNO Moo: https://service.mattel.com/instruction_sheets/N7793-0920.pdf
-# UNO Moo update: https://service.mattel.com/instruction_sheets/FFV32-Eng.pdf
-# UNO Choo-Choo: https://service.mattel.com/instruction_sheets/UNO%20Choo-Choo%20rules.pdf
-# UNO Flex and Teams: https://shop.mattel.com/collections/uno-with-a-twist-card-games
-# UNO Car Party: https://corporate.mattel.com/news/mattel-airconsole-and-bmw-group-announce-world-premiere-of-uno-car-party-for-in-car-gaming
-# Early printings and distribution: https://www.museumofplay.org/toys/uno/
-# Early decks and Robbins royalties: https://www.museumofplay.org/blog/americas-favorite-game-and-success-story-uno/
-# 2018 Toy Hall of Fame class: https://apnews.com/article/e8dcad7e652f89e02bdaa55f763f6f1
-# UNO Braille and packaging: https://corporate.mattel.com/content/dam/corp-site/pdfs/Mattel-2020-Citizenship-Report-FINAL.pdf
-# UNO x MoMA: https://corporate.mattel.com/news/mattel-creations-and-the-museum-of-modern-art-announce-multi-year-global-partnership
-# Anniversary releases and championship: https://toybook.com/uno-50th-anniversary-2021/
-# ColorADD date: https://ttabvue.uspto.gov/ttabvue/ttabvue-91290367-OPP-1.pdf
-# Deck math uses the classic 108-card configuration in Mattel’s printed rules.
-F|UNO began in 1971 in Reading, Ohio.
-F|UNO's inventor, Merle Robbins, ran a barbershop.
-F|Crazy Eights was a favorite in the Robbins household before the family came up with UNO.
-F|One of Robbins's ideas was to put each action directly on the card so the family could see what it did.
-F|UNO marked its 50th anniversary in 2021.
-F|The 50th anniversary was also the year of the first UNO Championship Series world champion.
-F|In 2006, Xbox put the arrival of UNO on Xbox Live Arcade on its E3 schedule.
-F|Before that E3, Microsoft had already announced UNO in its March 2006 Xbox Live Arcade lineup.
-F|Xbox's 2006 Vision Gold Pack included a full-game UNO download.
-F|The Vision Gold Pack also included TotemBall and Robotron alongside UNO.
-F|The Xbox 360 release used the Live Vision camera for video at the card table.
-F|The Xbox 360 version's anniversary theme brought the physical 35th Anniversary deck's look to the screen.
-F|The Xbox 360 35th Anniversary theme dressed the table in confetti and streamers.
-F|In the Xbox 360 35th Anniversary theme, a special card calls for a 3 or a 5.
-F|The Xbox 360 game can tally multiple rounds, with leftover cards contributing to the winner's score.
-F|A new hand of classic UNO starts with seven cards per player.
-F|A legal match in classic UNO can be made by color, number, or symbol.
-F|A normal Wild lets its player name the color that continues the turn order.
-F|Standard Wild cards can be played even when you have another legal play.
-F|The usual restriction on a Wild Draw Four is about matching the current color.
-F|Having a card of the same number in a different color doesn't, by itself, make a Wild Draw Four illegal.
-F|A successful Wild Draw Four challenge makes the person who played it draw instead.
-F|An unsuccessful Wild Draw Four challenger takes six cards in the classic printed rules.
-F|Under classic printed rules, the next player loses their turn after taking a Draw Two penalty.
-F|The printed two-player rules let Reverse act like Skip.
-F|The printed two-player rules let the player who played a Skip take another turn.
-F|Number cards are worth their printed number when scoring a classic round.
-F|A zero can help you change colors while adding no points to your hand's final total.
-F|Skip, Reverse, and Draw Two are worth 20 points apiece in standard round scoring.
-F|Each Wild or Wild Draw Four left in an opponent's hand is worth 50 points to the round winner.
-F|In the classic scored game, 500 points is the usual match target.
-F|When the starter turns up a Reverse in classic UNO, the dealer goes first and play travels the other way.
-F|A Skip turned up to start classic UNO skips the person who normally would have gone first.
-F|A regular Wild turned up at the start can let the first player pick the opening color.
-F|If a Wild Draw Four comes up as the first discard, the classic rules put it back and turn over another card.
-F|You can normally decline to play a legal card from your hand and draw instead in the printed classic rules.
-F|If your optional draw is playable, the freshly drawn card is the one you may play that turn.
-F|When a classic UNO draw pile runs out, the discard pile can be reshuffled to keep the round going.
-F|In the classic rules, forgetting to call UNO only matters if someone catches you in time.
-F|If your last card is Draw Two or Wild Draw Four, its penalty is still counted in classic round scoring.
-F|The classic 108-card deck has four colors.
-F|Every classic 108-card deck has one zero in each color.
-F|The classic 108-card deck has two of each number from 1 through 9 per color.
-F|The classic 108-card deck has 19 number cards in each color.
-F|In the original 108-card configuration, there are 24 colored action cards.
-F|The original 108-card configuration has four Wilds and four Wild Draw Fours.
-F|In the classic 108-card deck, 76 out of 108 cards are numbered.
-F|Each of the four colors accounts for exactly 25 cards in the traditional 108-card deck.
-F|The ratio of zeroes to nines in a traditional 108-card deck is one to two.
-F|UNO All Wild removes normal color and number matching because every card is Wild.
-F|UNO All Wild still expects players to call UNO when they reach one card.
-F|UNO Flip gives each card two sides with different rules.
-F|UNO No Mercy introduces a Wild Draw Ten.
-F|UNO No Mercy has an action that skips everyone else at the table.
-F|UNO No Mercy lets players pass a draw penalty along by stacking an allowed draw card.
-F|UNO Ultimate uses separate character decks.
-F|UNO Ultimate adds Danger Cards that can include enemies and events.
-F|UNO Ultimate foil cards can be alternate art for existing gameplay cards.
-F|In UNO Ultimate, a special rule printed on a card can override the baseline instruction.
-F|Mattel's UNO Dice rule sheet describes a set with 25 dice and a pouch.
-F|UNO Moo trades cards for farm animals and uses a barn as the play area.
-F|The farmers in UNO Moo match any animal because they act as Wilds.
-F|In the original UNO Moo rules, the skunk makes the next player draw two figures.
-F|A later UNO Moo set made its skunk act as a Skip.
-F|The 2012 UNO Moo set had 28 animal and farmer figures.
-F|The later UNO Moo set with 24 pieces still has four different-colored cows.
-F|The UNO Moo barn doubles as the place where you store the figures.
-F|In UNO Choo-Choo, the newest card extends the track rather than landing on a discard pile.
-F|UNO Choo-Choo uses its conductor as a Wild.
-F|UNO Flex can change the color value of a card during play.
-F|A Flex Skip passes over the whole table in its flexed form.
-F|A Flex Wild All Draw hands two cards to each other player.
-F|In UNO Teams, both teammates must empty their hands for the team to win.
-F|UNO Teams has a Wild that allows special teamwork called Wild Team Play.
-F|The Flip card in UNO Flip changes the side of both the cards in hand and the piles on the table.
-F|The Transformers take on UNO Flip divides its two sides into Autobots and Decepticons.
-F|UNO Flip Attack combines a two-sided deck with a card launcher.
-F|UNO Splash uses waterproof cards and comes with a clip for carrying the deck.
-F|UNO Spin adds a wheel to the usual color-and-number card game.
-F|Mattel and the National Federation of the Blind collaborated on UNO Braille in 2019.
-F|UNO Braille has tactile markings on every card.
-F|UNO Car Party was shown at gamescom in 2024 as an in-car game.
-F|Mattel's UNO Car Party project partnered with both BMW and AirConsole.
-F|The UNO Artiste line showcases artwork from visual artists on UNO cards.
-F|The UNO 50th Anniversary celebration included a tournament as well as special editions.
-F|Mattel lists five UNO Iconic deck themes based on decades from the 1970s through the 2010s.
-F|The 35th Anniversary adaptation landed during the same year as UNO on Xbox Live Arcade.
-F|Microsoft released its Xbox Live Vision camera in September 2006.
-F|The Xbox Live Vision Gold Pack bundled a headset as well as the camera and game downloads.
-F|The webcam squares in original Xbox 360 UNO could hold a gamerpic when video wasn't shown.
-F|UNO's Xbox 360 release has a Partner UNO mode alongside solo Standard UNO.
-F|UNO's Xbox 360 version offers classic and house-rule matches in the same game.
-F|UNO 2006 gives the 35th Anniversary theme its own card and table artwork.
-F|A seven-card starting hand is less than one fifteenth of a 108-card deck.
-F|Four seven-card hands leave 80 cards before turning up the first discard in a 108-card deck.
-F|At a four-player 108-card table, the first face-up discard leaves 79 in the opening draw pile.
-F|At a two-player 108-card table, the first face-up discard leaves 93 in the opening draw pile.
-F|At a ten-player 108-card table, 70 cards are dealt before the first discard.
-F|Print rules show two-player Skip and Reverse have the same result for turn order.
-F|In a head-to-head round, a legal Draw Two also lets the card's player act again after the draw.
-F|An ordinary Wild lets you choose the existing color again.
-F|With a board showing red, even a yellow card with the same number does not bar a Wild Draw Four.
-F|With a board showing blue, holding any blue card bars a legal Wild Draw Four under standard rules.
-F|The classic Wild Draw Four challenge tests the previous player's hand when they played the card.
-F|For standard round scoring, opponents' remaining cards count even when they have no legal play.
-F|The printable classic UNO rules give each zero in the deck the same score: zero.
-F|Classic UNO gives Draw Two the same point value as Skip.
-F|In the 108-card deck, the yellow cards alone account for 210 scoring points.
-F|A full 108-card deck contains 1,240 scoring points before anyone plays.
-F|Half the colored action cards in a classic deck come from any two of the four colors.
-F|A 108-card deck has exactly as many eights as Draw Two cards.
-F|A 108-card deck has twice as many nines as ordinary Wilds.
-F|Classic UNO has as many green Reverse cards as green sevens.
-F|Two standard Wilds are worth the same as two Wild Draw Fours in classic scoring.
-F|A classic UNO discard showing a green Skip can accept a red Skip because the symbols match.
-F|A classic UNO discard showing a yellow Reverse can accept a blue Reverse because the symbols match.
-F|Matching a green Draw Two with a blue Draw Two is a symbol match if it's otherwise your turn to play.
-F|In standard rules, a blue 8 can't match a yellow 6. Neither the number nor color matches.
-F|A legal Reverse changes direction immediately, before the next player's turn.
-F|The Xbox 360 Vision update makes UNO an early example of a console card game with in-match video.
-F|In classic UNO, about 23.8% of seven-card deals include zeros.
-F|About 2.0% of opening seven-card hands have two or more zeros.
-F|In classic UNO, about 42.6% of seven-card deals include Reverse cards.
-F|About 8.4% of opening seven-card hands have two or more Reverse cards.
-F|In classic UNO, about 42.6% of seven-card deals include Skip cards.
-F|About 8.4% of opening seven-card hands have two or more Skip cards.
-F|In classic UNO, about 42.6% of seven-card deals include Draw Two cards.
-F|About 8.4% of opening seven-card hands have two or more Draw Two cards.
-F|In classic UNO, about 23.8% of seven-card deals include Wild Draw Fours.
-F|About 2.0% of opening seven-card hands have two or more Wild Draw Fours.
-F|In classic UNO, about 23.8% of seven-card deals include ordinary Wilds.
-F|About 2.0% of opening seven-card hands have two or more ordinary Wilds.
-F|In classic UNO, about 42.6% of seven-card deals include either kind of Wild.
-F|About 8.4% of opening seven-card hands have two or more either kind of Wild.
-F|In classic UNO, about 83.8% of seven-card deals include colored action cards.
-F|About 48.8% of opening seven-card hands have two or more colored action cards.
-F|Mattel's 2026 UNO Championship took place in Los Angeles, with players competing live at the card table.
-F|About 99.7% of opening seven-card hands have two or more number cards.
-F|In classic UNO, about 85.1% of seven-card deals include blue cards.
-F|About 51.3% of opening seven-card hands have two or more blue cards.
-F|In classic UNO, about 94.7% of seven-card deals include even number cards.
-F|About 74.5% of opening seven-card hands have two or more even number cards.
-F|In classic UNO, about 96.5% of seven-card deals include odd number cards.
-F|About 80.8% of opening seven-card hands have two or more odd number cards.
-F|In classic UNO, about 95.7% of seven-card deals include red or green numbers.
-F|About 77.8% of opening seven-card hands have two or more red or green numbers.
-F|In classic UNO, about 92.2% of seven-card deals include cards worth 20 or more.
-F|About 67.1% of opening seven-card hands have two or more cards worth 20 or more.
-F|In classic UNO, about 83.8% of seven-card deals include numbers from 7 through 9.
-F|About 48.8% of opening seven-card hands have two or more numbers from 7 through 9.
-F|In classic UNO, about 42.6% of seven-card deals include one-point cards.
-F|About 8.4% of opening seven-card hands have two or more one-point cards.
-F|In classic UNO, about 42.6% of seven-card deals include five-point cards.
-F|About 8.4% of opening seven-card hands have two or more five-point cards.
-F|Romario Beckford won the 2026 UNO Championship by going out on a red Skip.
-F|An opponent left holding a zero and a five gives the winner 5 points.
-F|An opponent left holding a zero and a nine gives the winner 9 points.
-F|In classic scoring, a zero and a Wild together are worth 50 points.
-F|An opponent left holding a one and a two gives the winner 3 points.
-F|An opponent left holding a one and a six gives the winner 7 points.
-F|In classic scoring, a one and a Skip together are worth 21 points.
-F|An opponent left holding a two and a three gives the winner 5 points.
-F|An opponent left holding a two and a seven gives the winner 9 points.
-F|In classic scoring, a two and a Reverse together are worth 22 points.
-F|An opponent left holding a three and a four gives the winner 7 points.
-F|An opponent left holding a three and a eight gives the winner 11 points.
-F|In classic scoring, a three and a Draw Two together are worth 23 points.
-F|An opponent left holding a four and a five gives the winner 9 points.
-F|An opponent left holding a four and a nine gives the winner 13 points.
-F|In classic scoring, a four and a Wild together are worth 54 points.
-F|An opponent left holding a five and a six gives the winner 11 points.
-F|In classic scoring, a five and a Skip together are worth 25 points.
-F|An opponent left holding a six and a seven gives the winner 13 points.
-F|In classic scoring, a six and a Reverse together are worth 26 points.
-F|An opponent left holding a seven and a eight gives the winner 15 points.
-F|In classic scoring, a seven and a Draw Two together are worth 27 points.
-F|An opponent left holding a eight and a nine gives the winner 17 points.
-F|In classic scoring, a eight and a Wild together are worth 58 points.
-F|In classic scoring, a nine and a Skip together are worth 29 points.
-F|In classic scoring, a Skip and a Reverse together are worth 40 points.
-F|In classic scoring, a Reverse and a Draw Two together are worth 40 points.
-F|In classic scoring, a Draw Two and a Wild together are worth 70 points.
-F|From a full 108-card UNO deck, a random first card is a number card about 70.4% of the time.
-F|From a full 108-card UNO deck, a random first card is a colored action card about 22.2% of the time.
-F|From a full 108-card UNO deck, a random first card is a ordinary Wild about 3.7% of the time.
-F|From a full 108-card UNO deck, a random first card is a Draw Four about 3.7% of the time.
-F|From a full 108-card UNO deck, a random first card is a zero about 3.7% of the time.
-F|From a full 108-card UNO deck, a random first card is a Reverse about 7.4% of the time.
-F|From a full 108-card UNO deck, a random first card is a Skip about 7.4% of the time.
-F|From a full 108-card UNO deck, a random first card is a Draw Two about 7.4% of the time.
-F|From a full 108-card UNO deck, a random first card is a blue number about 17.6% of the time.
-F|From a full 108-card UNO deck, a random first card is a green action about 5.6% of the time.
-F|Two random cards from a fresh UNO deck are both 0s about 0.10% of the time.
-F|Two random cards from a fresh UNO deck are both 1s about 0.48% of the time.
-F|In classic scoring, all eight 1s together are worth 8 points.
-F|Two random cards from a fresh UNO deck are both 2s about 0.48% of the time.
-F|In classic scoring, all eight 2s together are worth 16 points.
-F|Two random cards from a fresh UNO deck are both 3s about 0.48% of the time.
-F|In classic scoring, all eight 3s together are worth 24 points.
-F|Two random cards from a fresh UNO deck are both 4s about 0.48% of the time.
-F|In classic scoring, all eight 4s together are worth 32 points.
-F|Two random cards from a fresh UNO deck are both 5s about 0.48% of the time.
-F|In classic scoring, all eight 5s together are worth 40 points.
-F|Two random cards from a fresh UNO deck are both 6s about 0.48% of the time.
-F|In classic scoring, all eight 6s together are worth 48 points.
-F|Two random cards from a fresh UNO deck are both 7s about 0.48% of the time.
-F|In classic scoring, all eight 7s together are worth 56 points.
-F|Two random cards from a fresh UNO deck are both 8s about 0.48% of the time.
-F|In classic scoring, all eight 8s together are worth 64 points.
-F|Two random cards from a fresh UNO deck are both 9s about 0.48% of the time.
-F|In classic scoring, all eight 9s together are worth 72 points.
-F|A full classic deck contains 38 red-or-blue number cards.
-F|The red and blue sections together contain 12 colored action cards.
-F|A full classic deck contains 38 red-or-green number cards.
-F|The red and green sections together contain 12 colored action cards.
-F|A full classic deck contains 38 red-or-yellow number cards.
-F|The red and yellow sections together contain 12 colored action cards.
-F|A full classic deck contains 38 blue-or-green number cards.
-F|The blue and green sections together contain 12 colored action cards.
-F|A full classic deck contains 38 blue-or-yellow number cards.
-F|The blue and yellow sections together contain 12 colored action cards.
-F|A full classic deck contains 38 green-or-yellow number cards.
-F|The green and yellow sections together contain 12 colored action cards.
-F|A red 1 accepts a red 2 by color, or a blue 1 by number.
-F|A blue 1 accepts a blue 3 by color, or a green 1 by number.
-F|A green 1 accepts a green 4 by color, or a yellow 1 by number.
-F|A yellow 1 accepts a yellow 5 by color, or a red 1 by number.
-F|A red 1 accepts a red 6 by color, or a blue 1 by number.
-F|A blue 1 accepts a blue 7 by color, or a green 1 by number.
-F|A green 1 accepts a green 8 by color, or a yellow 1 by number.
-F|A yellow 1 accepts a yellow 9 by color, or a red 1 by number.
-F|A red 2 accepts a red 3 by color, or a blue 2 by number.
-F|A blue 2 accepts a blue 4 by color, or a green 2 by number.
-F|A green 2 accepts a green 5 by color, or a yellow 2 by number.
-F|A yellow 2 accepts a yellow 6 by color, or a red 2 by number.
-F|A red 2 accepts a red 7 by color, or a blue 2 by number.
-F|A blue 2 accepts a blue 8 by color, or a green 2 by number.
-F|A green 2 accepts a green 9 by color, or a yellow 2 by number.
-F|A yellow 3 accepts a yellow 4 by color, or a red 3 by number.
-F|A red 3 accepts a red 5 by color, or a blue 3 by number.
-F|A blue 3 accepts a blue 6 by color, or a green 3 by number.
-F|A green 3 accepts a green 7 by color, or a yellow 3 by number.
-F|A yellow 3 accepts a yellow 8 by color, or a red 3 by number.
-F|A red 3 accepts a red 9 by color, or a blue 3 by number.
-F|A blue 4 accepts a blue 5 by color, or a green 4 by number.
-F|A green 4 accepts a green 6 by color, or a yellow 4 by number.
-F|A yellow 4 accepts a yellow 7 by color, or a red 4 by number.
-F|A red 4 accepts a red 8 by color, or a blue 4 by number.
-F|A blue 4 accepts a blue 9 by color, or a green 4 by number.
-F|A green 5 accepts a green 6 by color, or a yellow 5 by number.
-F|A yellow 5 accepts a yellow 7 by color, or a red 5 by number.
-F|A red 5 accepts a red 8 by color, or a blue 5 by number.
-F|A blue 5 accepts a blue 9 by color, or a green 5 by number.
-F|A green 6 accepts a green 7 by color, or a yellow 6 by number.
-F|A yellow 6 accepts a yellow 8 by color, or a red 6 by number.
-F|A red 6 accepts a red 9 by color, or a blue 6 by number.
-F|A blue 7 accepts a blue 8 by color, or a green 7 by number.
-F|A green 7 accepts a green 9 by color, or a yellow 7 by number.
-F|A yellow 8 accepts a yellow 9 by color, or a red 8 by number.
-F|In classic scoring, a green 2, a 3, and a Wild total 55 points.
-F|In classic scoring, a yellow 2, a 4, and a Wild total 56 points.
-F|In classic scoring, a red 2, a 5, and a Wild total 57 points.
-F|In classic scoring, a blue 2, a 6, and a Wild total 58 points.
-F|In classic scoring, a green 2, a 7, and a Wild total 59 points.
-F|In classic scoring, a yellow 2, a 8, and a Wild total 60 points.
-F|In classic scoring, a red 2, a 9, and a Wild total 61 points.
-F|In classic scoring, a blue 3, a 4, and a Wild total 57 points.
-F|In classic scoring, a green 3, a 5, and a Wild total 58 points.
-F|In classic scoring, a yellow 3, a 6, and a Wild total 59 points.
-F|In classic scoring, a red 3, a 7, and a Wild total 60 points.
-F|In classic scoring, a blue 3, a 8, and a Wild total 61 points.
-F|In classic scoring, a green 3, a 9, and a Wild total 62 points.
-F|In classic scoring, a yellow 4, a 5, and a Wild total 59 points.
-F|In classic scoring, a red 4, a 6, and a Wild total 60 points.
-F|In classic scoring, a blue 4, a 7, and a Wild total 61 points.
-F|In classic scoring, a green 4, a 8, and a Wild total 62 points.
-F|In classic scoring, a yellow 4, a 9, and a Wild total 63 points.
-F|In classic scoring, a red 5, a 6, and a Wild total 61 points.
-F|In classic scoring, a blue 5, a 7, and a Wild total 62 points.
-F|In classic scoring, a green 5, a 8, and a Wild total 63 points.
-F|In classic scoring, a yellow 5, a 9, and a Wild total 64 points.
-F|In classic scoring, a red 6, a 7, and a Wild total 63 points.
-F|In classic scoring, a blue 6, a 8, and a Wild total 64 points.
-F|In classic scoring, a green 6, a 9, and a Wild total 65 points.
-F|In classic scoring, a yellow 7, a 8, and a Wild total 65 points.
-F|In classic scoring, a red 7, a 9, and a Wild total 66 points.
-F|In classic scoring, a blue 8, a 9, and a Wild total 67 points.
-F|The Robbins family sold its home to help finance the first printing of UNO.
-F|Merle and Marie Robbins financed the first 5,000 decks with help from their son Ray.
-F|Merle and Marie took early UNO decks on the road in a car towing a camper.
-F|The Robbinses demonstrated UNO in campground clubhouses on a trip through Texas and Florida.
-F|After selling the first 5,000 UNO decks, the Robbins family ordered 10,000 more.
-F|Before UNO had its own deck, the Robbins family's marked-up cards used kings for reverses.
-F|Bob Tezak's early UNO distribution team worked from their homes before moving into a storefront back room.
-F|International Games redesigned UNO into the familiar red package after selling through the original stock.
-F|Merle Robbins received a ten-cent royalty per UNO deck under his deal with Bob Tezak.
-F|The Strong preserves an early UNO deck from one of the first two Robbins printings.
-F|UNO entered the National Toy Hall of Fame in 2018 alongside pinball and the Magic 8 Ball.
-F|The UNO Braille edition offered voice-accessible rules through Amazon Alexa and Google Home.
-F|UNO Braille players can request a card check to find out how many cards each player holds.
-F|UNO Braille's packaging is marked with Braille as well as the cards inside.
-F|Nothin' But Paper replaced the cellophane around the UNO deck with certified paper.
-F|Mattel reported that UNO used soy-based ink and water-based glue in 2020.
-F|The November 2025 UNO x MoMA deck featured six works from the museum's collection.
-F|Delaunay, Matisse and Mondrian were among the artists in the UNO x MoMA deck.
-F|Paintings by Monet and Van Gogh appeared in the UNO x MoMA edition.
-F|The November 2025 MoMA collaboration launched online and at museum design stores in New York and Japan.
-F|The 50th-anniversary UNO Iconic line issued decks inspired by the design of different decades.
-F|The 2021 anniversary lineup included a premium golden edition of UNO.
-F|UNO Remix was part of the 50th-anniversary releases and let players personalize their deck.
-F|UNO ColorADD was introduced in 2017 using symbols to help distinguish card colors.
-F|The first UNO Championship Series put a $50,000 grand prize on offer for its finale.
-F|A red 9 cannot follow a green 4 under ordinary matching rules.
-F|A blue 6 cannot follow a yellow 5 under ordinary matching rules.
-F|A green 7 cannot follow a red 5 under ordinary matching rules.
-F|A yellow 8 cannot follow a blue 5 under ordinary matching rules.
-F|A red 9 cannot follow a green 5 under ordinary matching rules.
-F|A blue 7 cannot follow a yellow 6 under ordinary matching rules.
-F|A green 8 cannot follow a red 6 under ordinary matching rules.
-F|A yellow 9 cannot follow a blue 6 under ordinary matching rules.
-F|A red 8 cannot follow a green 7 under ordinary matching rules.
-F|A blue 9 cannot follow a yellow 7 under ordinary matching rules.
-F|A green 9 cannot follow a red 8 under ordinary matching rules.
-F|The 2026 UNO Championship winner took home an official UNO belt as well as the cash prize.
-F|The Dark Side of UNO Flip has a Skip Everyone card, which skips the whole table and gives you another turn.
-F|UNO Flip's Wild Draw Color keeps the next player drawing until they find a card of the color you named.
-F|UNO Flip stays on the Dark Side until somebody plays another Flip card or wins the round.
-F|In UNO Flip, the cards need to turn over without shuffling either pile, so the discard stays in play.
-F|UNO Flip still gives the winner points for opponents' cards, using the side that was in play when the round ended.
-F|In UNO All Wild, there are no colors or numbers to match. The choices are all about when to use the different actions.
-F|UNO All Wild includes a Wild Skip Two that skips the next two players in turn order.
-F|UNO All Wild has a Targeted Draw Two. You get to choose which opponent draws, even when they are not next.
-F|UNO All Wild's Forced Swap trades your entire hand with one other player, even when their hand is bigger than yours.
-F|After a Forced Swap in UNO All Wild, either player who is left holding one card still has to call UNO.
-F|UNO All Wild ignores the action on the opening discard so that everyone starts in the normal turn order.
-F|UNO Roboto lets players record their names. The talking game unit can call out to them during the hand.
-F|Surprise Commands in UNO Roboto come from the central talking unit while everybody plays from a regular hand.
-F|UNO Roboto uses the unit's head as the discard tray, so the active card remains visible when a command interrupts play.
-F|Even if UNO Roboto lets somebody discard several cards to go out, the rulebook still calls for an UNO call at one card.
-F|On UNO Flip Attack's Wild Side, a Wild All-Out Attack targets the next person in the current direction.
-F|UNO Flip Attack treats Hit 5x and Reverse as equal in points when counting the cards left at the end of a round.
-F|When UNO Flip Attack changes sides, each player turns over their hand before play continues.
-F|An opponent left with a 1, a 5, and a 7 gives the winner 13 points.
-F|An opponent left with a 1, a 5, and a 8 gives the winner 14 points.
-F|An opponent left with a 1, a 5, and a 9 gives the winner 15 points.
-F|An opponent left with a 1, a 6, and a 7 gives the winner 14 points.
-F|An opponent left with a 1, a 6, and a 8 gives the winner 15 points.
-F|An opponent left with a 1, a 6, and a 9 gives the winner 16 points.
-F|An opponent left with a 1, a 7, and a 8 gives the winner 16 points.
-F|An opponent left with a 1, a 7, and a 9 gives the winner 17 points.
-F|An opponent left with a 1, a 8, and a 9 gives the winner 18 points.
-F|An opponent left with a 2, a 3, and a 4 gives the winner 9 points.
-F|An opponent left with a 2, a 3, and a 5 gives the winner 10 points.
-F|An opponent left with a 2, a 3, and a 6 gives the winner 11 points.
-F|An opponent left with a 2, a 3, and a 7 gives the winner 12 points.
-F|An opponent left with a 2, a 3, and a 8 gives the winner 13 points.
-F|An opponent left with a 2, a 3, and a 9 gives the winner 14 points.
-F|An opponent left with a 2, a 4, and a 5 gives the winner 11 points.
-F|An opponent left with a 2, a 4, and a 6 gives the winner 12 points.
-F|An opponent left with a 2, a 4, and a 7 gives the winner 13 points.
-F|An opponent left with a 2, a 4, and a 8 gives the winner 14 points.
-F|An opponent left with a 2, a 4, and a 9 gives the winner 15 points.
-F|An opponent left with a 2, a 5, and a 6 gives the winner 13 points.
-F|An opponent left with a 2, a 5, and a 7 gives the winner 14 points.
-F|An opponent left with a 2, a 5, and a 8 gives the winner 15 points.
-L|Leap day fact: a classic 108-card deck has 24 colored action cards, exactly six in each color.
+# UNO Daily: curated history; no gameplay tips or deck math filler.
+F|UNO began in Reading, Ohio in 1971; its creator, Merle Robbins, was a barber.
+F|The Robbins family adapted their favorite card game, Crazy Eights, after debating its shifting rules.
+F|Merle and Marie Robbins sold their home to help finance the first 5,000 UNO decks.
+F|Before UNO was available in large retail stores, customers could buy decks in Merle Robbins' barbershop.
+F|Merle and Marie traveled through Texas and Florida selling UNO from their camper, with signs advertising the game.
+F|After selling their first 5,000 decks, the Robbins family ordered another 10,000.
+F|Bob Tezak of Joliet, Illinois, bought UNO from its inventor and built the International Games business around it.
+F|International Games redesigned UNO's packaging into the familiar red style.
+F|UNO creator Merle Robbins earned a ten-cent royalty for every deck sold under Bob Tezak.
+F|One of the first two UNO printings, dating to 1971-72, is preserved at The Strong museum in Rochester, New York.
+F|The Strong museum's collection includes a 2000 UNO video game, showing the card game's digital history.
+F|UNO celebrated its 50th anniversary in 2021 with a year of products, collaborations and competitions.
+F|The original Xbox 360 UNO debuted during Microsoft's E3 2006 Bringing It Home promotion.
+F|UNO's Xbox 360 launch was part of the same E3 week that featured the first HD Gears of War trailer.
+F|UNO was Xbox Live Arcade's best-selling title of 2006, ahead of Street Fighter II and Geometry Wars Evolved.
+F|Across all Xbox 360 titles, UNO finished ninth in Xbox Live's 2006 unique-player chart.
+F|Even in 2007, more than a year after launch, UNO ranked fourth in Xbox Live Arcade's annual sales chart.
+F|Microsoft bundled UNO with both versions of the Xbox Live Vision camera package in 2006.
+F|The deluxe Xbox Live Vision Gold Pack shipped with downloads of UNO, TotemBall and Robotron.
+F|On September 6, 2006, Xbox released a Project Gotham Racing 3 theme deck for UNO.
+F|The Xbox 360 PGR3-themed UNO deck included racing music and scenery from four cities: London, Las Vegas, New York and Tokyo.
+F|The PGR3 DLC featured a Gotham TV card that revealed another player's hand.
+F|Kameo: Elements of Power received a dedicated UNO theme deck on November 1, 2006.
+F|The Kameo UNO deck on Xbox 360 included art, music and sound effects drawn from the fantasy adventure.
+F|Xbox 360's 35th Anniversary UNO theme introduced a commemorative 35 card.
+F|The 2006 Xbox 360 release of UNO is featured in the book 1001 Video Games You Must Play Before You Die.
+F|The original Xbox 360 UNO has a 12-achievement list worth a total of 200 Gamerscore.
+F|Microsoft revealed UNO Rush at E3 2008 as an Arcade follow-up by the team responsible for the original Xbox 360 UNO.
+F|UNO Rush was designed to support Xbox 360 Avatars as well as the Live Vision camera.
+F|UNO Rush launched on Xbox Live Arcade on March 25, 2009 for 800 Microsoft Points.
+F|Ubisoft released a new digital adaptation of UNO on August 16, 2016.
+F|Ubisoft introduced a Just Dance-themed UNO expansion in January 2017.
+F|Mattel, BMW and AirConsole premiered UNO Car Party at gamescom in Cologne, Germany, in 2024.
+F|UNO Car Party lets passengers view their hands on individual phones and share the car's infotainment display as the table.
+F|Mattel made a handheld electronic game called UNO 360 with motion controls; rotating the unit moved cards between four virtual piles.
+F|UNO ColorADD debuted on September 6, 2017, International Colorblind Awareness Day.
+F|UNO's ColorADD edition uses a color alphabet developed by designer Miguel Neiva to help distinguish the deck's four colors.
+F|Mattel partnered with the National Federation of the Blind in 2019 to create a tactile UNO Braille deck.
+F|UNO Braille packaging also includes access to downloadable Braille instructions and voice-assistant guidance.
+F|UNO's 2021 Golden Anniversary edition included a commemorative gold-colored coin for a special 50/50 card.
+F|Aldwin Rodriguez, a Sacramento State student, won $50,000 as the first official UNO world champion in Las Vegas in 2021.
+F|Romario Beckford of Dallas won the 2026 UNO Championship in Los Angeles, taking home a $50,000 prize.
+F|The final card played by 2026 UNO champion Romario Beckford was a red Skip.
+F|Jean-Michel Basquiat's artwork appeared on the first UNO Artiste deck, with a painting reproduced on each card.
+F|Keith Haring's pop art, recognizable for dancing figures and barking dogs, inspired a 2020 UNO Artiste deck.
+F|Nina Chanel Abney became the first living artist to supply original art for UNO Artiste; she even drew the card numbers and letters by hand.
+F|Street artist Shepard Fairey's UNO Artiste deck contains four bonus cards that assemble into two pieces of artwork.
+F|Mattel donated to Ocean Conservancy in celebration of Shepard Fairey's UNO Artiste collaboration.
+F|The Shepard Fairey UNO deck eliminated plastic trays and cellophane wrapping as part of its sustainability design.
+F|Japanese artist Takashi Murakami created UNO Artiste cards in his colorful Superflat visual style.
+F|Belgian artist Vexx's UNO Artiste deck turns each color's 0-9 cards into one continuous illustration when arranged in sequence.
+F|For Mattel's 80th anniversary, artist Gary Baseman created 16 new illustrations for an UNO deck celebrating classic Mattel toys.
+F|An official Museum of Modern Art UNO edition features works by six artists, among them Henri Matisse, Claude Monet and Vincent van Gogh.
+F|Robert Tezak, a funeral parlor owner in Joliet, Illinois, led the group that bought UNO for $50,000 plus 10 cents per game.
+F|International Games, the company formed to market UNO, started out with offices behind Bob Tezak's funeral parlor.
+F|Saltzman Printers of Maywood, Illinois, produced UNO decks for International Games.
+F|UNO's maker, International Games, became part of the Mattel family of companies in 1992.
+F|UNO joined pinball and the Magic 8 Ball in the National Toy Hall of Fame's class of 2018.
+F|The first official UNO World Champion was crowned at the HyperX Esports Arena in Las Vegas on November 11, 2021.
+F|UNO H2O, released in 2004, used transparent, waterproof cards.
+F|Mattel introduced Dos, a spin-off of UNO, in 2018.
+F|In 2024, small shapes were added to UNO cards to help color blind players tell the colors apart.
+F|Mattel Creations launched a series of fandom UNO decks in 2023, starting with all 32 NFL teams.
+F|Mattel Films announced plans for a UNO movie in 2021, with rapper Lil Yachty reported as a possible lead.
+F|UNO has been studied by computer scientists: a 2010 research paper examined the mathematical complexity of the game.
+F|Xbox 360 UNO, developed by Carbonated Games, arrived on Xbox Live Arcade on May 9, 2006.
+F|In March 2007, Microsoft announced that UNO was the first Xbox Live Arcade game to pass one million downloads.
+F|GameSpot named Xbox 360 UNO the Best Downloadable Console Game of 2006.
+F|Gameloft brought UNO to the iPhone and iPod touch in November 2008.
+F|Gameloft's UNO reached the PlayStation 3 on October 1, 2009.
+F|UNO came to Nintendo's WiiWare service in Japan and Europe in late 2009, and in North America in January 2010.
+F|Ubisoft's UNO arrived on the Nintendo Switch on November 7, 2017.
+F|Ubisoft's UNO reached Google Stadia and Amazon Luna in 2020, and PlayStation 5 and Xbox Series consoles in 2023.

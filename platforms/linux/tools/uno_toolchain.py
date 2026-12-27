@@ -21,30 +21,29 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener
 from uno_linux_update import ASSET_HOSTS, RestrictRedirects
+from uno_setup_diagnostics import clean_launcher_env
+from uno_sdk016_linux import read_policy, sdk_tree_error, provision_sdk
 
 HERE = Path(__file__).resolve().parent
 CACHE = Path.home() / ".cache/uno-recomp/dependencies"
 DEBIAN = "https://deb.debian.org/debian/"
 SNAPSHOT = "https://snapshot.debian.org/archive/debian/20261215T000000Z/"
-HOSTS = ASSET_HOSTS | {"api.github.com", "deb.debian.org", "snapshot.debian.org"}
+HOSTS = ASSET_HOSTS | {"api.github.com", "deb.debian.org", "snapshot.debian.org", "apt.llvm.org"}
 PINNED = {
     "cmake": ("https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz",
               67009694, "83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d"),
     "ninja": ("https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip",
               134040, "5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6"),
-    "sdk": ("https://github.com/rexglue/rexglue-sdk/releases/download/v0.10.0/rexglue-sdk-0.10.0-linux-amd64.zip",
-            121616313, "0388edb3f8fb1444f1b0ad5d440cb02d9690ac20a76b04fd6b7dcc19f59328a6"),
+
 }
 API = {
     "cmake": "https://api.github.com/repos/Kitware/CMake/releases/assets/768368919",
     "ninja": "https://api.github.com/repos/ninja-build/ninja/releases/assets/318865358",
-    "sdk": "https://api.github.com/repos/rexglue/rexglue-sdk/releases/assets/524339853",
+
 }
-SDK_FILES = {
-    "bin/rexglue": "a5bed3c632f444d336c648b75020a7ffd7c580e4356a5ec0046e6906ecfbba05",
-    "lib/librexruntime.so": "d8fb56afa03ce924394691685f51a3e5233a2cc542f4c903341ad8937ab81ffb",
-    "lib/cmake/rexglue/rexglueConfig.cmake": "24248d80ec90e45569f45eefab93ff25f6eced2f2bb3ba7d9cb83b1a104a28da",
-}
+SDK016_ROOT = HERE / "sdk016"
+TOOLCHAIN016_LOCK = HERE / "linux-toolchain/sdk016-toolchain-lock.json"
+
 
 @dataclass(frozen=True)
 class Pin:
@@ -67,7 +66,7 @@ def lock(path):
         yield
 
 def fetch(pin, out):
-    headers = {"User-Agent":"UNO-Recomp-Linux/1.6.3","Accept":"application/octet-stream"}
+    headers = {"User-Agent":"UNO-Recomp-Linux/2.0.0","Accept":"application/octet-stream"}
     opener = build_opener(RestrictRedirects(HOSTS))
     failures = []
     for url in pin.urls:
@@ -150,16 +149,31 @@ def unpack_deb(path, root):
             n=int(h[48:58])
             if not 0<=n<=path.stat().st_size-f.tell():
                 raise ValueError("Invalid Debian archive member size.")
-            if h[:16].strip().rstrip(b"/")==b"data.tar.xz":
-                with tarfile.open(fileobj=io.BytesIO(f.read(n)),mode="r:xz") as t:
+            member=h[:16].strip().rstrip(b"/")
+            if member in (b"data.tar.xz",b"data.tar.gz"):
+                with tarfile.open(fileobj=io.BytesIO(f.read(n)),mode="r:*") as t:
                     bounded_tar(t,root,deb=True)
                 return
+            if member==b"data.tar.zst":
+                zstd=shutil.which("zstd")
+                if not zstd:raise RuntimeError("Installing the matching GNU 14 headers requires zstd; install zstd or GNU 14 development files.")
+                with tempfile.TemporaryFile() as compressed:
+                    compressed.write(f.read(n));compressed.seek(0)
+                    proc=subprocess.Popen([zstd,"-q","-d","-c"],stdin=compressed,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                    try:
+                        data=proc.stdout.read(256*1024*1024+1)
+                        if len(data)>256*1024*1024:raise ValueError("GCC package exceeds unpack limit.")
+                        if proc.wait(timeout=60):raise ValueError("Could not decompress GCC package.")
+                    finally:
+                        if proc.poll() is None:proc.kill();proc.wait()
+                    with tarfile.open(fileobj=io.BytesIO(data),mode="r:") as t:bounded_tar(t,root,deb=True)
+                return
             f.seek(n+(n%2),1)
-    raise ValueError("Debian tool package did not contain pinned xz data.")
+    raise ValueError("Debian tool package did not contain supported pinned data.")
 
 def checked_output(argv):
     try:
-        return subprocess.run(argv,check=True,capture_output=True,text=True,timeout=20).stdout
+        return subprocess.run(argv,check=True,capture_output=True,text=True,timeout=20,env=clean_launcher_env()).stdout
     except (subprocess.SubprocessError,OSError):
         return ""
 
@@ -170,12 +184,23 @@ def simple_ok(path,name):
     match=re.search(pattern,out)
     return bool(match and tuple(map(int,match.groups()))>=floor)
 
-def sdk_ok(path):
-    try:
-        return all((path/n).is_file() and not (path/n).is_symlink() and hash_file(path/n)==h
-                   for n,h in SDK_FILES.items()) and bool(checked_output([str(path/"bin/rexglue"),"--version"]))
-    except OSError:
-        return False
+def sdk_ok(path, policy):
+    return not sdk_tree_error(path, policy, env=clean_launcher_env())
+
+def repairable_cache(home, sha, valid):
+    """Use a verified cache or a fresh bounded repair slot. Never remove old trees."""
+    for suffix in ("", "-repair-1", "-repair-2"):
+        dest=home/(sha+suffix)
+        if not dest.is_symlink() and (dest/"receipt.sha256").is_file():
+            try:
+                if (dest/"receipt.sha256").read_text().strip()==sha and valid(dest):
+                    return dest, True
+            except (OSError, ValueError):
+                pass
+        if not dest.exists() and not dest.is_symlink():
+            if suffix: print(f"Repairing an incomplete dependency cache in a separate folder: {dest}",flush=True)
+            return dest, False
+    raise RuntimeError(f"Three incomplete dependency cache folders remain untouched in {home}. Move them aside and retry.")
 
 def component(name, inspect, candidates):
     for x in candidates:
@@ -183,16 +208,14 @@ def component(name, inspect, candidates):
             print(f"Using installed {name}: {x}",flush=True)
             return Path(x)
     url,size,sha=PINNED[name]
-    suffix={"cmake":"cmake-4.5.1-linux-x86_64/bin/cmake","ninja":"ninja","sdk":"linux-amd64"}[name]
+    suffix={"cmake":"cmake-4.5.1-linux-x86_64/bin/cmake","ninja":"ninja"}[name]
     home=CACHE/name
-    dest=home/sha
     with lock(home/"install.lock"):
+        dest, cached=repairable_cache(home,sha,lambda d:inspect(d/suffix))
         p=dest/suffix
-        if not dest.is_symlink() and (dest/"receipt.sha256").is_file() and (dest/"receipt.sha256").read_text().strip()==sha and inspect(p):
+        if cached:
             print(f"Reusing cached {name}.",flush=True)
             return p
-        if dest.exists() or dest.is_symlink():
-            raise RuntimeError(f"Incomplete {name} cache left untouched: {dest}. Move it aside and try again.")
         print(f"Downloading {name} ({(size+999999)//1000000} MB) from its publisher. No system changes.",flush=True)
         with tempfile.TemporaryDirectory(prefix=".fetch-",dir=home) as t:
             tmp=Path(t)
@@ -204,7 +227,7 @@ def component(name, inspect, candidates):
                     bounded_tar(t,root)
             else:
                 bounded_zip(archive,root)
-                (root/("ninja" if name=="ninja" else "linux-amd64/bin/rexglue")).chmod(0o755)
+                (root/"ninja").chmod(0o755)
             if not inspect(root/suffix):
                 raise RuntimeError(f"The downloaded {name} could not run on this Linux system.")
             (root/"receipt.sha256").write_text(sha+"\n")
@@ -215,7 +238,7 @@ def compiler_ok(cc,cxx):
     mv=r"(?:clang version)\s+(\d+)\."
     a=re.search(mv,checked_output([str(cc),"--version"]))
     b=re.search(mv,checked_output([str(cxx),"--version"]))
-    if not (a and b and a[1]==b[1] and int(a[1])>=19):
+    if not (a and b and a[1]==b[1] and int(a[1])>=20):
         return False
     try:
         with tempfile.TemporaryDirectory(prefix="uno-clang-probe-") as t:
@@ -223,14 +246,23 @@ def compiler_ok(cc,cxx):
             (t/"probe.c").write_text("#include <stdint.h>\nint main(void){return sizeof(uint64_t)!=8;}\n")
             (t/"probe.cpp").write_text(
                 "#include <format>\n#include <expected>\n#ifndef __GLIBCXX__\n#error Need libstdc++\n#endif\n"
-                "int main(){std::expected<int,int> v=42;return std::format(\"{}\",*v)!=\"42\";}\n")
-            for exe,path,args in ((cc,"probe.c",[]),(cxx,"probe.cpp",["-std=c++23"])):
-                subprocess.run([str(exe),*args,str(t/path),"-o",str(t/"probe")],check=True,timeout=30,
-                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-                subprocess.run([str(t/"probe")],check=True,timeout=15,
-                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                'extern "C" void uno_required_new_stl() asm("_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_replace_coldEPcmPKcmm");\n'
+                'void (*volatile uno_required_link)() = &uno_required_new_stl;\n'
+                'int main(){std::expected<int,int> v=42;return std::format("{}",*v)!="42" || uno_required_link==nullptr;}\n')
+            opts=stdlib14_flags(cxx)
+            for exe,path,args in ((cc,"probe.c",[a for a in opts if a.startswith("--gcc-install-dir=")]),(cxx,"probe.cpp",["-std=c++23",*opts])):
+                result=subprocess.run([str(exe),*args,str(t/path),"-o",str(t/"probe")],timeout=30,
+                                      capture_output=True,text=True,errors="replace",env=clean_launcher_env())
+                if result.returncode:
+                    print(f"Compiler preflight failed for {exe}: {(result.stderr or result.stdout).strip()[-1000:]}",file=__import__("sys").stderr,flush=True)
+                    return False
+                result=subprocess.run([str(t/"probe")],timeout=15,capture_output=True,
+                                      text=True,errors="replace",env=clean_launcher_env())
+                if result.returncode:
+                    print(f"Compiler runtime preflight failed for {exe}: {(result.stderr or result.stdout).strip()[-1000:]}",file=__import__("sys").stderr,flush=True)
+                    return False
         return True
-    except (subprocess.SubprocessError,OSError):
+    except (subprocess.SubprocessError,OSError,RuntimeError):
         return False
 
 def native_compiler():
@@ -238,7 +270,7 @@ def native_compiler():
     if all(requested):
         yield tuple(shutil.which(x) for x in requested)
     yield (shutil.which("clang"),shutil.which("clang++"))
-    for v in range(25,18,-1):
+    for v in range(25,19,-1):
         yield (shutil.which(f"clang-{v}"),shutil.which(f"clang++-{v}"))
 
 def compiler():
@@ -247,7 +279,7 @@ def compiler():
         root=Path(override).expanduser().absolute()/"bin"
         if compiler_ok(root/"clang", root/"clang++"):
             return root/"clang",root/"clang++"
-        raise RuntimeError("UNO_LINUX_TOOLCHAIN does not provide a working Clang 19+ C/C++23 toolchain.")
+        raise RuntimeError("UNO_LINUX_TOOLCHAIN does not provide a working Clang 20+ C/C++23 toolchain with GNU libstdc++ 14.")
     seen=set()
     for cc,cxx in native_compiler():
         if cc and cxx and (cc,cxx) not in seen:
@@ -257,27 +289,25 @@ def compiler():
                 return Path(cc),Path(cxx)
     reference=HERE/"linux-toolchain"
     # Include the matching wrapper scripts in the cache identity.
-    lockfile=reference/"debian-lock.json"
-    sha=hashlib.sha256(b"uno-clang-cache-layout-v1\0"+b"".join((reference/n).read_bytes() for n in
-                               ("debian-lock.json","clang","ld.lld","llvm-ar"))).hexdigest()
-    home=CACHE/"clang"
-    dest=home/sha
-    cc,cxx=dest/"bin/clang",dest/"bin/clang++"
+    lockfile=TOOLCHAIN016_LOCK
+    sha=hashlib.sha256(b"uno-clang21-sdk016-cache-v1\0"+b"".join((reference/n).read_bytes() for n in
+                               ("sdk016-toolchain-lock.json","clang-016","llvm-016"))).hexdigest()
+    home=CACHE/"clang21-sdk016"
     with lock(home/"install.lock"):
-        if not dest.is_symlink() and (dest/"receipt.sha256").is_file() and (dest/"receipt.sha256").read_text().strip()==sha and compiler_ok(cc,cxx):
+        dest,cached=repairable_cache(home,sha,lambda d:compiler_ok(d/"bin/clang", d/"bin/clang++"))
+        cc,cxx=dest/"bin/clang",dest/"bin/clang++"
+        if cached:
             print("Reusing cached Clang and its build libraries.",flush=True)
             return cc,cxx
-        if dest.exists() or dest.is_symlink():
-            raise RuntimeError(f"Incomplete Clang cache left untouched: {dest}. Move it aside and try again.")
-        packages=json.loads(lockfile.read_text())
-        size=sum(i["Size"] for i in packages.values())
-        print(f"Downloading Clang 19 and its build libraries from Debian ({(size+999999)//1000000} MB). No system changes.",flush=True)
+        packages=json.loads(lockfile.read_text())["clang"]
+        size=sum(i["size"] for i in packages.values())
+        print(f"Downloading pinned Clang 21 and its build libraries ({(size+999999)//1000000} MB). No system changes.",flush=True)
         with tempfile.TemporaryDirectory(prefix=".fetch-",dir=home) as folder:
             t=Path(folder)
             def package(item):
                 n,m=item
                 path=t/(n+".deb")
-                fetch(Pin((DEBIAN+m["Filename"],SNAPSHOT+m["Filename"]),m["Size"],m["SHA256"]),path)
+                fetch(Pin((m["url"],),m["size"],m["sha256"]),path)
                 return path
             with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
                 downloaded=list(pool.map(package,sorted(packages.items())))
@@ -296,10 +326,10 @@ def compiler():
                     if not p.exists():
                         p.unlink()
             b=root/"bin"; b.mkdir(exist_ok=True)
-            for n in ("clang","ld.lld","llvm-ar"):
-                shutil.copyfile(reference/n,b/n); (b/n).chmod(0o755)
+            shutil.copyfile(reference/"clang-016",b/"clang"); (b/"clang").chmod(0o755)
             (b/"clang++").symlink_to("clang")
-            (b/"llvm-ranlib").symlink_to("llvm-ar")
+            for n in ("ld.lld","llvm-ar","llvm-ranlib"):
+                shutil.copyfile(reference/"llvm-016", b/n); (b/n).chmod(0o755)
             if not compiler_ok(b/"clang",b/"clang++"):
                 raise RuntimeError("The downloaded Clang could not compile and run a local C++23 test.")
             (root/"receipt.sha256").write_text(sha+"\n")
@@ -316,13 +346,68 @@ def tools():
     return str(cxx),str(cc),find("cmake"),find("ninja")
 
 def sdk(existing):
+    policy=read_policy(SDK016_ROOT/"manifest.json")
     override=os.getenv("UNO_REXSDK")
     if override:
-        path=Path(override).expanduser().resolve()
-        if not sdk_ok(path):
-            raise RuntimeError("UNO_REXSDK does not point to the verified stock ReXGlue 0.10.0 Linux SDK.")
+        path=Path(override).expanduser().absolute()
+        problem=sdk_tree_error(path,policy,env=clean_launcher_env())
+        if problem:
+            raise RuntimeError("UNO_REXSDK must point to the exact qualified source-built 0.16 SDK: "+problem)
         return path
-    choices=[existing/"sdk-v0.10.0-x86_64/linux-amd64"]
-    choices.extend(Path(p).expanduser() for p in os.getenv("CMAKE_PREFIX_PATH","").split(os.pathsep) if p)
-    choices.extend([Path.home()/".local",Path("/usr/local"),Path("/opt/rexglue/linux-amd64")])
-    return component("sdk",sdk_ok,choices)
+    return provision_sdk(SDK016_ROOT/policy["archive"]["name"],
+                         Path(existing)/"sdk-v0.16.0.0-x86_64",policy,env=clean_launcher_env())
+
+# The exact source-built 0.16 SDK uses GNU libstdc++ 14. Refuse ABI mixing.
+def stdlib14_flags(cxx):
+    def flags(root):
+        install=root/"lib/gcc/x86_64-linux-gnu/14"; multi=root/"include/x86_64-linux-gnu/c++/14"
+        if not (install/"crtbegin.o").is_file() or not (root/"include/c++/14/version").is_file() or not (multi/"bits/c++config.h").is_file(): return None
+        return [f"--gcc-install-dir={install}","-isystem",str(multi)]
+    def works(args):
+        if args is None:return False
+        try:
+            p=subprocess.run([str(cxx),*args,"-std=c++23","-dM","-E","-x","c++","-"],input="#include <version>\n",text=True,capture_output=True,check=True,timeout=20,env=clean_launcher_env())
+            return "#define _GLIBCXX_RELEASE 14\n" in p.stdout
+        except (OSError,subprocess.SubprocessError):return False
+    override=os.getenv("UNO_GCC14_ROOT")
+    if override:
+        opts=flags(Path(override).expanduser().resolve())
+        if not works(opts):raise RuntimeError("UNO_GCC14_ROOT must provide a working GNU libstdc++ 14 development tree (usr directory).")
+        return opts
+    if works([]):return []
+    opts=flags(Path("/usr"))
+    if works(opts):return opts
+    packages=json.loads(TOOLCHAIN016_LOCK.read_text())["gcc14"]
+    sig=hashlib.sha256(TOOLCHAIN016_LOCK.read_bytes()+b"gcc14-sdk016-v1").hexdigest()
+    home=CACHE/"gcc14-sdk016";home.mkdir(parents=True,exist_ok=True)
+    with lock(home/".lock"):
+        dest,cached=repairable_cache(home,sig,lambda p:works(flags(p/"usr")))
+        if not cached:
+            with tempfile.TemporaryDirectory(prefix="uno-gcc14-",dir=home) as tmp:
+                tmp=Path(tmp);root=tmp/"root";root.mkdir()
+                for name,m in sorted(packages.items()):
+                    archive=tmp/(name+".deb")
+                    fetch(Pin((m["url"],),m["size"],m["sha256"]),archive);unpack_deb(archive,root)
+                runtime=checked_output([str(cxx),"--print-file-name=libstdc++.so.6"]).strip()
+                lib=Path(runtime)
+                if not lib.is_absolute() or not lib.is_file():raise RuntimeError("The local compiler cannot locate a compatible libstdc++.so.6. Install GNU libstdc++ 14 development/runtime files.")
+                libs=root/"usr/lib/x86_64-linux-gnu";libs.mkdir(parents=True,exist_ok=True)
+                if not (libs/"libstdc++.so.6").exists():shutil.copyfile(lib,libs/"libstdc++.so.6")
+                if not works(flags(root/"usr")):raise RuntimeError("The verified GNU 14 headers failed their compiler preflight.")
+                (root/"receipt.sha256").write_text(sig+"\n");root.rename(dest)
+        opts=flags(dest/"usr")
+        if not works(opts):raise RuntimeError("Cached GNU 14 headers failed their compiler preflight.")
+        return opts
+
+def cmake_abi_flags(cxx):
+    import shlex
+    opts=stdlib14_flags(cxx)
+    lld=next((str(p) for p in (Path(cxx).parent/"ld.lld",Path(cxx).parent/"ld.lld-21",Path(cxx).parent/"ld.lld-20") if p.is_file() and checked_output([str(p),"--version"])),None)
+    if not lld:lld=next((shutil.which(n) for n in ("ld.lld-23","ld.lld-22","ld.lld-21","ld.lld-20","ld.lld") if shutil.which(n)),None)
+    if not lld:raise RuntimeError("ReXGlue 0.16 requires lld; install lld or use the portable compiler.")
+    # CMake strips a matching pair of leading/trailing quotes from -D values.
+    # Keep the GCC option name outside the shell quoting so paths containing
+    # blanks or non-ASCII characters survive CMake's cache and Ninja's shell.
+    def flags(args):
+        return " ".join("--gcc-install-dir="+shlex.quote(a.split("=",1)[1]) if a.startswith("--gcc-install-dir=") else shlex.quote(a) for a in args)
+    return ["-DCMAKE_CXX_FLAGS:STRING="+flags(opts),"-DCMAKE_C_FLAGS:STRING="+flags([a for a in opts if a.startswith("--gcc-install-dir=")]),"-DREXGLUE_LLD:FILEPATH="+lld]

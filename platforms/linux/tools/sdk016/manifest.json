@@ -1,0 +1,3133 @@
+{
+  "schema": 1,
+  "kind": "uno-linux-sdk016-release-qualified",
+  "sdk": "0.16.0",
+  "cmake": "0.16.0.0",
+  "cli": "0.16.0.0-dev.unknown",
+  "archive": {
+    "name": "ReXGlue-0.16-Linux-SDK.zip",
+    "size": 15421055,
+    "sha256": "a2b1e5723d8a6cd65abe85e71c4b8abdefddd49e3e18b1d93333a581493a64a9"
+  },
+  "source_receipt_sha256": "a5f8900669f54c86b60ebb9e0886a19eb0701160cc5ed8ea71b61e529fa4c251",
+  "files": {
+    "bin/rexglue": {
+      "sha256": "66c329dcb99a8d5ebf4ccfb26a6ce17ecf63cd1c94201ecc97ca1d0253b152b0",
+      "size": 6838872
+    },
+    "bin/rexglue-COPYING.txt": {
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "size": 17984
+    },
+    "bin/rexglue-NOTICE.txt": {
+      "sha256": "18aff138754591a8499fde5f0a26f03db83b0b4f8a9cc92da0f0310a1d3d1bff",
+      "size": 627
+    },
+    "include/SDL3/SDL.h": {
+      "sha256": "d41d33f800f843362af4ec6e22b49691f30d65535ee57c5190429ea00e5136b4",
+      "size": 2986
+    },
+    "include/SDL3/SDL_assert.h": {
+      "sha256": "0832e7ba5084c0aaaee64bfaed031b05be07bcdd399e28f69c04c9bbd2dbf19a",
+      "size": 28361
+    },
+    "include/SDL3/SDL_asyncio.h": {
+      "sha256": "acec5e4c8cbcfe8dc371adb63ad986ff3521685bca9b683ac4cc18ed13b1e840",
+      "size": 23450
+    },
+    "include/SDL3/SDL_atomic.h": {
+      "sha256": "42b130672823adfe1225f7b68d65919444a21b618c86b40e9d44e027db29de9e",
+      "size": 26048
+    },
+    "include/SDL3/SDL_audio.h": {
+      "sha256": "244fa8da51ac74d9c01414de18e35ce4371c2e15250c8e450ffe4d67d62d16f3",
+      "size": 98065
+    },
+    "include/SDL3/SDL_begin_code.h": {
+      "sha256": "00e0196d5356ca8c38557d8d473c78735aacb4412ba0c6d1012e8df387270e28",
+      "size": 18082
+    },
+    "include/SDL3/SDL_bits.h": {
+      "sha256": "028c845f51fe13238072778a282514f824d24622f4af0b0af63a3811271d0912",
+      "size": 4352
+    },
+    "include/SDL3/SDL_blendmode.h": {
+      "sha256": "3a3e25b43bb2ab520b59a50c101a06f4ce17af27e2250a4dfd6cb296c973c3d1",
+      "size": 9342
+    },
+    "include/SDL3/SDL_camera.h": {
+      "sha256": "e317c60e7bff8db50358d021813661a9c7de36ac11f655f21fb45b2cf3b3cd2a",
+      "size": 21109
+    },
+    "include/SDL3/SDL_clipboard.h": {
+      "sha256": "6351b0b419168c98f95d2f131bc2f2208fbe0171ab32085488d25adffe8f6e37",
+      "size": 12441
+    },
+    "include/SDL3/SDL_close_code.h": {
+      "sha256": "67aeed66c5310ac5dc62bc0f1c03713719f28529033cde6bb668d5964d179c27",
+      "size": 1567
+    },
+    "include/SDL3/SDL_copying.h": {
+      "sha256": "b5113ee040521690fecda79e1e00d078166d2ec2632153a8ee498f3bcbf40886",
+      "size": 984
+    },
+    "include/SDL3/SDL_cpuinfo.h": {
+      "sha256": "9307452eccae54d8bf35dff79daa2e804e29f244e2208c5e7932dfadcf3e8c12",
+      "size": 11359
+    },
+    "include/SDL3/SDL_dialog.h": {
+      "sha256": "b81aaf26316299bd9bfb1017c48a5d4b6fe525c64d0058821b70b3223df579db",
+      "size": 14538
+    },
+    "include/SDL3/SDL_dlopennote.h": {
+      "sha256": "10449e075868d279114658d3024300b1e59d42ec98cb2374949ba18478544df4",
+      "size": 8786
+    },
+    "include/SDL3/SDL_egl.h": {
+      "sha256": "f477f952afad531447dc644d95fb564505d4c2c11d3e246a1affbceabaf779bc",
+      "size": 108941
+    },
+    "include/SDL3/SDL_endian.h": {
+      "sha256": "19405eb59c29e5a4eb69afdcf3c38bd678fcf5660a529ec0b8015a82ba602d91",
+      "size": 20162
+    },
+    "include/SDL3/SDL_error.h": {
+      "sha256": "c3fb65e2899d341f84ab3a0bbe99646d51efab252290fff28ce36ffc7b5f9a34",
+      "size": 7095
+    },
+    "include/SDL3/SDL_events.h": {
+      "sha256": "bb51b7035b41462b8040ce17677fddc90dd0a1ff3ecd8e97086f474f0be9baa1",
+      "size": 71634
+    },
+    "include/SDL3/SDL_filesystem.h": {
+      "sha256": "594df8cacd921611186fe9251c4771bb5a9733d36bdd3e821c2fd9382857097a",
+      "size": 22921
+    },
+    "include/SDL3/SDL_gamepad.h": {
+      "sha256": "55350e07e9569d70a25643e578edb53bce60867aebb2a3550b00250033f60a8b",
+      "size": 59615
+    },
+    "include/SDL3/SDL_gpu.h": {
+      "sha256": "209f37565e01ec0231b4f97a4ca24d157efa33a6454753fcdc255fdb43f54553",
+      "size": 181916
+    },
+    "include/SDL3/SDL_guid.h": {
+      "sha256": "556ed320776337ef8af8fada3e3fe4a795dddc2abfb7f4813830acb3272d879e",
+      "size": 3430
+    },
+    "include/SDL3/SDL_haptic.h": {
+      "sha256": "b44f466ce6ffc44f4390c02c0688b9462ea48c0150373a4187c9c4eaf3829e95",
+      "size": 45075
+    },
+    "include/SDL3/SDL_hidapi.h": {
+      "sha256": "129fcc4b99aca44a30dccb0d1c653c1a0b018f3e57d3547c414c81db7de508af",
+      "size": 22043
+    },
+    "include/SDL3/SDL_hints.h": {
+      "sha256": "55e08ab2d465c8741244a3ea02dca17de001360302b2876a5b295662997cb2a2",
+      "size": 169611
+    },
+    "include/SDL3/SDL_init.h": {
+      "sha256": "54f65b10221de0e1ee59b99d01661a56472bc9abb05690c0d5bd787670965a8d",
+      "size": 20850
+    },
+    "include/SDL3/SDL_intrin.h": {
+      "sha256": "66f00cfb3259e0207d32d608bc326f2aeb25fc96d5223e26ff5501d0efc5bd82",
+      "size": 13860
+    },
+    "include/SDL3/SDL_iostream.h": {
+      "sha256": "81f8719b82f61d00a96dac7b97313115172e82e05361878dbcbaad96e334aed8",
+      "size": 53548
+    },
+    "include/SDL3/SDL_joystick.h": {
+      "sha256": "de936f3314f39bb02aaf3afc758aa3af7cf5cd2152c2265369d7dc5abca1f1bb",
+      "size": 51596
+    },
+    "include/SDL3/SDL_keyboard.h": {
+      "sha256": "b7664fb34abcf86f669edf4fd5fdef2d58fa025f49d91b4743888f192c519d8d",
+      "size": 21492
+    },
+    "include/SDL3/SDL_keycode.h": {
+      "sha256": "82c54f5b995c952d6bda3dae6a409d0115b604ee17da3c77de8fe62dbb9c8e60",
+      "size": 26697
+    },
+    "include/SDL3/SDL_loadso.h": {
+      "sha256": "14246190e220d2ec52c40a586ceb571ee928215d09e1d82b260675da3a94634f",
+      "size": 5182
+    },
+    "include/SDL3/SDL_locale.h": {
+      "sha256": "a65538f0a78a6fc5477c41a0ef359c8b57eacf03c2998d48cac48dd7645bd6f8",
+      "size": 4524
+    },
+    "include/SDL3/SDL_log.h": {
+      "sha256": "15f28418f4fe636b41f78541bd73217c32ec0e11a2ef0f39c2ba8033fc3702cf",
+      "size": 16982
+    },
+    "include/SDL3/SDL_main.h": {
+      "sha256": "cc1b4a1ad67b6e090951babc392548ce9cd7e5a33618f262f567a51659239ff9",
+      "size": 27472
+    },
+    "include/SDL3/SDL_main_impl.h": {
+      "sha256": "e2084e6e8ca5ef1c6948ae2de406e82c0df45bf910c90260433abaa24f232970",
+      "size": 5846
+    },
+    "include/SDL3/SDL_messagebox.h": {
+      "sha256": "124139156dc7887b3f6fc5f8dfd45b9711d4d834204baa20dec89aebba522918",
+      "size": 8178
+    },
+    "include/SDL3/SDL_metal.h": {
+      "sha256": "0689f189d73dc0b9b314013f77505cbeca10d96b23556a057ee8d676b46d8983",
+      "size": 3354
+    },
+    "include/SDL3/SDL_misc.h": {
+      "sha256": "3302ddfec11a0f2a1d9e0eda88f6f23ca189cf93d401a01ca826bfcad160e6ec",
+      "size": 2919
+    },
+    "include/SDL3/SDL_mouse.h": {
+      "sha256": "6caff19a4841afc5cab4254e94a73de874a331a6539f87d2d2c61a7c5e5d7e5b",
+      "size": 31719
+    },
+    "include/SDL3/SDL_mutex.h": {
+      "sha256": "c0218aeee31ba40f4f2990dfff5184d22cdd39907da834027d31f75f3a50a32e",
+      "size": 36760
+    },
+    "include/SDL3/SDL_oldnames.h": {
+      "sha256": "59cb5dde7a441d0b208c52f12f73a949dd747ce6b053f31b356cb64cef20e6dc",
+      "size": 80730
+    },
+    "include/SDL3/SDL_opengl.h": {
+      "sha256": "a8e7681bfff83d2156b4f088b792789c30da791ce4581c7ae64545e80a3522a1",
+      "size": 126683
+    },
+    "include/SDL3/SDL_opengl_glext.h": {
+      "sha256": "1abb28891c9b0661b6ff3749de2671da5fe12beb5bcb1833b2d6bdf5c89ecdf8",
+      "size": 864070
+    },
+    "include/SDL3/SDL_opengles.h": {
+      "sha256": "d0bec38800302d14ae08dfd3afc3a26d409c95555d77ace5efb64ebfaecb2b08",
+      "size": 1244
+    },
+    "include/SDL3/SDL_opengles2.h": {
+      "sha256": "cf3445a371fbe8ed9d1c03c929e050d21e450e853f9c9cde8ed3f7dedb442552",
+      "size": 1615
+    },
+    "include/SDL3/SDL_opengles2_gl2.h": {
+      "sha256": "d6ec44b1d73f3afce3a20ac6976db7fb3dac656c5190f0b563e4ce90d79a15aa",
+      "size": 42938
+    },
+    "include/SDL3/SDL_opengles2_gl2ext.h": {
+      "sha256": "4fc5b0034dcde9c125922e3e70d01489a6b335076856ee660294e1a6305a3719",
+      "size": 241221
+    },
+    "include/SDL3/SDL_opengles2_gl2platform.h": {
+      "sha256": "4779be999acd1904458238f09c86983b7960ac40e612e05db2db97db615f1e0f",
+      "size": 646
+    },
+    "include/SDL3/SDL_opengles2_khrplatform.h": {
+      "sha256": "7b1e01aaa7ad8f6fc34b5c7bdf79ebf5189bb09e2c4d2e79fc5d350623d11e83",
+      "size": 11131
+    },
+    "include/SDL3/SDL_pen.h": {
+      "sha256": "30cf6dacd1a7ce079c4c2e53df32f85ecdf1f4056fce08089abc26208bb32055",
+      "size": 8289
+    },
+    "include/SDL3/SDL_pixels.h": {
+      "sha256": "a4c17ec0b7bd9ddd631cad62cb38bae7d3e1f2b9522914a816a5e86433691ade",
+      "size": 59712
+    },
+    "include/SDL3/SDL_platform.h": {
+      "sha256": "9a95a10a7f3c3d8f4958ebaded5c5e3b154f75c7351b1002e32429bc7dd28501",
+      "size": 1963
+    },
+    "include/SDL3/SDL_platform_defines.h": {
+      "sha256": "ab5692c00d4aca81466688a6c9abe7f5154070b6118f48a67490d81dff6ad36e",
+      "size": 12169
+    },
+    "include/SDL3/SDL_power.h": {
+      "sha256": "ed0346c3c7454da4e305feb5a650a0859053442c68b388dc60848e002b86f3e2",
+      "size": 4229
+    },
+    "include/SDL3/SDL_process.h": {
+      "sha256": "a52b5af99b1130189c3510269ba73d8288b55feb4b7086a1614cfad395794655",
+      "size": 18490
+    },
+    "include/SDL3/SDL_properties.h": {
+      "sha256": "f66e621b2b9d7d9c8126bfbc31a50f90f515ddf9e090b6e1cc6ea24b343bdd4a",
+      "size": 20371
+    },
+    "include/SDL3/SDL_rect.h": {
+      "sha256": "f5a5c39fbffd41eadbeb50e2ddfa4ffe655ff14241a23e4f20de4cce48e82d6e",
+      "size": 19081
+    },
+    "include/SDL3/SDL_render.h": {
+      "sha256": "29b5c4a477bf5d20043ed58cd3d32cc71d2ea435edde85cbfeeee94d608d626f",
+      "size": 127837
+    },
+    "include/SDL3/SDL_revision.h": {
+      "sha256": "008ac64bad5ab707b2c03a54a24772495864826906194bef5a92bcfc890d7785",
+      "size": 1295
+    },
+    "include/SDL3/SDL_scancode.h": {
+      "sha256": "d5e3bb25b523b61ed354189919f2bcb058f0f2fa08e0529ce8e21480937c8ca5",
+      "size": 17246
+    },
+    "include/SDL3/SDL_sensor.h": {
+      "sha256": "8c91002fc95799b820d07671541c97c012f77bcf8eb16f624e717142fa051c72",
+      "size": 10498
+    },
+    "include/SDL3/SDL_stdinc.h": {
+      "sha256": "e0d5fca5b28872c2bb67daed0d4c3ad38d349a5a790b85193f02b917f941ce35",
+      "size": 205971
+    },
+    "include/SDL3/SDL_storage.h": {
+      "sha256": "fbb7342d44526e0bb683fb645910eb1d3fcffd1468b9c823b0654ef424ba60f0",
+      "size": 25967
+    },
+    "include/SDL3/SDL_surface.h": {
+      "sha256": "8c4c6f4127b663b38167be0e431a6015533d9b792f8df42e213b8ec9a1d3ba96",
+      "size": 70993
+    },
+    "include/SDL3/SDL_system.h": {
+      "sha256": "81d78f7a087bb1d122565b2310ad139a3672d372e3d1c4a615b00c2403edeb90",
+      "size": 30121
+    },
+    "include/SDL3/SDL_thread.h": {
+      "sha256": "b5f2b2d88729338cb0c1e95398f112bccbb343fcf960e2dae080e3695be1be76",
+      "size": 23725
+    },
+    "include/SDL3/SDL_time.h": {
+      "sha256": "db6dd02434f0b099748e728d1145486888659087e7742f7367da9e4d1120c771",
+      "size": 8739
+    },
+    "include/SDL3/SDL_timer.h": {
+      "sha256": "60a809df30e0c549a91b986f517ff94515ab80a529db95d97655a2c417f0f927",
+      "size": 14683
+    },
+    "include/SDL3/SDL_touch.h": {
+      "sha256": "e69c97c2fc210f1e8eab7199173097b4f4196a3ea4a39e1d08a48a145cc92132",
+      "size": 6353
+    },
+    "include/SDL3/SDL_tray.h": {
+      "sha256": "00fe9d97cef15acc3adb18a85689a619178c74df12990090da475c4f7e0e12a1",
+      "size": 17471
+    },
+    "include/SDL3/SDL_version.h": {
+      "sha256": "07830cb7cb8cb86db52eb00c07b95827385c340bc0d667861cbbb89c360678c1",
+      "size": 5810
+    },
+    "include/SDL3/SDL_video.h": {
+      "sha256": "e4a25b506dfb5b0657edc264b7130cfea3bad0abc0265e280e046f9ec4dcaeaf",
+      "size": 142159
+    },
+    "include/SDL3/SDL_vulkan.h": {
+      "sha256": "a0d1b8c6a2a7982e419dbdb8ea60fce09e99390238634ca117d82442953a4e1c",
+      "size": 11897
+    },
+    "include/imconfig.h": {
+      "sha256": "fb8e32b9af9aa7dad5ec5c5bc862537f5624cb39a814e6d3b36b4629a50b6599",
+      "size": 12289
+    },
+    "include/imgui.h": {
+      "sha256": "2539ce4f84bbbe15c8336ffafd6e5ea3011e46aaf4b2bef17c87680710c05e21",
+      "size": 420850
+    },
+    "include/imgui_internal.h": {
+      "sha256": "81a30f707cac932789150df75ef8fb154cc06569c47c049d605662ad5c148e99",
+      "size": 301677
+    },
+    "include/imstb_rectpack.h": {
+      "sha256": "bb53504995e983d54b1ae06ea727f0b39647e5e205b4bf7da01343953974951c",
+      "size": 20971
+    },
+    "include/imstb_textedit.h": {
+      "sha256": "24a8db00354af8f4057417841635a1b6dfd8986f1608336fe6f10d6fd9769aaa",
+      "size": 61638
+    },
+    "include/imstb_truetype.h": {
+      "sha256": "37aa1d602706262bf94da2f83efaa8175ebc2202ede13da96b692fbcf8b4427b",
+      "size": 204588
+    },
+    "include/rex/app/app.h": {
+      "sha256": "fd16853291fd386d25446e34bc863bfb922309aeddc744cc934bd7f5e3b1dff1",
+      "size": 19985
+    },
+    "include/rex/app/title_app.h": {
+      "sha256": "da9b41b636b8d0b827441674a09316168f4dfa62d7aec7068db4ac23b09bbcc0",
+      "size": 7645
+    },
+    "include/rex/app_info.h": {
+      "sha256": "06f8dddaefdd28aa06252a66116807115298528a2fb6422fc1179e3778ed13bd",
+      "size": 880
+    },
+    "include/rex/apu/audio_driver.h": {
+      "sha256": "2435a8c66c13dc5db74b178b5504fae87b9647f10fb4d7a9208f489757e94f94",
+      "size": 1907
+    },
+    "include/rex/apu/audio_system.h": {
+      "sha256": "67f6e4860950f941b35ff2c6c13a70bdc435098b63f4e692acf4cfaedc735807",
+      "size": 4293
+    },
+    "include/rex/assert.h": {
+      "sha256": "8d5ee4bda1e9eddc108b386e60ed1a24f467aeb5eaebdf2983bda2777f098ba8",
+      "size": 3821
+    },
+    "include/rex/bit.h": {
+      "sha256": "015a9e91333decc9df87e2b236804acd9c22fa3ba50f6a4ffd90545385a54ed3",
+      "size": 17620
+    },
+    "include/rex/chrono.h": {
+      "sha256": "62401c851c1a0c625e41da470ca569343ec7f03398ae42137b257564d31d1610",
+      "size": 12488
+    },
+    "include/rex/cli.h": {
+      "sha256": "589d27f4179e575d4cd382df32648f1a0e05cf97c536013881b1ff683e2fc4b5",
+      "size": 7800
+    },
+    "include/rex/console_command.h": {
+      "sha256": "51597df73539005d57f5bea212c16c63a4e0cc4d6c5806f0808014715b9e8ba0",
+      "size": 1561
+    },
+    "include/rex/driver.h": {
+      "sha256": "fade0010041657f24ccb0ee7ce16de21203d1f361652074cccecd5fec7d85c15",
+      "size": 1742
+    },
+    "include/rex/driver_context.h": {
+      "sha256": "6e28fc76b3f3fb935fda1d1ab5eea8646878e4db1b4ae181849a3a422dbbe3ca",
+      "size": 1386
+    },
+    "include/rex/driver_module.h": {
+      "sha256": "3237c893ba367a462c86ae1f2fbf1496b94c50759dc3c84054dfc9abe340cf83",
+      "size": 2048
+    },
+    "include/rex/driver_registration.h": {
+      "sha256": "b1126114f8ad30d0c7a77c64948d8d61f7bd52360faf8ed41d27452e804912db",
+      "size": 693
+    },
+    "include/rex/exit_code.h": {
+      "sha256": "ba16d1679859741e5d1f7cde00e025925715d4226ecd7d9a3cb91848c6f116b5",
+      "size": 747
+    },
+    "include/rex/filesystem/directory.h": {
+      "sha256": "45a6c974fb188b24fc84f6c38d98a3c1dc75ba3d91301e01be00e0360d55072f",
+      "size": 895
+    },
+    "include/rex/filesystem/file.h": {
+      "sha256": "3ed5c2297cf4646e2062943338b9ce8fdc43afc2b2e8941e32fc20aebd76a8c5",
+      "size": 2784
+    },
+    "include/rex/filesystem/file_open.h": {
+      "sha256": "e3e1d904457e0fcd42c369d7f58f736975f5b27ad23511804f5e06485b9fc34e",
+      "size": 1865
+    },
+    "include/rex/filesystem/file_stat.h": {
+      "sha256": "70387deb9b495dd7c66f7ea0505b2a835b12ba8644c69c9b47d58f0c560abe8f",
+      "size": 2511
+    },
+    "include/rex/filesystem/file_system.h": {
+      "sha256": "084cd36c82609e2a3979106da8e54ed27164389efd41aaa065823046fde53335",
+      "size": 9269
+    },
+    "include/rex/filesystem/file_system_error.h": {
+      "sha256": "9bf75481e3546899721a6f9a762ce7e7b1871f3c311e57877e41894e5b374a7b",
+      "size": 2170
+    },
+    "include/rex/filesystem/file_system_factory.h": {
+      "sha256": "74ad884b7f270c0bf2782c521eec70c00d34e41b43e4397c8791d565f172d0a2",
+      "size": 4750
+    },
+    "include/rex/filesystem/file_system_provider.h": {
+      "sha256": "11300269f5d98e53022c9905804ea58c575c31439fd4e65db8514b7f9574b886",
+      "size": 3200
+    },
+    "include/rex/filesystem/mount.h": {
+      "sha256": "73ee5ca89e3f42d3fb281a8e0df251199617d82168ee5b61fd3093c65a49ddd8",
+      "size": 4227
+    },
+    "include/rex/filesystem/stfs.h": {
+      "sha256": "2a3e2fd61882fcaada2c86da85081afd856e6b5a519839b4246e77f37fcd9476",
+      "size": 20765
+    },
+    "include/rex/filesystem/xdbf.h": {
+      "sha256": "de2664d76d30569a1c5755e63ac7c35d15426b14220bf1dbaf1954a6dab9c08a",
+      "size": 4239
+    },
+    "include/rex/filesystem/xex.h": {
+      "sha256": "4c118c052d6bf80c6141285e0ddb995494b7d8b9b38391fcc2e63bb887d335e3",
+      "size": 6223
+    },
+    "include/rex/gpu/graphics_driver.h": {
+      "sha256": "6afb713be72264389f4da6b0d51f8c1b760f5d9678e55b5e0e55a3f906176155",
+      "size": 3254
+    },
+    "include/rex/gpu/graphics_system.h": {
+      "sha256": "3fb5e145c50ca7c12c19968f7b5d766d0bdc6b8b652ba3b70d57acedefc321d5",
+      "size": 3033
+    },
+    "include/rex/gpu/xenos_graphics_driver.h": {
+      "sha256": "73bdeaccc576188d9b73ab56a3ff800c8fb28eb0fbf5ffc5dcc733ddd4c57239",
+      "size": 1448
+    },
+    "include/rex/guest.h": {
+      "sha256": "be6d1b912b50d96b7630d6d67ddceb7585dfc6b7758c707939deeedde6d59ab4",
+      "size": 4836
+    },
+    "include/rex/hash.h": {
+      "sha256": "00526a33a2866ef49c64d061c07cedcb749ebfb626e320d204907d4383cbd9e2",
+      "size": 2768
+    },
+    "include/rex/hid/binding.h": {
+      "sha256": "177da4439bec0caeb444591adada047d9c7fbfff74b65aae26fc9f5fe17e3a76",
+      "size": 8918
+    },
+    "include/rex/hid/input_driver.h": {
+      "sha256": "1d9de20a46abc0e5fa944f96ffe611bf488e5c9ffa31fdfa934d1284352b8da9",
+      "size": 2161
+    },
+    "include/rex/hid/input_system.h": {
+      "sha256": "928f44952df5ed1c20709a0cbba950d5f4b8796645dd6ceab4f314ba293c63c9",
+      "size": 9675
+    },
+    "include/rex/hid/pad.h": {
+      "sha256": "a46f5aedb0e4f3ee26d02f7d9a1482eaddf77c408c431acaf04c56707e133385",
+      "size": 4074
+    },
+    "include/rex/init.h": {
+      "sha256": "4c390378fa60bf8c63db4d092569464b9f2e3b744afdbb5258aae62d090eb1ff",
+      "size": 4409
+    },
+    "include/rex/input_keys.h": {
+      "sha256": "07641b8f7427091c8f70895b5cc1ce9820f2c02765b95ad0fadf45b1b77baa6e",
+      "size": 17626
+    },
+    "include/rex/kernel/export.h": {
+      "sha256": "076fdca8105a0758c505c6c572aeb0c7b34d02bc121161bc54620dd23b0de4a6",
+      "size": 2319
+    },
+    "include/rex/kernel/function_dispatcher.h": {
+      "sha256": "89e2df04cecef3e897d24afe455ec0ee86e180f419453f861e4a0380bf880ef8",
+      "size": 6466
+    },
+    "include/rex/kernel/guest_allocator.h": {
+      "sha256": "a4c67db377bcaa5d1ff2e8aeb1e027960acbf465eb7bc8c5fc736039b9787ed0",
+      "size": 6690
+    },
+    "include/rex/kernel/guest_memory.h": {
+      "sha256": "75523acfaa0c2c59ef58a8df023c6f940065ec5b8a78f7c035e962fd8115ed79",
+      "size": 5776
+    },
+    "include/rex/kernel/heap.h": {
+      "sha256": "db8fb5773db1e1c3039b07df70a5be7ad8e0ed808c5441d2ff96e19c05568978",
+      "size": 38117
+    },
+    "include/rex/kernel/kernel_settings.h": {
+      "sha256": "bc9866b846e1e7df434752c37769d9eeeaf85e5dd072cfbd8ea671ece1518537",
+      "size": 1173
+    },
+    "include/rex/kernel/memory_view.h": {
+      "sha256": "662cd92a51491bd823a3979bd49ed469742af56d2a599f051abc114a9aef2492",
+      "size": 18393
+    },
+    "include/rex/kernel/module.h": {
+      "sha256": "7eb024bb6dd0ebeed7b1afaa081fc11435d21e9d10c865e58b1e770c88636a0b",
+      "size": 14179
+    },
+    "include/rex/kernel/object/event_object.h": {
+      "sha256": "5ad8d384a99cd127b1e5fca299c423cfb3f75aef365b68ba49fa417f46bcad08",
+      "size": 3113
+    },
+    "include/rex/kernel/object/file_object.h": {
+      "sha256": "59b5cf3bd980fe937672c8bcb001b2c924613ab907ca8de18d926ba24e5767f5",
+      "size": 11968
+    },
+    "include/rex/kernel/object/io_completion_object.h": {
+      "sha256": "cf435aecadea76a63ba6ea41db35373af5543183b76f6cd3c415102752e361ca",
+      "size": 2692
+    },
+    "include/rex/kernel/object/kernel_object.h": {
+      "sha256": "1bab2e8f81e24a48277351114280cb87951593c30cc4073de1bb53b2437a6a9c",
+      "size": 3791
+    },
+    "include/rex/kernel/object/kernel_thread.h": {
+      "sha256": "ad4215925abbef8b09f7baa4f202847a8e1141bca4203bed24a8242b0724eb19",
+      "size": 14172
+    },
+    "include/rex/kernel/object/module_object.h": {
+      "sha256": "cea50f6cd1039e0089126f3109b88a2da7cf6d6db5ecd2775b16c446498127d7",
+      "size": 13305
+    },
+    "include/rex/kernel/object/mutant_object.h": {
+      "sha256": "d065d5c6b4cc5dc5cf705564d82372ec379fcab827b4764b0a0a66359934f396",
+      "size": 3591
+    },
+    "include/rex/kernel/object/notification_broadcaster.h": {
+      "sha256": "2fef0d3a7ce97bf671d059c9bbdc0fe17252e5fcf1ee23e31d4dc7a982f2f8d0",
+      "size": 2550
+    },
+    "include/rex/kernel/object/notify_listener_object.h": {
+      "sha256": "db2cbc55e1db9d1dea5af2db2aa4f29f3cb26341bd44c26402bf9eede7883714",
+      "size": 3190
+    },
+    "include/rex/kernel/object/object.h": {
+      "sha256": "164b9ebf46d7fadb37342d67254b4db34bbace63ddf4f228f0c27e82deb173b2",
+      "size": 8146
+    },
+    "include/rex/kernel/object/object_block.h": {
+      "sha256": "5204bd37a701afaff380f6431dc4eab08c39c84d6c57ae8ac080379b12a6e9cb",
+      "size": 2814
+    },
+    "include/rex/kernel/object/object_pin.h": {
+      "sha256": "f6e45355b4928c506eabe751e552cfa0aca242424389d1c93ff5c23e1c00fb0b",
+      "size": 4530
+    },
+    "include/rex/kernel/object/object_table.h": {
+      "sha256": "6850fc4752aed5a7c4668627cdd956cab2b4deb9902d03648b2309808912adb3",
+      "size": 10822
+    },
+    "include/rex/kernel/object/semaphore_object.h": {
+      "sha256": "2fa8cd24a9b7fea7699fa7a12220ca1a5ad5d49e2f7cca81255231b8f7c9e392",
+      "size": 2183
+    },
+    "include/rex/kernel/object/symbolic_link_object.h": {
+      "sha256": "3f6a4610b36cf2a7140a3c381dda8e35df58101858b562611250201a2c05ba73",
+      "size": 1283
+    },
+    "include/rex/kernel/object/timer_object.h": {
+      "sha256": "39e6cffcf69b32d8cbffe49e1ac24a17501781eb93ae26729e6b19dd06a7d8b8",
+      "size": 3536
+    },
+    "include/rex/kernel/object/xam_object.h": {
+      "sha256": "2a917bbb4c1bc55852a73ec197eb15d62d39f73f1221d4520318626273c6a527",
+      "size": 981
+    },
+    "include/rex/kernel/recompiled_module.h": {
+      "sha256": "1a58d4484092e8c8a553f4dd828275ed89d4cbe5f51fbfcb66757bbb89389cff",
+      "size": 2574
+    },
+    "include/rex/kernel/runtime_settings.h": {
+      "sha256": "4b89889b4e04dca8eb69bb35fe383694cdec117691c49ffc7e69f6a9d192f56a",
+      "size": 1572
+    },
+    "include/rex/kernel/shim.h": {
+      "sha256": "5a95b1d7c03e45f9eb6b234974e98b65ccd785b976f46d3f51806d83eaf93493",
+      "size": 9290
+    },
+    "include/rex/kernel/symbol_map.h": {
+      "sha256": "a3e5890e26b03d463ff8ebec5fff79ec9f86fa406e42cd8026bc1f0752f095a4",
+      "size": 2168
+    },
+    "include/rex/kernel/thread_registry.h": {
+      "sha256": "9b3b94d5ca3008c80d3311957cc4391935eaf4cad454a70b4fca8f9defb55e6e",
+      "size": 11760
+    },
+    "include/rex/kernel/thread_state.h": {
+      "sha256": "7755bb6bcc2ff7559ddca2a5ab36b8079951530be0c42c3a0e23f76db17d91b3",
+      "size": 3849
+    },
+    "include/rex/kernel/title_debug_output.h": {
+      "sha256": "5c9f528c7e10825a2cc446330eb1e8c2fad29ddc5596168b2b304d3f11c2b76f",
+      "size": 5618
+    },
+    "include/rex/kernel/title_exit.h": {
+      "sha256": "707d61fe3e90d46ad6689ec13d22da6d5a3f246f1c36008413a3289e7c6c886b",
+      "size": 2901
+    },
+    "include/rex/kernel/title_paths.h": {
+      "sha256": "1cacc737a9c18c2b9f7957a6a32a29d1829221df2fd66a80e746eb04fe863048",
+      "size": 2079
+    },
+    "include/rex/kernel/title_runtime.h": {
+      "sha256": "b3f70d66d1a6f219ec27e638522082d07f77e72a1ca81e88fe2551b87b9d3191",
+      "size": 11581
+    },
+    "include/rex/kernel/types/content.h": {
+      "sha256": "0f746896ff3d3925d8bd29bf2485cde437440c5719c407f727a0de58fa30fcd6",
+      "size": 6350
+    },
+    "include/rex/kernel/types/io.h": {
+      "sha256": "faf7415cd08b65bc397852e80a1a195c6cea24f133bff8de7923f801afe5f403",
+      "size": 13075
+    },
+    "include/rex/kernel/types/list.h": {
+      "sha256": "99a429ad73dc77cfce51a69b0f2510e74b74515db6efba18d4b834299c48060f",
+      "size": 8750
+    },
+    "include/rex/kernel/types/memory.h": {
+      "sha256": "db2ba4d71c85084b173f2df6f9e4b33f6cbbf9c04f50fb7ec76e437cb6126629",
+      "size": 11654
+    },
+    "include/rex/kernel/types/status.h": {
+      "sha256": "622aadadd55d0c2157defc5a81b695158a72b87d13048184d16666782cc7664c",
+      "size": 10171
+    },
+    "include/rex/kernel/types/thread.h": {
+      "sha256": "a9868d055c71dfebf35dcee583c650d7aa57239055b5beb1d8192b129b46dd6a",
+      "size": 20785
+    },
+    "include/rex/kernel/types/xex.h": {
+      "sha256": "30432dea6959d06533e7e5649b97c54589eb4d5ac7d8f622530e5b47fc9b0cc2",
+      "size": 25233
+    },
+    "include/rex/kernel/xboxkrnl.h": {
+      "sha256": "a65eae0ab8dd8e4077cce76cdcc17e0705c9c8e5166cb59e316e140b7e52789b",
+      "size": 7204
+    },
+    "include/rex/logging/log_category.h": {
+      "sha256": "7c6804dc6a0b07b655f8497068acaa4814ef264c4a94c40170bf5e8cba358768",
+      "size": 32693
+    },
+    "include/rex/logging/logger.h": {
+      "sha256": "ebb675e6ca062421348391b1513373b099fb9394b11b1d9e2a51cb31b30b432f",
+      "size": 8773
+    },
+    "include/rex/math.h": {
+      "sha256": "1eeee5de038f82e5301806233d26867dc775a572df5a530564c54b53b11b75d6",
+      "size": 6217
+    },
+    "include/rex/memory/endian.h": {
+      "sha256": "f751ab7ebad82c100ca626b1180131f3d8a9bc5df827618ca1276f12a2e53efa",
+      "size": 8379
+    },
+    "include/rex/memory/host.h": {
+      "sha256": "a61877322dca6ea2d99b92b9330c79dfab5511248de08f21e0d42ae0af69b31b",
+      "size": 6083
+    },
+    "include/rex/memory/mapped_ptr.h": {
+      "sha256": "128f3460024f1aeb68ab61ebbfe19dd636e8d42fb9d3de85a05ed42a23d675d2",
+      "size": 12863
+    },
+    "include/rex/memory/stream.h": {
+      "sha256": "b6d15ad44cc1f46a9915313128ca31130431aadeff911a81f0125584a8d1b92a",
+      "size": 10596
+    },
+    "include/rex/memory/virtual_memory.h": {
+      "sha256": "168f36f88063d659acdde83a88f17553b86cd2f3b492cc1087747da39ff06aa3",
+      "size": 9770
+    },
+    "include/rex/memory.h": {
+      "sha256": "0b24e2567433d0c9a65f44b0036dc041ff9b2d0fbca262d92e96c2d32dda9b07",
+      "size": 436
+    },
+    "include/rex/module.h": {
+      "sha256": "55474d4b8bb551153ad9109d32c541b3d5a54051d0d7b66b03dfe0b8f242cd2b",
+      "size": 24285
+    },
+    "include/rex/overlay_renderer.h": {
+      "sha256": "6a835ca81af580683ad670403f20ee245c361a6a54eec03e59c2d298e9585ba9",
+      "size": 682
+    },
+    "include/rex/path_settings.h": {
+      "sha256": "1f953987619682a0619ebe04fe4df3f3e3d7a971e6cd393c551fd30da9d9540e",
+      "size": 1170
+    },
+    "include/rex/platform/dynlib.h": {
+      "sha256": "c347a9c6bf18115a6473c6e98f277b582bd169a9da0ce3e22edea74b56671fbe",
+      "size": 2922
+    },
+    "include/rex/platform/exception_handler.h": {
+      "sha256": "fcac054f4dc8ee402eb3c62187e2e6434705eb9b862491c43a27273c461159c3",
+      "size": 14313
+    },
+    "include/rex/platform/file.h": {
+      "sha256": "7c221a6847f8fbe33f5f2592d8fbc3dddedf2ec06eab1aafe16ce5fd3aac315b",
+      "size": 7005
+    },
+    "include/rex/platform/locale.h": {
+      "sha256": "6832be1537b7e1e0d17e2ad44c03eb914bc685fbe387b87f7fdc4bb4cb6c11a3",
+      "size": 1010
+    },
+    "include/rex/platform/lock_order.h": {
+      "sha256": "1fe8e4b034a59f3b5c29223dd9be58e28f44a04cc67119f428a842a28de46198",
+      "size": 4630
+    },
+    "include/rex/platform/native_window.h": {
+      "sha256": "d57ad0f25de9c2ec01d2f6ecd0a03ec118b82d2191ec3ecc11bbc1d769faf0db",
+      "size": 1143
+    },
+    "include/rex/platform/perf.h": {
+      "sha256": "5929d349cd2f0354d8747f366e3d6179fab3ba68574d07b7f704a399928ceb61",
+      "size": 22684
+    },
+    "include/rex/platform/process.h": {
+      "sha256": "9da9251b6f0fa4d7b50ffaa48b225dc2e8c10c8352a1aaf86299cd8c17ba686f",
+      "size": 8075
+    },
+    "include/rex/platform/socket.h": {
+      "sha256": "fa51e278cf3906ce960d36f443f0b7bdcd2d0ab7248fb66e1b07646788f74fdc",
+      "size": 7980
+    },
+    "include/rex/platform/sync.h": {
+      "sha256": "0855b4f74f6dd7522678979da3c07ba04cb2d8865da01a6c8bca0136fe8a7eeb",
+      "size": 7032
+    },
+    "include/rex/platform/thread.h": {
+      "sha256": "d03eb8370595a4d55632750d35b20e8afe02bebb41b36f917734b0283f464ce8",
+      "size": 10832
+    },
+    "include/rex/platform/timer.h": {
+      "sha256": "efbaffbe2c0ea9094074acffbf5f15d25a8fd0f6d1c123352648dd03cb4c064d",
+      "size": 7004
+    },
+    "include/rex/platform.h": {
+      "sha256": "8294960bdb6513d107649e03d8f0ce8d614bdcdf09790a8ab73b79280ab05fea",
+      "size": 7921
+    },
+    "include/rex/ppc/call.h": {
+      "sha256": "56e166f31241acf7c11672c737d2bca033e726269b436b90add6de4a23cc7425",
+      "size": 31578
+    },
+    "include/rex/ppc/context.h": {
+      "sha256": "d5b2d040b5490adc9de25bfdd1e233c73f83ac20e3fe6475df384c9b24e7bec9",
+      "size": 22441
+    },
+    "include/rex/ppc/fpu.h": {
+      "sha256": "4f14c0b699ce932c571ea1b07762bde247a8f648bcad1b712c2df060d30f941f",
+      "size": 66483
+    },
+    "include/rex/ppc/hook.h": {
+      "sha256": "36f912441d1c350253a992e0fadabd395e237506d44a47f462c0219c1483287c",
+      "size": 29098
+    },
+    "include/rex/ppc/image.h": {
+      "sha256": "7aac4056f39edddcaeba966ee2478ff7fb09ed6dac55c80acf7c5ff575935d4c",
+      "size": 8393
+    },
+    "include/rex/ppc/kernel_hook.h": {
+      "sha256": "503069db8dfa8e683a25b3d81428d311ee8685cca0f2263e49aa2871d8c33ede",
+      "size": 1957
+    },
+    "include/rex/ppc/midasm.h": {
+      "sha256": "e13d5b0975b7c854ae9a33cbd880e6e67a7e50d2d083467374161acf1c52aa50",
+      "size": 34803
+    },
+    "include/rex/ppc/mmio.h": {
+      "sha256": "53c569c78ebc74195bba639300a5f59618bf4a767e521c0ec7de0c41442197ab",
+      "size": 3272
+    },
+    "include/rex/ppc/recompiled_code.h": {
+      "sha256": "46d8f481509c6b5c7143fe590e919d02a0845e99d0ced187a1512f1ba9816857",
+      "size": 4995
+    },
+    "include/rex/ppc/seh.h": {
+      "sha256": "9c22cec8ed5b0e550f3f418f8c2e561f5521ff1d230af7329a7e20acd15c2272",
+      "size": 7094
+    },
+    "include/rex/ppc/stack.h": {
+      "sha256": "e976f8ecff3daae4eb83f99ec1317cf710e248171d8fecbaf761d49421f4ef4b",
+      "size": 6886
+    },
+    "include/rex/ppc/vec128.h": {
+      "sha256": "0df6406069a387fa080b10b23bd808306024bea94d0c6f3eb5748e2e28e5c853",
+      "size": 10664
+    },
+    "include/rex/ppc/vmx.h": {
+      "sha256": "81e9210760d06cd7a4baa22cdfbbdd4e36a1baf99b312870e882353e3811c399",
+      "size": 35409
+    },
+    "include/rex/result.h": {
+      "sha256": "c4fd2bf5fbe55c9fda279769735b8243d06106d83c64a730213f2421931cb6eb",
+      "size": 6018
+    },
+    "include/rex/setting.h": {
+      "sha256": "50dd7dbea765dc7f54b1843f12d0ac12652a9fbd0739e8e8b1ba26e7653fd407",
+      "size": 30369
+    },
+    "include/rex/settings_registry.h": {
+      "sha256": "cacf27001142202a49cf01d8efb97341bf25a9a98aa3de502a41fed6e9d6e184",
+      "size": 8253
+    },
+    "include/rex/string/numeric.h": {
+      "sha256": "c307a0b15358746b38c0a60e5309cc3545a01528e16a879f53afc829fafb2c21",
+      "size": 9477
+    },
+    "include/rex/string/path.h": {
+      "sha256": "155958ae984e151f2a103a06f3f97885230de8d015672db65d5354203cae4568",
+      "size": 4975
+    },
+    "include/rex/string/text.h": {
+      "sha256": "54ed19332a484a2ee46e9d051608724ef337f20470b3a134dacf9a4e50634805",
+      "size": 18417
+    },
+    "include/rex/title.h": {
+      "sha256": "6fd3d8295ad3578928789ee8478b1acf0a7513a6341957e9d5eef6cecc4568b2",
+      "size": 2021
+    },
+    "include/rex/types.h": {
+      "sha256": "64bb8f58b41e7b5ac12d11db1977bb445963902a603f2908ccc8b7a118cd075d",
+      "size": 6858
+    },
+    "include/rex/ui/dialog.h": {
+      "sha256": "6274268c0f47f20071691f9474dd096ffa73114a6d415782a3de8dfc2f310aa2",
+      "size": 2180
+    },
+    "include/rex/ui/imgui_config.h": {
+      "sha256": "b9449df051393a3b539d27abd917d0b9728677c6dd57362081cb6014845c519b",
+      "size": 547
+    },
+    "include/rex/ui/style.h": {
+      "sha256": "96b690541cf0467130d42efe6a84a45fa1efba7c63e8a881380337087488752e",
+      "size": 14893
+    },
+    "include/rex/ui/ui_driver.h": {
+      "sha256": "51f7fb1dc6f3cd73ef2c36a766e3a3764bfd269c74547a15c74273acdda2ee50",
+      "size": 5358
+    },
+    "include/rex/ui/ui_event.h": {
+      "sha256": "fa4c4456d6e3b09fbf34bda3a826ae9ccfb7cc6b042154c595192eff9488c9d1",
+      "size": 5939
+    },
+    "include/rex/ui/ui_system.h": {
+      "sha256": "7e7de9496d2c412fb747653a3b3f7fa28d91a842ff06ae79b485b2b1a4e6866e",
+      "size": 12178
+    },
+    "include/rex/ui/window.h": {
+      "sha256": "dd17b696f57003ce6b7e08cc4381a187669ab2de8e3780631dfdd65024ac66c6",
+      "size": 2452
+    },
+    "include/rex/ui_thread.h": {
+      "sha256": "8969d4270d6b2c1d657e12fc5c9bc592368ee2f656be41a5640a081d8bdc167b",
+      "size": 1086
+    },
+    "include/rex/utility.h": {
+      "sha256": "2f91a37e15951665387720f1b8f7686f80d38d01e0822c0a6c8b3bbdbc6b5745",
+      "size": 9234
+    },
+    "include/rex/version.h": {
+      "sha256": "c4627988dd86b144561119fd177760ba18389b03e98a2868a4d31074780a1a45",
+      "size": 1317
+    },
+    "include/rex/version.h.in": {
+      "sha256": "de167be8afb25d3910e1a5ebbba35820972ab5beea90db59bb902dab95e0c6b6",
+      "size": 1469
+    },
+    "include/rex/xam/achievement_manager.h": {
+      "sha256": "4c9799bb81394026c6efa177491276fdee9a0b64dd8b567cc7157b4c023c3c20",
+      "size": 4247
+    },
+    "include/rex/xam/app_manager.h": {
+      "sha256": "bf7b9093563c013e5a7866d9537a7e1d920586e032150866da552fbd0533fd6e",
+      "size": 3528
+    },
+    "include/rex/xam/content_manager.h": {
+      "sha256": "e691b1139e8799e79ceff3707be6a7e87d4cb02333ceef188b3ec65043fa8bd4",
+      "size": 9167
+    },
+    "include/rex/xam/device.h": {
+      "sha256": "167150d61e0d6f3c245786a751a0194b523a6e2d5b77ce916fb5acc8273dcd79",
+      "size": 1858
+    },
+    "include/rex/xam/input.h": {
+      "sha256": "ae83bbb278916dafa9b5d8e5854fb1a7bebd832b0640bf044fab1b8fbce807f3",
+      "size": 8683
+    },
+    "include/rex/xam/language.h": {
+      "sha256": "ae83e1b128b6c6772fe9da79ef9261e4a8b0145088079164b410a08dd0314eab",
+      "size": 4268
+    },
+    "include/rex/xam/title_lifecycle.h": {
+      "sha256": "756f1bb0c3c7b4f74e63df76daa1c908e14edea3dcd2fd17a38ec48dcc05c35f",
+      "size": 3598
+    },
+    "include/rex/xam/user_profile.h": {
+      "sha256": "a1a68acd3d6704ac938755911a2b7d5def81cb5b2eb0a5983f6a29730489b7e3",
+      "size": 10929
+    },
+    "include/rex/xenos/fetch.h": {
+      "sha256": "ef055c3b0ca2deab40524caeddffb3a7b1bc77e35a48fdf6f17d2947bc43f714",
+      "size": 13635
+    },
+    "include/rex/xenos/format.h": {
+      "sha256": "f33aa3936a7134848f492931e6b08f67f9c6a2410543455b45190318955c0687",
+      "size": 19584
+    },
+    "include/rex/xenos/packet.h": {
+      "sha256": "792c95e60e679c088f89b59116c92d10f94363b1a94962f86cf36712fca884cb",
+      "size": 6350
+    },
+    "include/rex/xenos/register.h": {
+      "sha256": "01baff2d09c1e7260fe1392e3093abc7a214c29989dce9e7a8d20cd7c014f6af",
+      "size": 30709
+    },
+    "include/rex/xenos/register_table.inc": {
+      "sha256": "1db4abc296ec031b46626cd13e361c923c04bb0e228835b08684eb3a378a6233",
+      "size": 189076
+    },
+    "include/rex/xenos/shader_cache.h": {
+      "sha256": "84e67a5c401e5dd746d24e85e2251cf060424d30b775a5955cd1b26f452abe29",
+      "size": 7023
+    },
+    "include/rex/xenos/state.h": {
+      "sha256": "65a3440e0ac34d504d2bb56dc9ff5d160d767934a83f779c32dff4b29827aacf",
+      "size": 11804
+    },
+    "include/rex/xenos/texture.h": {
+      "sha256": "4616b48a310629844a2368a6a1daa2ea7ff2d885d3238c8daf16f65f498e91b6",
+      "size": 22939
+    },
+    "include/rex/xenos/ucode.h": {
+      "sha256": "5f6388f0bdccbb28dc3dbfbc89fb1848c3bbb181d34fc0fa17912843871cc224",
+      "size": 66168
+    },
+    "include/rex/zstd.h": {
+      "sha256": "e00e60c77c4bcd827a8932937dace8d6660782054cbf31b129ba65c920a05f1d",
+      "size": 1343
+    },
+    "include/simde/arm/neon/aba.h": {
+      "sha256": "90b624c12fbc1e081b2fc8b8ba298b093b517ea4e59e6ae8668abbb19a05f8b8",
+      "size": 6276
+    },
+    "include/simde/arm/neon/abal.h": {
+      "sha256": "b4fefdc6902df8ab3b3edc6a4e6807d59d42640573f6a8fee116b5700f7aeb2a",
+      "size": 3930
+    },
+    "include/simde/arm/neon/abal_high.h": {
+      "sha256": "ce90e60170914000fa199e2df3d8fc48f5e38a55161a1f13507f266b8764940d",
+      "size": 4364
+    },
+    "include/simde/arm/neon/abd.h": {
+      "sha256": "0501b5827716cf358e010b7757361dfa0a23ab5af702b66896b8e506d7116310",
+      "size": 21479
+    },
+    "include/simde/arm/neon/abdl.h": {
+      "sha256": "169e79af161ce01c7b0c56cb05b2a5265133c27610dbb4584dc4b3e1e52496be",
+      "size": 4266
+    },
+    "include/simde/arm/neon/abdl_high.h": {
+      "sha256": "de4d8b746483a1d6b1b20205de9c6999790dd24b306f41371ea8c70a4a23c1a2",
+      "size": 4026
+    },
+    "include/simde/arm/neon/abs.h": {
+      "sha256": "a8dab32340bbeaaaefa3ab8889db52fce5ffd59ccf8f6dbd93c9ee3cfc11d4b7",
+      "size": 15655
+    },
+    "include/simde/arm/neon/add.h": {
+      "sha256": "98050a9c39a1d062a032e9b11286b322031810da97f113a99503fb6fa1824d1e",
+      "size": 28695
+    },
+    "include/simde/arm/neon/addhn.h": {
+      "sha256": "1a704a915cd8489880d477cce01b579063fdceb1d1b9ea4811c257e8741c2d3e",
+      "size": 7275
+    },
+    "include/simde/arm/neon/addhn_high.h": {
+      "sha256": "b5488c1bc4bd05985d663f2988765198580a8fc77e62ed3008dc417ccd07ead4",
+      "size": 4168
+    },
+    "include/simde/arm/neon/addl.h": {
+      "sha256": "b153a9034f8588e9b3abcf3f38f7044703487b89e13f11035a723cb29f0c655e",
+      "size": 3912
+    },
+    "include/simde/arm/neon/addl_high.h": {
+      "sha256": "a3276b41392947d545f9e8b909d842ba8f7ff6d8b4322cc421cdddbc87b19695",
+      "size": 4141
+    },
+    "include/simde/arm/neon/addlv.h": {
+      "sha256": "e8f1b62079d7da3aec94580a5a52096da1add80d9a039361014cfda7c8a93d4f",
+      "size": 9747
+    },
+    "include/simde/arm/neon/addv.h": {
+      "sha256": "4f80c0cdac19f3aadb677d5bff653df8d76f2d4fe450c2c565f24bc5741db2c0",
+      "size": 10727
+    },
+    "include/simde/arm/neon/addw.h": {
+      "sha256": "c1e4df7767838e518de16d24533c2b9268fba1b8d037a6f3562861402f3ec542",
+      "size": 7501
+    },
+    "include/simde/arm/neon/addw_high.h": {
+      "sha256": "5b11fb9f461639e8558258670420b2460361744aa9c03f9a2a2bcd336ad6d76c",
+      "size": 6592
+    },
+    "include/simde/arm/neon/aes.h": {
+      "sha256": "bffa3a27f2eafbe4c6658bdc5e053a38369330fadd49e2f794377e2dfe4b3fa2",
+      "size": 6990
+    },
+    "include/simde/arm/neon/and.h": {
+      "sha256": "e4568ab4d6a1870cd84ed5b0713acf579da934a62455360f2c34bb7f78f0266f",
+      "size": 17910
+    },
+    "include/simde/arm/neon/bcax.h": {
+      "sha256": "48df1d433836d82d16b56e56978c592a274fdcf8dafa1b9c145577f590c2486d",
+      "size": 5580
+    },
+    "include/simde/arm/neon/bic.h": {
+      "sha256": "9c8c7d46226165e9029f340d9762b9aa55ba8702c9f9f2e8a809512b1f587b08",
+      "size": 14608
+    },
+    "include/simde/arm/neon/bsl.h": {
+      "sha256": "1c3c8196b5f0f7871e2b29a34c3b754406ae4fa1406bc8d0c546266b46cd15ac",
+      "size": 31355
+    },
+    "include/simde/arm/neon/cadd_rot270.h": {
+      "sha256": "8d416ffb34318303dde11ca1dad6d4e4401768c971ce972c4b2d37b761c7b515",
+      "size": 8535
+    },
+    "include/simde/arm/neon/cadd_rot90.h": {
+      "sha256": "f7de9c332b2f5107a57aa19623ee70def33e41a9ce359fa455a263cf460a79e6",
+      "size": 8503
+    },
+    "include/simde/arm/neon/cage.h": {
+      "sha256": "4665d01c634f885c534a02e5ab05d2472ec8a5b83879f2a5c71da0236307c6f3",
+      "size": 5902
+    },
+    "include/simde/arm/neon/cagt.h": {
+      "sha256": "fae6f7759dfe9da981fe0ce73902ff9f8e2e9dee65908ae905a6a8c577381639",
+      "size": 5934
+    },
+    "include/simde/arm/neon/cale.h": {
+      "sha256": "387a624309266bda1bf1e6a7d2b5f576d37980c10242705488efef6a268f157d",
+      "size": 4828
+    },
+    "include/simde/arm/neon/calt.h": {
+      "sha256": "602ee6d229ad917690daedecb75a7ddd5bf4e6f167753c50641a9e207e00c05b",
+      "size": 4828
+    },
+    "include/simde/arm/neon/ceq.h": {
+      "sha256": "dcfac37be3f8bfe4ee1525d103f94ab72d6cb39fda0198ae389b8c091b30ad92",
+      "size": 28291
+    },
+    "include/simde/arm/neon/ceqz.h": {
+      "sha256": "752fbd4e0b8ea661252ce5f9a93c2781c160e73ec225a3fd63df2bae8841b106",
+      "size": 12572
+    },
+    "include/simde/arm/neon/cge.h": {
+      "sha256": "a83842dc61876c01b4b8769e95d5c894fd89f7994d071b88b396acf3a491e934",
+      "size": 27527
+    },
+    "include/simde/arm/neon/cgez.h": {
+      "sha256": "b49a2dfe49273f08bfb674527de4b3bd7e2a19907d4e2992c47eaa0ffdcb94a8",
+      "size": 14790
+    },
+    "include/simde/arm/neon/cgt.h": {
+      "sha256": "60faa455f3d3a788074cf48a43d592b643042419d03ca15678978bfe6009d93c",
+      "size": 26791
+    },
+    "include/simde/arm/neon/cgtz.h": {
+      "sha256": "cd86c90373338941a47931b6a154ee7a4e01ab46e149b9eab78553546a4167ae",
+      "size": 14810
+    },
+    "include/simde/arm/neon/cle.h": {
+      "sha256": "b136373f67258c5961d90905dbf8a119a7d76427cb28e3e3f385310ffe8728af",
+      "size": 27845
+    },
+    "include/simde/arm/neon/clez.h": {
+      "sha256": "ca2cea77d0d84cbcdc2c63d0194102e16b876daa749a8b6d29f27e4d27a34b60",
+      "size": 14916
+    },
+    "include/simde/arm/neon/cls.h": {
+      "sha256": "39576d582a2d2a83c471c03dd2b79d43d156925626fb190ab7c45f1d85e1c0c7",
+      "size": 4854
+    },
+    "include/simde/arm/neon/clt.h": {
+      "sha256": "f8b186f7f8dcb3481427c0493d990c91d5bd6a5c50374945de589c3cd33a27ef",
+      "size": 27122
+    },
+    "include/simde/arm/neon/cltz.h": {
+      "sha256": "667d18c2a4ac985d2e0f476a971479cd184966f7b77b18d6ed3d45534ef6a77b",
+      "size": 11729
+    },
+    "include/simde/arm/neon/clz.h": {
+      "sha256": "a3eda550a51b6520d762d50bbcf13fcd3929a0e6c6c97718b98356a8694e6f1a",
+      "size": 12547
+    },
+    "include/simde/arm/neon/cmla.h": {
+      "sha256": "6b1e9204ee7e24fd2c3e8f25daf7c37133a2649990b95c2518f31588a5eb28a4",
+      "size": 7995
+    },
+    "include/simde/arm/neon/cmla_lane.h": {
+      "sha256": "8b25393374abf00214be1715ae61178ba263f1b72ce38ca39bccfc831d664c3e",
+      "size": 15874
+    },
+    "include/simde/arm/neon/cmla_rot180.h": {
+      "sha256": "f6e629d2afe2d589781367d2ea89c3a23d93fceb7f07f32af950d33c7127bf41",
+      "size": 8937
+    },
+    "include/simde/arm/neon/cmla_rot180_lane.h": {
+      "sha256": "870c4e0e66875d5347d5cd7c4bc9620bdc225b6da47554e698408e83f552e998",
+      "size": 17215
+    },
+    "include/simde/arm/neon/cmla_rot270.h": {
+      "sha256": "e24b045862fdc28ca29ca15a9a54db31862690af2b862bb0583d892a6c9c5d7b",
+      "size": 8966
+    },
+    "include/simde/arm/neon/cmla_rot270_lane.h": {
+      "sha256": "45d73646a1d43e753cb62853f290f1f609b925624870a8475e97c5a62495aff8",
+      "size": 17264
+    },
+    "include/simde/arm/neon/cmla_rot90.h": {
+      "sha256": "1ec696e697f445cd926cb475f23cd7861823c4a3cbf71dfb1c2c569e4ad0da7c",
+      "size": 8938
+    },
+    "include/simde/arm/neon/cmla_rot90_lane.h": {
+      "sha256": "99738517eef2163f9258317d161415f5e7c3f4d5d8b74f9e7bca2c3885f65045",
+      "size": 17125
+    },
+    "include/simde/arm/neon/cnt.h": {
+      "sha256": "d8d05cea9bb687d4faaaadf2a55be975d6a68031747f12d4259a808bd8294ee8",
+      "size": 6697
+    },
+    "include/simde/arm/neon/combine.h": {
+      "sha256": "362eed4f84bda6f92f3fbdbf9fa2eb495d00b537196fc812ca8a1abee5a6d212",
+      "size": 15705
+    },
+    "include/simde/arm/neon/copy_lane.h": {
+      "sha256": "8a7278763e4f9a33f505c95504dfc2fd183787957327d057d7ad511fc3bc9fbe",
+      "size": 44592
+    },
+    "include/simde/arm/neon/crc32.h": {
+      "sha256": "0d8c3825be3af3a4dc362372116262939b665a672e3fbc8f326c993c52b4e5e7",
+      "size": 10223
+    },
+    "include/simde/arm/neon/create.h": {
+      "sha256": "dcea75c254a7aa5262ac1c35bf8b4b1ad1432ae4343c470677576326134a1183",
+      "size": 6960
+    },
+    "include/simde/arm/neon/cvt.h": {
+      "sha256": "fac2b7f8f80352d9962f56c2df588f9825629d6a8fc37d293fe6bf0478f212af",
+      "size": 69275
+    },
+    "include/simde/arm/neon/cvt_n.h": {
+      "sha256": "6717367439034301a2f56235f1a2a96d1f3a0c33a0c937d7c5b6db078ee02660",
+      "size": 23826
+    },
+    "include/simde/arm/neon/cvtm.h": {
+      "sha256": "7c2cc9e6e320807d6ab217ac2d6b674b8c457ff238aba90810cf97792cb4d7ad",
+      "size": 12289
+    },
+    "include/simde/arm/neon/cvtn.h": {
+      "sha256": "ddfeda398201df53630a16d371f8c17392dc160420eabe6f87c5e8ed53696039",
+      "size": 17272
+    },
+    "include/simde/arm/neon/cvtp.h": {
+      "sha256": "57f0a7bd8ef43914b676af1641ca04c87d42f6a6c055ec2718979ed5f1cce36c",
+      "size": 12273
+    },
+    "include/simde/arm/neon/div.h": {
+      "sha256": "ea07de96a5409f411710a1ac0c1cc6ffd66b0bd1ae0c7428b794b91203f923df",
+      "size": 5956
+    },
+    "include/simde/arm/neon/dot.h": {
+      "sha256": "870a2552d7d6a0cbfd41ab52d65c0fab80152089b699d5b27ae531d586cd8c36",
+      "size": 8683
+    },
+    "include/simde/arm/neon/dot_lane.h": {
+      "sha256": "23ea05b7b27dde098301b28bb75e4b0b7943db84d37564b8ebbf6d73ce0aa619",
+      "size": 21282
+    },
+    "include/simde/arm/neon/dup_lane.h": {
+      "sha256": "db3246194f7f39e0674fd56f54f46b8b936ababf541beca15b7478afd434cb10",
+      "size": 63942
+    },
+    "include/simde/arm/neon/dup_n.h": {
+      "sha256": "16d8a9554e1248302a5a0d40b476e9f2843bdc275c3cf021d23134d5f77f2900",
+      "size": 24775
+    },
+    "include/simde/arm/neon/eor.h": {
+      "sha256": "f26ff29ebb6ad6656b8c9e95db6b2a1e459151b3993b1dfdbc31eb5319240d5e",
+      "size": 22577
+    },
+    "include/simde/arm/neon/ext.h": {
+      "sha256": "a45d04583e1e8862861ac91c9ebd8ba8ff1e867e45170575dfdbb5894609a486",
+      "size": 49298
+    },
+    "include/simde/arm/neon/fma.h": {
+      "sha256": "50aa60f4859fa9081de7d7e1b5fe950c13bd6bb543c9e1daa333ed6b03b65acc",
+      "size": 5591
+    },
+    "include/simde/arm/neon/fma_lane.h": {
+      "sha256": "a97716d1732f23c875fc5db0555043a602d696e35ef08aa1583a58844a935ace",
+      "size": 12199
+    },
+    "include/simde/arm/neon/fma_n.h": {
+      "sha256": "4851b69c9302abc37b6eba2b6fa736ef658b530a8f276f2eabc234cf77a4a26c",
+      "size": 4820
+    },
+    "include/simde/arm/neon/fmlal.h": {
+      "sha256": "5e2d5a8ed86128cc720f0560f44e2fbc16464752587aee1e6982913a73f84de6",
+      "size": 20366
+    },
+    "include/simde/arm/neon/fmlsl.h": {
+      "sha256": "6541913666c5f6cd75b970a836c08e39784e5757894d13d88716e6373dd4363d",
+      "size": 14432
+    },
+    "include/simde/arm/neon/fms.h": {
+      "sha256": "edf2e2b3d1523e6bdc85b9ac20969b7ea27cd5496d61fde4d64cf5472247ca38",
+      "size": 4743
+    },
+    "include/simde/arm/neon/fms_lane.h": {
+      "sha256": "a6dc34b7a68b0ad77179fb6b78f24d2243b9b64bc285f4666b18bb890e35f0be",
+      "size": 12145
+    },
+    "include/simde/arm/neon/fms_n.h": {
+      "sha256": "8df0550c94622f306c6a6384b5eeee0e8d8ad1d7def231fb642db0fdd4d8952b",
+      "size": 4773
+    },
+    "include/simde/arm/neon/get_high.h": {
+      "sha256": "f30004c4a9817a22959565a9b29215a3352faf8aad08eaf8b264e7ad77a3addb",
+      "size": 12840
+    },
+    "include/simde/arm/neon/get_lane.h": {
+      "sha256": "7bc80646917249b44143dcfdf27cfb49d33bab2b5eeb74e8c9f658f2571e7aba",
+      "size": 20784
+    },
+    "include/simde/arm/neon/get_low.h": {
+      "sha256": "d6247c794a751b1eeeec4e99d618c5b67de442f23e18fe3c20080fd9640ad129",
+      "size": 13300
+    },
+    "include/simde/arm/neon/hadd.h": {
+      "sha256": "0a412a513acbddf44e615b15123150d771c15e7d0f95d2f5f79919c2b812faec",
+      "size": 12987
+    },
+    "include/simde/arm/neon/hsub.h": {
+      "sha256": "725df66315419489336f07b56be3ef9530a0f0fc8a802ffbbc5be96002937ca8",
+      "size": 10597
+    },
+    "include/simde/arm/neon/ld1.h": {
+      "sha256": "b66344c6aad691eab5dcedb2cfb26c6b7a5a0457e2084b4ea01e293d1b89d46a",
+      "size": 19446
+    },
+    "include/simde/arm/neon/ld1_dup.h": {
+      "sha256": "b4d1916e3bc919f595acfed08e7a8d2f5e47fe96d4b92e977038c70f77e1b008",
+      "size": 14871
+    },
+    "include/simde/arm/neon/ld1_lane.h": {
+      "sha256": "89cc49df1ebd6d32fa78e417e87b560683758820d24e086b542418deab9c59fa",
+      "size": 20538
+    },
+    "include/simde/arm/neon/ld1_x2.h": {
+      "sha256": "c5aa148933fad97d96456dd360d6ce8744568e31a8a52302f015aa7000612822",
+      "size": 16364
+    },
+    "include/simde/arm/neon/ld1_x3.h": {
+      "sha256": "24f4d08340854a8b4d43510d2b2ff41c47942911cb99e1bb8aec4100c53b3ab6",
+      "size": 18257
+    },
+    "include/simde/arm/neon/ld1_x4.h": {
+      "sha256": "578307e8bab11088fc7a2855c7e18938d4a0e70d17bf437c631502ee804ea970",
+      "size": 20086
+    },
+    "include/simde/arm/neon/ld1q_x2.h": {
+      "sha256": "e79fcc28c7602c6df4fd32f053135e158bc3ad5f868ef3c4f914e6896a0da9d0",
+      "size": 16656
+    },
+    "include/simde/arm/neon/ld1q_x3.h": {
+      "sha256": "4dd00e269da5536ea05118b326dac4598ffb75342a80393dccc1cd9a818b4511",
+      "size": 18355
+    },
+    "include/simde/arm/neon/ld1q_x4.h": {
+      "sha256": "50c1d442f1290a738104d2de5af129282e9a5dc413e1422cc28c85dd1582c0b2",
+      "size": 20214
+    },
+    "include/simde/arm/neon/ld2.h": {
+      "sha256": "8bd41f714338e31d6d641e5189145e474d8137580537178c915e05749da4051e",
+      "size": 43711
+    },
+    "include/simde/arm/neon/ld2_dup.h": {
+      "sha256": "0c0cb235fc5690e7362f4893df3db2b977994d57f8cd97c60433db11aed52246",
+      "size": 15315
+    },
+    "include/simde/arm/neon/ld2_lane.h": {
+      "sha256": "e264a3a969e22699603fd81c9a5ed6de9a091a44b2a8fddf8e1c28516ea5f530",
+      "size": 23447
+    },
+    "include/simde/arm/neon/ld3.h": {
+      "sha256": "b8793e3a5ba7ca4fc2f78bbd47b593ba6bba0a6e89a0e65572c4c7ea9595750f",
+      "size": 35090
+    },
+    "include/simde/arm/neon/ld3_dup.h": {
+      "sha256": "3dd88e84c75e6ce7f81764a1e438582b8ccb6428e604b2a8df0af7320827a9df",
+      "size": 15295
+    },
+    "include/simde/arm/neon/ld3_lane.h": {
+      "sha256": "41dbb1fa48c7718ff57d48574660df0f3e34ee32d1dab01fee8949300155ef70",
+      "size": 23447
+    },
+    "include/simde/arm/neon/ld4.h": {
+      "sha256": "52581e27c8eab10705ef625e2697edccf3501ea0e85af23c9c1b08b39fec43ea",
+      "size": 36113
+    },
+    "include/simde/arm/neon/ld4_dup.h": {
+      "sha256": "a2edcd6814799f960825dd05c878964271b79bbf19582c9c94eea5ddce23447a",
+      "size": 15295
+    },
+    "include/simde/arm/neon/ld4_lane.h": {
+      "sha256": "3c1b0b4cc8b9920a288ea0e0bbbff11c9816e548a6cf9c2a040085c05c78fe45",
+      "size": 29677
+    },
+    "include/simde/arm/neon/max.h": {
+      "sha256": "e8385afd6334bc89e7415d9f93843309c62a728fb53ed343aa23130d239f5f4c",
+      "size": 21736
+    },
+    "include/simde/arm/neon/maxnm.h": {
+      "sha256": "7f49458d47dfe18baa48d88215022a3b7b940241a81578f6f0e1c4bb7d14b48f",
+      "size": 9499
+    },
+    "include/simde/arm/neon/maxnmv.h": {
+      "sha256": "88148940bf61833c11fb05362c5076a4c12ed947129fb1e8004479f2cd2d843b",
+      "size": 5267
+    },
+    "include/simde/arm/neon/maxv.h": {
+      "sha256": "79ee9c0b9a22435d14924409182b7ce5c307bae4f0a7f1c1eb924ad69a91a1bc",
+      "size": 11870
+    },
+    "include/simde/arm/neon/min.h": {
+      "sha256": "4a2c7e1e028e662e77e124506a81b958d9ba94c95df85799926d43ef8497aae5",
+      "size": 23679
+    },
+    "include/simde/arm/neon/minnm.h": {
+      "sha256": "58d8ad84e10f538ec4e23ee65bec24229c8825167d74ed3343bd5cd3ca26fc6e",
+      "size": 9723
+    },
+    "include/simde/arm/neon/minnmv.h": {
+      "sha256": "5b9212df7c756de5c51ee3b92f605043d006677639e433c382b5499c351e759c",
+      "size": 6069
+    },
+    "include/simde/arm/neon/minv.h": {
+      "sha256": "b5c2438a43b7980f9c79aef69bae3d43b242a664989a2bc826bb55d97c72e0c7",
+      "size": 12724
+    },
+    "include/simde/arm/neon/mla.h": {
+      "sha256": "2aff85c111e0efa1656072fb149433c2080d47ec64168d371fcddef1627e6aa6",
+      "size": 8908
+    },
+    "include/simde/arm/neon/mla_lane.h": {
+      "sha256": "08ebaae46427c8254297cdc5babe3196245337e7bce3a1879cbc6240f44b0e0d",
+      "size": 9913
+    },
+    "include/simde/arm/neon/mla_n.h": {
+      "sha256": "907ac6b87d2936bc901e8d53ed0d5f430c1ec34334dc4c908d361762d36a8309",
+      "size": 10388
+    },
+    "include/simde/arm/neon/mlal.h": {
+      "sha256": "bab43443330cdf065f983f5c30ed0e7b91c152f347e1d73e2519439e5e5fbd07",
+      "size": 5025
+    },
+    "include/simde/arm/neon/mlal_high.h": {
+      "sha256": "f02d4d71271fa59a97c1df5768687b2e6d257b79c2896013af1e48bf9aa9b8f4",
+      "size": 5259
+    },
+    "include/simde/arm/neon/mlal_high_lane.h": {
+      "sha256": "1598ead0bdb356e7e45ce51b5c158f9097146101b7baa83defc4f634319db056",
+      "size": 6487
+    },
+    "include/simde/arm/neon/mlal_high_n.h": {
+      "sha256": "1a0cf0e55bb7cdd5416b9dad1c0960a9e7a9086d3ef4e283b25bed3c2c1cbc2c",
+      "size": 4299
+    },
+    "include/simde/arm/neon/mlal_lane.h": {
+      "sha256": "9cb8a87ddac5dc6bc90018a2f331be667cee0d40aab283030119136e70bdbcc1",
+      "size": 4826
+    },
+    "include/simde/arm/neon/mlal_n.h": {
+      "sha256": "e3fa1fbe6706d410b5e047946ff0cd9c7efcd28a415d2cbf407b86ef733e3ba1",
+      "size": 4149
+    },
+    "include/simde/arm/neon/mls.h": {
+      "sha256": "9007504a24287eb8e8a459e798564c6328fd522579721b62e7148b62d81f7745",
+      "size": 8532
+    },
+    "include/simde/arm/neon/mls_lane.h": {
+      "sha256": "80328e89a21e84023e23573f0d24c7abf79f7f5f0525a591de9c69f089484952",
+      "size": 9837
+    },
+    "include/simde/arm/neon/mls_n.h": {
+      "sha256": "ed6a5556cc05e9e6d71294d5319c82da7360d64b01e4c0dba457a2bf59c58122",
+      "size": 5586
+    },
+    "include/simde/arm/neon/mlsl.h": {
+      "sha256": "2035182f89a3ca0ade6849389f033b53a597aa104cf5e40550acaf1c750e1334",
+      "size": 3888
+    },
+    "include/simde/arm/neon/mlsl_high.h": {
+      "sha256": "da1599e409036bfaeb684182818c3f78b3feebdad5a2065114f25b459291ea75",
+      "size": 4092
+    },
+    "include/simde/arm/neon/mlsl_high_lane.h": {
+      "sha256": "f56a383920bd027b46ca6f04557766f0537c364f5347c85d2e1a43d8ad94118f",
+      "size": 6487
+    },
+    "include/simde/arm/neon/mlsl_high_n.h": {
+      "sha256": "1d48b7b097926d0bc12b47144d9ea97d479feb07879bc61fe0e0c6fee379daf1",
+      "size": 4299
+    },
+    "include/simde/arm/neon/mlsl_lane.h": {
+      "sha256": "dc1e2d364ae3b741096b2b716bcf5cac6d1e13c5025b5bb0172833423bb64d9b",
+      "size": 4826
+    },
+    "include/simde/arm/neon/mlsl_n.h": {
+      "sha256": "797436476b8c38d5e29ad9d25dff131038552a0fd26ff33da37b94c341b17785",
+      "size": 3110
+    },
+    "include/simde/arm/neon/mmlaq.h": {
+      "sha256": "abcbec2b7e7d7ca66833fce420aa846be5b2c0b4df001c7d1e62a0bf84822012",
+      "size": 5499
+    },
+    "include/simde/arm/neon/movl.h": {
+      "sha256": "1893f3fb58fd968cb37a2ab0593f6828ef5852cd8964787426ff07c852b0a66e",
+      "size": 7490
+    },
+    "include/simde/arm/neon/movl_high.h": {
+      "sha256": "62f56dab298ad35979a3810bbf36abf1e735bd8071947d49a20cbe2bb0f9be89",
+      "size": 3784
+    },
+    "include/simde/arm/neon/movn.h": {
+      "sha256": "bc7911a49c81266f9aa9fff9ccd873fa47e45afcc51c550c1bbab7db78b27dd0",
+      "size": 5749
+    },
+    "include/simde/arm/neon/movn_high.h": {
+      "sha256": "5958f7572475f20014dad524a24a6961509d29272ea9f77ac3167076a33c0c45",
+      "size": 3905
+    },
+    "include/simde/arm/neon/mul.h": {
+      "sha256": "9113a2b53fe6a0fc6da6e860299504af52c4c87cbb99e513c3a03b4b3ee29a01",
+      "size": 23503
+    },
+    "include/simde/arm/neon/mul_lane.h": {
+      "sha256": "72862761d981703a8e0aefe518dfdb2d8662575718b6dac00dd392ed49690c33",
+      "size": 31213
+    },
+    "include/simde/arm/neon/mul_n.h": {
+      "sha256": "f05be8ff9973a9e650b43d810ca2f8bdd5692265f8237916458e23a7c567146e",
+      "size": 7029
+    },
+    "include/simde/arm/neon/mull.h": {
+      "sha256": "1c6626d567f6ace2c3d099ac083b114cb6b26dbe75370fb0edd36d7cde35d5ba",
+      "size": 9805
+    },
+    "include/simde/arm/neon/mull_high.h": {
+      "sha256": "64bbaae611bc7f90ece7176e07609f347afe0c523e6f4fb5d4a37647ec275c4a",
+      "size": 5926
+    },
+    "include/simde/arm/neon/mull_high_lane.h": {
+      "sha256": "d415fc9635b210d90748b360a9d0815c293fd33ea9fab9a8825b9fade2fec6d8",
+      "size": 6604
+    },
+    "include/simde/arm/neon/mull_high_n.h": {
+      "sha256": "eb55e11eae0dad64fda9634cc8ecb02e3397b50302ecd1e709a9c5fd5a8eb5a6",
+      "size": 3255
+    },
+    "include/simde/arm/neon/mull_lane.h": {
+      "sha256": "915f18d9abe08df470ab1231a734525dae0e6e80089d13eafe786016b189513f",
+      "size": 4634
+    },
+    "include/simde/arm/neon/mull_n.h": {
+      "sha256": "de430f901d4b593187e8537c292a23997fec6e7b59379bfe4d7fa6fae0a1f1c4",
+      "size": 5368
+    },
+    "include/simde/arm/neon/mulx.h": {
+      "sha256": "5c8089fb0ce6a9ea4ac8574129987b3fb5731c758ce3657db9d62b561d382009",
+      "size": 6949
+    },
+    "include/simde/arm/neon/mulx_lane.h": {
+      "sha256": "447cd89ffab45de61c87f89fc00c0a117a96a1ec7e44eb9c8918a8f45641522e",
+      "size": 15944
+    },
+    "include/simde/arm/neon/mulx_n.h": {
+      "sha256": "5bb5fe74299b3900d3499ba53a1e8d049c825e9d1d243c318891bd63d42a9c96",
+      "size": 2360
+    },
+    "include/simde/arm/neon/mvn.h": {
+      "sha256": "d4a8460b468660f0505afbdd7fb79bd2c3f69839a050b6929303aca7c0555830",
+      "size": 13678
+    },
+    "include/simde/arm/neon/neg.h": {
+      "sha256": "c18dd8a8d210e2a0f55b7f6312641d9e64b9025c3f2c91094a20394c2d5415ca",
+      "size": 13586
+    },
+    "include/simde/arm/neon/orn.h": {
+      "sha256": "0ace5b073aeb23706f7b699ca4682b2d28dee51bcfa43038bdffad3964537f0d",
+      "size": 14783
+    },
+    "include/simde/arm/neon/orr.h": {
+      "sha256": "2730e19ee1a607efd04b7029f9aec0c0ae081c44428584128fcae16e732b7774",
+      "size": 16254
+    },
+    "include/simde/arm/neon/padal.h": {
+      "sha256": "43bf0514f8be727540565e29f6853b4207613f226390b803ff98e42b60faf70c",
+      "size": 6129
+    },
+    "include/simde/arm/neon/padd.h": {
+      "sha256": "ddf2f4567cd22bdf6fa97d72f6eeaf2876e295e57ac85ccdb700c66ac5858ac4",
+      "size": 12582
+    },
+    "include/simde/arm/neon/paddl.h": {
+      "sha256": "1da2d5ea124618c2eb7063bb28852d25f36a69b48c5ce5e593cc014c3bd2186a",
+      "size": 10854
+    },
+    "include/simde/arm/neon/pmax.h": {
+      "sha256": "1bc6aa90272e554c321879b07ce319587c1db53650b239f9e5d5790d7d4d7c36",
+      "size": 9415
+    },
+    "include/simde/arm/neon/pmaxnm.h": {
+      "sha256": "ee79aa45e76efe5ab1fd56ded63f97c9511feedf13935522efecf1fe3f8e87b0",
+      "size": 4579
+    },
+    "include/simde/arm/neon/pmin.h": {
+      "sha256": "2ac1f688305c606b4eb641bb7613971554ff26d951ff6558bc0c9327ee9ee8d0",
+      "size": 10179
+    },
+    "include/simde/arm/neon/pminnm.h": {
+      "sha256": "71aa64ea7d2afd8193bbba8e731b0661c684a94995fd263553134db142ce970f",
+      "size": 4579
+    },
+    "include/simde/arm/neon/qabs.h": {
+      "sha256": "ca66f27b6e4b8b45b9326a94272bce3109a4d0a44cb9202566bad01897c1294c",
+      "size": 8314
+    },
+    "include/simde/arm/neon/qadd.h": {
+      "sha256": "d22dd86af22268e61fd62dde5da6dbb1fd4416110c0a6f39b0b6706bf0a0ce2c",
+      "size": 25575
+    },
+    "include/simde/arm/neon/qdmlal.h": {
+      "sha256": "18063c766e3ad35c6ccc4e9a81014fba4e786ef19e22b4e282c2a33922438bb0",
+      "size": 3443
+    },
+    "include/simde/arm/neon/qdmlal_high.h": {
+      "sha256": "889ae5aba64f0a00d2c2d10a050d21e476134427c0986800c1c70e8620a94ad9",
+      "size": 2875
+    },
+    "include/simde/arm/neon/qdmlal_high_lane.h": {
+      "sha256": "94ec65de601e5815793985718f96005a1dd29ea42b996c4e51046f1356823bfc",
+      "size": 5011
+    },
+    "include/simde/arm/neon/qdmlal_high_n.h": {
+      "sha256": "365d98612c616120e3d72bd3bd90d0c238600a3b7e79c82f8419a6283b8d610c",
+      "size": 2967
+    },
+    "include/simde/arm/neon/qdmlal_lane.h": {
+      "sha256": "59faa7a75d6f69627411d545a531046a3142c3c1a42e9d0de9bd7350eda7389c",
+      "size": 5056
+    },
+    "include/simde/arm/neon/qdmlal_n.h": {
+      "sha256": "78269683918bd45a81ed3741e4832516f5312c00034f451d66ec0da0c6a16876",
+      "size": 2370
+    },
+    "include/simde/arm/neon/qdmlsl.h": {
+      "sha256": "c44434a1234ef30d4a0b53915963ce5844cf48637c7c0633b8fe6440cdfd2af2",
+      "size": 3461
+    },
+    "include/simde/arm/neon/qdmlsl_high.h": {
+      "sha256": "7ce4e2df1446f4ddd5174d01ac0ef240ca4ac846a0ba721b707d90aaf01799ff",
+      "size": 2865
+    },
+    "include/simde/arm/neon/qdmlsl_high_lane.h": {
+      "sha256": "5893ad0287156d4cc343f6c228b7e65f866d5e71d4b745deaab5dc8a61e7dfaa",
+      "size": 4992
+    },
+    "include/simde/arm/neon/qdmlsl_high_n.h": {
+      "sha256": "2d719097a049f3040ea5eacdf38087345589e831c74b03f80ddecee066d403b7",
+      "size": 2966
+    },
+    "include/simde/arm/neon/qdmlsl_lane.h": {
+      "sha256": "2839d711fddffd8c202c426fda0d37966168d450722b1c00f91064dc2c2941f7",
+      "size": 5056
+    },
+    "include/simde/arm/neon/qdmlsl_n.h": {
+      "sha256": "f114a43927c89b898aa4414b38b497f7fc6443c665103475d530a738e6b6d8f9",
+      "size": 2370
+    },
+    "include/simde/arm/neon/qdmulh.h": {
+      "sha256": "c9cad0e9531af7ac39117569c1b28ed20ed7e57bc6ee2847f5a42c1773e23923",
+      "size": 5764
+    },
+    "include/simde/arm/neon/qdmulh_lane.h": {
+      "sha256": "d31252f5e3c1681636fce0c15a8d4fa78df49d5ec0317e4e989d48e025b589b4",
+      "size": 7226
+    },
+    "include/simde/arm/neon/qdmulh_n.h": {
+      "sha256": "8e51776820958e864ef1c531eadd9dad880311969d13b6a99b4107b3b2571077",
+      "size": 2873
+    },
+    "include/simde/arm/neon/qdmull.h": {
+      "sha256": "ccb06bb2f99caa1c21d16bc3d433b9714c2be88ad2fa6caa05a356b8406beaf5",
+      "size": 5779
+    },
+    "include/simde/arm/neon/qdmull_high.h": {
+      "sha256": "d2a3275d206cc8bfeec35ca95cf1257443824703ba115a9749f62b7c730733e8",
+      "size": 2412
+    },
+    "include/simde/arm/neon/qdmull_high_lane.h": {
+      "sha256": "5dd292d71bd7ad8ea322b5ac8477c78844c6ecfb4a23edc18fa84fe64cf0edba",
+      "size": 4139
+    },
+    "include/simde/arm/neon/qdmull_high_n.h": {
+      "sha256": "67477efb9c9150f99b641dfe1c55f0187f6b57ed0e8a1045043626f2ca29b613",
+      "size": 2435
+    },
+    "include/simde/arm/neon/qdmull_lane.h": {
+      "sha256": "e95960614dff9820858ad7fce9e07e36def7161a295c63c795e25db50e1b00ab",
+      "size": 7029
+    },
+    "include/simde/arm/neon/qdmull_n.h": {
+      "sha256": "a452caeb13f9a5509566a55a2655baf5f8a1c536de5336a7be24e0124e5d3083",
+      "size": 2306
+    },
+    "include/simde/arm/neon/qmovn.h": {
+      "sha256": "7673214f1a6130d3180f72136aec1e3471ef2fc4b63819e95d8a952e50d18521",
+      "size": 8266
+    },
+    "include/simde/arm/neon/qmovn_high.h": {
+      "sha256": "a482e22a339fab33729b6790b5dc8c4ef22c96fcc3335ab606b9acd43e83b52d",
+      "size": 4029
+    },
+    "include/simde/arm/neon/qmovun.h": {
+      "sha256": "d328357b239e9ebd563fc8ccd1b4d745621aa78b732a8a057e5339cb363da5b1",
+      "size": 5196
+    },
+    "include/simde/arm/neon/qmovun_high.h": {
+      "sha256": "e250faa7c3f624ee31adf66f7bd73ea66c54b8629e36829d066ef0822dae9c67",
+      "size": 2784
+    },
+    "include/simde/arm/neon/qneg.h": {
+      "sha256": "ec4d01c7241598f8d0b01010dce7febbf028cecba130c97187233cdb607443ca",
+      "size": 8600
+    },
+    "include/simde/arm/neon/qrdmlah.h": {
+      "sha256": "56e278f0536716ade52d86fdef49258eeeeae8c263ff8868027017a0ae9ec034",
+      "size": 6493
+    },
+    "include/simde/arm/neon/qrdmlah_lane.h": {
+      "sha256": "56f5c871b3658dce1035443c9c5591c5cdb72bf131b03005c57cff3170a64b25",
+      "size": 7306
+    },
+    "include/simde/arm/neon/qrdmlsh.h": {
+      "sha256": "eb92277729cdb784bd763b2b7073e64a99f59c76108c3f6a82e49719a492cb90",
+      "size": 6494
+    },
+    "include/simde/arm/neon/qrdmlsh_lane.h": {
+      "sha256": "2dc65a79bbf4c926f7a823f03163ba6a8e3eedf4e073a7a67d402e80109c8e13",
+      "size": 7306
+    },
+    "include/simde/arm/neon/qrdmulh.h": {
+      "sha256": "a812a5b82a7f832dcad55137f35b0d9a265143e82a62c615b020583f97de25a0",
+      "size": 6542
+    },
+    "include/simde/arm/neon/qrdmulh_lane.h": {
+      "sha256": "0f2e7d3591d5091b88def17373862db5abbf9986b6b81ef693689a6459a818c0",
+      "size": 7189
+    },
+    "include/simde/arm/neon/qrdmulh_n.h": {
+      "sha256": "eb657dd9ceddb05671db06523e5e5efb8ae1321e351531de9afaec9303c717e0",
+      "size": 4088
+    },
+    "include/simde/arm/neon/qrshl.h": {
+      "sha256": "889102bcee73c853eb625476c9edb56a555590e17c21f09da7525014b543c8e7",
+      "size": 20645
+    },
+    "include/simde/arm/neon/qrshrn_high_n.h": {
+      "sha256": "356779d20ec9d19caadf1277fc0f3bb1e52a8cb71bdd61ac347a2a4ec98f10f5",
+      "size": 7264
+    },
+    "include/simde/arm/neon/qrshrn_n.h": {
+      "sha256": "3b4128a7dddb53c292090728cde98764cc129c16cb35246756d0b204956a5967",
+      "size": 5685
+    },
+    "include/simde/arm/neon/qrshrun_high_n.h": {
+      "sha256": "1530aa7c81fe2a7581758a00019902fdc8a2f8057383ff991bdbe755230b59f6",
+      "size": 4569
+    },
+    "include/simde/arm/neon/qrshrun_n.h": {
+      "sha256": "5adc998bc3fe3ba4dbf8758971e50efbc887783287bcd9ffe4011c1b5116f166",
+      "size": 4172
+    },
+    "include/simde/arm/neon/qshl.h": {
+      "sha256": "5147b94e90fc026cbce2ec50c72444e6aea20c1b494a805ac1442ad59de0b78c",
+      "size": 19278
+    },
+    "include/simde/arm/neon/qshl_n.h": {
+      "sha256": "4ee3285efd9d5dde45d3690a300d52e83a7e4a5f9d690ead616b8361b15908a6",
+      "size": 15820
+    },
+    "include/simde/arm/neon/qshlu_n.h": {
+      "sha256": "c3cf7226b74159fd8938d4208c39bfa5c9259b1c96f20419b563085e3e5cc74c",
+      "size": 18151
+    },
+    "include/simde/arm/neon/qshrn_high_n.h": {
+      "sha256": "b96078faf055db9391f4218a74115388c4a9f2c9e937e097be724a04b420270f",
+      "size": 3965
+    },
+    "include/simde/arm/neon/qshrn_n.h": {
+      "sha256": "37e9947f63638db8991bf840491338128f34c661bab572fdcdd18bd74db0bd53",
+      "size": 5646
+    },
+    "include/simde/arm/neon/qshrun_high_n.h": {
+      "sha256": "7bef1d92990d4e648eaea65a2972b15fc803677f1143c397294ffa786f12f9d3",
+      "size": 4344
+    },
+    "include/simde/arm/neon/qshrun_n.h": {
+      "sha256": "79240b0c5e5f0d3a998a8106d2f9fb528cee738514a077a38b7754de75734aea",
+      "size": 3744
+    },
+    "include/simde/arm/neon/qsub.h": {
+      "sha256": "ac8e95663e84f2dd2e9f93516777d2f02d572d2077d6ac43cceea903491e638f",
+      "size": 22099
+    },
+    "include/simde/arm/neon/qtbl.h": {
+      "sha256": "58c94e45a1056aca102237f829dcef6f0fa747c3fd7ade54a02484edeb0857ab",
+      "size": 24660
+    },
+    "include/simde/arm/neon/qtbx.h": {
+      "sha256": "1d7c64d58aa80d3a46c5d8dfac2687cb5e0f6ed835dd87a6a1367b004c21e195",
+      "size": 27299
+    },
+    "include/simde/arm/neon/raddhn.h": {
+      "sha256": "a9998d66267a1a22783a44d188a0f1eae1668d34cbbe560683d537955263af82",
+      "size": 6006
+    },
+    "include/simde/arm/neon/raddhn_high.h": {
+      "sha256": "68ecf2ba310f2dadffe752aa43722792f52d118fb83d3fafdd8d537594a8621f",
+      "size": 3828
+    },
+    "include/simde/arm/neon/rax.h": {
+      "sha256": "7c6f3eaca06a17168c00b0ed87f2864e335e036f833e4f425848f359346a8646",
+      "size": 2221
+    },
+    "include/simde/arm/neon/rbit.h": {
+      "sha256": "4764e224554210e9011a8b1b22df040da15a6e9c023f507ccb0962d9f0744813",
+      "size": 7469
+    },
+    "include/simde/arm/neon/recpe.h": {
+      "sha256": "1b536109c79a961e60fd355b0ba3957c80dc8e709573820b72dd96123bc47649",
+      "size": 9764
+    },
+    "include/simde/arm/neon/recps.h": {
+      "sha256": "0fc70929eca6d973c9777f07e4bc34a9e86d0c619430feadd3b1c8ed2eee6c29",
+      "size": 5903
+    },
+    "include/simde/arm/neon/recpx.h": {
+      "sha256": "b99d78fdf79403855aefdfb1374e91d77cb263e2986ab3946c39d0967e1b0531",
+      "size": 3884
+    },
+    "include/simde/arm/neon/reinterpret.h": {
+      "sha256": "3e1190e3e9147b03207da7dfef867456bb70ba7b76ee46c6642a594ae9a93bdc",
+      "size": 235636
+    },
+    "include/simde/arm/neon/rev16.h": {
+      "sha256": "a457db397ac7819873cfefbbbe56a2496310b769557b5780fefb9bd5ff21b20d",
+      "size": 5566
+    },
+    "include/simde/arm/neon/rev32.h": {
+      "sha256": "770788a006cba20259d60f0da599e5525eff9103cf7a573e1020c1645e0b839a",
+      "size": 9673
+    },
+    "include/simde/arm/neon/rev64.h": {
+      "sha256": "4885710d4d4bc471313bbe80adb2f6ab74c8d5981a3bed6e873aa59cdd1289fa",
+      "size": 14292
+    },
+    "include/simde/arm/neon/rhadd.h": {
+      "sha256": "c73ac6ff892f1105b5a6795a48fc966edcbcdc933d15698ab535d41e8e6405d2",
+      "size": 17720
+    },
+    "include/simde/arm/neon/rnd.h": {
+      "sha256": "73e97d0e05a7cbadf453280e7ef0d73d390c6b1c62b3681b8303dd528643c1a7",
+      "size": 6098
+    },
+    "include/simde/arm/neon/rnd32x.h": {
+      "sha256": "6a7be65528d968a2b22a9924f7bd93aa16a6771486ab97fa9cd29b492f54d455",
+      "size": 5647
+    },
+    "include/simde/arm/neon/rnd32z.h": {
+      "sha256": "3053274dbd1e73480006a608ca76cd65d3c0aa0a59757ed9defd791f4209f046",
+      "size": 5651
+    },
+    "include/simde/arm/neon/rnd64x.h": {
+      "sha256": "e61b4ec15fb3239a92b938e07c75574125945f161a6ca23eef906b72017c32c1",
+      "size": 5647
+    },
+    "include/simde/arm/neon/rnd64z.h": {
+      "sha256": "d0bc6d61267e9b6af3c7b03d00c97a04a97784a8dd177af5e670565caec665cc",
+      "size": 5651
+    },
+    "include/simde/arm/neon/rnda.h": {
+      "sha256": "12ab112408b071fb68f1c87657cbd3b9766489f5a33d2b80cfe61f28ac0c3646",
+      "size": 5457
+    },
+    "include/simde/arm/neon/rndi.h": {
+      "sha256": "ec9e23b732fbc1450011b39968cd51cc9705b3440fbfc563947fa6e52c38708a",
+      "size": 6029
+    },
+    "include/simde/arm/neon/rndm.h": {
+      "sha256": "7599cea5dfabaffdd289fd1a2b05ba8da7def21eda0e995379a7df04c907fe99",
+      "size": 6144
+    },
+    "include/simde/arm/neon/rndn.h": {
+      "sha256": "8645b5dd684e354d0089d26db0908b81aab092f0780739e57c306f6dc0d3ebb0",
+      "size": 6574
+    },
+    "include/simde/arm/neon/rndp.h": {
+      "sha256": "813e7a01ebc5d8494835b059aaf23fa771609ea264df56ae885e501755eeb7a9",
+      "size": 6135
+    },
+    "include/simde/arm/neon/rndx.h": {
+      "sha256": "5f8a3983b5f7da91168effc7401ff00f7a062feb01537cb1ef73aed36036785d",
+      "size": 5452
+    },
+    "include/simde/arm/neon/rshl.h": {
+      "sha256": "75fd7e199d4dbff9a612b59fb5c77a18678769b77fb1bc22f083ae1856e729a8",
+      "size": 46893
+    },
+    "include/simde/arm/neon/rshr_n.h": {
+      "sha256": "3d35d0c7fbc939dfc7d3396197861751c450cf75fb02d1d6414d55ebd8196a9d",
+      "size": 18642
+    },
+    "include/simde/arm/neon/rshrn_high_n.h": {
+      "sha256": "9acae2274ad31d3c816da4c6251b802e8e92eb04ba683bf23a8d2f56f1a99e77",
+      "size": 3867
+    },
+    "include/simde/arm/neon/rshrn_n.h": {
+      "sha256": "2cd294626a58401ef7b7c7b78dc44a598e3b3b6c4e3ac1c3604080e3fedc05a1",
+      "size": 3506
+    },
+    "include/simde/arm/neon/rsqrte.h": {
+      "sha256": "cb2263abb5426501a8478cb4c91033f13747f8b45902c332202d6397bbe8370a",
+      "size": 14145
+    },
+    "include/simde/arm/neon/rsqrts.h": {
+      "sha256": "af0e2216bb30c9925037cd3dc9efdd5023a5adebb00763325e01fc54b84c5645",
+      "size": 6208
+    },
+    "include/simde/arm/neon/rsra_n.h": {
+      "sha256": "549495488c307d66787d61834020e953d2929f3fb71eaaa051e13b536b01a23d",
+      "size": 8089
+    },
+    "include/simde/arm/neon/rsubhn.h": {
+      "sha256": "0e5d5cc1629f1774e643d2a60d0ec97f4ae06c0df03d465846971234a6e05efd",
+      "size": 6005
+    },
+    "include/simde/arm/neon/rsubhn_high.h": {
+      "sha256": "1b4f2a01f3f4f4e01864d80b1c3671b596a56ebbcf934f4a0bac68434e50210c",
+      "size": 3828
+    },
+    "include/simde/arm/neon/set_lane.h": {
+      "sha256": "15f72f84f69965cb1898b12a19bc50a1e6995965f5c2c7079b7ac56739c01c2e",
+      "size": 20328
+    },
+    "include/simde/arm/neon/sha1.h": {
+      "sha256": "05ca77f3ab0c2988a185d6f840a01d59b6627265a822de11d4d17837cc03eb69",
+      "size": 7305
+    },
+    "include/simde/arm/neon/sha256.h": {
+      "sha256": "e8f09576c13c33ccf91adaa97674ad8264f0afa2496f86236c7234a74e705dff",
+      "size": 6700
+    },
+    "include/simde/arm/neon/sha512.h": {
+      "sha256": "7934b0db807da9fbfa84f8e1d803aa40b956932bc8ad856739f0cac8bc0be67d",
+      "size": 5833
+    },
+    "include/simde/arm/neon/shl.h": {
+      "sha256": "ccb890b702f648a68f30a3e725cd87b078a8f31e29eba065924563289806265d",
+      "size": 37122
+    },
+    "include/simde/arm/neon/shl_n.h": {
+      "sha256": "aea549a84129c20944a5d35d92e449213f752ed7abdef87dac086a637fa549ea",
+      "size": 19519
+    },
+    "include/simde/arm/neon/shll_high_n.h": {
+      "sha256": "3ab54211b49cbb9bde72c5f9d6b4339458d5a593d1c926733668de58fc1dac7c",
+      "size": 6598
+    },
+    "include/simde/arm/neon/shll_n.h": {
+      "sha256": "56c8cc647818efbc7065d41f219019533efbefac40c2837abe01901f52f97663",
+      "size": 6147
+    },
+    "include/simde/arm/neon/shr_n.h": {
+      "sha256": "2618b26e4cfe24827ef2301f2da84cbdc64ec9c84b7da31758082ecc8268add2",
+      "size": 21704
+    },
+    "include/simde/arm/neon/shrn_high_n.h": {
+      "sha256": "ec670b909bf89bca46ff06848a8ee3a562067f2cd2cf98f4d9180a55a4995064",
+      "size": 4233
+    },
+    "include/simde/arm/neon/shrn_n.h": {
+      "sha256": "c216088014fb697afb08a786dda1d23c0607090ee1cc87499e8196962d1263c2",
+      "size": 5268
+    },
+    "include/simde/arm/neon/sli_n.h": {
+      "sha256": "ca34130e09b2934599a9c2ac0850ac8f24ec01d714332b939d7be33d20335168",
+      "size": 12110
+    },
+    "include/simde/arm/neon/sm3.h": {
+      "sha256": "981bee58f6ff3a65bd93f3bb20def0c5a72f93c3a72698f26be0f969af781f48",
+      "size": 9177
+    },
+    "include/simde/arm/neon/sm4.h": {
+      "sha256": "c8b485d8e2bda2a9a38799dcaf84376ced1087f9790df529211c1da1b624b184",
+      "size": 5863
+    },
+    "include/simde/arm/neon/sqadd.h": {
+      "sha256": "dc87f1f0af7f06d18d6cb512636cd4501266db40d88521518709a2f00fc9a137",
+      "size": 10385
+    },
+    "include/simde/arm/neon/sqrt.h": {
+      "sha256": "a3b7272c2ce3e899fcaf3501b4fa24efd7683d20672567e2b213edbccac6a743",
+      "size": 5788
+    },
+    "include/simde/arm/neon/sra_n.h": {
+      "sha256": "5f080c7fb6598a42a8248373bb398c5ff16052a87071f41ab89d10b958443ae3",
+      "size": 7798
+    },
+    "include/simde/arm/neon/sri_n.h": {
+      "sha256": "835b90ee5c7d65aad78b033f4395063c393be90065f1e8422f75fae9f8ef29b0",
+      "size": 12341
+    },
+    "include/simde/arm/neon/st1.h": {
+      "sha256": "792980940c935b4393c7566fb77a36dd240c7c7836374b7f7af8dc7f9355f753",
+      "size": 19589
+    },
+    "include/simde/arm/neon/st1_lane.h": {
+      "sha256": "e825691700ca762790923ffee478f4ed21cb9e479c90529ca4bd07c9200fab46",
+      "size": 18237
+    },
+    "include/simde/arm/neon/st1_x2.h": {
+      "sha256": "e9e6c0dc05ba980dd3ff9472594ed798d62c06358b6445add5299d8bef249d96",
+      "size": 10309
+    },
+    "include/simde/arm/neon/st1_x3.h": {
+      "sha256": "8a7eb0cb54298feb67851533bb6bb1a9f8ddf8888097bd4bdf1373f5764578f6",
+      "size": 10966
+    },
+    "include/simde/arm/neon/st1_x4.h": {
+      "sha256": "48b674ef9ace91ab7f398aa71892e31e197c72c3013a5e31f0872e03d0bc98d2",
+      "size": 11596
+    },
+    "include/simde/arm/neon/st1q_x2.h": {
+      "sha256": "88dcf42392ab4070ba21baf1cda0c8b32edc4bf65398d968daaca1e0693ea9db",
+      "size": 10278
+    },
+    "include/simde/arm/neon/st1q_x3.h": {
+      "sha256": "dcc061211c7e5cd79cc08816411ccdd81876e54e09a29c168e8985f70ed381cf",
+      "size": 10996
+    },
+    "include/simde/arm/neon/st1q_x4.h": {
+      "sha256": "df1a555840cd6100b78365d73194b8670c83cdfb08218d9103d6965c06a0360d",
+      "size": 11752
+    },
+    "include/simde/arm/neon/st2.h": {
+      "sha256": "a9a19d81ad2dcacd33cb519b41f2c4ad5430f08ceccf09dfc1d2c4cb4720eeab",
+      "size": 29655
+    },
+    "include/simde/arm/neon/st2_lane.h": {
+      "sha256": "ba1aeb8436e67189fc33f21d9b9744dd332d1ee4cb624056b6987ec86beea937",
+      "size": 20836
+    },
+    "include/simde/arm/neon/st3.h": {
+      "sha256": "30c0cfd39050be7cbe39785ae4fab982da942460b94272c45b9e088918238312",
+      "size": 52431
+    },
+    "include/simde/arm/neon/st3_lane.h": {
+      "sha256": "f791ffb1db122969f82c50911bb7e498c49af9681e55d989509dedbaa7683cdf",
+      "size": 20835
+    },
+    "include/simde/arm/neon/st4.h": {
+      "sha256": "6ec20df8d0b463823c13ed9d3a83d13859b00135873919e9743caf266ca04735",
+      "size": 36283
+    },
+    "include/simde/arm/neon/st4_lane.h": {
+      "sha256": "570dd174ba330e72126a4274b27cc4629b1afc87a251bc6c7176e675d42f7110",
+      "size": 20728
+    },
+    "include/simde/arm/neon/sub.h": {
+      "sha256": "5199bdb45d0629b975c2392fc9d116b2f5b30d3be9a059bdd9a7d938c3433806",
+      "size": 21841
+    },
+    "include/simde/arm/neon/subhn.h": {
+      "sha256": "7a4e301dda4f65e9deab439932ec986d9d001d6a9504aea709993ddda98a141d",
+      "size": 7275
+    },
+    "include/simde/arm/neon/subhn_high.h": {
+      "sha256": "2524e37db8d4a035af48e38d5651f36dcdad2eb53978c71302c506e068e1191c",
+      "size": 3782
+    },
+    "include/simde/arm/neon/subl.h": {
+      "sha256": "feb6b7ce62ade36570c6853d565dbb52e9d9588c6f48f723969f5ac48646142f",
+      "size": 3912
+    },
+    "include/simde/arm/neon/subl_high.h": {
+      "sha256": "780adf7312d3cbd1d44b153ba03f98a2563cb46f301719a3dd5863868daf5254",
+      "size": 4068
+    },
+    "include/simde/arm/neon/subw.h": {
+      "sha256": "d18c51badad0bc8d0a78c59e47ccecfa292b55bf5bebff3d6a47000ed627c49b",
+      "size": 7418
+    },
+    "include/simde/arm/neon/subw_high.h": {
+      "sha256": "aabdb6d5602b8b2ef21313e1c39a55a5338d2f11fde5bb51d1c4a6926ad62d49",
+      "size": 7930
+    },
+    "include/simde/arm/neon/sudot_lane.h": {
+      "sha256": "ac3b51cc06d999fcdcf21045398a7c90ead4e20f51499757c7bc5fe4a4c6147a",
+      "size": 6099
+    },
+    "include/simde/arm/neon/tbl.h": {
+      "sha256": "827e71eb4491619dc0985c47854a5b5e625b42d8e4f09b7e6c7219e3424a4e71",
+      "size": 10203
+    },
+    "include/simde/arm/neon/tbx.h": {
+      "sha256": "4b4cdf93a39641b334d2a30af8bb1e83b25df338d1fd4ee7494f017ac0ad76e8",
+      "size": 11729
+    },
+    "include/simde/arm/neon/trn.h": {
+      "sha256": "0c02f368a6ffe683300a84f4fcbcfc34f39274d97639bbfb016100dd3f6d3fcc",
+      "size": 10108
+    },
+    "include/simde/arm/neon/trn1.h": {
+      "sha256": "d10b4ccfb1da9d6aae1ac302f160eeb822616cab55cf740a76949b3ecdf93ed5",
+      "size": 19965
+    },
+    "include/simde/arm/neon/trn2.h": {
+      "sha256": "574665c4dbbff28fd3c4d9f7f033eb71d36c977e4189d998df806cb12ce2af77",
+      "size": 20156
+    },
+    "include/simde/arm/neon/tst.h": {
+      "sha256": "f450bd9797651b4e71a8181655a036f81b5c0230adab462ab72812766a01f170",
+      "size": 21416
+    },
+    "include/simde/arm/neon/types.h": {
+      "sha256": "cbd98bf4dd5a549f307ebd1698336643077a05c330cd237611af3467ab4df3a8",
+      "size": 52988
+    },
+    "include/simde/arm/neon/uqadd.h": {
+      "sha256": "8861912b5346f3333f554e07c4717f425d46d37e3fb61be9a89625ec2370cf3f",
+      "size": 10738
+    },
+    "include/simde/arm/neon/usdot.h": {
+      "sha256": "240421d4d450a8a62700f0776f4d5fda340a5b7d2ea099d455df4c89a1bd9286",
+      "size": 3360
+    },
+    "include/simde/arm/neon/usdot_lane.h": {
+      "sha256": "431e69b0d160d0a7067049efbeb80ec0435c862aa4c1f3c1e452488f2d29ae1a",
+      "size": 6095
+    },
+    "include/simde/arm/neon/uzp.h": {
+      "sha256": "21b88e36759810f6200d9499c9ceba2b354499837c8cd61f84b75f195b91db02",
+      "size": 10108
+    },
+    "include/simde/arm/neon/uzp1.h": {
+      "sha256": "8393f3ecb87999b80b97938af6b804c2fdad72802abca5e8d8fc58e4a5d55b05",
+      "size": 27424
+    },
+    "include/simde/arm/neon/uzp2.h": {
+      "sha256": "687f6589491520d757d3bc47ad01adc8b85b155d924e53e57bea4189189878c8",
+      "size": 27634
+    },
+    "include/simde/arm/neon/xar.h": {
+      "sha256": "0d2b16d4783e187172485c2e93a74a2f6b37dabd4e432229af4e8a6acb709a95",
+      "size": 2272
+    },
+    "include/simde/arm/neon/zip.h": {
+      "sha256": "2b8e67063958744da71d677cb9edacf895dcd14178b9865d1dd9e68edc9744ee",
+      "size": 10108
+    },
+    "include/simde/arm/neon/zip1.h": {
+      "sha256": "aa24cb880d330e01b0fe8456ae45c7c44a747b5ba8f4fad21f5c0214a9c1c1d1",
+      "size": 27976
+    },
+    "include/simde/arm/neon/zip2.h": {
+      "sha256": "da0751429b7805717ef2a1be756188cc04386b3640f6d5962142ea6669e9907f",
+      "size": 26465
+    },
+    "include/simde/arm/neon.h": {
+      "sha256": "3451e150c697917b51ffc9cda66d444137c7f21fc78d9dba02b4bd7c4484157f",
+      "size": 8656
+    },
+    "include/simde/arm/sve/add.h": {
+      "sha256": "8f3a8bdce682765992709eaa53465c5565f449c2b0215189e2f7779be08da45e",
+      "size": 55418
+    },
+    "include/simde/arm/sve/and.h": {
+      "sha256": "666e71c090cabbe5fe2a0725183a84d5f4d0ccba01808213e65bb3e9cd073b85",
+      "size": 41391
+    },
+    "include/simde/arm/sve/cmplt.h": {
+      "sha256": "1176180ba5c08743fb2b364bc81cce1b21e1bf2f151f8ecfe5a8dd6be2b32385",
+      "size": 26247
+    },
+    "include/simde/arm/sve/cnt.h": {
+      "sha256": "3f38254be171bbc5e27bb59cb462dd8ba84b1b4cffbc735cee92a5fed078860c",
+      "size": 2576
+    },
+    "include/simde/arm/sve/dup.h": {
+      "sha256": "73bc4fc759d4f457ca9e3f7ec73df5be78ab447ff3afcd7a61f90db59fa50ae0",
+      "size": 43805
+    },
+    "include/simde/arm/sve/ld1.h": {
+      "sha256": "1bea884cc71e1f53628ea4dacf5f4839b19298c4305cf6f697d65a41c68d535a",
+      "size": 14386
+    },
+    "include/simde/arm/sve/ptest.h": {
+      "sha256": "84684fe37f8f1e8caa9649d454e290dcc235d557629865b9ed2c11f3060e15d1",
+      "size": 2399
+    },
+    "include/simde/arm/sve/ptrue.h": {
+      "sha256": "739eb0e106ebc12b65688ea112a8a9cdaf43042aff45b33ab675adb8267b6023",
+      "size": 4711
+    },
+    "include/simde/arm/sve/qadd.h": {
+      "sha256": "d41f6fcaf4ece845c3e4e156634e9984a85847f834804c21af805466c94d39ed",
+      "size": 18612
+    },
+    "include/simde/arm/sve/reinterpret.h": {
+      "sha256": "0fc1c325518e056c58da5b7935d07be57a2d2322075c7835674a83a0effd8f20",
+      "size": 66380
+    },
+    "include/simde/arm/sve/sel.h": {
+      "sha256": "7a0b813461efa66c1e80108b5db9ddde2daedd8ae71e949ceed091b2bca19539",
+      "size": 28614
+    },
+    "include/simde/arm/sve/st1.h": {
+      "sha256": "baf693708251f08dcda6bde3a02631e873ac5977fbb41238ad9e22e9732bb17b",
+      "size": 13374
+    },
+    "include/simde/arm/sve/sub.h": {
+      "sha256": "238e656fa3b1949e65f8bc155941e919dc07f96427648e64f868c4a81845cec9",
+      "size": 55418
+    },
+    "include/simde/arm/sve/types.h": {
+      "sha256": "964fdc1bb983cb4b01f337ddf3e09ae062005d47311b497669c967543222e809",
+      "size": 34178
+    },
+    "include/simde/arm/sve/whilelt.h": {
+      "sha256": "3409fe6e3043e0135ccedf1570f6d61eaf91200c9e9e7f860192be0863cc0484",
+      "size": 34501
+    },
+    "include/simde/arm/sve.h": {
+      "sha256": "e17af7b90a4253e5d0a388dba8459755258bdaf299fbb7d17ce89740f835783a",
+      "size": 1606
+    },
+    "include/simde/check.h": {
+      "sha256": "5fb278f5294101ce081f32ed0a931f994bf7dbd83ed69357703a2240a93151c6",
+      "size": 9847
+    },
+    "include/simde/debug-trap.h": {
+      "sha256": "ac2841ade8b99dd6d38bdebc59c1d1444f901baa1bd7b6b60f50317472d77c01",
+      "size": 3120
+    },
+    "include/simde/hedley.h": {
+      "sha256": "322e5afc323320b13296972ca3b31d62ae7c0bf714e75536f020d28d20d87f3d",
+      "size": 77539
+    },
+    "include/simde/mips/msa/add_a.h": {
+      "sha256": "32d2202dad5327af5e0940fef5c9431e5dac9e1d6ad5296ac0e47018be184e18",
+      "size": 7730
+    },
+    "include/simde/mips/msa/adds.h": {
+      "sha256": "fd250bd790ef468529c0ac70f80ba5f3556ce4a9aea26e68e42f000d17c88db9",
+      "size": 14942
+    },
+    "include/simde/mips/msa/adds_a.h": {
+      "sha256": "d319b0bc27dd4ad38af3ced6ab0e8b9d4ba586926c062152e964f7fd2abc6d93",
+      "size": 9262
+    },
+    "include/simde/mips/msa/addv.h": {
+      "sha256": "eae816e56e08dfb0ab550ce78355f5e7153f19269fa9b046b2cc959fb401b181",
+      "size": 5700
+    },
+    "include/simde/mips/msa/addvi.h": {
+      "sha256": "a00b443e7f06b0a4a59e66ad3feb7fc76ec052f4548a8fa9302a4c57aa25f015",
+      "size": 6970
+    },
+    "include/simde/mips/msa/and.h": {
+      "sha256": "9b5c330b4038966d23273d16bc7f784ed6ce47a125201f54cb54ae90a9b54ce8",
+      "size": 2495
+    },
+    "include/simde/mips/msa/andi.h": {
+      "sha256": "ecb83dbca2f037772a78e33416494b205db01d09970009a6ee47bca3b628c959",
+      "size": 2820
+    },
+    "include/simde/mips/msa/ld.h": {
+      "sha256": "6010c68e9c59550ede8d9fd51330dd694ef84811783bab88ac166bd148473330",
+      "size": 6550
+    },
+    "include/simde/mips/msa/madd.h": {
+      "sha256": "abfaaf30b08b843191774239f52fbb752b21e43224d060b4a035ca59450f5fdc",
+      "size": 4470
+    },
+    "include/simde/mips/msa/st.h": {
+      "sha256": "574a43abb57d6997dc751db325a859098968f7f542c6fe0ad43a0ae59fc3b7f4",
+      "size": 3600
+    },
+    "include/simde/mips/msa/subv.h": {
+      "sha256": "e3f56a4e4af7c06a92833eca3b253b5771ba965a63e0d71b72d78a922412b387",
+      "size": 5700
+    },
+    "include/simde/mips/msa/types.h": {
+      "sha256": "3596fe3c0d1e0e0b2ba0461bcf5caa44704ab6658101b9697ce49ba0d3368e3f",
+      "size": 12045
+    },
+    "include/simde/mips/msa.h": {
+      "sha256": "f7ead7d5845b3b48a4ef1766374d6f8b441788e44f4696ed50e2d32bcff5b0bb",
+      "size": 1537
+    },
+    "include/simde/simde-aes.h": {
+      "sha256": "1d47816b33a8191de3ecf0509a26fff2664e6c14274272a19167c3567c8438e3",
+      "size": 19148
+    },
+    "include/simde/simde-align.h": {
+      "sha256": "948d91b0f12f49440cb2e73c09cee27d71679a7b8be4e55f174af0d3a88fcb2d",
+      "size": 18010
+    },
+    "include/simde/simde-arch.h": {
+      "sha256": "5d8a8483e0411b3f4e80dccc2aa1af08109c36fc3cf880ae2923462c84188fa1",
+      "size": 20875
+    },
+    "include/simde/simde-bf16.h": {
+      "sha256": "beb490f2e29a97d7257bc823758e59c739269b467fe1525d3925c9bdf44d63a1",
+      "size": 4455
+    },
+    "include/simde/simde-common.h": {
+      "sha256": "061c858a9dad573a55365cbda4239ee748d3f951b468216377aca9ecd1e55e29",
+      "size": 47893
+    },
+    "include/simde/simde-complex.h": {
+      "sha256": "76427745a4368e462bf7c7c11f48b277c35dbce4d4f8881b0779862c0f65e0ae",
+      "size": 5257
+    },
+    "include/simde/simde-constify.h": {
+      "sha256": "08e029bce27502966e7ba0a0886e17aea3ee997f9ec25f962529364d7c7d711d",
+      "size": 18585
+    },
+    "include/simde/simde-detect-clang.h": {
+      "sha256": "aa20aa6ceeb69f2b675dd5ef8974ddd82db9d56570fa9570903c3f54f20a8f9f",
+      "size": 6282
+    },
+    "include/simde/simde-diagnostic.h": {
+      "sha256": "8bb67c3af2f95306368829c778b0d6ff8419867566027d10a0df4f697dec96c9",
+      "size": 21064
+    },
+    "include/simde/simde-f16.h": {
+      "sha256": "60a3db57d54ab0e8eb3da202e5979e5b994655c6b4d4f77bca57e546c470f308",
+      "size": 13909
+    },
+    "include/simde/simde-features.h": {
+      "sha256": "8e19781bd1fc77302e9b06e8c847816a604fb2726b6f2d8629a10f46ea0205de",
+      "size": 27856
+    },
+    "include/simde/simde-math.h": {
+      "sha256": "ba322ecd4c4f2b9eb38233f6e1126e3cd0dfb4a792976f2047b6f0fd8e74ccfa",
+      "size": 63112
+    },
+    "include/simde/wasm/relaxed-simd.h": {
+      "sha256": "f667738b6a697be345b11b7c8e353abc5820ac88a94fff1a009bf4f5b4ddb8c6",
+      "size": 22531
+    },
+    "include/simde/wasm/simd128.h": {
+      "sha256": "7e2fed8b9884a206dcf12951c6cc78e13f0db24076cf45b61a2da293089ce70b",
+      "size": 319399
+    },
+    "include/simde/x86/aes.h": {
+      "sha256": "e17eada980838358bd3fd3f539d051fd981177d4aaa3c56a4866a09ed255f019",
+      "size": 11532
+    },
+    "include/simde/x86/avx.h": {
+      "sha256": "a86572da7805393f70d5baca7e138a1df1648fa24ed8b80eacd815c1bb647484",
+      "size": 201888
+    },
+    "include/simde/x86/avx2.h": {
+      "sha256": "afa339bb901ea2182ca0b6bb2ce06cd1682c4f0bd11ed4920af85eba53f728d8",
+      "size": 199341
+    },
+    "include/simde/x86/avx512/2intersect.h": {
+      "sha256": "cfeb7483ff1ccc5a4fb9c12d2023ba8251a1a6942e946e370db3765061ca2ad5",
+      "size": 8019
+    },
+    "include/simde/x86/avx512/4dpwssd.h": {
+      "sha256": "817ab2514b1f201dc24d13479d05b5295bd910e8028276554ae46108ed8abc10",
+      "size": 2637
+    },
+    "include/simde/x86/avx512/4dpwssds.h": {
+      "sha256": "1b3f472e726a37a760ee9fc15b4eb50f04e37c8db071a97ff0874fe1c6a27894",
+      "size": 2672
+    },
+    "include/simde/x86/avx512/abs.h": {
+      "sha256": "c60f9ea1d292d0f409bb1c9b679773829c2beeb8fae52b2e7acec835ccf830f4",
+      "size": 19017
+    },
+    "include/simde/x86/avx512/add.h": {
+      "sha256": "39a2ff32436cff059d1c2d7fb8b045e0af714fdbf02d1dca606d9367147c9dc4",
+      "size": 20450
+    },
+    "include/simde/x86/avx512/adds.h": {
+      "sha256": "00ebbeaf64968d3dfeaf90486451dd827e552fd03b9bf3dd529c6743e8963ce3",
+      "size": 18352
+    },
+    "include/simde/x86/avx512/and.h": {
+      "sha256": "39d4d2821c85e9d6a5aff88146afbe6f603f1c4a95c4254fa4a0172bec9324f0",
+      "size": 9570
+    },
+    "include/simde/x86/avx512/andnot.h": {
+      "sha256": "fe6b7ed5bc5ea3eac4f385b3e39ea0f754dbdf275eef4ce4120ba2d5948ea83e",
+      "size": 7564
+    },
+    "include/simde/x86/avx512/avg.h": {
+      "sha256": "c66d95cad50751abc4d675e6b77162a5942b1bc3e075cf7bc64d595857daf13d",
+      "size": 8799
+    },
+    "include/simde/x86/avx512/bitshuffle.h": {
+      "sha256": "e464e3ed5ba771275176e03b67451123b954745edb05e606417e0f4b4b0d742d",
+      "size": 7989
+    },
+    "include/simde/x86/avx512/blend.h": {
+      "sha256": "104e9c23eda5cc2bef27ebb3672753a7626ac110cdd1192b16b2cb163a49c3a4",
+      "size": 9480
+    },
+    "include/simde/x86/avx512/broadcast.h": {
+      "sha256": "08b00540cbc361b6ee92f93462c1777247e9f3f34e6fe29024cb27917e8f28d9",
+      "size": 29208
+    },
+    "include/simde/x86/avx512/cast.h": {
+      "sha256": "2a7f99edc6cc3abaed97708645a8772a6da105721e8cc17b37dfccdfda1200b9",
+      "size": 9905
+    },
+    "include/simde/x86/avx512/cmp.h": {
+      "sha256": "6ab1cee74df1ebc4e68c4a216313afe2a8823809125af36da10b852669556140",
+      "size": 61780
+    },
+    "include/simde/x86/avx512/cmpeq.h": {
+      "sha256": "6f0659a3d2e7813dc4d2052fa163b5b028910b214b6030bb18dd3ad99df20be1",
+      "size": 7901
+    },
+    "include/simde/x86/avx512/cmpge.h": {
+      "sha256": "dd968d1555cd89122168fa2e6f251a75f476a1e6aced9e274eae6a30ad6bc145",
+      "size": 50180
+    },
+    "include/simde/x86/avx512/cmpgt.h": {
+      "sha256": "22ae0a2d1234ede0bf260a71ad7507d9a513e9465cf2829e4192c2f3e822a30f",
+      "size": 6982
+    },
+    "include/simde/x86/avx512/cmple.h": {
+      "sha256": "a4575dc91e301c890cb7377a3393ff97b0f0aca07767607c383e04ba0a4e88e8",
+      "size": 50071
+    },
+    "include/simde/x86/avx512/cmplt.h": {
+      "sha256": "1b6b5bd23fa26da4cf1ea0ae4d070991dcc5a997d36860f9e546617cac178ee7",
+      "size": 4022
+    },
+    "include/simde/x86/avx512/cmpneq.h": {
+      "sha256": "073e58c04a116df2ba4849d64c219c6e62ffed2a73bc7287846ead2f4410b2b2",
+      "size": 17676
+    },
+    "include/simde/x86/avx512/compress.h": {
+      "sha256": "94b5c56b1684b9fb79c6f5af19213f3a81bdef70f16926efbe01331cddaf7d2f",
+      "size": 24852
+    },
+    "include/simde/x86/avx512/conflict.h": {
+      "sha256": "d639fda166eca6cef9512d8fac63f5e9a97e7ef7e4c5c2aa5ba2007288e3599c",
+      "size": 11984
+    },
+    "include/simde/x86/avx512/copysign.h": {
+      "sha256": "3c91ea4558c560094fd91684f4d7401c3a67c57c6754d5ca64728df62df6aa43",
+      "size": 3008
+    },
+    "include/simde/x86/avx512/cvt.h": {
+      "sha256": "df18ad8ea2cc158b3008a47224b8b5427b62487cd923d7e4dac957d41c7cedc4",
+      "size": 13141
+    },
+    "include/simde/x86/avx512/cvts.h": {
+      "sha256": "187f851de94744f16a5b4ec20db0c4b9920bc13804cedcac9455da1c9e3cd0de",
+      "size": 25514
+    },
+    "include/simde/x86/avx512/cvtt.h": {
+      "sha256": "c31d35c052c7586f6d9971a97f725efd32be0b49cc409e711aad07bcecd20096",
+      "size": 4519
+    },
+    "include/simde/x86/avx512/cvtus.h": {
+      "sha256": "00e36b5e6a2ea746dccafa138f147bc49a3446c2cf6299a25b7960ab85c9f927",
+      "size": 2475
+    },
+    "include/simde/x86/avx512/dbsad.h": {
+      "sha256": "206456e4e6cc85937af18baab3009243356f95dc6d4cef3614aea01fd6546309",
+      "size": 15983
+    },
+    "include/simde/x86/avx512/div.h": {
+      "sha256": "8ec0315ae3bfb216cdb9fef78ffbe5989659c4ccf009e6414320a2f2189377cf",
+      "size": 5289
+    },
+    "include/simde/x86/avx512/dpbf16.h": {
+      "sha256": "38f15daf0cee83392e89def82587b36a75f13627f18ad2554c0378c2e138da6b",
+      "size": 9991
+    },
+    "include/simde/x86/avx512/dpbusd.h": {
+      "sha256": "7884f8ff4f365595fd349d5a92e7b52501c786f9ca6e2316cd688b25f08a0017",
+      "size": 10824
+    },
+    "include/simde/x86/avx512/dpbusds.h": {
+      "sha256": "6c0dfc205ffcf37fa44f41f4bd6c5ab3d268a4d33bca7193832e05c38b69b44f",
+      "size": 13835
+    },
+    "include/simde/x86/avx512/dpwssd.h": {
+      "sha256": "308fac307f456b1bfaaeb23f6595be5c5619b7f03f8a8d7e7857406d694c7ad1",
+      "size": 8962
+    },
+    "include/simde/x86/avx512/dpwssds.h": {
+      "sha256": "2784c3beaf4def1df9fd3803163c013be7d3ff7696019890e3fdc8f7d67cc154",
+      "size": 11188
+    },
+    "include/simde/x86/avx512/expand.h": {
+      "sha256": "6bae5f3f183a48085247b6130b748a567ab9835cfc6e0ff5f453eec21a2db529",
+      "size": 3115
+    },
+    "include/simde/x86/avx512/extract.h": {
+      "sha256": "6d7477cb365ebe4ad845055cd21f038ecae00ca074195eea505b4972b0a74da5",
+      "size": 12163
+    },
+    "include/simde/x86/avx512/fixupimm.h": {
+      "sha256": "cbcb417413838dc621a8af113f2aefde0bebfda0aba7cf29c8d2e7f6392fd1c7",
+      "size": 28836
+    },
+    "include/simde/x86/avx512/fixupimm_round.h": {
+      "sha256": "ca4b0318ed6587413f9167a65dbacbf7e0ad19f25dd413c2622b8507a94ff6b5",
+      "size": 26373
+    },
+    "include/simde/x86/avx512/flushsubnormal.h": {
+      "sha256": "a15498373eb648f52842df69c0aee6a8f84214cc180950d1b45b8d9936a8dbc6",
+      "size": 2380
+    },
+    "include/simde/x86/avx512/fmadd.h": {
+      "sha256": "4206967251e2e390a1995036fc68ca74a2707c881f687a7fdffd0585b7974503",
+      "size": 4563
+    },
+    "include/simde/x86/avx512/fmsub.h": {
+      "sha256": "35a4ff5a701d11e800840dcbd0930558d7588d1ab2c695df10c1cdc760d5e68a",
+      "size": 9291
+    },
+    "include/simde/x86/avx512/fnmadd.h": {
+      "sha256": "a0914b030e556d93b8e9731a5033553d8a001860729f712264fdfb44f09dc1e3",
+      "size": 3620
+    },
+    "include/simde/x86/avx512/fnmsub.h": {
+      "sha256": "d42b28abc9be47a64e3a45f075ff5979a2fe880c3b5ab2692a8ad33e408e8af5",
+      "size": 3620
+    },
+    "include/simde/x86/avx512/fpclass.h": {
+      "sha256": "a9ebdfdbef37e5f7df60dfd2007158d167b12ffeffd414c3213fd5fe5334da52",
+      "size": 3609
+    },
+    "include/simde/x86/avx512/gather.h": {
+      "sha256": "c02a600d5ce5d3265cab506b63e6395f565fcac91d30857e0a4144483ff2c2fb",
+      "size": 16209
+    },
+    "include/simde/x86/avx512/insert.h": {
+      "sha256": "2ee6f39aec6b264976218d109a6f7bfcbf4db55176ffbdf96b914dcf05c19395",
+      "size": 18523
+    },
+    "include/simde/x86/avx512/kand.h": {
+      "sha256": "ea5802fa617f95a5a604c1a1651164a00a70e3fa876f1d8bfea0ca60fb322dd7",
+      "size": 1785
+    },
+    "include/simde/x86/avx512/knot.h": {
+      "sha256": "a063ba9c8df30f51d81dfa3c34c403698ade66b93ae46864463bc50eb2275a25",
+      "size": 3435
+    },
+    "include/simde/x86/avx512/kshift.h": {
+      "sha256": "b14df961abb2a98615a6542761d87f9f48d7324718fac36458afce0ff5641f33",
+      "size": 6599
+    },
+    "include/simde/x86/avx512/kxor.h": {
+      "sha256": "cb59bffb03c614d99d8677a11b077f594e30399d8d0bf84f9e8420fbafb7a2c5",
+      "size": 3559
+    },
+    "include/simde/x86/avx512/load.h": {
+      "sha256": "9db421c2322f2243d59bb98dd2e9f16ed5358f3ca1f7bb90990b4d1621105474",
+      "size": 3974
+    },
+    "include/simde/x86/avx512/loadu.h": {
+      "sha256": "7c6ecbc01ae4965b01111816db00b87d97922a963c59d77505777bb5024ff15f",
+      "size": 11094
+    },
+    "include/simde/x86/avx512/lzcnt.h": {
+      "sha256": "02fc9a483680456a9265322b865b8a11d0ff7a7e3cf2b347dcd5db8d20305102",
+      "size": 7815
+    },
+    "include/simde/x86/avx512/madd.h": {
+      "sha256": "2f6f1aaa3d8370d8bbf4aaa2c37ae2819c0dac9b8c60b8d643769c9b64c48bd4",
+      "size": 5904
+    },
+    "include/simde/x86/avx512/maddubs.h": {
+      "sha256": "30062133f93b2eb05c24ed9b1abd5f2ee4c9879752c370c3f372edb32887d3e7",
+      "size": 6192
+    },
+    "include/simde/x86/avx512/max.h": {
+      "sha256": "d0da06829e26c2302e530a4a5e46fdd8abfbca0a8e32b535fe03f08d20024a60",
+      "size": 19300
+    },
+    "include/simde/x86/avx512/min.h": {
+      "sha256": "1cd43c0cd05c15eae1a115473018e21b3995eecf741c6557deeeaa1fb4ab2abf",
+      "size": 19302
+    },
+    "include/simde/x86/avx512/mov.h": {
+      "sha256": "190a0ecaed31c8ee9fe2e0ff825720d44b8587f48f7ff8e47e826bcd834e340b",
+      "size": 30522
+    },
+    "include/simde/x86/avx512/mov_mask.h": {
+      "sha256": "65e494f74f2a03d601e0c1d16663bfe5c393388affefcf0acb651eb2873ed095",
+      "size": 11929
+    },
+    "include/simde/x86/avx512/movm.h": {
+      "sha256": "45f5261163712edb8aacd059cf18d6951bda552474bd373cfca5ff701f9ed620",
+      "size": 15715
+    },
+    "include/simde/x86/avx512/mul.h": {
+      "sha256": "f37ef50a5ba6bd2c2f7da279eee499927843ab5cf10610155ce00272d1c85408",
+      "size": 9151
+    },
+    "include/simde/x86/avx512/mulhi.h": {
+      "sha256": "f8c795082977366bfdd6aca7f5dd4c27bf9bdc1cead49b77887080b7cb666789",
+      "size": 2282
+    },
+    "include/simde/x86/avx512/mulhrs.h": {
+      "sha256": "2d4c54ae59dfaa109a2355f4ee6f79702c836c5c4b10cb73a3c970dacf6fd65b",
+      "size": 2272
+    },
+    "include/simde/x86/avx512/mullo.h": {
+      "sha256": "288737a70c231a40eb739ae4e6815aee6ee0738b392720d4bdbe8c4602de0035",
+      "size": 5509
+    },
+    "include/simde/x86/avx512/multishift.h": {
+      "sha256": "cc459ab695384371ab1e2fbd5731dafb9c55f61a5d4aa26893bdaac5011a6c66",
+      "size": 6489
+    },
+    "include/simde/x86/avx512/negate.h": {
+      "sha256": "4d620464d030b547ec3a43795657e60220d37cc491be6eb6f0f94745be66a6c2",
+      "size": 2639
+    },
+    "include/simde/x86/avx512/or.h": {
+      "sha256": "c98880b1857cfe18f8f1f670a0afafa50172003d50ab2ef92677c913cb5816b8",
+      "size": 9812
+    },
+    "include/simde/x86/avx512/packs.h": {
+      "sha256": "182421d52a0f754f1e7caa1768a63261ee3747edee90d95469d201c7aec203b6",
+      "size": 6819
+    },
+    "include/simde/x86/avx512/packus.h": {
+      "sha256": "4c11597ff6c06aba93c3e9a8f63cc498da0d70f846e10389f0b50d123443e5dc",
+      "size": 6833
+    },
+    "include/simde/x86/avx512/permutex.h": {
+      "sha256": "2ae3159697821ca76c07934ec2f6d2bc364b37830e1f81c3ef0782c28af87389",
+      "size": 4051
+    },
+    "include/simde/x86/avx512/permutex2var.h": {
+      "sha256": "0cf9489116b1d0c830b78b42c2dc84688f637b7c7c495c43d5c7cffaf9b4ec68",
+      "size": 69833
+    },
+    "include/simde/x86/avx512/permutexvar.h": {
+      "sha256": "5738bb83079833ae1c1f8edf26d72e2fc4cf6e47f150d8c857193c5a8ce8f17a",
+      "size": 50286
+    },
+    "include/simde/x86/avx512/popcnt.h": {
+      "sha256": "1c422920b82111610e5a9700f3c8985b88e0584c5ca6c71d2a9edacf008c13ec",
+      "size": 46335
+    },
+    "include/simde/x86/avx512/range.h": {
+      "sha256": "96549e05aee5b46876db495593eead711d57432be387e0d38ccd4b752cf09b9e",
+      "size": 28111
+    },
+    "include/simde/x86/avx512/range_round.h": {
+      "sha256": "eaf89c87e25af5a776af99f6d1eb2b57d5c5a7df450e9767f61ba6f70899cba2",
+      "size": 25144
+    },
+    "include/simde/x86/avx512/rcp.h": {
+      "sha256": "90738ef51e6172a9bdb1eb95e9e9cc3d7fd6ec878c11b2760bb6129c1efcad7f",
+      "size": 2133
+    },
+    "include/simde/x86/avx512/reduce.h": {
+      "sha256": "392adf625dee70d254ffc74767adda83413ab956e4b086b729bbc1ddbf8b8ed7",
+      "size": 10010
+    },
+    "include/simde/x86/avx512/rol.h": {
+      "sha256": "2f917c2984645a558eba0a784a3d95af5b82714afe98464584863eea8678b07a",
+      "size": 14829
+    },
+    "include/simde/x86/avx512/rolv.h": {
+      "sha256": "705a2a4e45f565d391969c9d6f6482860cd962a187e3e69e90552401e92351e3",
+      "size": 14812
+    },
+    "include/simde/x86/avx512/ror.h": {
+      "sha256": "322e491d4cb29f6b1ff0c426c0a715a902f8f82c47f8b4f70fb44c26ede1b8fb",
+      "size": 14859
+    },
+    "include/simde/x86/avx512/rorv.h": {
+      "sha256": "5e4dc5ea42f29afb56162e51b00910257f52b572e14d716c346f60be505f8370",
+      "size": 14732
+    },
+    "include/simde/x86/avx512/round.h": {
+      "sha256": "fe4925c03000ee9c7690bc201a628b727b2c24096b5cda42c1dad019e2414e88",
+      "size": 13094
+    },
+    "include/simde/x86/avx512/roundscale.h": {
+      "sha256": "0263dd2f94e0618f86c1f650395cb35a688ba788bdc70cd49125a6771a38af52",
+      "size": 23297
+    },
+    "include/simde/x86/avx512/roundscale_round.h": {
+      "sha256": "c1d19aaa83b537b38c2954ead4898c3bb1a7fef1fbe2c71ec1c165753ddb7442",
+      "size": 26912
+    },
+    "include/simde/x86/avx512/sad.h": {
+      "sha256": "c1fdb5b7be12d267e59d7950162acbb47ef087a24109c416bd6380a91fe1bc4e",
+      "size": 2638
+    },
+    "include/simde/x86/avx512/scalef.h": {
+      "sha256": "3f6e736b730c9542df7f7182fb6031654b663c68b44b86345e7c6188d78d1c16",
+      "size": 14399
+    },
+    "include/simde/x86/avx512/set.h": {
+      "sha256": "47175aa7ffda3b7901e9855d594055b38b38c2dfab8fc0ba275fbca426604665",
+      "size": 18368
+    },
+    "include/simde/x86/avx512/set1.h": {
+      "sha256": "abee4f2cea42bc85f601e0cc85d72df8fccc41670a21de3d686ab76d1e4aa55d",
+      "size": 9713
+    },
+    "include/simde/x86/avx512/set4.h": {
+      "sha256": "a03267e050b465c4e02daf709e4baaff063b72dd52db8d96dd7d4fe1615f27f5",
+      "size": 3705
+    },
+    "include/simde/x86/avx512/setone.h": {
+      "sha256": "9cf60b236cfbbd6e03cd70a2e8f5db34d2f730ab272c2bacaec3d3198f5a9b85",
+      "size": 2243
+    },
+    "include/simde/x86/avx512/setr.h": {
+      "sha256": "fec4aa401eab261c539f7ae2ed71403402f3e15fec90d996b64b17c214ef0fc0",
+      "size": 4723
+    },
+    "include/simde/x86/avx512/setr4.h": {
+      "sha256": "c6ff48c15067dadd3af02d2d977d4537fb4b686578f449a473a418d99099a865",
+      "size": 3735
+    },
+    "include/simde/x86/avx512/setzero.h": {
+      "sha256": "14319f78fd1071603b130824229d988070091f53011d9705a0f6ec95b05487bf",
+      "size": 3283
+    },
+    "include/simde/x86/avx512/shldv.h": {
+      "sha256": "68fdc27dee9c2e47861e1d523c899ad98bbe23de9f6bd63d5f5888b2b39463cf",
+      "size": 5050
+    },
+    "include/simde/x86/avx512/shuffle.h": {
+      "sha256": "4aa6831725357f7c84a36effa10ec523166c2bb2338067152b824fe7d0ae6e3d",
+      "size": 19321
+    },
+    "include/simde/x86/avx512/sll.h": {
+      "sha256": "de2c6a91038e09a3182feae643359811b7bfa5b2429dbc4a3ce5e254f6b61fb8",
+      "size": 8159
+    },
+    "include/simde/x86/avx512/slli.h": {
+      "sha256": "c82b3f8facb983741e79888d25679e6f81ff16daf1e52ad1a92516d3147f22b8",
+      "size": 6854
+    },
+    "include/simde/x86/avx512/sllv.h": {
+      "sha256": "1728f0209a0e211158bdf63f60ea9ceec5ef59e6e9a19790df966dad12f3fa7c",
+      "size": 4081
+    },
+    "include/simde/x86/avx512/sqrt.h": {
+      "sha256": "978367b984e66fd90960f528252007cb58b1aca64a9f12a6d5779ba9c7d8666a",
+      "size": 3977
+    },
+    "include/simde/x86/avx512/sra.h": {
+      "sha256": "04cd7985602b21644c91c45c8e9daf09c47ea1da38152ebe6174dd88e4f9cce4",
+      "size": 2684
+    },
+    "include/simde/x86/avx512/srai.h": {
+      "sha256": "95a56cbcc68dad77fd8d3441ce787c6c94dfc52b347f381bc455ea6d7cfcbf90",
+      "size": 3086
+    },
+    "include/simde/x86/avx512/srav.h": {
+      "sha256": "3685e91e68a7ffaecd4b2698b07616b2eb726c005fefefbf46956fcb327f2fe8",
+      "size": 2271
+    },
+    "include/simde/x86/avx512/srl.h": {
+      "sha256": "a3a03500b5b1a048601538434cb848474cc9fd5505f622bd471dcf73a28b86a3",
+      "size": 6928
+    },
+    "include/simde/x86/avx512/srli.h": {
+      "sha256": "3fc9576e6ec94889703cf7a5b7eba207ac03e52f149452ca32c83259647ea320",
+      "size": 6641
+    },
+    "include/simde/x86/avx512/srlv.h": {
+      "sha256": "dd124b5bdeecc7c4830906017811d5822fefa6de590b82675f322fe333bc8512",
+      "size": 9485
+    },
+    "include/simde/x86/avx512/store.h": {
+      "sha256": "03b19778a382e438cadfebf59eaf95c5acca1394e3861f0c4d23e38394779fae",
+      "size": 3507
+    },
+    "include/simde/x86/avx512/storeu.h": {
+      "sha256": "7526f05329ca405aac79d7eb2fbeaeb01859dc1f4d75ac4fee7c95dba90da018",
+      "size": 8464
+    },
+    "include/simde/x86/avx512/sub.h": {
+      "sha256": "4457c0d32da23e35c0cd52ebbb3e52d7d7087d14b1a1e37b5dd7c19ec53db135",
+      "size": 10888
+    },
+    "include/simde/x86/avx512/subs.h": {
+      "sha256": "c2510817ead7ff553321953da71d2cdc55aee01c71bad0c23430f752d6327fb8",
+      "size": 7107
+    },
+    "include/simde/x86/avx512/ternarylogic.h": {
+      "sha256": "35dfc3915387d4951137068dc5ec8f11877a047c285af08f18b07d6eb541dfa9",
+      "size": 112262
+    },
+    "include/simde/x86/avx512/test.h": {
+      "sha256": "4c7ab52ee01e626dc2e141353f0a28a39ee058a35de288a38d5a34c09fde8e64",
+      "size": 7540
+    },
+    "include/simde/x86/avx512/testn.h": {
+      "sha256": "c99d0345128e37bb871216a540c52fec106ff9bf83256769b2cddc199d4e9ed7",
+      "size": 2130
+    },
+    "include/simde/x86/avx512/types.h": {
+      "sha256": "bbdf184a40afc942ef623c61bc4ba42defcb5142615cc13465b1b982d65967f5",
+      "size": 37598
+    },
+    "include/simde/x86/avx512/unpackhi.h": {
+      "sha256": "9218564390d134e4c7693f6a8128d539ff12dea1139ca10231e6aabb48093d96",
+      "size": 28925
+    },
+    "include/simde/x86/avx512/unpacklo.h": {
+      "sha256": "785ac55eaa86fbfef4762abe4d28dff1c7d137058e105886866c8254464d479e",
+      "size": 28831
+    },
+    "include/simde/x86/avx512/xor.h": {
+      "sha256": "7d29456f531d1633da67b6e5c6ff2fa1bc5204380cd3f4bbe924307dfda5a572",
+      "size": 10505
+    },
+    "include/simde/x86/avx512/xorsign.h": {
+      "sha256": "f675cc4bc39aab2eeab03befdaa69b43d755f5c0d0c49241326b9f4c2da36709",
+      "size": 2427
+    },
+    "include/simde/x86/avx512.h": {
+      "sha256": "83cd78bdd2cba4d32feeca8febd119b074f62de3fe614b9a51bc3cbcb3d070ed",
+      "size": 4370
+    },
+    "include/simde/x86/clmul.h": {
+      "sha256": "daa43b9558c7dd3a925a98601a6397fbf95198938f2679ca9a7ead04a39a7996",
+      "size": 14519
+    },
+    "include/simde/x86/f16c.h": {
+      "sha256": "326c08ca4b262ca7bede2a1c96f13b8aecd0c39326179f8f3c399e274ad96706",
+      "size": 5603
+    },
+    "include/simde/x86/fma.h": {
+      "sha256": "ccf582e8ab5f46a4ce2ddd5860052afb6e699b5f01de89a179b1211a191a33dd",
+      "size": 22157
+    },
+    "include/simde/x86/gfni.h": {
+      "sha256": "8953157a8389b836ec99f0b1af1fa67b0c2ab849bcc843a7b05fe09bd0aca9a8",
+      "size": 53223
+    },
+    "include/simde/x86/mmx.h": {
+      "sha256": "a475f7a029bb99465bac4ec71ae62368b5003826ccbe9b859eeb83e4b4eb4aac",
+      "size": 76650
+    },
+    "include/simde/x86/sse.h": {
+      "sha256": "885b6fc1fbcafc00e87d1e1eee190039b5a71c7ab48c048802b67b9fb8850fa8",
+      "size": 167095
+    },
+    "include/simde/x86/sse2.h": {
+      "sha256": "10ecee99fa92a066973679bac07d375ea0fdc995f9596cc925c39f5d23719929",
+      "size": 269556
+    },
+    "include/simde/x86/sse3.h": {
+      "sha256": "191c9e912f3a0791955e7a8452889cec3db6bf0f3fcc6baf982aa5a6b74fa8b6",
+      "size": 17131
+    },
+    "include/simde/x86/sse4.1.h": {
+      "sha256": "85f5096012792ae439e5c2882f2820562a7778290acafe0ad8708aea2d5bb12c",
+      "size": 84598
+    },
+    "include/simde/x86/sse4.2.h": {
+      "sha256": "6b9e66a63b12d347750faddf388491544d15c9bd475b09a9313654bc6583247e",
+      "size": 13142
+    },
+    "include/simde/x86/ssse3.h": {
+      "sha256": "6fc8b4e3db96530dcd6bb2a997f256a5a688b200d730d7bd3d31e0d0d1620c07",
+      "size": 37052
+    },
+    "include/simde/x86/svml.h": {
+      "sha256": "9e98c09dd765246abae21a33fb35fec4bb36a8eaaaf6481b4e15eb3d78d4d38e",
+      "size": 398564
+    },
+    "include/simde/x86/xop.h": {
+      "sha256": "0f68cb6e1e778e1641c91434dbc64f26815bbd3be8b81a505590d23931f0baf0",
+      "size": 118334
+    },
+    "lib/cmake/SDL3/SDL3Config.cmake": {
+      "sha256": "0496ba53884ea38c44131a513a24ed9507689da1140523a48e1c1eaabb64a5dc",
+      "size": 3747
+    },
+    "lib/cmake/SDL3/SDL3ConfigVersion.cmake": {
+      "sha256": "0423183b467d8e97198e3aa3ad06782f821834e188abfc6c5f892bfba4486886",
+      "size": 1862
+    },
+    "lib/cmake/SDL3/SDL3headersTargets.cmake": {
+      "sha256": "7b4ce4bfb8eaeb2c77109e0675bec1e6d33ed8982457f40fdba938ced514b480",
+      "size": 4120
+    },
+    "lib/cmake/SDL3/SDL3sharedTargets-release.cmake": {
+      "sha256": "a5eaf6890282e97afd427245818deab8d3a406a8bba7a7a179f884de44102e15",
+      "size": 861
+    },
+    "lib/cmake/SDL3/SDL3sharedTargets.cmake": {
+      "sha256": "e96c184aea2ee298553744b202c68c60e2919d3a5f021dfe86497b926dc7cce6",
+      "size": 5080
+    },
+    "lib/cmake/rexglue/rexglueConfig.cmake": {
+      "sha256": "e1ed89413cea446883d5bd321f8ff3cc072e41e514262f4708dfa116df9ca95b",
+      "size": 4571
+    },
+    "lib/cmake/rexglue/rexglueConfigVersion.cmake": {
+      "sha256": "4fb17b5b19df4ce849e99e37cef4cc503045136b6c11bdc3f97487f36d5347ec",
+      "size": 2771
+    },
+    "lib/cmake/rexglue/rexglueModules-Release.cmake": {
+      "sha256": "70e2419bdcc20beeab6c547b036749caf2f5e33061bb853c9adbbb4650fc6dcf",
+      "size": 3524
+    },
+    "lib/cmake/rexglue/rexglueTargets-release.cmake": {
+      "sha256": "2cd59b04e9a303936541dd3e352d12e47ce007392907c5f7bcf1b419ceabfee4",
+      "size": 4266
+    },
+    "lib/cmake/rexglue/rexglueTargets.cmake": {
+      "sha256": "ec4b663ecb61a3fcabbb2d67ad5f3ee59ec4a3d977ea57664df33120e010e2ec",
+      "size": 14835
+    },
+    "lib/cmake/rexglue/rexglue_codegen.cmake": {
+      "sha256": "657a1ffa3e0c12d5ecc897e1e80563ab927e257afd696e274ec53742093d86b2",
+      "size": 6543
+    },
+    "lib/cmake/rexglue/rexglue_codegen_check.cmake": {
+      "sha256": "62e2a428e992c8c560d78d57baedbcd14545bc666d4ef40f559b459022fe1472",
+      "size": 709
+    },
+    "lib/cmake/rexglue/rexglue_host_alloc_stub.cpp": {
+      "sha256": "46e3d8d3b63093e39db20e6b5bab78daff546d0f92246b9ddf54f2be240a652a",
+      "size": 2813
+    },
+    "lib/cmake/rexglue/rexglue_metadata.cmake": {
+      "sha256": "d4bef235afc4d61bd3ebfca3ecdaeb7a615b83092ae7af5b7cbc699dc67a2533",
+      "size": 3368
+    },
+    "lib/cmake/rexglue/rexglue_module.cmake": {
+      "sha256": "b910a91183c6d7fdff6b97112c83ae22dee4744bb5112959be4851a5ee3691e5",
+      "size": 1807
+    },
+    "lib/cmake/rexglue/rexglue_optimus.cpp.in": {
+      "sha256": "9bc3257f2405b9253fe576cdfd1f6174a9d6590f311895c879130746ff33a136",
+      "size": 144
+    },
+    "lib/cmake/rexglue/rexglue_project.cmake": {
+      "sha256": "4fed4e136a4adc864f9634142f29743f9ef83ca1d33cce764e122f360ce365c2",
+      "size": 9669
+    },
+    "lib/cmake/rexglue/rexglue_recomp_options.cmake": {
+      "sha256": "89c65b6b0f59ab2cd5df7001f7cd4d7f6d228fa59b2688e847f486b8077ed166",
+      "size": 4438
+    },
+    "lib/cmake/rexglue/rexglue_stage_pdbs.cmake": {
+      "sha256": "47c6518f9cc17c1f5b7e067c517cbeba6c9e3fa006310ba6f4ea7ef89e9fd2cd",
+      "size": 383
+    },
+    "lib/cmake/rexglue/rexglue_stdlib.cmake": {
+      "sha256": "a4746642d281017bcfd25ba7d1567a9d692afb2e08d39b5b68af9f86325b5b85",
+      "size": 5768
+    },
+    "lib/cmake/rexglue/rexglue_target.cmake": {
+      "sha256": "3e05886ebc59ac6eca526eec693243e0fe30c73ce33cd154647321b4fa45b57e",
+      "size": 20371
+    },
+    "lib/libSDL3.so": {
+      "sha256": "c49b28c002b1504ad87e895cc91562941152daa84bdcab6567ec8b0fe7a7b0d5",
+      "size": 3286392
+    },
+    "lib/libSDL3.so.0": {
+      "sha256": "c49b28c002b1504ad87e895cc91562941152daa84bdcab6567ec8b0fe7a7b0d5",
+      "size": 3286392
+    },
+    "lib/libSDL3.so.0.4.14": {
+      "sha256": "c49b28c002b1504ad87e895cc91562941152daa84bdcab6567ec8b0fe7a7b0d5",
+      "size": 3286392
+    },
+    "lib/librexapp.so": {
+      "sha256": "5a66291fd68656f6ff34b417cb8466445f862dc8d6e34ffcfb70e2e3cacb2072",
+      "size": 267424
+    },
+    "lib/librexapu-sdl3.so": {
+      "sha256": "4be5181462988f03a287dc4f268523997ad171dda78e7759f1c2fca6abff2de5",
+      "size": 118256
+    },
+    "lib/librexapu.so": {
+      "sha256": "9a6e4bf1844e5d143db82367238e0b164e045ee78b2c45fe640ce5b23cfffff7",
+      "size": 75248
+    },
+    "lib/librexbase.so": {
+      "sha256": "54065477a3e67b86f20fa4c584da8937ad5395d4be48bf1d1ee3e56ae1c5268e",
+      "size": 2934192
+    },
+    "lib/librexfilesystem.so": {
+      "sha256": "e8fa316394405a5bdca054e72694a9fedcf906c2cdabc8f6aa74eddb27a661d7",
+      "size": 743464
+    },
+    "lib/librexgpu-xenos-null.so": {
+      "sha256": "0bef7996ce8d2f21a53d77adcf74e5f4a90c365ac1c50cb889fb85ce14068763",
+      "size": 922632
+    },
+    "lib/librexgpu-xenos-vulkan.so": {
+      "sha256": "af2938343b57ce1156c1bdfe38741710e6ccfc921bde45843f187f0b40fb8932",
+      "size": 7357368
+    },
+    "lib/librexgpu.so": {
+      "sha256": "fbf333473d63aa43cf6c928f18d9887623d56310934bf73b1401ceff7b944e25",
+      "size": 156024
+    },
+    "lib/librexhid-sdl3.so": {
+      "sha256": "80723b353e256e19080a80e56124e06b40e6037727f9979db65e42ca013c5d12",
+      "size": 67536
+    },
+    "lib/librexhid.so": {
+      "sha256": "0eb3e625d6e009d21c57fdda3002aac90957f10222a65c3bf8181b4c60d02329",
+      "size": 270992
+    },
+    "lib/librexkernel.so": {
+      "sha256": "bfee76285132f9673f801d725f074abd1153fd0ef79467cfbf6e800230ae14a9",
+      "size": 3536512
+    },
+    "lib/librexppc.so": {
+      "sha256": "c535af311c6565b83c1ffd3f91a14de27eaa3e22bdd159c1a5026f5378a93d1a",
+      "size": 143760
+    },
+    "lib/librexui-sdl3.so": {
+      "sha256": "3f14a734b8f9542a9837c073457ceafd90d30087a50125ae9f8125c57bcd8ed5",
+      "size": 159216
+    },
+    "lib/librexui.so": {
+      "sha256": "a508c229ad6af4a2380b560586a988d3438117c8f46dfa2a56946b368c5fbe26",
+      "size": 575728
+    },
+    "lib/librexxam.so": {
+      "sha256": "4a14bf1f70d5cc823bfaa64870c109ffa0284012aef14c8ee0c3660f1c121944",
+      "size": 1056600
+    },
+    "lib/librexxbdm.so": {
+      "sha256": "b767280278a02d93376dd73e24db871d615c2b33c34381a953986794513b033b",
+      "size": 215584
+    },
+    "lib/librexxenos.a": {
+      "sha256": "e210a4f968d90775092397c696b10a74c5760f8fc202f0f2f918e392095ed771",
+      "size": 2259958
+    },
+    "lib/libtlsf.a": {
+      "sha256": "8d43713ad8bc7414822037efba46aa756c1e3ccb8ccb34bee7ff038658bf4e49",
+      "size": 9532
+    },
+    "lib/pkgconfig/sdl3.pc": {
+      "sha256": "737ca2eb430b0d8c4478f51c4eba8c7edb5baa1084028ca87e93ae752f01ceeb",
+      "size": 508
+    },
+    "licenses/FFmpeg/COPYING.LGPLv2.1": {
+      "sha256": "b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe",
+      "size": 26526
+    },
+    "licenses/FFmpeg/LICENSE.md": {
+      "sha256": "cb48bf09a11f5fb576cddb0431c8f5ed0a60157a9ec942adffc13907cbe083f2",
+      "size": 4376
+    },
+    "licenses/LICENSE": {
+      "sha256": "8e065be1da2ff9a16b1f063d4636d8b67e6a654bb90583ea4332e66ac421bb18",
+      "size": 1659
+    },
+    "licenses/ProggyFonts/LICENSE": {
+      "sha256": "fe61d069df303c697e04200f5f8232c2cb09dd3572f4357b323469f7d592d142",
+      "size": 1078
+    },
+    "licenses/SDL3/LICENSE.txt": {
+      "sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd",
+      "size": 884
+    },
+    "licenses/Vulkan-Headers/Apache-2.0.txt": {
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "size": 11560
+    },
+    "licenses/Vulkan-Headers/LICENSE.md": {
+      "sha256": "a2d4407962c909f84807774cbfe9fad05a1ebe972472c08ed5ad43d482afd288",
+      "size": 514
+    },
+    "licenses/Vulkan-Headers/MIT.txt": {
+      "sha256": "051daae2dae99c2b0fc9d8363cf704b9456ae0e3c89589ac755d506a0b2c10c3",
+      "size": 1093
+    },
+    "licenses/VulkanMemoryAllocator/LICENSE.txt": {
+      "sha256": "52df2c03d6cfc9ffec13c9d3626c530fc9ce0cbe41d5ea3d10cd46edeb1aeb38",
+      "size": 1099
+    },
+    "licenses/XenosRecomp/LICENSE": {
+      "sha256": "bcb33ae2cbc6c0f2818712d806112e774e684fce01ce80573f92adf80b7487f4",
+      "size": 1089
+    },
+    "licenses/cli11/LICENSE": {
+      "sha256": "3a70a5dffdaefe4c434660a8270f679ae18dd3c34208fb0b461a665bfcfe3e97",
+      "size": 1586
+    },
+    "licenses/disasm/COPYING": {
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "size": 17984
+    },
+    "licenses/excrypt/LICENSE": {
+      "sha256": "51cde16369718031060a92b03fda44bf1d4365f72d01d0fdc504fd7dfaffa7bf",
+      "size": 1514
+    },
+    "licenses/glslang/LICENSE.txt": {
+      "sha256": "7d4c1655be3a4d99e8a4859335e28c8950f2e7f72dcf3eed3379846120f5bf47",
+      "size": 55628
+    },
+    "licenses/imgui/LICENSE.txt": {
+      "sha256": "55e058cc5899e6077a819ad1005d6d1f4528f65ae100795c9692f9fa6525a8ce",
+      "size": 1104
+    },
+    "licenses/inja/LICENSE": {
+      "sha256": "ebc4a262d03d4b914e031060c163095deda0d9767ac6ce7758b98293e19591b3",
+      "size": 1076
+    },
+    "licenses/libmspack/COPYING.LIB": {
+      "sha256": "a190dc9c8043755d90f8b0a75fa66b9e42d4af4c980bf5ddc633f0124db3cee7",
+      "size": 26430
+    },
+    "licenses/nlohmann-json/LICENSE.MIT": {
+      "sha256": "c983d69523377819db3c377b390d5644f5ec53bec9b7c4a0f1ed893bb743d045",
+      "size": 1076
+    },
+    "licenses/renderdoc/LICENSE": {
+      "sha256": "0dcc8c60f928a57044b035a580d7293483ccd7a875d1ae7d504e7ca289bdfe04",
+      "size": 1311
+    },
+    "licenses/simde/COPYING": {
+      "sha256": "75ce0a8c5a7bff42fbd6f8f3b469b518132132c4f4948fb8d02b1ccb5d0df9d8",
+      "size": 1077
+    },
+    "licenses/smol-v/license.txt": {
+      "sha256": "9cea538cc1ee6680f4d13e212bfef5b581cd5d873cbedf6dc07699dbe7e69651",
+      "size": 2679
+    },
+    "licenses/spdlog/LICENSE": {
+      "sha256": "d678c20826e1392578508e1c78649a1e3c31bda05ef4388d967dbd654461b140",
+      "size": 1323
+    },
+    "licenses/stb/LICENSE": {
+      "sha256": "7587efcca32db8f95bf5860dea6dfa4be410ee723e1964db3689c8ddf2a2e4a9",
+      "size": 2674
+    },
+    "licenses/tlsf/LICENSE": {
+      "sha256": "3a9586130d1f893e7ca0673f7828ed760a431a6ac080878db9eeb5046976d880",
+      "size": 1912
+    },
+    "licenses/tomlplusplus/LICENSE": {
+      "sha256": "529bc3900a9571e49db285b0df432397e70b881cc3bf48de6667ae74ff4b06d8",
+      "size": 1094
+    },
+    "licenses/xxHash/LICENSE": {
+      "sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a",
+      "size": 1389
+    },
+    "licenses/zstd/LICENSE": {
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "size": 1549
+    }
+  },
+  "qualification_scope": "Technical private candidate: actual native SDK/SDL/XR and installer policy checks passed, actual original-input cross-Linux title compiled and linked with R3, user waived separate native Linux hardware testing; no legal rights certification or public release.",
+  "title_compile_receipt_sha256": "b8b365c64f499782601839729deefb7d717d5f325e3cc65887776c7661461ce5"
+}

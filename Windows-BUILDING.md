@@ -1,0 +1,1 @@
+Windows native build: use the matching 0.16 SDK corresponding source (Windows.Licensing.zip), compatible C++23 toolchain, CMake and Ninja. The native preparer source and build.cmd are under tools/prepare-src. Use the packaged normal setup with your own UNO and TU5; title code is generated locally. The source release contains no game or compiled title.

@@ -1,0 +1,1 @@
+Exact Git source archive for the actual NDK r30 API29 Android loader. See receipt for commit, build flags and exact deployed SHA. No change to APK; no physical headset qualification.

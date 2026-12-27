@@ -39,5 +39,5 @@
       "url": "https://github.com/BlashtedPC/Uno-2006-Xbox-360-Recompilation/releases"
     }
   ],
-  "notes": "Requires the player's own Xbox 360 UNO STFS package and Title Update #5. Steam Deck uses the Linux build."
+  "notes": "Requires the player's own Xbox 360 UNO STFS package and Title Update #5. Steam Deck uses the Linux build. Version 2.0 uses ReXGlue SDK 0.16.0."
 }

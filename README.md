@@ -39,7 +39,7 @@
 - Steam Deck is officially supported. **Use the current Linux build for Steam Deck**, with an included optional helper to add UNO to Steam as a non-Steam game.
 - On Android phones, tap cards to play or switch to Slide controls to browse your hand. On Android TV, navigate and play with your remote, with on-screen prompts that switch between the remote or a connected controller.
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, Nintendo Switch, Steam Deck, or Android TV Remote** button icons.
-- Fine-tune the picture with full screen and windowed modes and resolutions up to 8K.
+- Play full screen or windowed, with the picture following your screen resolution.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
 
 <h2 align="center">Miscellaneous Additions</h2>

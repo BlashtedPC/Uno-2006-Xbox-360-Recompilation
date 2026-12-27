@@ -30,7 +30,7 @@ function Get-UnoDefinitions {
 }
 
 function Get-UnoProfilePath {
-  Join-Path $env:LOCALAPPDATA 'UNO-Recomp-Settings\uno_2006.toml'
+  Join-Path $env:LOCALAPPDATA 'UNO-Recomp-Settings\uno_2006-v2.toml'
 }
 
 function Get-UnoEditorTarget([string]$ConfigPath, [string]$Mode) {
@@ -48,8 +48,8 @@ function Get-UnoEditorTarget([string]$ConfigPath, [string]$Mode) {
     throw 'UNO Settings requires an absolute, canonical configuration path.'
   }
   $canonical = [IO.Path]::GetFullPath($candidate)
-  if ($canonical -ine $candidate -or [IO.Path]::GetFileName($canonical) -ine 'uno_2006.toml') {
-    throw 'UNO Settings requires the canonical uno_2006.toml path.'
+  if ($canonical -ine $candidate -or [IO.Path]::GetFileName($canonical) -ine 'uno_2006-v2.toml') {
+    throw 'UNO Settings requires the canonical uno_2006-v2.toml path.'
   }
   [pscustomobject]@{ Path=$canonical; Mode=$Mode; Legacy=($Mode -eq 'Standalone' -and $canonical -ieq $defaultPath); FromGuide=$true }
 }
@@ -58,8 +58,18 @@ function Get-UnoEditorInitialProfile($Target) {
   $expected = if ([IO.File]::Exists($Target.Path)) { [IO.File]::ReadAllText($Target.Path, $script:Utf8) } else { '' }
   $original = [string]$expected
   if ($Target.Legacy -and ![IO.File]::Exists($Target.Path)) {
-    $legacy = Get-UnoLegacyProfile
-    if ($legacy) { $original = [IO.File]::ReadAllText($legacy.FullName, $script:Utf8) }
+    $oldPath=Join-Path $env:LOCALAPPDATA 'UNO-Recomp-Settings/uno_2006.toml'
+    if(![IO.File]::Exists($oldPath)){$legacy=Get-UnoLegacyProfile;if($legacy){$oldPath=$legacy.FullName}}
+    if([IO.File]::Exists($oldPath)){
+      $known=@{};foreach($setting in @(Get-UnoDefinitions)){foreach($key in $setting.defaults.PSObject.Properties.Name){$known[$key]=$true}}
+      $mapped=@{};foreach($line in ([IO.File]::ReadAllLines($oldPath,$script:Utf8))){
+        if($line -match '^\s*\['){break};if($line -notmatch $script:Pair){continue}
+        $oldKey=$Matches.key;$val=$Matches.value;$newKey=switch -Regex ($oldKey){
+         '^bind_guide$'{'uno/guide_key';break};'^uno_hdr$'{'gpu.d3d12/hdr';break};'^uno_hdr_paper_white$'{'gpu.d3d12/hdr_brightness';break};'^uno_hdr_black_millinits$'{'gpu.d3d12/hdr_black_millinits';break};'^uno_color_vision$'{'gpu.d3d12/color_vision';break};'^uno_high_contrast$'{'gpu.d3d12/high_contrast';break};'^uno_mono_audio$'{'apu.sdl/mono';break};'^uno_'{'uno/'+$oldKey.Substring(4);break};'^keybind_|^mnk_mode$|^guide_button$'{'hid/'+$oldKey;break};'^swap_post_effect$'{'gpu.xenos/swap_post_effect';break};'^vsync$'{'gpu/vsync';break};'^fullscreen$'{'ui/fullscreen';break};default{''}}
+        if($newKey -and $known.ContainsKey($newKey)){$mapped[$newKey]=$val}
+      }
+      if($mapped.Count){$original=Merge-UnoProfile '' $mapped}
+    }
   }
   [pscustomobject]@{ Expected=[string]$expected; Original=$original }
 }
@@ -68,7 +78,7 @@ function Get-UnoEditorFolders($Target) {
   if ($Target -and $Target.Mode -eq 'Launcher') {
     $parent = Split-Path -Parent $Target.Path
     return [pscustomobject]@{ Saves=(Join-Path $parent 'userdata'); Logs=(Join-Path $parent 'logs');
-      DLC=(Join-Path $parent 'DLC'); Avatars=(Join-Path $parent 'Avatars'); Music=(Join-Path $parent 'Music'); Ready=$true }
+      DLC=(Join-Path $parent 'DLC/Mods'); Avatars=(Join-Path $parent 'Avatars'); Music=(Join-Path $parent 'Music'); Ready=$true }
   }
   if ($Target -and $Target.FromGuide) {
     return Get-UnoLaunchFolders -EditorConfigPath $Target.Path -LauncherData ''
@@ -99,7 +109,7 @@ function Get-UnoLegacyProfile {
 }
 
 function Test-UnoPrepared([string]$Path) {
-  foreach ($name in @('install-ready.txt','bin/uno_2006.exe','bin/rexruntime.dll','bin/rexgpu-xenos.dll',
+  foreach ($name in @('install-ready.txt','bin/uno_2006_tu5.exe','bin/rexkernel.dll','bin/rexgpu-xenos-d3d12.dll',
                      'game/default.xex','game/default.xexp','update/Uno.xzp')) {
     if (![IO.File]::Exists((Join-Path $Path $name))) { return $false }
   }
@@ -162,7 +172,7 @@ function Get-UnoLaunchFolders {
   }
   $selected = Get-UnoInstallTarget $PreparedRoot
   $bin = Join-Path $(if ($selected) { $selected } else { $PreparedRoot }) 'bin'
-  $profile = if ($EditorConfigPath) { $EditorConfigPath } else { Join-Path $LocalAppData 'UNO-Recomp-Settings/uno_2006.toml' }
+  $profile = if ($EditorConfigPath) { $EditorConfigPath } else { Join-Path $LocalAppData 'UNO-Recomp-Settings/uno_2006-v2.toml' }
   $adjacent = Join-Path $bin 'recompdata'
   $dataRoot = $null
   if ($LauncherData) { $dataRoot = Convert-UnoFolderPath $LauncherData $bin }
@@ -170,8 +180,8 @@ function Get-UnoLaunchFolders {
           [IO.File]::Exists((Join-Path $adjacent 'uno-tu5/tu5-installed.txt'))) { $dataRoot = $adjacent }
   if ($dataRoot) {
     $saves = Join-Path $dataRoot 'userdata'
-    $cache = Join-Path $dataRoot 'cache'
-    $config = Join-Path $dataRoot 'uno_2006.toml'
+    $cache = Join-Path $dataRoot 'cache-v2'
+    $config = Join-Path $dataRoot 'uno_2006-v2.toml'
   } else {
     if (!$UserOverride -and !$Documents) { throw 'Windows could not resolve your Documents folder.' }
     $saves = if ($UserOverride) { Convert-UnoFolderPath $UserOverride $bin } else { Join-Path $Documents 'uno_2006' }
@@ -179,14 +189,14 @@ function Get-UnoLaunchFolders {
       $legacy = Join-Path $Documents 'uno_2006_tu5'
       if ([IO.Directory]::Exists($legacy)) { $saves = $legacy }
     }
-    $cache = if ($CacheOverride) { Convert-UnoFolderPath $CacheOverride $bin } else { Join-Path $saves 'cache' }
-    $config = if ([IO.File]::Exists($profile)) { $profile } else { Join-Path $bin 'uno_2006.toml' }
+    $cache = if ($CacheOverride) { Convert-UnoFolderPath $CacheOverride $bin } else { Join-Path $saves 'cache-v2' }
+    $config = if ([IO.File]::Exists($profile)) { $profile } else { Join-Path $bin 'uno_2006-v2.toml' }
     $dataRoot = $saves
   }
   $logFile = if ($LogOverride) { $LogOverride } else { Get-UnoFolderLogFile $config }
-  $logs = if ($logFile) { Split-Path (Convert-UnoFolderPath $logFile $bin) -Parent } else { Join-Path $bin 'logs' }
+  $logs = if ($logFile) { Split-Path (Convert-UnoFolderPath $logFile $bin) -Parent } else { Join-Path $dataRoot 'logs' }
   [pscustomobject]@{
-    Saves = $saves; Logs = $logs; DLC = Join-Path $dataRoot 'DLC'; Avatars = Join-Path $dataRoot 'Avatars'; Music = Join-Path $dataRoot 'Music'
+    Saves = $saves; Logs = $logs; DLC = Join-Path $dataRoot 'DLC/Mods'; Avatars = Join-Path $dataRoot 'Avatars'; Music = Join-Path $dataRoot 'Music'
     Cache = $cache; Config = $config; Prepared = $selected; Ready = [bool]$selected
   }
 }
@@ -206,7 +216,7 @@ function Add-UnoFoldersTab($Tabs, $Target) {
   }
   $y = 87
   foreach ($name in @('Saves','Logs','DLC','Avatars','Music')) {
-    $button = New-UnoButton "Open $name Folder" 147
+    $button = New-UnoButton $(if($name -eq 'DLC'){'Open DLC/Mods Folder'}else{"Open $name Folder"}) 147
     $button.Location = New-Object Drawing.Point(14, $y)
     $button.Tag = [string]$paths.$name
     $button.add_Click({
@@ -237,54 +247,51 @@ function Add-UnoFoldersTab($Tabs, $Target) {
   }
 }
 
-function Read-UnoProfile([string]$Text, [hashtable]$Known) {
-  $values = @{}
-  $root = $true
-  foreach ($line in ($Text -split '\r?\n')) {
-    if ($line -match '^\s*(#|$)') { continue }
-    if ($line -match '"""|''''''') {
-      throw 'The old settings use a multiline TOML value. No settings were changed.'
+function Read-UnoProfile([string]$Text,[hashtable]$Known) {
+  $values=@{};$scope='';$seen=@{}
+  foreach($line in ($Text -split '\r?\n')) {
+    if($line -match '^\s*(#|$)'){continue}
+    if($line -match '"""|'''''''){throw 'Multiline TOML requires editing in-game; no changes were made.'}
+    if($line -match '^\s*\[(?<scope>[A-Za-z0-9_.-]+)\]\s*(?:#.*)?$') {
+      $scope=$Matches.scope;if($seen.ContainsKey($scope)){throw "Duplicate TOML section $scope."};$seen[$scope]=$true;continue
     }
-    if ($line -match '^\s*\[') { $root = $false; continue }
-    if (!$root) { continue }
-    if ($line -match $script:Pair) {
-      $key = $Matches.key
-      if ($Known.ContainsKey($key)) {
-        if ($values.ContainsKey($key)) { throw "The settings file has more than one $key entry. No settings were changed." }
-        $values[$key] = $Matches.value
-      }
-    } elseif ($line -match '^\s*["'']?(?<simple>[A-Za-z0-9_-]+)["'']?\s*=' -and $Known.ContainsKey($Matches.simple)) {
-      throw "The settings file has an unsupported $($Matches.simple) entry. No settings were changed."
+    if($line -match '^\s*\['){$scope='@unknown';continue}
+    if($line -match $script:Pair){
+      $key=if($scope){"$scope/$($Matches.key)"}else{$Matches.key}
+      if($Known.ContainsKey($key)){
+          if($values.ContainsKey($key)){throw "Duplicate setting $key."}
+          $value=$Matches.value
+          if($value -notmatch '^(true|false|[+-]?[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)$' -and !$value.StartsWith('"') -and !$value.StartsWith("'")){throw "Unsupported TOML value for $key."}
+          $values[$key]=$value
+        }
     }
   }
   $values
 }
-
-function Merge-UnoProfile([string]$Text, [hashtable]$Changes) {
-  $null = Read-UnoProfile $Text $Changes
-  $todo = @{} + $Changes
-  $lines = New-Object 'System.Collections.Generic.List[string]'
-  $root = $true
-  foreach ($line in ($Text -split '\r?\n')) {
-    if ($root -and $line -match '^\s*\[') {
-      foreach ($key in @($todo.Keys | Sort-Object)) { $lines.Add("$key = $($todo[$key])") }
-      $todo.Clear()
-      $root = $false
+function Merge-UnoProfile([string]$Text,[hashtable]$Changes) {
+  $null=Read-UnoProfile $Text $Changes
+  $todo=@{}+$Changes;$lines=New-Object 'System.Collections.Generic.List[string]';$seen=@{};$scope=''
+  foreach($key in $Changes.Keys){if($key -cnotmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_-]+$'){throw "Invalid scoped setting $key."}}
+  $flush={param($s) if(!$s -or $s -eq '@unknown'){return};foreach($key in @($todo.Keys|Sort-Object)){if($key.StartsWith("$s/")){ $lines.Add("$($key.Substring($s.Length+1)) = $($todo[$key])");$todo.Remove($key)}}}
+  foreach($line in ($Text -split '\r?\n')) {
+    if($line -match '^\s*\['){& $flush $scope;if($line -match '^\s*\[(?<scope>[A-Za-z0-9_.-]+)\]\s*(?:#.*)?$'){$scope=$Matches.scope;$seen[$scope]=$true}else{$scope='@unknown'};$lines.Add($line);continue}
+    if($scope -and $scope -ne '@unknown' -and $line -match $script:Pair){
+      $key="$scope/$($Matches.key)";if($todo.ContainsKey($key)){$lines.Add("$($Matches.key) = $($todo[$key])$($Matches.tail)");$todo.Remove($key);continue}
     }
-    if ($root -and $line -match $script:Pair -and $todo.ContainsKey($Matches.key)) {
-      $key = $Matches.key
-      $lines.Add("$key = $($todo[$key])$($Matches.tail)")
-      $todo.Remove($key)
-    } else { $lines.Add($line) }
+    $lines.Add($line)
   }
-  foreach ($key in @($todo.Keys | Sort-Object)) { $lines.Add("$key = $($todo[$key])") }
-  ($lines -join [Environment]::NewLine).TrimEnd([char[]]@(13, 10)) + [Environment]::NewLine
+  & $flush $scope
+  foreach($section in @($todo.Keys|ForEach-Object{($_ -split '/',2)[0]}|Sort-Object -Unique)){
+    if($seen.ContainsKey($section)){throw "Cannot safely insert into $section."}
+    $lines.Add('');$lines.Add("[$section]");& $flush $section
+  }
+  if($todo.Count){throw 'Could not safely merge settings.'}
+  ($lines -join [Environment]::NewLine).TrimEnd([char[]]@(13,10))+[Environment]::NewLine
 }
-
 function Save-UnoProfile([string]$Path, [string]$Expected, [string]$Text) {
   $dir = Split-Path -Parent $Path
   [IO.Directory]::CreateDirectory($dir) | Out-Null
-  $lockPath = Join-Path $dir 'settings.lock'
+  $lockPath = Join-Path $dir 'settings-v2.lock'
   $lock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
   $temp = Join-Path $dir ([guid]::NewGuid().ToString('N') + '.tmp')
   try {
@@ -630,3 +637,5 @@ try {
   [Console]::Error.WriteLine($_.Exception.Message)
   exit 1
 }
+
+

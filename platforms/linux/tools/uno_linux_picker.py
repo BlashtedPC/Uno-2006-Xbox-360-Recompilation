@@ -7,6 +7,27 @@ from pathlib import Path
 class PickerCancelled(Exception):
     pass
 
+def ensure_setup_tk(bundle,args,*,environ=None,load=None,replace=os.execve):
+    """Find Tk lazily for a genuine graphical setup; never for ready play."""
+    import importlib
+    env=dict(os.environ if environ is None else environ)
+    # The explicit terminal repair command has always supported prompt /
+    # console progress without Tk, including offline repairs.
+    if args and args[0]!="play":return False
+    if not env.get("DISPLAY") or env.get("UNO_REQUIRE_TK")=="1":return False
+    if load is None:load=importlib.import_module
+    try:
+        load("tkinter")
+        return False
+    except (ImportError,OSError):
+        pass
+    # On X11/XWayland, the existing hash-pinned interpreter helper can
+    # provide Tk. The flag makes this a one-time handoff, never a loop.
+    env["UNO_REQUIRE_TK"]="1"
+    tools=Path(bundle)/"tools"
+    replace("/bin/sh",["/bin/sh",str(tools/"uno-python"),str(tools/"uno_linux.py"),*args],env)
+    return True  # test-only; real execve never returns
+
 def desktop_picker():
     if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
         return None

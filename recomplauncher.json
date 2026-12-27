@@ -154,7 +154,7 @@
     ],
     "done": [
       "{data}/uno-local-v200/install-ready.txt",
-      "{data}/uno-local-v200/bundle-36fb41ffdf6b68ba73e5fae0c46b14adec36cf65c5ad26eb18524ba72eaf326b.ready",
+      "{data}/uno-local-v200/bundle-dae798b850fec054add05bf73814092284f59305c6eb7bc73905f05be7effb95.ready",
       "{data}/uno-local-v200/bin/uno_2006_tu5.exe",
       "{data}/uno-local-v200/bin/rexapp.dll",
       "{data}/uno-local-v200/bin/rexapu-sdl3.dll",
@@ -175,7 +175,6 @@
       "{data}/uno-local-v200/bin/rexxam.dll",
       "{data}/uno-local-v200/bin/rexxbdm.dll",
       "{data}/uno-local-v200/bin/SDL3.dll",
-      "{data}/uno-local-v200/bin/TracyClient.dll",
       "{data}/uno-local-v200/game/default.xex",
       "{data}/uno-local-v200/game/default.xexp",
       "{data}/uno-local-v200/game/Uno.xzp",
@@ -296,129 +295,6 @@
       }
     },
     {
-      "id": "render_resolution",
-      "label": "Render Scale (restart required)",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "1x (native)",
-          "set": {
-            "gpu/resolution_scale_x": "1",
-            "gpu/resolution_scale_y": "1"
-          }
-        },
-        {
-          "label": "2x",
-          "set": {
-            "gpu/resolution_scale_x": "2",
-            "gpu/resolution_scale_y": "2"
-          }
-        },
-        {
-          "label": "3x",
-          "set": {
-            "gpu/resolution_scale_x": "3",
-            "gpu/resolution_scale_y": "3"
-          }
-        },
-        {
-          "label": "4x",
-          "set": {
-            "gpu/resolution_scale_x": "4",
-            "gpu/resolution_scale_y": "4"
-          }
-        },
-        {
-          "label": "5x",
-          "set": {
-            "gpu/resolution_scale_x": "5",
-            "gpu/resolution_scale_y": "5"
-          }
-        },
-        {
-          "label": "6x",
-          "set": {
-            "gpu/resolution_scale_x": "6",
-            "gpu/resolution_scale_y": "6"
-          }
-        },
-        {
-          "label": "7x",
-          "set": {
-            "gpu/resolution_scale_x": "7",
-            "gpu/resolution_scale_y": "7"
-          }
-        },
-        {
-          "label": "8x",
-          "set": {
-            "gpu/resolution_scale_x": "8",
-            "gpu/resolution_scale_y": "8"
-          }
-        }
-      ],
-      "defaults": {
-        "gpu/resolution_scale_x": "1",
-        "gpu/resolution_scale_y": "1"
-      },
-      "help": "Uniform render scale. Higher values use more GPU memory. Existing mixed X/Y values remain until you select a scale."
-    },
-    {
-      "id": "hdr",
-      "label": "HDR output",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "gpu.d3d12/hdr": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "gpu.d3d12/hdr": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "gpu.d3d12/hdr": "false"
-      },
-      "help": "DirectX 12 with Windows HDR enabled; SDR fallback."
-    },
-    {
-      "id": "hdr_brightness",
-      "label": "HDR paper white (nits)",
-      "group": "Display",
-      "slider": {
-        "key": "gpu.d3d12/hdr_brightness",
-        "min": 80,
-        "max": 500,
-        "step": 5,
-        "format": "%.0f"
-      },
-      "defaults": {
-        "gpu.d3d12/hdr_brightness": "200"
-      },
-      "help": "Adjust without restarting an HDR session."
-    },
-    {
-      "id": "hdr_black_level",
-      "label": "HDR black level (0.001 nit steps)",
-      "group": "Display",
-      "slider": {
-        "key": "gpu.d3d12/hdr_black_millinits",
-        "min": 0,
-        "max": 1000,
-        "step": 5,
-        "format": "%.0f"
-      },
-      "defaults": {
-        "gpu.d3d12/hdr_black_millinits": "0"
-      },
-      "help": "0 keeps absolute black. 1000 equals one nit."
-    },
-    {
       "id": "vrr",
       "label": "Variable Refresh Rate",
       "group": "Display",
@@ -438,28 +314,6 @@
       ],
       "defaults": {
         "gpu.d3d12/allow_tearing": "true"
-      }
-    },
-    {
-      "id": "vsync",
-      "label": "VSync",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "gpu/vsync": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "gpu/vsync": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "gpu/vsync": "true"
       }
     },
     {
@@ -529,28 +383,6 @@
       "help": "Applies to DirectX 12 or Vulkan SDR presentation."
     },
     {
-      "id": "anti_aliasing",
-      "label": "Anti-aliasing (restart required)",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "gpu.xenos/swap_post_effect": "\"none\""
-          }
-        },
-        {
-          "label": "FXAA",
-          "set": {
-            "gpu.xenos/swap_post_effect": "\"fxaa\""
-          }
-        }
-      ],
-      "defaults": {
-        "gpu.xenos/swap_post_effect": "\"fxaa\""
-      }
-    },
-    {
       "id": "show_other_avatars",
       "label": "Show Other Players' Avatars (applies live)",
       "group": "Online",
@@ -617,77 +449,6 @@
       }
     },
     {
-      "id": "voice_chat",
-      "label": "Voice Chat",
-      "group": "Audio",
-      "help": "Off by default. Requires compatible peers and granted microphone permission; choose Friends Only to restrict voice to your RexLiveless friends.",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "uno/voice_chat": "false",
-            "uno/voice_friends_only": "false"
-          }
-        },
-        {
-          "label": "Everyone",
-          "set": {
-            "uno/voice_chat": "true",
-            "uno/voice_friends_only": "false"
-          }
-        },
-        {
-          "label": "Friends Only",
-          "set": {
-            "uno/voice_chat": "true",
-            "uno/voice_friends_only": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "uno/voice_chat": "false",
-        "uno/voice_friends_only": "false"
-      }
-    },
-    {
-      "id": "voice_capture_mode",
-      "label": "Voice transmission",
-      "group": "Audio",
-      "help": "Push-to-talk is the default. Open microphone transmits only in a compatible match if Voice Chat and microphone permission are enabled.",
-      "choices": [
-        {
-          "label": "Push-to-Talk",
-          "set": {
-            "uno/voice_open_mic": "false"
-          }
-        },
-        {
-          "label": "Open Microphone",
-          "set": {
-            "uno/voice_open_mic": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "uno/voice_open_mic": "false"
-      }
-    },
-    {
-      "id": "voice_chat_volume",
-      "label": "Incoming Voice Volume (%)",
-      "group": "Audio",
-      "slider": {
-        "key": "uno/voice_chat_volume",
-        "min": 0,
-        "max": 100,
-        "step": 5,
-        "format": "%.0f"
-      },
-      "defaults": {
-        "uno/voice_chat_volume": "100"
-      }
-    },
-    {
       "id": "card_lightbar",
       "label": "PS4/PS5 card-color light bar",
       "group": "Controls",
@@ -732,21 +493,6 @@
       }
     },
     {
-      "id": "left_stick_deadzone",
-      "label": "Controller left-stick deadzone (%)",
-      "group": "Controls",
-      "slider": {
-        "key": "uno/controller_deadzone_percent",
-        "min": 0,
-        "max": 99,
-        "step": 1,
-        "format": "%.0f"
-      },
-      "defaults": {
-        "uno/controller_deadzone_percent": "0"
-      }
-    },
-    {
       "id": "gamecube_controller",
       "label": "GameCube / WaveBird Support (restart required)",
       "group": "Controls",
@@ -787,7 +533,7 @@
         }
       ],
       "defaults": {
-        "uno/wii_enabled": "false"
+        "uno/wii_enabled": "true"
       }
     },
     {
@@ -1244,7 +990,9 @@
         }
       ],
       "always": {
-        "ui/video_mode_refresh_rate": "60.0"
+        "ui/video_mode_refresh_rate": "60.0",
+        "gpu/vblank_rate": "60.0",
+        "gpu/frame_limit": "60.0"
       },
       "ensure": {
         "uno/show_cosmetics": "true",
@@ -1268,9 +1016,8 @@
         "uno/voice_chat": "false",
         "uno/card_lightbar": "true",
         "hid/vibration": "true",
-        "uno/controller_deadzone_percent": "0",
         "uno/gamecube_enabled": "true",
-        "uno/wii_enabled": "false",
+        "uno/wii_enabled": "true",
         "uno/steam_trackpad": "\"auto\"",
         "hid/guide_button": "true",
         "hid/mnk_mode": "true",

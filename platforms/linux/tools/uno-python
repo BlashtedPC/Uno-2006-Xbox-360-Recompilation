@@ -1,0 +1,96 @@
+#!/bin/sh
+# Use compatible system Python, otherwise fetch Astral's pinned upstream build.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+unset PYTHONPATH PYTHONHOME
+ok_python() {
+  if test "${UNO_REQUIRE_TK:-0}" = 1 && test -n "${DISPLAY:-}"; then
+    "$1" -I -c 'import ssl, tomllib, tarfile, _tkinter; assert hasattr(tarfile, "data_filter")' >/dev/null 2>&1
+  else
+    "$1" -I -c 'import ssl, tomllib, tarfile; assert hasattr(tarfile, "data_filter")' >/dev/null 2>&1
+  fi
+}
+for name in python3 python3.14 python3.13 python3.12 python3.11; do
+  if candidate=$(command -v "$name") && ok_python "$candidate"; then
+    exec "$candidate" "$@"
+  fi
+done
+case "$(uname -s):$(uname -m)" in Linux:x86_64) ;; *)
+  echo 'UNO setup requires native x86-64 Linux.' >&2; exit 2;; esac
+umask 077
+case "$HOME" in /*) ;; *) echo 'UNO needs an absolute home directory.' >&2; exit 2;; esac
+cache="$HOME/.cache/uno-recomp/dependencies/python"
+digest=cd332a11067f6b347839bc5f88a350b0bc00437a1e1db7629d66e03a7d4fba56
+size=31012386
+url=https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+final="$cache/$digest"
+ready() {
+  test ! -L "$final" && test -x "$final/python/bin/python3" &&
+    test -f "$final/receipt.sha256" && test ! -L "$final/receipt.sha256" &&
+    test "$(cat "$final/receipt.sha256")" = "$digest" &&
+    ok_python "$final/python/bin/python3"
+}
+# Mirror the other pinned dependency caches: preserve incomplete trees and
+# choose one of two bounded repair slots. Prefer any valid existing cache.
+select_ready() {
+  for suffix in "" -repair-1 -repair-2; do
+    final="$cache/$digest$suffix"
+    if ready; then return 0; fi
+  done
+  return 1
+}
+select_empty() {
+  for suffix in "" -repair-1 -repair-2; do
+    final="$cache/$digest$suffix"
+    if test ! -e "$final" && test ! -L "$final"; then
+      if test -n "$suffix"; then echo "Repairing the incomplete Python cache in a separate folder: $final" >&2; fi
+      return 0
+    fi
+  done
+  return 1
+}
+if select_ready; then exec "$final/python/bin/python3" "$@"; fi
+mkdir -p -- "$cache"
+# Recheck inside the lock to avoid duplicate downloads after parallel first runs.
+if command -v flock >/dev/null 2>&1; then
+  exec 9>"$cache/fetch.lock"
+  flock -x 9
+fi
+if select_ready; then
+  if command -v flock >/dev/null 2>&1; then exec 9>&-; fi
+  exec "$final/python/bin/python3" "$@"
+fi
+if ! select_empty; then
+  echo "Three incomplete Python cache slots remain untouched in $cache. Move them aside and try again." >&2; exit 2
+fi
+tmp=$(mktemp -d "$cache/.python.XXXXXX")
+trap 'test -z "$tmp" || rm -rf -- "$tmp"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+echo 'Downloading the verified Linux setup interpreter (about 31 MB). No system software is changed.' >&2
+archive="$tmp/python.tar.gz"
+if command -v curl >/dev/null 2>&1; then
+  curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https'     --connect-timeout 15 --max-time 240 --max-filesize "$size" --output "$archive" "$url"
+elif command -v wget >/dev/null 2>&1; then
+  (ulimit -f 65536; wget --no-config --https-only --timeout=20 --tries=2 --max-redirect=5 --quiet --output-document="$archive" "$url")
+else
+  echo 'No compatible Python, curl or wget was found. Install Python 3.11 or newer, or one of those download tools, and try again.' >&2
+  exit 2
+fi
+actual=$(sha256sum < "$archive")
+if test "${actual%% *}" != "$digest" || test "$(wc -c < "$archive")" -ne "$size"; then
+  echo 'The downloaded Python archive failed verification. Nothing was installed.' >&2; exit 2
+fi
+mkdir -- "$tmp/install"
+tar --no-same-owner --no-same-permissions -xzf "$archive" -C "$tmp/install"
+ok_python "$tmp/install/python/bin/python3" || {
+  echo 'The downloaded Python interpreter could not run on this system.' >&2; exit 2;
+}
+printf '%s\n' "$digest" > "$tmp/install/receipt.sha256"
+mv -Tn -- "$tmp/install" "$final"
+ready || { echo 'The Python cache could not be installed safely.' >&2; exit 2; }
+rm -rf -- "$tmp"
+tmp=
+# Release the cache lock before running setup or the game.
+if command -v flock >/dev/null 2>&1; then exec 9>&-; fi
+exec "$final/python/bin/python3" "$@"

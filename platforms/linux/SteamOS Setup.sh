@@ -21,7 +21,7 @@ while test "$#" -gt 0; do
 done
 test -n "$game" && test -n "$tu" || { usage; exit 2; }
 if test "$container" = no; then
-  exec "$root/Start UNO.sh" setup "--game=$game" "--tu5=$tu"
+  exec /bin/sh "$root/Start UNO.sh" setup "--game=$game" "--tu5=$tu"
 fi
 if test "$(id -u)" = 0; then
   echo 'Run this as your normal Steam Deck user, not root.' >&2
@@ -48,4 +48,4 @@ exec distrobox enter --name "$name" -- env \
   XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}" \
   XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}" \
   RECOMPLAUNCHER_DATA="${RECOMPLAUNCHER_DATA:-}" \
-  "$root/Start UNO.sh" setup "--game=$game" "--tu5=$tu"
+  /bin/sh "$root/Start UNO.sh" setup "--game=$game" "--tu5=$tu"

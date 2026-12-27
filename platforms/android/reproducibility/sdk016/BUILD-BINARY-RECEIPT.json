@@ -1,0 +1,134 @@
+{
+  "scope": "Private Android R10 .16 API29 native SDK plus standalone PIE CLI. 17 prior binaries unchanged, exact rexbase POSIX clock correction; R10 dynamic/segment/API audit passed and strict title relink. No device or release claim.",
+  "files": [
+    {
+      "name": "libuno_setup_rexglue_cli.so",
+      "source_sha256": "8e70437e87df32b023e456479c9c4796da3c7bfee715d1489f07cad125e408c8",
+      "stripped_sha256": "dbdd3c7e37eb95a6d0577ac930b6e5577775045dc5d192ecf6d399b1463bb913",
+      "source_bytes": 119817872,
+      "bytes": 5894960
+    },
+    {
+      "name": "librexapp.so",
+      "source_sha256": "4eab576c7df7f200511cbe0bb4cc74c3b391d0ab26a2e93c194a0a4931f4981e",
+      "stripped_sha256": "cb680e6cd327b7f674a9336eda0dd8ff861333ea564a69f621a8d106a1ad6781",
+      "source_bytes": 3680744,
+      "bytes": 329488
+    },
+    {
+      "name": "librexapu-sdl3.so",
+      "source_sha256": "e8fd19e5c16db00ff86ceb81acba0036f0cce22a8b32af5a21c33e975d3d310b",
+      "stripped_sha256": "a45f60884b38a79e1024f38f8c0cd0bc8fb52ee14a9b703b432825d739dfd83d",
+      "source_bytes": 1189872,
+      "bytes": 173376
+    },
+    {
+      "name": "librexapu.so",
+      "source_sha256": "5f8a9efbd0087ffd94356bf777599c682866a8cd1dd0b6f3e517622962ee1516",
+      "stripped_sha256": "dd5451121a8431d406f04553479b2138a76fbb29fd269bd61cf471aace4d5b82",
+      "source_bytes": 829600,
+      "bytes": 106512
+    },
+    {
+      "name": "librexbase.so",
+      "source_sha256": "8cb38da8fc435ad5c853bb0f180054a966409afb0f8492ff2c3adf9baa4abfd5",
+      "stripped_sha256": "957212461681cea2cf07dd364736833c26df725d8e7e0ab8de41be8affef1c15",
+      "source_bytes": 35487512,
+      "bytes": 2637264
+    },
+    {
+      "name": "librexfilesystem.so",
+      "source_sha256": "69677a83d3b794634f08aeecf51602b164828584f8eb462f051f3a719c22a482",
+      "stripped_sha256": "2d512e05d6775f7d6104c6bfc44859f4a8324323a38a6135b2a1b43eae980c94",
+      "source_bytes": 14692216,
+      "bytes": 674624
+    },
+    {
+      "name": "librexgpu-xenos-null.so",
+      "source_sha256": "c8bf52b2c6339610b475ba216c4f45b18358a7554deea8dc87c3c140dc0fe59c",
+      "stripped_sha256": "751a3298f7be51f8c226041a0ccd2397298d7cac3748cbc0666b8b910b5c186c",
+      "source_bytes": 4774224,
+      "bytes": 947120
+    },
+    {
+      "name": "librexgpu-xenos-vulkan.so",
+      "source_sha256": "68df6225fe8e092709d45bd08d4b0e039b6846175a0f2778303f21c68ca00c98",
+      "stripped_sha256": "28c9c42f4d370cb1ea24cfc181de27a5ecde0cfa6943e863f74df4e759df4771",
+      "source_bytes": 64899560,
+      "bytes": 7081648
+    },
+    {
+      "name": "librexgpu.so",
+      "source_sha256": "de296cfd23e2cc1fd3d3dda8b88ba70796329efab686be28d6904e9302cd4f98",
+      "stripped_sha256": "b4fe04fad64ed566ef548c2e7e597fefd63ccaffe53e4de7488e2921e442bc81",
+      "source_bytes": 1668112,
+      "bytes": 212592
+    },
+    {
+      "name": "librexhid-sdl3.so",
+      "source_sha256": "d9c3feab600e4092199a44f8532b42913b24a03130fbdc480aad61a22f54965b",
+      "stripped_sha256": "7ee6fff7c2652a6ce6bfd5ccbbc59174bf9dde71c3e97d36dd077f8a969e4ea7",
+      "source_bytes": 874160,
+      "bytes": 102816
+    },
+    {
+      "name": "librexhid.so",
+      "source_sha256": "8b76519e43bfb5e6217fd4c0dcafc9c6b1dc577b258363cb3348e99dca337ed9",
+      "stripped_sha256": "5fed373232ea7c284bdd6f60cc026ef74d0d7449df9ee990abd74afa32f1cf01",
+      "source_bytes": 3261568,
+      "bytes": 312584
+    },
+    {
+      "name": "librexkernel.so",
+      "source_sha256": "d00b245fd8a2f70ea638d0eac199684e2d16f63d9db0dfade4d9c72d14240283",
+      "stripped_sha256": "b11480a03c58602fb83150e902ea58ff1ecb6b1b53109f31725638cfde533b74",
+      "source_bytes": 31867160,
+      "bytes": 3374208
+    },
+    {
+      "name": "librexppc.so",
+      "source_sha256": "6be548caa83d8e5aaf5b191db626d7a5518f269ba4fd9451e979d3c10f66b39e",
+      "stripped_sha256": "fedc4352bf69b6fcd4667e685b02e436573b194d44c267a07acdd2f43b084f2b",
+      "source_bytes": 2516792,
+      "bytes": 188264
+    },
+    {
+      "name": "librexui-sdl3.so",
+      "source_sha256": "65eefd73a7f9a0345a5bfa70b19a889751887e8743567d3711cab449031d6456",
+      "stripped_sha256": "7f37d3050e6f402e881ea21ecd6086830ade4da3d557c6bc499489b4a1187bb3",
+      "source_bytes": 1766080,
+      "bytes": 219272
+    },
+    {
+      "name": "librexui.so",
+      "source_sha256": "494f4ba200d819978a2ecc322d3bb5e3e852b170a3d25a71c8948e836f9f2fb9",
+      "stripped_sha256": "9ed570a4a67f460149b3188c3b5583637cbcfecc049d4f6e4fb98719496a1020",
+      "source_bytes": 7942024,
+      "bytes": 639408
+    },
+    {
+      "name": "librexxam.so",
+      "source_sha256": "25394d82427e2262136b714a9f7f343609659b9a561b915c1b88fb01548e8e73",
+      "stripped_sha256": "46350208dbf58b5790be0af329e5008d205e421acd3c74b93c84b66ecaccc5ad",
+      "source_bytes": 16145888,
+      "bytes": 1117560
+    },
+    {
+      "name": "librexxbdm.so",
+      "source_sha256": "571b150dbe3aeedd42a11394ccd8755db3667b829943b7413bc7cb06817e58f4",
+      "stripped_sha256": "3212d63408e4ec7cf8bfcaad1533cbaba17b4a2461e445eb91debacdaf5f0de8",
+      "source_bytes": 1287520,
+      "bytes": 279456
+    },
+    {
+      "name": "libSDL3.so",
+      "source_sha256": "3795bb5b65fb79960758a4041a6cf77ba693b3a2b7cafc8e458cd3430224332a",
+      "stripped_sha256": "be902136f2b0f9068149db22020b2a9e176f14bdaec2ccb7581b48ca7f60c74e",
+      "source_bytes": 8997576,
+      "bytes": 2128448
+    }
+  ],
+  "prior_binary_receipt_sha256": "296f648f1aa7c8cf5ff956e4296cd0a7d1d985598b293943629ade4f8fbabcc9",
+  "runtime_audit_sha256": "3475da8c12c8330c831a8b9defe5a4be11066b7dab04b928e391625b0f201428",
+  "runtime_build_receipt_sha256": "3f6cf8e4c7f82fc2588316ef9e630b303f184c78c4edee18c87250f25be22c82"
+}

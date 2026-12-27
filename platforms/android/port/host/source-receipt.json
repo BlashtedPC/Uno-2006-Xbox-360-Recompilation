@@ -1,0 +1,7 @@
+{
+  "baseline": "F:\\Recomp\\Releases\\UNO-Platform-Builds\\v1.6.0\\Windows-Local-QA-20261216-191910\\port",
+  "overlay": "combined/Windows",
+  "materialized_files": 226,
+  "generated_game_code": false,
+  "binaries": false
+}

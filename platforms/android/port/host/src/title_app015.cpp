@@ -1,0 +1,251 @@
+// UNO 2.0: official 0.15 title lifecycle, isolated candidate.
+#include <rex/app/title_app.h>
+#include <rex/ui/ui_system.h>
+#include <rex/platform/file.h>
+#include <rex/xam/content_manager.h>
+#include <rex/kernel/title_paths.h>
+#include <rex/logging/log_category.h>
+#include <rl_achievements.h>
+#include "uno_main_menu.h"
+#include "uno_steam_pointer015.h"
+#include "uno_wii_runtime.h"
+#include "uno_progression.h"
+#include "uno_download_content.h"
+#include "uno_avatars.h"
+#include "uno_recent_players.h"
+#include "thirdparty/rexglue_guide/src/live_stats.h"
+#include "thirdparty/rexglue_guide/src/live_sessions.h"
+#include "thirdparty/rexglue_guide/src/net.h"
+#include <rexglue_guide/guide.h>
+#include <rex/settings_registry.h>
+#include <array>
+#include <rex/string/text.h>
+#include <cstdlib>
+#include "uno_sdk015_paths.h"
+#include "uno_legacy_settings015.h"
+#include "uno_guide_settings015.h"
+#include <string_view>
+#include <utility>
+#include "uno_2006_tu5_init.h"
+
+class Uno2006Tu5App : public rex::app::TitleApp {
+ public:
+  Uno2006Tu5App() : TitleApp("uno_2006_tu5", GetRecompiledModule()) {}
+ protected:
+  rex::Result<void> OnConfigure(rex::SettingsRegistry& s) override {
+    REX_TRY_VOID(s.SetText(rex::SettingLayer::kLock, "kernel.license_mask", "1"));
+
+    REX_TRY_VOID(TitleApp::OnConfigure(s));
+    if(!uno::RegisterMenuSettings() || !rexglue_guide::RegisterSettings())
+      return rex::Err(rex::ErrorCategory::kConfig,"UNO 2.0 settings registration failed");
+    // Launcher policy: preserve its existing save/cache/metadata roots, but
+    // read/write a distinct 2.0 settings file. Migration of legacy settings
+    // will be a separate validated operation. Never move the current profile.
+#ifdef _WIN32
+    const auto* data = _wgetenv(L"RECOMPLAUNCHER_DATA");
+#else
+    const auto* data = std::getenv("RECOMPLAUNCHER_DATA");
+#endif
+    if (data && *data) {
+      const auto layout = uno::sdk015::LauncherLayout(std::filesystem::path(data));
+      if (!layout) return rex::Err(rex::ErrorCategory::kConfig, "RECOMPLAUNCHER_DATA must identify an absolute directory, not a drive root");
+      const std::pair<std::string_view,std::filesystem::path> paths[]{
+        {"app.root",layout->root}, {"app.config_file",layout->config},
+        {"app.user_root",layout->saves}, {"app.cache_root",layout->cache},
+        {"title.metadata_root",layout->metadata}
+      };
+      launcher_root_=layout->root;
+      for (const auto& [key,value] : paths)
+        REX_TRY_VOID(s.SetText(rex::SettingLayer::kTitle,key,rex::string::PathToUTF8(value)));
+    }
+    // Title defaults, never override explicit config/env/CLI layers.
+    // No entitlement override. Unknown 0.10 cvars are deliberately not copied.
+    constexpr std::pair<std::string_view,std::string_view> values[]{
+#if defined(UNO_ANDROID_PORT) || defined(__ANDROID__)
+      {"gpu.xenos.swap_post_effect", "none"},
+#else
+      {"gpu.xenos.swap_post_effect", "fxaa"},
+#endif
+      {"gpu.anisotropic_override", "-1"},
+      {"hid.mnk_mode", "true"},
+      {"hid.keybind_a", "Space"},
+      {"hid.keybind_b", "R,Backspace"},
+      {"hid.keybind_x", "U"},
+      {"hid.keybind_y", "H"},
+      {"hid.keybind_start", "Escape"},
+      {"ui.video_mode_refresh_rate", "60.0"},
+#if defined(UNO_ANDROID_PORT)
+      {"gpu.vulkan.dynamic_rendering", "false"}, // Private Android legacy renderpass A/B; profile overrides remain authoritative.
+#endif
+      {"hid.guide_button", "true"}
+    };
+    for (const auto& [key,value] : values)
+      REX_TRY_VOID(s.SetText(rex::SettingLayer::kTitle,key,value));
+#if defined(UNO_ANDROID_PORT)
+    // Android release policy: cap host presentation at 30 fps, independent of
+    // the guest's native 60 Hz timing. The lock leaves stored preferences intact.
+    REX_TRY_VOID(s.SetText(rex::SettingLayer::kLock,"gpu.frame_limit","30.0"));
+#endif
+    (void)s.SetText(rex::SettingLayer::kLock,"gpu.d3d12.hdr","false");
+    REX_TRY_VOID(s.SetText(rex::SettingLayer::kLock,"gpu.vsync","true"));
+    REX_TRY_VOID(s.SetText(rex::SettingLayer::kLock,"gpu.xenos.swap_post_effect","none"));
+    if(!launcher_root_.empty()) {
+      legacy_imported_=uno::legacy015::Import(s,launcher_root_/"uno_2006.toml",launcher_root_/"uno_2006-v2.toml");
+    }else{
+#ifdef _WIN32
+      const auto* prior=_wgetenv(L"UNO_LEGACY_SETTINGS_FILE");const auto* next=_wgetenv(L"UNO_V2_SETTINGS_FILE");
+#else
+      const auto* prior=std::getenv("UNO_LEGACY_SETTINGS_FILE");const auto* next=std::getenv("UNO_V2_SETTINGS_FILE");
+#endif
+      if(prior&&next&&*prior&&*next)legacy_imported_=uno::legacy015::Import(s,std::filesystem::path(prior),std::filesystem::path(next));
+    }
+    if(legacy_imported_)REXSYS_INFO("UNO queued {} supported legacy preferences; old settings untouched",legacy_imported_);
+    return rex::Ok();
+  }
+  rex::Result<void> OnInit() override {
+    // RexLiveless owns achievement presentation. Keep the SDK registry,
+    // unlock callbacks, and launcher achievement attribution untouched.
+#ifdef _WIN32
+    _putenv_s("REXGLUE_HIDE_BUILTIN_ACHIEVEMENT_TOAST","1");
+#else
+    setenv("REXGLUE_HIDE_BUILTIN_ACHIEVEMENT_TOAST","1",1);
+#endif
+    if(const auto setting=REX_SETTINGS().Find("uno.wii_enabled");setting&&setting.value()->GetText()=="true"){
+      SDL_SetHint("UNO_WII_EXPERIMENTAL","1");uno::wii::runtime::ConfigureSDL();
+    }
+    REX_TRY_VOID(TitleApp::OnInit());
+    if(!GetUI().IsHeadless()) rexglue_guide::ConfigureFonts(&GetUI().GetFonts());
+    return rex::Ok();
+  }
+  rex::Result<void> OnTitleLaunch(rex::kernel::TitleRuntime& title) override {
+    REX_TRY_VOID(TitleApp::OnTitleLaunch(title));
+    auto path=[](std::string_view name){auto v=REX_SETTINGS().Find(name);return v?rex::string::to_path(v.value()->GetText()):std::filesystem::path{};};
+    auto root=launcher_root_.empty()?path("app.root"):launcher_root_;
+    auto user=path("app.user_root"), cache=path("app.cache_root"), cfg=path("app.config_file");
+    if(root.empty())root=rex::platform::GetExecutableFolder();
+    if(user.empty())user=root/"userdata";
+    if(cache.empty())cache=root/"cache";
+    if(cfg.empty())cfg=root/"uno_2006-v2.toml";
+    if(!root.is_absolute()||!user.is_absolute()||!cache.is_absolute()||!cfg.is_absolute())return rex::Err(rex::ErrorCategory::kConfig,"UNO 2.0 needs absolute settings and user paths");
+    if(legacy_imported_){std::error_code exists_error;if(!std::filesystem::exists(cfg,exists_error)&&!exists_error){
+       if(!REX_SETTINGS().Save(cfg))REXSYS_WARN("UNO could not save migrated preferences; original kept");
+    }legacy_imported_=0;}
+    SDL_SetHint("UNO_WII_CALIBRATION_STORE",rex::string::PathToUTF8(root/"Controls").c_str());
+    std::error_code ec;
+    const auto profile=title.GetContentManager().ResolveGameUserContentPath();
+    // Preserve the user's existing avatar/gamerpic preferences. Set default only for new native profiles.
+    uno::SetFreshGamerpicDefault(!profile.empty()&&!std::filesystem::exists(profile/"63E83FFF",ec)&&!ec);
+    uno::LoadStartupSoundVolume(title);
+    uno::InstallQuietMenuAnimation(title);
+    rl_ach_set_info(nullptr,"2.0.0");rl_ach_init("x360",nullptr,nullptr);
+    achievements_started_=true;
+    rexglue_guide::stats::ConfigureUnoLauncherLeaderboard(user);
+    uno::SetCommunityProgressRoot(user);uno::SetProgressionRoot(user,root/"ProgressionDevice.id");
+    uno::recent_players::Store().SetRoot(user);
+    rexglue_guide::sessions::RegisterUnoMatchResult(uno::RecordSeasonResult);
+    uno::avatars::SetRoot(root/"Avatars");
+#if defined(__linux__) && !defined(__ANDROID__)
+    const auto dlc=launcher_root_.empty()?root/"DLC_Mods":root/"DLC";
+#else
+    const auto dlc=root/"DLC";
+#endif
+    download_content_.Install(dlc,cache,title.GetContentManager(),user);
+    if(!GetUI().IsHeadless()) {
+      uno::SetCameraPreferenceTracking(true);
+      main_menu_=std::make_unique<uno::MainMenuDialog>(GetUI(),cfg);
+      menu_guard_=GetUI().AddDialog(*main_menu_);
+      rexglue_guide::Install(GetUI(),{.title_name="UNO",.data_dir=root/"guide",.on_quit=[this]{RequestShutdown();},
+        .player_for_controller=[](int controller){return controller==0?0:-1;},.config_file=cfg,.build="2.0.0",
+        .sign_in_description="Sign in to play UNO online and add friends."});
+      rexglue_guide::AddMenu({.id="uno.my_avatars",.title="My Avatars",.place=rexglue_guide::MenuPlace::kGamesRow,.build=uno::avatars::DrawMenu});
+      auto settings_menu=std::make_shared<uno::GuideSettings015>(cfg);
+      rexglue_guide::AddMenu({.id="uno.game_settings",.title="Game Settings",.place=rexglue_guide::MenuPlace::kSettingsRow,.build=[settings_menu](rexglue_guide::Menu& m){settings_menu->Draw(m);}});
+      uno::InstallProgressionMenu();uno::InstallCommunicationPrivacy(cfg);
+    }
+    return rex::Ok();
+  }
+  void OnTitleExit(rex::kernel::TitleExitReason reason) override {rexglue_guide::CancelTitleKeyboards();TitleApp::OnTitleExit(reason);}
+  void OnStop() override {
+    // Cancel outstanding asynchronous guest keyboard requests before the SDK stops guest threads.
+    rexglue_guide::CancelTitleKeyboards();TitleApp::OnStop();
+  }
+  void OnTitleUnload(rex::kernel::TitleRuntime& title) override {
+    uno::steam015::Shutdown();
+    menu_guard_.Reset();main_menu_.reset();
+    uno::avatars::Stop();rexglue_guide::net::ShutdownUnoPeerFeatures();uno::SetCameraPreferenceTracking(false);
+    rexglue_guide::Shutdown();download_content_.Shutdown();
+    if(achievements_started_){rl_ach_shutdown();achievements_started_=false;}
+    TitleApp::OnTitleUnload(title);
+  }
+ private:
+  std::filesystem::path launcher_root_;
+  uno::DownloadContent download_content_;
+  std::unique_ptr<uno::MainMenuDialog> main_menu_;
+  rex::ScopeGuard menu_guard_;
+  size_t legacy_imported_=0;
+  bool achievements_started_=false;
+
+};
+#if defined(__ANDROID__)
+#include <SDL3/SDL_system.h>
+#include <SDL3/SDL_log.h>
+#include <filesystem>
+#include <vector>
+#include "uno_android_boot_ready.h"
+extern "C" __attribute__((visibility("default"))) int SDL_main(int argc,char** argv){
+  uno::android_boot::Reset();
+  auto* files=SDL_GetAndroidInternalStoragePath();
+  if(!files||*files!='/')return 1;
+  std::string id;
+  constexpr std::string_view prefix="--uno-owned-id=";
+  for(int i=1;i<argc;++i){std::string_view a(argv[i]);if(a.starts_with(prefix)){if(!id.empty())return 1;id=a.substr(prefix.size());}}
+  if(id.size()!=64||id.find_first_not_of("0123456789abcdef")!=std::string::npos)return 1;
+  const std::filesystem::path data=std::filesystem::path(files)/"uno",owned=data/"installs"/id,game=owned/"game",update=owned/"update";
+  std::error_code ec;
+  if(!std::filesystem::is_regular_file(game/"default.xex",ec)||ec||
+     !std::filesystem::is_regular_file(game/"default.xexp",ec)||ec||
+     !std::filesystem::is_regular_file(update/"default.xexp",ec)||ec||
+     !std::filesystem::is_regular_file(update/"Uno.xzp",ec)||ec){
+    SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,"UNO private game or TU5 files are missing");return 1;
+  }
+  const auto config=data/"uno_2006-v2.toml",legacy=data/"uno_2006.toml";
+  const auto runtime_locks=data/"runtime-locks";
+  for(auto dir:{data/"userdata",data/"cache-v2",data/"logs",runtime_locks}){std::filesystem::create_directories(dir,ec);if(ec)return 1;}
+  // ReXGlue 0.15 POSIX InstanceLock uses XDG_RUNTIME_DIR, otherwise /tmp (not writable to Android apps).
+  // This directory remains inside the game private internal storage and is shared only by its own processes.
+  std::filesystem::permissions(runtime_locks,std::filesystem::perms::owner_all,std::filesystem::perm_options::replace,ec);
+  if(ec){SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,"UNO could not initialize private runtime locks");return 1;}
+  if(setenv("XDG_RUNTIME_DIR",runtime_locks.c_str(),1)||setenv("HOME",files,1)||setenv("UNO_ANDROID_DATA",data.c_str(),1)||setenv("UNO_SETTINGS_TOOL_ROOT",data.c_str(),1)||
+     setenv("UNO_LEGACY_SETTINGS_FILE",legacy.c_str(),1)||setenv("UNO_V2_SETTINGS_FILE",config.c_str(),1))return 1;
+  setenv("UNO_GAME_ROOT",game.c_str(),1);  // default match gamerpic
+  std::vector<std::string> args{"uno_2006","--title.game_root="+game.string(),"--title.update_root="+update.string(),
+    "--title.metadata_root="+game.string(),"--app.root="+data.string(),"--app.user_root="+(data/"userdata").string(),
+    "--app.cache_root="+(data/"cache-v2").string(),"--app.log_root="+(data/"logs").string(),"--app.config_file="+config.string(),"--gpu.driver=vulkan"};
+  std::vector<char*> native;for(auto& a:args)native.push_back(a.data());native.push_back(nullptr);
+  return rex::app::detail::RunGuarded([&]{return rex::app::detail::RunEntry([](const rex::CLIArgList& cli){
+    Uno2006Tu5App app;
+    SDL_Log("UNO startup: initializing host");
+    const auto initialized=app.Init(cli);
+    if(!initialized){
+      SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,"UNO host initialization failed: %.512s",initialized.error().GetDescription().c_str());
+      const int result=app.Shutdown();return result?result:1;
+    }
+    SDL_Log("UNO startup: launching verified title");
+    const auto launched=app.LaunchTitle();
+    if(!launched){
+      SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,"UNO title launch failed: %.512s",launched.error().GetDescription().c_str());
+      const int result=app.Shutdown();return result?result:1;
+    }
+    SDL_Log("UNO startup: title launched");app.Run();return app.Shutdown();
+  },rex::CLIArgList::Parse(static_cast<int>(args.size()),native.data()));});
+}
+#else
+REX_TITLE_APP(Uno2006Tu5App)
+#endif
+
+
+
+
+
+
+

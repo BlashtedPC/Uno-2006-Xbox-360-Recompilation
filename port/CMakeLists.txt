@@ -1,71 +1,134 @@
-# uno_2006_tu5 - ReXGlue Recompiled Project
-#
-# SDK boilerplate lives in generated/rexglue.cmake.
-
 cmake_minimum_required(VERSION 3.25)
-project(uno_2006_tu5 VERSION 1.6.3 LANGUAGES CXX)
+project(uno_2006_tu5 LANGUAGES C CXX)
+# UNO supports native Win32 threads on the Windows MSVC ABI; there is no
+# pthread dependency. Let FindThreads create its normal Threads::Threads
+# target without repeatedly compiling known-inapplicable pthread probes.
+if(WIN32 AND CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC" AND CMAKE_C_SIMULATE_ID STREQUAL "MSVC")
+  foreach(probe CMAKE_HAVE_LIBC_PTHREAD CMAKE_HAVE_PTHREADS_CREATE CMAKE_HAVE_PTHREAD_CREATE THREADS_HAVE_PTHREAD_ARG)
+    if(NOT DEFINED ${probe})
+      set(${probe} FALSE CACHE INTERNAL "Native Win32 thread backend")
+    endif()
+  endforeach()
+endif()
+
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-include(generated/rexglue.cmake)
-
-# Sources
-set(UNO2006TU5_SOURCES
-    src/main.cpp
-    src/uno_avatars.cpp
-    src/uno_avatar_model.cpp
-    src/uno_custom_music.cpp
-    src/uno_download_content.cpp
-    src/uno_main_menu.cpp
-    src/uno_progression.cpp
-)
-
-if(WIN32)
-    add_executable(uno_2006_tu5 WIN32 ${UNO2006TU5_SOURCES})
+if(REXSDK_DIR)
+  message(FATAL_ERROR "UNO 2.0 requires the exact SDK 0.16 package bundled with this setup")
+endif()
+find_package(rexglue 0.16.0.0 EXACT REQUIRED CONFIG)
+rexglue_project(uno_2006_tu5 OUTPUT_DIR generated/default)
+option(UNO_FULL_HOST "Build actual UNO 2.0 host with 0.16" ON)
+if(NOT UNO_FULL_HOST)
+  message(FATAL_ERROR "The complete UNO 2.0 host is required")
+endif()
+if(UNO_FULL_HOST)
+  set(HOST "${CMAKE_CURRENT_SOURCE_DIR}/host")
+  set(GUIDE "${HOST}/thirdparty/rexglue_guide")
+  set(PINNED_SDK_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/private-headers")
+  set(LOCAL_BASE "${CMAKE_CURRENT_SOURCE_DIR}")
+  set(ACH "${LOCAL_BASE}/thirdparty/recomp_achievements/sdk")
+  set(RL_ACH_RETROACHIEVEMENTS OFF CACHE BOOL "No external retro achievement integration" FORCE)
+  add_subdirectory("${ACH}" rl-ach-sdk)
+  set(HOST_NAMES uno_avatar_model uno_avatars uno_custom_music uno_download_content uno_main_menu uno_progression uno_streamer_server)
+  set(GUIDE_NAMES assets audio file_picker guest guide guide_account guide_config guide_draw guide_draw_list guide_friends guide_game_gamerpics guide_games guide_glass guide_input guide_menus guide_menu_rows guide_messages guide_pages guide_popups guide_preferences guide_themes http image input key_icons keyboard live_sessions live_stats live_storage mock_backend net photo server_backend theme_background themes uno_gamerpic ui xam_keyboard xam_live)
+  set(HOST_SOURCES)
+  foreach(n IN LISTS HOST_NAMES)
+    list(APPEND HOST_SOURCES "${HOST}/src/${n}.cpp")
+  endforeach()
+  foreach(n IN LISTS GUIDE_NAMES)
+    list(APPEND HOST_SOURCES "${GUIDE}/src/${n}.cpp")
+  endforeach()
+  set(TITLE_MAIN "${HOST}/src/title_app015.cpp")
 else()
-    add_executable(uno_2006_tu5 ${UNO2006TU5_SOURCES})
+  set(HOST_SOURCES src/uno_2006_tu5_hooks.cpp)
+  set(TITLE_MAIN src/main.cpp)
 endif()
-
-rexglue_setup_target(uno_2006_tu5 GPU_PLUGINS xenos)
-
-if(UNO_LOCAL_BUILD_TOOLS)
-    get_target_property(uno_sources uno_2006_tu5 SOURCES)
-    list(FILTER uno_sources EXCLUDE REGEX "/share/rexglue/rex_app[.]cpp$")
-    set_property(TARGET uno_2006_tu5 PROPERTY SOURCES "${uno_sources}")
-    target_sources(uno_2006_tu5 PRIVATE "${UNO_LOCAL_BUILD_TOOLS}/bootstrap/rex_app.cpp")
-    target_include_directories(uno_2006_tu5 BEFORE PRIVATE
-        "${UNO_LOCAL_BUILD_TOOLS}/sdk-overlay")
-endif()
-
-include(thirdparty/rexglue_guide/CMakeLists.txt)
-rexglue_guide_attach(uno_2006_tu5)
-
-# RecompAchievements SDK e4646fba61fe46442ccbc87c1690a74dd9b73de5.
-add_subdirectory(thirdparty/recomp_achievements/sdk EXCLUDE_FROM_ALL)
-target_link_libraries(uno_2006_tu5 PRIVATE rl_achievements)
+add_library(uno_2006_tu5_common OBJECT ${HOST_SOURCES})
+rexglue_setup_host_library(uno_2006_tu5_common)
 if(WIN32)
-    target_link_libraries(uno_2006_tu5 PRIVATE shell32)
+  add_executable(uno_2006_tu5 WIN32 ${TITLE_MAIN})
+else()
+  add_executable(uno_2006_tu5 ${TITLE_MAIN})
 endif()
-target_compile_definitions(uno_2006_tu5 PRIVATE UNO_TU5_BUILD_VERSION="${PROJECT_VERSION}")
-
-# Standalone player-data installer used by RecompLauncher before first launch.
-add_executable(uno_2006_tu5_prepare src/uno_tu5_prepare.cpp)
-target_compile_features(uno_2006_tu5_prepare PRIVATE cxx_std_23)
-if(WIN32)
-    target_link_libraries(uno_2006_tu5_prepare PRIVATE winhttp shell32 user32)
+rexglue_setup_target(uno_2006_tu5)
+target_link_libraries(uno_2006_tu5 PRIVATE uno_2006_tu5_common)
+if(UNO_FULL_HOST)
+  foreach(target uno_2006_tu5_common uno_2006_tu5)
+    target_include_directories(${target} PRIVATE "${HOST}" "${HOST}/src" "${GUIDE}/include" "${GUIDE}/src" "${GUIDE}/third_party"
+      "${LOCAL_BASE}/build/rexglue_guide_assets" "${PINNED_SDK_SOURCE}/src" "${PINNED_SDK_SOURCE}/thirdparty" "${CMAKE_CURRENT_SOURCE_DIR}/portable-deps" "${ACH}/include")
+    target_compile_definitions(${target} PRIVATE UNO_TU5_BUILD_VERSION="2.0.0" _CRT_SECURE_NO_WARNINGS)
+    target_compile_options(${target} PRIVATE -include "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/uno_2006_tu5_init.h")
+  endforeach()
+  target_link_libraries(uno_2006_tu5 PRIVATE rl_achievements ws2_32 iphlpapi winhttp comdlg32 ole32 SDL3::SDL3-shared)
 endif()
-set_target_properties(uno_2006_tu5 PROPERTIES OUTPUT_NAME uno_2006)
-set_target_properties(uno_2006_tu5_prepare PROPERTIES OUTPUT_NAME uno_2006_prepare)
 
-# rexauto-pch: parse the uno_2006_tu5_init.h monolith once, not once per TU
-# (build perf; output-neutral -- a PCH caches the AST, not emitted code).
-target_precompile_headers(uno_2006_tu5 PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/uno_2006_tu5_init.h")
 
-# rexauto-debug-diet: keep function symbols + line tables, drop the
-# variable/type debug info that bloats the PDB and slows every relink
-# (build perf; debug-info-only -- .text and codegen stay byte-identical).
-if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    target_compile_options(uno_2006_tu5 PRIVATE $<$<CONFIG:RelWithDebInfo>:-gline-tables-only>)
+# Publisher-configured optional Discord provider, isolated from the title.
+# No raw SDK archive or developer credentials are distributed to players.
+set(UNO_DISCORD_SDK_ROOT "" CACHE PATH "Local official Discord Social SDK root")
+set(UNO_DISCORD_APPLICATION_ID "" CACHE STRING "Title-specific public application ID")
+option(UNO_DISCORD_COMPILE_QA "Private compile-only provider test; no live presence" OFF)
+set(UNO_DISCORD_PREBUILT "${CMAKE_CURRENT_SOURCE_DIR}/discord-runtime")
+if(NOT UNO_DISCORD_APPLICATION_ID AND EXISTS "${UNO_DISCORD_PREBUILT}/application-id.txt")
+  file(STRINGS "${UNO_DISCORD_PREBUILT}/application-id.txt" UNO_DISCORD_APPLICATION_ID LIMIT_COUNT 1)
+endif()
+if(UNO_FULL_HOST AND NOT ANDROID AND (WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux") AND (UNO_DISCORD_APPLICATION_ID OR UNO_DISCORD_COMPILE_QA))
+  string(LENGTH "${UNO_DISCORD_APPLICATION_ID}" _uno_discord_id_length)
+  if(UNO_DISCORD_APPLICATION_ID AND (NOT UNO_DISCORD_APPLICATION_ID MATCHES "^[1-9][0-9]+$" OR _uno_discord_id_length GREATER 20))
+    message(FATAL_ERROR "Expected title-specific public numeric Discord application ID")
+  endif()
+  if(WIN32)
+    set(_uno_discord_runtime uno_discord_provider.dll discord_partner_sdk.dll)
+  else()
+    set(_uno_discord_runtime libuno_discord_provider.so libdiscord_partner_sdk.so)
+  endif()
+  if(UNO_DISCORD_SDK_ROOT)
+    if(NOT EXISTS "${UNO_DISCORD_SDK_ROOT}/include/discordpp.h")
+      message(FATAL_ERROR "UNO Discord provider requires the official developer SDK directory")
+    endif()
+    add_library(uno_discord_provider SHARED "${HOST}/src/discord_provider.cpp")
+    set_target_properties(uno_discord_provider PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN TRUE)
+    target_include_directories(uno_discord_provider PRIVATE "${UNO_DISCORD_SDK_ROOT}/include")
+    if(WIN32)
+      target_link_libraries(uno_discord_provider PRIVATE "${UNO_DISCORD_SDK_ROOT}/lib/release/discord_partner_sdk.lib")
+      add_custom_command(TARGET uno_discord_provider POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${UNO_DISCORD_SDK_ROOT}/bin/release/discord_partner_sdk.dll" "$<TARGET_FILE_DIR:uno_discord_provider>/discord_partner_sdk.dll")
+    else()
+      target_link_libraries(uno_discord_provider PRIVATE "${UNO_DISCORD_SDK_ROOT}/lib/release/libdiscord_partner_sdk.so")
+      set_target_properties(uno_discord_provider PROPERTIES BUILD_RPATH "$ORIGIN" BUILD_RPATH_USE_ORIGIN TRUE)
+      add_custom_command(TARGET uno_discord_provider POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${UNO_DISCORD_SDK_ROOT}/lib/release/libdiscord_partner_sdk.so" "$<TARGET_FILE_DIR:uno_discord_provider>/libdiscord_partner_sdk.so")
+    endif()
+    add_dependencies(uno_2006_tu5 uno_discord_provider)
+  else()
+    # End-user builds need only the small title-side loader and hash-pinned provider runtime.
+    if(NOT EXISTS "${UNO_DISCORD_PREBUILT}/runtime.sha256")
+      message(FATAL_ERROR "Configured UNO Discord provider runtime inventory is missing")
+    endif()
+    file(STRINGS "${UNO_DISCORD_PREBUILT}/runtime.sha256" _uno_discord_hashes)
+    list(LENGTH _uno_discord_hashes _uno_discord_hash_count)
+    if(NOT _uno_discord_hash_count EQUAL 2)
+      message(FATAL_ERROR "Expected exactly two UNO Discord runtime pins")
+    endif()
+    foreach(_name IN LISTS _uno_discord_runtime)
+      set(_path "${UNO_DISCORD_PREBUILT}/${_name}")
+      if(NOT EXISTS "${_path}" OR IS_SYMLINK "${_path}")
+        message(FATAL_ERROR "Missing UNO Discord runtime file: ${_name}")
+      endif()
+      file(SHA256 "${_path}" _hash)
+      if(NOT "${_hash}  ${_name}" IN_LIST _uno_discord_hashes)
+        message(FATAL_ERROR "UNO Discord runtime hash mismatch: ${_name}")
+      endif()
+      add_custom_command(TARGET uno_2006_tu5 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_path}" "$<TARGET_FILE_DIR:uno_2006_tu5>/${_name}")
+    endforeach()
+  endif()
+  target_compile_definitions(uno_2006_tu5_common PRIVATE UNO_HAS_DISCORD_SOCIAL_SDK=1 UNO_DISCORD_APPLICATION_ID="${UNO_DISCORD_APPLICATION_ID}")
+  target_link_libraries(uno_2006_tu5 PRIVATE ${CMAKE_DL_LIBS})
+endif()
+# Isolated host PCH performance candidate: no guest optimization/ABI changes.
+if(UNO_FULL_HOST AND WIN32)
+  target_precompile_headers(uno_2006_tu5_common PRIVATE
+    <algorithm> <array> <atomic> <chrono> <filesystem> <functional> <map>
+    <memory> <mutex> <optional> <span> <string> <string_view> <thread>
+    <unordered_map> <utility> <variant> <vector>)
 endif()

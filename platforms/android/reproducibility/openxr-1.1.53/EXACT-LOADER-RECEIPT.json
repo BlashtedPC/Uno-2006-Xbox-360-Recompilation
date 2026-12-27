@@ -1,0 +1,23 @@
+{
+  "scope": "exact Android loader binary provenance; offline, no headset or service test",
+  "sdk_revision": "75c53b6e853dc12c7b3c771edc9c9c841b15faaa",
+  "sdk_version": "1.1.53",
+  "upstream": "https://github.com/KhronosGroup/OpenXR-SDK",
+  "source_sha256": "a88574605d2cad207c9e4fe6f2b8a0ef3a77a56409863e422de3a4344224985a",
+  "original_unstripped_sha256": "ec632552a1065058fdc33dba545210e56664720fc16bf1f09394bb10370378e3",
+  "original_build_id": "5807d3994e5a448e5ac6a121a0fb0b9056f3d77e",
+  "stripping": "NDK r30 llvm-strip --strip-debug",
+  "actual_sha256": "09c667fd6de9d0abe331f4df5cb740cfe35e97729af639c0a59dfacd4d15c5ba",
+  "exact_bytes": true,
+  "build": {
+    "ANDROID_ABI": "arm64-v8a",
+    "ANDROID_PLATFORM": "android-29",
+    "ANDROID_STL": "c++_static",
+    "CMAKE_BUILD_TYPE": "Release",
+    "BUILD_LOADER": "ON",
+    "DYNAMIC_LOADER": "ON",
+    "BUILD_TESTING": "OFF",
+    "BUILD_LOADER_WITH_EXCEPTION_HANDLING": "ON"
+  },
+  "notices": "LICENSE, COPYING.adoc, LICENSES and vendored dependencies included in exact git archive"
+}

@@ -13,12 +13,12 @@ import sys
 import tempfile
 import tomllib
 from pathlib import Path
-from uno_linux import DATA, BUNDLE, SETTINGS
+from uno_linux import DATA, BUNDLE, SETTINGS, DLC_MODS
 
 MAX_BYTES = 1024 * 1024
-KEY = re.compile(r"[A-Za-z0-9_-]{1,80}\Z")
+KEY = re.compile(r"[A-Za-z0-9_.-]{1,80}/[A-Za-z0-9_-]{1,80}\Z")
 TOK = r'''(?:"(?:[^"\\\r\n]|\\.)*"|'[^'\r\n]*'|[^# \t\r\n]+)'''
-FOLDERS = {"settings": SETTINGS, "avatars": DATA/"Avatars", "dlc": DATA/"DLC",
+FOLDERS = {"settings": SETTINGS, "avatars": DATA/"Avatars", "dlc": DLC_MODS,
            "music": DATA/"Music", "logs": DATA/"logs", "saves": DATA/"userdata"}
 
 def literal(raw):
@@ -45,53 +45,55 @@ def read(path):
     return content
 
 def parse(data):
-    return tomllib.loads((data or b"").decode("utf-8-sig"))
+    tree=tomllib.loads((data or b"").decode("utf-8-sig"));out={}
+    def walk(node,scope=""):
+        for k,v in node.items():
+            if isinstance(v,dict):walk(v,scope+"."+k if scope else k)
+            elif type(v) in (str,bool,int,float):out[scope+"/"+k if scope else k]=v
+    walk(tree);return out
 
-def candidate(snapshot, changes):
-    before = parse(snapshot)
-    wanted = dict(before)
-    text = (snapshot or b"").decode("utf-8-sig")
-    eol = "\r\n" if "\r\n" in text else "\n"
-    prepend = []
-    for key, raw in changes.items():
-        if not KEY.fullmatch(key):
-            raise ValueError("Invalid setting key.")
-        value = literal(raw)
-        if key in before and type(before[key]) not in (str, bool, int, float):
-            raise ValueError(f"{key} is not a scalar setting.")
-        wanted[key] = value
-        if key not in before:
-            prepend.append(f"{key} = {raw}{eol}")
-            continue
-        if before[key] == value and type(before[key]) is type(value):
-            continue
-        # Try only a complete scalar assignment. Validate its parsed
-        # top-level effect so similarly named keys in TOML tables remain untouched.
-        forms = rf'''(?:{re.escape(key)}|"{re.escape(key)}"|'{re.escape(key)}')'''
-        pattern = re.compile(rf"(?m)^[ \t]*{forms}[ \t]*=[ \t]*(?P<value>{TOK})[ \t]*(?:#[^\r\n]*)?(?=\r?$)")
-        current = tomllib.loads(text)
-        expected = dict(current)
-        expected[key] = value
-        for match in pattern.finditer(text):
-            a, b = match.span("value")
-            changed = text[:a] + raw + text[b:]
-            if tomllib.loads(changed) == expected:
-                text = changed
-                break
+def candidate(snapshot,changes):
+    import copy
+    text=(snapshot or b"").decode("utf-8-sig"); eol="\r\n" if "\r\n" in text else "\n"
+    tree=tomllib.loads(text);wanted=copy.deepcopy(tree)
+    for full,raw in changes.items():
+        if not KEY.fullmatch(full):raise ValueError("Invalid scoped setting key.")
+        scope,key=full.split("/",1);value=literal(raw);node=wanted
+        for part in scope.split("."):
+            node=node.setdefault(part,{})
+            if not isinstance(node,dict):raise ValueError("Setting scope collides with a scalar.")
+        if key in node and type(node[key]) not in (str,bool,int,float):raise ValueError("Setting is not a scalar.")
+        node[key]=value
+        # Change one complete scalar line only; prove no unrelated parsed value changed.
+        current=tomllib.loads(text);expected=copy.deepcopy(current);d=expected
+        for part in scope.split("."):d=d.setdefault(part,{})
+        if key in d and type(d[key]) is type(value) and d[key]==value:continue
+        old=key in d;d[key]=value
+        if old:
+            pattern=re.compile(rf"(?m)^[ \t]*{re.escape(key)}[ \t]*=[ \t]*(?P<value>{TOK})[ \t]*(?:#[^\r\n]*)?(?=\r?$)")
+            for match in pattern.finditer(text):
+                a,b=match.span("value");changed=text[:a]+raw+text[b:]
+                try:match_ok=tomllib.loads(changed)==expected
+                except tomllib.TOMLDecodeError:match_ok=False
+                if match_ok:text=changed;break
+            else:raise ValueError(f"Could not safely replace {full}.")
         else:
-            raise ValueError(f"Could not safely replace {key}; no changes were saved.")
-    text = "".join(prepend) + text
-    next_data = text.encode("utf-8-sig" if (snapshot or b"").startswith(b"\xef\xbb\xbf") else "utf-8")
-    if len(next_data) > MAX_BYTES or parse(next_data) != wanted:
-        raise ValueError("The updated profile did not validate.")
-    return next_data
+            header=re.compile(r"(?m)^\s*\["+re.escape(scope)+r"\][ \t]*(?:#[^\r\n]*)?\r?$")
+            h=header.search(text)
+            if h:
+                following=re.search(r"(?m)^[ \t]*\[",text[h.end():]);pos=h.end()+following.start() if following else len(text)
+                text=text[:pos].rstrip("\r\n")+eol+f"{key} = {raw}"+eol+text[pos:]
+            else:text=text.rstrip("\r\n")+eol+eol+f"[{scope}]"+eol+f"{key} = {raw}"+eol
+            if tomllib.loads(text)!=expected:raise ValueError(f"Could not safely add {full}.")
+    if tomllib.loads(text)!=wanted:raise ValueError("Scoped settings verification failed.")
+    return text.encode("utf-8")
 
 def save(path, snapshot, changes):
     if not changes:
         return
     replacement = candidate(snapshot, changes)
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(path.parent/"settings.lock",
+    fd = os.open(path.parent/"settings-v2.lock",
                  os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK, 0o600)
     with os.fdopen(fd, "rb+") as lock:
         if not stat.S_ISREG(os.fstat(lock.fileno()).st_mode):
@@ -341,7 +343,7 @@ def graphical(rows, draft, initial, defaults, snapshot):
         except (OSError,subprocess.SubprocessError):
             messagebox.showerror("Could not open folder",str(FOLDERS[name]),parent=root)
     for key in ("avatars","dlc","music","logs","saves"):
-        submenu.add_command(label=key.capitalize(),command=lambda name=key:open_folder_ui(name))
+        submenu.add_command(label="DLC/Mods" if key == "dlc" else key.capitalize(),command=lambda name=key:open_folder_ui(name))
     folder.configure(menu=submenu);folder.pack(side=tk.LEFT)
     ttk.Button(footer,text="Restore Defaults",command=restore).pack(side=tk.LEFT,padx=8)
     ttk.Button(footer,text="Save Settings",command=commit).pack(side=tk.RIGHT)

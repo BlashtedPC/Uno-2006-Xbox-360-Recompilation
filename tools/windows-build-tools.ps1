@@ -1,4 +1,5 @@
 # Shared Windows toolchain discovery and optional installation for local recomp builds.
+. "$PSScriptRoot/uno-build-preflight.ps1"
 
 function Find-RecompTool([string]$Name, [string[]]$Locations, [version]$MinimumVersion) {
   $paths = $Locations + @(Get-Command $Name -CommandType Application -All -ErrorAction SilentlyContinue |
@@ -45,6 +46,7 @@ function Find-RecompBuildTools([string]$VsWhere) {
       $linker = Join-Path $env:VCToolsInstallDir 'bin/Hostx64/x64/link.exe'
       $available = Test-Path -LiteralPath $rc,"$sdkLibs/um/x64/kernel32.lib","$sdkLibs/ucrt/x64/ucrt.lib",$linker -PathType Leaf
       if ($available -notcontains $false) {
+        if (!(Test-UnoHostAbi $cxx $script:UnoAbiProbeRoot (Join-Path $PSScriptRoot 'host-abi.json'))) { continue }
         $usable = $true
         return @{ CMake = $cmake; Ninja = $ninja; Clang = $cc; ClangXX = $cxx; Rc = $rc }
       }
@@ -64,7 +66,7 @@ function Find-RecompBuildTools([string]$VsWhere) {
 }
 
 function Get-RecompManualToolInstructions {
-  'Install the missing tools manually and run Easy Setup again. Get Microsoft Visual Studio Build Tools at https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio. In the Visual Studio Installer, select Desktop development with C++, MSVC x64/x86 tools, a Windows SDK, C++ CMake tools for Windows (includes Ninja), and C++ Clang Compiler for Windows.'
+  'Install or update the latest stable Microsoft Visual Studio Build Tools and run Easy Setup again. Get Microsoft Visual Studio Build Tools at https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio. In the Visual Studio Installer, select Desktop development with C++, MSVC x64/x86 tools, a Windows SDK, C++ CMake tools for Windows (includes Ninja), and C++ Clang Compiler for Windows.'
 }
 
 function Install-RecompBuildTools([string]$VsWhere) {
@@ -74,7 +76,7 @@ function Install-RecompBuildTools([string]$VsWhere) {
     New-Item -Path $folder -ItemType Directory | Out-Null
     [Console]::WriteLine('progress 0.28 Downloading Microsoft Visual Studio Build Tools')
     $download = @{
-      Uri = 'https://aka.ms/vs/17/release/vs_BuildTools.exe'
+      Uri = 'https://aka.ms/vs/stable/vs_buildtools.exe'
       UseBasicParsing = $true
       OutFile = $installer
       TimeoutSec = 90
@@ -93,7 +95,7 @@ function Install-RecompBuildTools([string]$VsWhere) {
       '--add', 'Microsoft.VisualStudio.Component.VC.CMake.Project',
       '--add', 'Microsoft.VisualStudio.Component.VC.Llvm.Clang')
     if (Test-Path -LiteralPath $VsWhere -PathType Leaf) {
-      $existing = & $VsWhere -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[17.0,18.0)' -property installationPath
+      $existing = & $VsWhere -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[18.0,19.0)' -property installationPath
       if ($existing) { $arguments = @('modify', '--installPath', ('"{0}"' -f $existing)) + $arguments }
     }
 
@@ -119,6 +121,9 @@ function Install-RecompBuildTools([string]$VsWhere) {
 }
 
 function Get-RecompBuildTools([switch]$AcceptVsLicense, [switch]$PromptForVsLicense) {
+  # A damaged tools ZIP is not a missing compiler; fail before selecting or installing tools.
+  Assert-UnoSourceInventory (Join-Path $PSScriptRoot 'host-abi.json')
+  if (!$script:UnoAbiProbeRoot) { $script:UnoAbiProbeRoot = Join-Path ([IO.Path]::GetTempPath()) 'uno-toolchain-diagnostics' }
   $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
   $tools = Find-RecompBuildTools $vswhere
   if ($tools) { return $tools }
@@ -139,3 +144,4 @@ function Get-RecompBuildTools([switch]$AcceptVsLicense, [switch]$PromptForVsLice
   }
   return $tools
 }
+
