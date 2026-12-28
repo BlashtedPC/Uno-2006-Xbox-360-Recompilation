@@ -1,3 +1,4 @@
+#include "../lang/guide_lang.h"
 #include "uno_clock.h"
 #include "uno_name_filter.h"
 #include "keyboard.h"
@@ -688,7 +689,7 @@ void Keyboard::Draw(ImDrawList* dl, Textures& textures, ImVec2 display, bool dim
   dl->AddLine(P(0.0f, kUpperH), P(kPanelW, kUpperH), Mix(body, Rgb(255, 255, 255), 0.6f), std::max(1.0f, 2.0f * s));
 
   if (!request_.description.empty()) {
-    dl->AddText(font, 30.0f * s, P(50.0f, 46.0f), color::kText, request_.description.c_str(), nullptr, 1250.0f * s);
+    dl->AddText(font, 30.0f * s, P(50.0f, 46.0f), color::kText, guide_lang::Trs(request_.description).c_str(), nullptr, 1250.0f * s);
   }
 
   // The text field, scrolled to keep the caret in view.

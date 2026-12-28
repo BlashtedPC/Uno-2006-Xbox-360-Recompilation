@@ -1,5 +1,6 @@
 // Drawing a page's contents: rows, the gamer card and the gamerpic grid.
 
+#include "../lang/guide_lang.h"
 #include <algorithm>
 #include <chrono>
 #include <ctime>
@@ -39,7 +40,7 @@ void GuideDialog::DrawList(ImDrawList* dl, ImVec2 l0, ImVec2 l1, float a) {
 float GuideDialog::RowHeight(const Row& row, float width) const {
   if (!row.tabs.empty()) return 0;
   if (row.header) return Px(44);
-  if (!row.text.empty()) return Regular()->CalcTextSizeA(Px(22), FLT_MAX, width - Px(36), row.text.c_str()).y + Px(14);
+  if (!row.text.empty()) return Regular()->CalcTextSizeA(Px(22), FLT_MAX, width - Px(36), guide_lang::Trs(row.text).c_str()).y + Px(14);
   if (row.picture_aspect > 0.0f) {
     const float h = (width - Px(36)) / row.picture_aspect;
     return (row.picture_height > 0.0f ? std::min(h, Px(row.picture_height)) : h) + Px(12);
@@ -178,7 +179,7 @@ void GuideDialog::DrawList(ImDrawList* dl, ListView& v, std::vector<Page>& stack
       if (hit.first.y < hit.second.y && ImGui::IsMouseHoveringRect(hit.first, hit.second, false)) {
         ImGui::BeginTooltip();
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + Px(450));
-        ImGui::TextUnformatted(row.hint.c_str());
+        ImGui::TextUnformatted(guide_lang::Trs(row.hint).c_str());
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();
       }
@@ -270,7 +271,7 @@ void GuideDialog::DrawRow(ImDrawList* dl, const Row& row, ImVec2 r0, ImVec2 r1, 
   }
   if (!row.text.empty()) {
     dl->AddText(Regular(), Px(22), ImVec2(r0.x + Px(18), r0.y + Px(6)), WithAlpha(row.text_color.value_or(color::kTextDim), a),
-                row.text.c_str(), nullptr, r1.x - r0.x - Px(36));
+                guide_lang::Trs(row.text).c_str(), nullptr, r1.x - r0.x - Px(36));
     return;
   }
   if (row.picture_aspect > 0.0f) {

@@ -1,5 +1,6 @@
 // Message boxes, the busy box and toasts.
 
+#include "../lang/guide_lang.h"
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
@@ -29,7 +30,7 @@ void GuideDialog::DrawMessage(ImDrawList* dl) {
   dl->AddRectFilled(ImVec2(0, 0), display_, IM_COL32(0, 0, 0, 110));
   const float w = Px(640);
   const float wrap = w - Px(64);
-  const ImVec2 body = Regular()->CalcTextSizeA(Px(22), FLT_MAX, wrap, box.body.c_str());
+  const ImVec2 body = Regular()->CalcTextSizeA(Px(22), FLT_MAX, wrap, guide_lang::Trs(box.body).c_str());
   const float h = Px(84) + body.y + Px(24) + Px(56) * float(box.buttons.size()) + Px(20);
   const ImVec2 p0(std::floor((display_.x - w) * 0.5f), std::floor((display_.y - h) * 0.5f)), p1(p0.x + w, p0.y + h);
   // A message sits over the Guide, so as glass it's more solid, and shows the Guide under it rather than the game.
@@ -38,7 +39,7 @@ void GuideDialog::DrawMessage(ImDrawList* dl) {
     dl->AddRectFilled(p0, p1, color::kBlade, Px(12));
   }
   Text(dl, Semibold(), Px(30), ImVec2(p0.x + Px(32), p0.y + Px(24)), color::kText, box.title);
-  dl->AddText(Regular(), Px(22), ImVec2(p0.x + Px(32), p0.y + Px(76)), color::kTextDim, box.body.c_str(), nullptr, wrap);
+  dl->AddText(Regular(), Px(22), ImVec2(p0.x + Px(32), p0.y + Px(76)), color::kTextDim, guide_lang::Trs(box.body).c_str(), nullptr, wrap);
   message_buttons_.clear();
   float y = p0.y + Px(84) + body.y + Px(20);
   for (size_t i = 0; i < box.buttons.size(); ++i) {

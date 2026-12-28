@@ -154,7 +154,7 @@
     ],
     "done": [
       "{data}/uno-local-v200/install-ready.txt",
-      "{data}/uno-local-v200/bundle-6f805830fa237dfc0db9c2c5df6e3416f8c309976797414c061b3b9add2172af.ready",
+      "{data}/uno-local-v200/bundle-654d844911ced0d275c403c1edf607490a73b209c3a0d95ac334b58fe0a9eb0a.ready",
       "{data}/uno-local-v200/bin/uno_2006_tu5.exe",
       "{data}/uno-local-v200/bin/rexapp.dll",
       "{data}/uno-local-v200/bin/rexapu-sdl3.dll",
@@ -225,6 +225,64 @@
       ],
       "defaults": {
         "uno/show_fps": "true"
+      }
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "System language",
+          "set": {
+            "uno/language": "\"system\""
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "uno/language": "\"en\""
+          }
+        },
+        {
+          "label": "日本語",
+          "set": {
+            "uno/language": "\"ja\""
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "uno/language": "\"de\""
+          }
+        },
+        {
+          "label": "Français",
+          "set": {
+            "uno/language": "\"fr\""
+          }
+        },
+        {
+          "label": "Español",
+          "set": {
+            "uno/language": "\"es\""
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "uno/language": "\"it\""
+          }
+        },
+        {
+          "label": "한국어",
+          "set": {
+            "uno/language": "\"ko\""
+          }
+        }
+      ],
+      "defaults": {
+        "uno/language": "\"system\""
       }
     },
     {
@@ -1266,7 +1324,8 @@
         "uno/voice_open_mic": "false",
         "uno/voice_chat_volume": "100",
         "gpu.vulkan/color_vision": "0",
-        "gpu.vulkan/high_contrast": "false"
+        "gpu.vulkan/high_contrast": "false",
+        "uno/language": "\"system\""
       }
     }
   ],

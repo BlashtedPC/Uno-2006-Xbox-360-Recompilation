@@ -1,3 +1,4 @@
+#include "../thirdparty/rexglue_guide/lang/guide_lang.h"
 #include <string>
 #include "uno_clock.h"
 #include "discord_desktop.h"
@@ -106,6 +107,7 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_other_avatars,true,"Display compatible avatar portraits");
   REX_SETTING(bool, hide_remote_video,false,"Disable receiving webcam video from other players");
   REX_SETTING(std::string, render_resolution,"720p","Render resolution: 720p, 1080p, 1440p, 4K, 5K or 8K");
+  REX_SETTING(std::string, language,"system","Language: system, en, ja, de, fr, es, it or ko");
   REX_SETTING(bool, video_chat,false,"Allow webcam preview and video chat");
   REX_SETTING(bool, video_friends_only,false,"Limit webcam video to RexLiveless friends");
   REX_SETTING(int32_t, controller_deadzone_percent,0,"Controller left-stick deadzone (%)",rex::Range{0,99});
@@ -2840,7 +2842,7 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
   if (scale <= 0) return;
   const ImVec2 origin{viewport.Pos.x + (viewport.Size.x - 960 * scale) / 2,
                       viewport.Pos.y + (viewport.Size.y - 540 * scale) / 2};
-  auto* font = ImGui::GetFont();
+  auto* font = guide_lang::Current()==guide_lang::kEnglish?ImGui::GetFont():rexglue_guide::ui::Semibold();
   auto* draw = ImGui::GetBackgroundDrawList();
   const auto icon_fill = IM_COL32(23, 17, 27, 255);
   const auto draw_icon = [&](std::string_view name, float x, float y, float half_height = 12,
@@ -2864,6 +2866,7 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
                    {0.125f, 0.125f}, {0.875f, 0.875f});
   };
   const auto draw_label = [&](std::string_view label, float x, float y, float half_height = 12) {
+    label = guide_lang::Tr(label);
     const float size = 11 * scale;
     const ImVec2 center{origin.x + x * scale, origin.y + y * scale};
     const auto text = font->CalcTextSizeA(size, FLT_MAX, 0, label.data(), label.data() + label.size());
@@ -3447,16 +3450,18 @@ float DrawCommunityEvent(const ImGuiViewport& viewport, ImVec2 edge, float width
   const float schedule_size = 10 * scale;
   const float wrap = width - 2 * pad;
   if (wrap <= 0) return edge.y;
-  constexpr char title[] = "Tonight's Challenge";
-  const auto schedule = std::string(event.status) + " \u00b7 6 p.m.\u2013midnight";
+  const auto translated_title = guide_lang::Trs("Tonight's Challenge");
+  const char* title = translated_title.c_str();
+  const auto schedule = guide_lang::Trs(std::string(event.status) + " \u00b7 6 p.m.\u2013midnight");
   const auto heading = semibold->CalcTextSizeA(title_size, FLT_MAX, 0, title);
   const auto time = regular->CalcTextSizeA(schedule_size, FLT_MAX, wrap, schedule.c_str());
   if (std::max(heading.x, time.x) > wrap) return edge.y;
-  const auto& challenge = event.challenge->description;
+  const auto challenge = guide_lang::Trs(event.challenge->description);
   const auto body = regular->CalcTextSizeA(body_size, FLT_MAX, wrap, challenge.c_str());
   const bool show_progress = event.live && event.challenge->target > 0;
-  const auto reward = event.challenge->reward_id ?
+  auto reward = event.challenge->reward_id ?
       "Unlock: " + event.challenge->reward_name + (event.challenge->badge_reward ? " badge" : " frame") : std::string{};
+  reward = guide_lang::Trs(reward);
   const auto reward_size = regular->CalcTextSizeA(schedule_size, FLT_MAX, wrap, reward.c_str());
   const float height = 2 * pad + heading.y + time.y + body.y + 2 * gap +
                        (reward.empty() ? 0 : reward_size.y + gap) +
@@ -3503,10 +3508,12 @@ void DrawSeasonalChallenge(const ImGuiViewport& viewport, ImVec2 edge, float wid
   const float body_size = 10 * scale;
   const float wrap = width - 2 * pad;
   if (wrap <= 0) return;
-  const auto title = std::string(challenge.season) + " Challenge " + std::to_string(challenge.year);
+  const auto title = guide_lang::Trs(std::string(challenge.season) + " Challenge " + std::to_string(challenge.year));
+  const auto objective = guide_lang::Trs(challenge.objective);
   const auto title_size_y = bold->CalcTextSizeA(title_size, FLT_MAX, wrap, title.c_str()).y;
-  const auto body_y = regular->CalcTextSizeA(body_size, FLT_MAX, wrap, challenge.objective.data()).y;
-  const char* reward = challenge.progress >= challenge.target ? "Reward unlocked" : "Unlock: Seasonal reward";
+  const auto body_y = regular->CalcTextSizeA(body_size, FLT_MAX, wrap, objective.c_str()).y;
+  const auto translated_reward = guide_lang::Trs(challenge.progress >= challenge.target ? "Reward unlocked" : "Unlock: Seasonal reward");
+  const char* reward = translated_reward.c_str();
   const auto reward_y = regular->CalcTextSizeA(body_size, FLT_MAX, wrap, reward).y;
   const float height = 2 * pad + title_size_y + body_y + reward_y + body_size + 4 * gap;
   const ImVec2 start{edge.x - width, edge.y - height};
@@ -3518,7 +3525,7 @@ void DrawSeasonalChallenge(const ImGuiViewport& viewport, ImVec2 edge, float wid
   draw->AddText(bold, title_size, {x, y}, kPanelGold, title.c_str(), nullptr, wrap);
   y += title_size_y + gap;
   draw->AddText(regular, body_size, {x, y}, kPanelCream,
-                challenge.objective.data(), challenge.objective.data() + challenge.objective.size(), wrap);
+                objective.c_str(), nullptr, wrap);
   y += body_y + gap;
   draw->AddText(regular, body_size, {x, y}, kPanelMuted,
                 reward, nullptr, wrap);
@@ -3541,14 +3548,15 @@ void DrawChallengeStack(const ImGuiViewport& viewport, ImVec2 edge, float width,
     const float pad_y = 4 * scale;
     const float wrap = width - 2 * pad_x;
     if (wrap > 0) {
-      const auto text = font->CalcTextSizeA(size, FLT_MAX, wrap, notice.text.c_str());
+      const auto shown = guide_lang::Trs(notice.text);
+      const auto text = font->CalcTextSizeA(size, FLT_MAX, wrap, shown.c_str());
       const ImVec2 start{edge.x - text.x - 2 * pad_x, edge.y - text.y - 2 * pad_y};
       if (start.y >= viewport.WorkPos.y) {
         auto* draw = ImGui::GetBackgroundDrawList();
         DrawUnoPanel(*draw, start, edge, 5 * scale, notice.opacity);
         draw->AddText(font, size, {start.x + pad_x, start.y + pad_y},
                       IM_COL32(255, 225, 155, int(255 * notice.opacity)),
-                      notice.text.c_str(), nullptr, wrap);
+                      shown.c_str(), nullptr, wrap);
         edge.y = start.y - 5 * scale;
       }
     }
@@ -5438,13 +5446,18 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     auto* mask=ImGui::GetBackgroundDrawList();
     const ImVec2 end{viewport->Pos.x+viewport->Size.x,viewport->Pos.y+viewport->Size.y};
     mask->AddRectFilled(viewport->Pos,end,IM_COL32(17,21,37,255));
-    constexpr auto* hidden="Streamer Mode: online lobby details hidden";
-    const auto size=ImGui::CalcTextSize(hidden);
-    mask->AddText({viewport->Pos.x+(viewport->Size.x-size.x)*0.5f,
+    auto* mask_font=guide_lang::Current()==guide_lang::kEnglish?ImGui::GetFont():rexglue_guide::ui::Semibold();
+    const float mask_size=ImGui::GetFontSize();
+    const auto mask_text=[&](const char* value){return mask_font->CalcTextSizeA(mask_size,FLT_MAX,0,value);};
+    const auto translated_hidden=guide_lang::Trs("Streamer Mode: online lobby details hidden");
+    const char* hidden=translated_hidden.c_str();
+    const auto size=mask_text(hidden);
+    mask->AddText(mask_font,mask_size,{viewport->Pos.x+(viewport->Size.x-size.x)*0.5f,
                    viewport->Pos.y+(viewport->Size.y-size.y)*0.5f},IM_COL32_WHITE,hidden);
-    constexpr const char* hint="To browse or edit the lobby, turn off Streamer Mode in Game Settings.";
-    const auto hint_size=ImGui::CalcTextSize(hint);
-    mask->AddText({viewport->Pos.x+(viewport->Size.x-hint_size.x)*0.5f,
+    const auto translated_hint=guide_lang::Trs("To browse or edit the lobby, turn off Streamer Mode in Game Settings.");
+    const char* hint=translated_hint.c_str();
+    const auto hint_size=mask_text(hint);
+    mask->AddText(mask_font,mask_size,{viewport->Pos.x+(viewport->Size.x-hint_size.x)*0.5f,
                    viewport->Pos.y+viewport->Size.y*0.54f},IM_COL32(177,195,214,255),hint);
 #if defined(UNO_ANDROID_PORT)
     // The privacy mask stays in place; these two public controls let a player
@@ -5458,7 +5471,8 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
       const auto button=[&](size_t idx,const char* title,float side) {
         if (!same || idx>=g_native_prompts.handles.size() || !g_native_prompts.handles[idx] ||
             !g_native_prompts.positions[idx]) return;
-        const ImVec2 size=ImGui::CalcTextSize(title);
+        const auto translated_button=guide_lang::Trs(title);
+        const ImVec2 size=mask_text(translated_button.c_str());
         const ImVec2 center{viewport->Pos.x+viewport->Size.x*side,
                             viewport->Pos.y+viewport->Size.y*0.65f};
         const ImVec2 lo{center.x-0.5f*size.x-22,center.y-0.5f*size.y-9};
@@ -5466,7 +5480,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
         const bool hot=ImGui::IsMousePosValid() && !io.WantCaptureMouse &&
           io.MousePos.x>=lo.x && io.MousePos.x<=hi.x && io.MousePos.y>=lo.y && io.MousePos.y<=hi.y;
         mask->AddRectFilled(lo,hi,hot?IM_COL32(53,103,147,255):IM_COL32(40,66,95,255),8);
-        mask->AddText({center.x-size.x*0.5f,center.y-size.y*0.5f},IM_COL32_WHITE,title);
+        mask->AddText(mask_font,mask_size,{center.x-size.x*0.5f,center.y-size.y*0.5f},IM_COL32_WHITE,translated_button.c_str());
         if(hot && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
 #if defined(UNO_ANDROID_PORT)
           if (io.MouseSource != ImGuiMouseSource_TouchScreen || uno::android_ui::TouchControlsEnabled()) {
@@ -5773,7 +5787,8 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     bool divider = false;
   };
   std::vector<MenuText> lines;
-  if (HudShown("uno_show_active_matches")) lines.push_back({match_count_.c_str(), semibold, kPanelGold});
+  const auto matches = guide_lang::Trs(match_count_);
+  if (HudShown("uno_show_active_matches")) lines.push_back({matches.c_str(), semibold, kPanelGold});
   if (HudShown("uno_show_welcome")) lines.push_back({message_.c_str(), regular, kPanelCream});
   if (HudShown("uno_show_credits")) {
     lines.push_back({kCreator, semibold, kPanelGold, !lines.empty()});

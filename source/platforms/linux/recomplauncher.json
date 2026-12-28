@@ -85,12 +85,12 @@
     ],
     "game": [
       {
-        "path": "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/game"
+        "path": "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game"
       }
     ],
     "update": [
       {
-        "path": "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/update"
+        "path": "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/update"
       }
     ]
   },
@@ -132,35 +132,35 @@
     ],
     "label": "Verify your copy and build UNO locally (may take several minutes)",
     "done": [
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/install-ready.txt",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bundle-c822f019d426493be3094558bd0055460cc867b32d605ccef9c1b38bd4404025.ready",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/uno_2006_tu5",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/game/default.xex",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/game/default.xexp",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/game/Uno.xzp",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/update/default.xexp",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/update/Uno.xzp",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexapp.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexapu.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexapu-sdl3.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexbase.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexfilesystem.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexgpu.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexgpu-xenos-vulkan.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexgpu-xenos-null.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexhid.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexhid-sdl3.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexkernel.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexppc.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexui.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexui-sdl3.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexxam.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/librexxbdm.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/libSDL3.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/libSDL3.so.0",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/libSDL3.so.0.4.14",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/bin/libuno-vr.so",
-      "{data}/builds/Linux/2.0.4-x86_64-sdk016-r1/install-integrity.sha256"
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/install-ready.txt",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bundle-b10d8ae5120542843d2b95f753db6fe10540cd0bbbda4005c348fcff4ac25e1a.ready",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/uno_2006_tu5",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game/default.xex",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game/default.xexp",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game/Uno.xzp",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/update/default.xexp",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/update/Uno.xzp",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexapp.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexapu.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexapu-sdl3.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexbase.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexfilesystem.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexgpu.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexgpu-xenos-vulkan.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexgpu-xenos-null.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexhid.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexhid-sdl3.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexkernel.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexppc.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexui.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexui-sdl3.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexxam.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexxbdm.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/libSDL3.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/libSDL3.so.0",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/libSDL3.so.0.4.14",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/libuno-vr.so",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/install-integrity.sha256"
     ]
   },
   "settings": [
@@ -696,6 +696,64 @@
       }
     },
     {
+      "id": "language",
+      "label": "Language",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "System language",
+          "set": {
+            "uno/language": "\"system\""
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "uno/language": "\"en\""
+          }
+        },
+        {
+          "label": "日本語",
+          "set": {
+            "uno/language": "\"ja\""
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "uno/language": "\"de\""
+          }
+        },
+        {
+          "label": "Français",
+          "set": {
+            "uno/language": "\"fr\""
+          }
+        },
+        {
+          "label": "Español",
+          "set": {
+            "uno/language": "\"es\""
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "uno/language": "\"it\""
+          }
+        },
+        {
+          "label": "한국어",
+          "set": {
+            "uno/language": "\"ko\""
+          }
+        }
+      ],
+      "defaults": {
+        "uno/language": "\"system\""
+      }
+    },
+    {
       "id": "render_resolution",
       "label": "Render resolution",
       "group": "Display",
@@ -1224,7 +1282,8 @@
         "uno/show_credits": "true",
         "uno/show_weekend_challenge": "true",
         "uno/show_seasonal_challenge": "true",
-        "uno/show_unlock_notices": "true"
+        "uno/show_unlock_notices": "true",
+        "uno/language": "\"system\""
       }
     }
   ],

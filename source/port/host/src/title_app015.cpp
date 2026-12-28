@@ -1,4 +1,6 @@
 // UNO 2.0: official 0.15 title lifecycle, isolated candidate.
+#include "../thirdparty/rexglue_guide/lang/guide_lang.h"
+#include <SDL3/SDL_locale.h>
 #include <rex/app/title_app.h>
 #include <rex/ui/ui_system.h>
 #include <rex/platform/file.h>
@@ -143,6 +145,21 @@ class Uno2006Tu5App : public rex::app::TitleApp {
     if(const auto setting=REX_SETTINGS().Find("uno.wii_enabled");setting&&setting.value()->GetText()=="true"){
       SDL_SetHint("UNO_WII_EXPERIMENTAL","1");uno::wii::runtime::ConfigureSDL();
     }
+    // The saved Language decides the Guide's language and which of UNO's own languages it loads.
+    // "system" is the first language the system prefers; anything unsupported is English.
+    {
+      std::string code="system";
+      if(const auto choice=REX_SETTINGS().Find("uno.language"))code=choice.value()->GetText();
+      if(code=="system"){
+        int count=0;
+        SDL_Locale** locales=SDL_GetPreferredLocales(&count);
+        code=locales&&count>0&&locales[0]->language?std::string(locales[0]->language):std::string("en");
+        SDL_free(locales);
+      }
+      guide_lang::SetLanguage(code);
+      // XLanguage: 1 English ... 7 Korean, in the same order as the Guide's list.
+      REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kLock,"kernel.user_language",std::to_string(int(guide_lang::Current())+1)));
+    }
     REX_TRY_VOID(TitleApp::OnInit());
     if(!GetUI().IsHeadless()) rexglue_guide::ConfigureFonts(&GetUI().GetFonts());
     return rex::Ok();
@@ -175,7 +192,7 @@ class Uno2006Tu5App : public rex::app::TitleApp {
     uno::SetFreshGamerpicDefault(!profile.empty()&&!std::filesystem::exists(profile/"63E83FFF",ec)&&!ec);
     uno::LoadStartupSoundVolume(title);
     uno::InstallQuietMenuAnimation(title);
-    rl_ach_set_info(nullptr,"2.0.4");rl_ach_init("x360",nullptr,nullptr);
+    rl_ach_set_info(nullptr,"2.1.0");rl_ach_init("x360",nullptr,nullptr);
     achievements_started_=true;
     rexglue_guide::stats::ConfigureUnoLauncherLeaderboard(user);
     uno::SetCommunityProgressRoot(user);uno::SetProgressionRoot(user,root/"ProgressionDevice.id");
@@ -188,7 +205,7 @@ class Uno2006Tu5App : public rex::app::TitleApp {
       main_menu_=std::make_unique<uno::MainMenuDialog>(GetUI(),cfg);
       menu_guard_=GetUI().AddDialog(*main_menu_);
       rexglue_guide::Install(GetUI(),{.title_name="UNO",.data_dir=root/"guide",.on_quit=[this]{RequestShutdown();},
-        .player_for_controller=[](int controller){return controller==0?0:-1;},.config_file=cfg,.build="2.0.4",
+        .player_for_controller=[](int controller){return controller==0?0:-1;},.config_file=cfg,.build="2.1.0",
         .sign_in_description="Sign in to play UNO online and add friends."});
       rexglue_guide::AddMenu({.id="uno.my_avatars",.title="My Avatars",.place=rexglue_guide::MenuPlace::kGamesRow,.build=uno::avatars::DrawMenu});
       auto settings_menu=std::make_shared<uno::GuideSettings015>(cfg);

@@ -20,7 +20,7 @@
 - Windows, Linux, and Android builds use the same matchmaking and hosting pool, allowing for live cross-play between platforms. 
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration (if used). 
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher (if used). 
-- Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the top right of the main menu to see what’s live or coming up next.
+- Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the top right of the main menu to see what’s live.
 - Progress from level 1 to 100 and show off your level next to your gamerpic during matches.
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique badge and frame. Reach level 100 at Prestige 10 to earn **Master Prestige**.
 - Unlock badges and frames by reaching milestones, completing challenges, or playing on consecutive days. Seasonal challenges run all week, and special holiday cosmetics are available throughout the year. You can also choose to display a country flag badge. Play before **January 1, 2027** to earn a special **Founder’s badge and frame**. Rewards are cosmetic and never equip automatically.
@@ -42,9 +42,15 @@
 - Play full screen or windowed, with the picture following your screen resolution.
 - Color-vision options include settings for deuteranopia, protanopia, and tritanopia. Mono audio and high contrast modes have been added as well. 
 
+<h2 align="center">Languages</h2>
+
+- **UNO’s own text:** English, Japanese, German, French, Spanish, Italian, and Korean.
+- **RexLiveless Guide and on-screen panels:** English, Japanese, German, French, Spanish, Italian, and Korean. The welcome message, message of the day, daily ticker, and credits stay in English.
+- UNO follows your device’s language and uses English if it isn’t one of these. To pick one yourself, open **RexLiveless Guide → Settings → Game Settings → Language**, or use RecompLauncher’s game settings, then restart UNO.
+
 <h2 align="center">Miscellaneous Additions</h2>
 
-- See the live or upcoming challenge and the message of the day on the main menu.
+- See the live challenge and the message of the day on the main menu.
 - Check the **Active Matches** count above the message of the day. It includes waiting lobbies and games in progress.
 - See UNO facts and history in the scrolling ticker at the top of the main menu.
 - Track your progress in the current seasonal challenge right from the main menu. 

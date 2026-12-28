@@ -16,6 +16,7 @@ class GuideSettings015 {
  using Menu=rexglue_guide::Menu;
  struct Row {const char* group;const char* label;const char* key;};
  static constexpr Row rows_[]{
+ {"Display","Language","uno.language"},
  {"Display","Show Cosmetics","uno.show_cosmetics"},{"Display","Show FPS","uno.show_fps"},{"Display","Card Counter","uno.card_counter"},
  {"Display","Show Clock","uno.show_clock"},
  {"Display","Show Daily Ticker","uno.show_ticker"},
@@ -96,6 +97,15 @@ class GuideSettings015 {
    auto value=f.GetText();if(auto it=draft_.find(r.key);it!=draft_.end())value=it->second;
    if(!Editable(f)){menu.Button(name,{.detail=value,.disabled=true,.hint="Set at startup"});return;}
    auto set=[&](std::string v){if(v==f.GetText())draft_.erase(r.key);else draft_[r.key]=std::move(v);};
+   if(key=="uno.language"){
+     static const std::vector<std::string> codes{"system","en","ja","de","fr","es","it","ko"};
+     static const std::vector<std::string> labels{"System language","English","Japanese","Deutsch","Fran\xc3\xa7" "ais","Espa\xc3\xb1ol","Italiano","Korean"};
+     int i=int(std::find(codes.begin(),codes.end(),value)-codes.begin());
+     if(i>=int(codes.size()))i=0;
+     if(menu.Choice("Language (restart required)",&i,labels)&&i>=0&&size_t(i)<codes.size())set(codes[i]);
+     menu.Text("Sets the Guide's language, and UNO's own text where UNO has that language.",Menu::Tone::kDim);
+     return;
+   }
    if(type==rex::SettingType::kBool){bool b=value=="true"||value=="1";if(menu.Toggle(name,&b))set(b?"true":"false");return;}
    if(std::string_view(r.key)=="uno.render_resolution"){
      static const std::vector<std::string> modes{"720p","1080p","1440p","4K","5K","8K"};
@@ -182,7 +192,7 @@ class GuideSettings015 {
    for(const auto& [key,value]:draft_){const auto f=REX_SETTINGS().Find(key);const auto old=f?f.value()->GetText():std::string{};if(!f||!Editable(*f.value())||!REX_SETTINGS().SetText(key,value)){
        for(auto it=changed.rbegin();it!=changed.rend();++it)(void)REX_SETTINGS().SetText(it->first,it->second);
        status_="Could not apply "+key+". Review your settings.";failed_=true;return;}
-     changed.emplace_back(key,old);restart|=(key=="ui.resolution"||f.value()->GetConstraints().mode==rex::SettingMode::kRequiresRestart);
+     changed.emplace_back(key,old);restart|=(key=="ui.resolution"||key=="uno.language"||f.value()->GetConstraints().mode==rex::SettingMode::kRequiresRestart);
    }
    if(!REX_SETTINGS().Save(cfg_)){for(auto it=changed.rbegin();it!=changed.rend();++it)(void)REX_SETTINGS().SetText(it->first,it->second);status_="Could not save settings. Try again.";failed_=true;return;}
    draft_.clear();status_=restart?"Saved. Restart UNO to apply the marked settings.":"Settings saved.";failed_=false;
