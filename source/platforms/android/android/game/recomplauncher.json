@@ -107,7 +107,7 @@
       "id": "show_cosmetics",
       "label": "Show Cosmetics (applies live)",
       "group": "Display",
-      "help": "Applies while UNO is running. Show player badges, frames, nameplates, and country flags. Levels and reward notifications stay visible.",
+      "help": "Applies while UNO is running. Show player badges, frames, nameplates, country flags, and cosmetic unlock popups. Cosmetics still unlock when this is off. Levels stay visible.",
       "choices": [
         {
           "label": "On",

@@ -5,7 +5,7 @@
   "sdk": "0.16.0",
   "qualification": {
     "kind": "actual-sdk016-native-build-runtime-setup",
-    "sha256": "85f13444874920ff9b1c190ee70edb2a6ec7aece00a86ba2a7d3a622bbc8df12"
+    "sha256": "dbf3f39cedce1154c9fd5b303248ce1bfe06d1e0e6ff18a10fec4d25213db308"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "path": "port/CMakeLists.txt",
-      "sha256": "81a431db327ae8df043287a27d0a036043c1f7aa5001852d0c562f7c438f6628"
+      "sha256": "35b0ed5d60b9a8ec79d18580f20aef4707de8f67777d46c23975c792e680fe8c"
     },
     {
       "path": "port/build/rexglue_guide_assets/fonts/OFL.txt.inc",
@@ -442,7 +442,7 @@
     },
     {
       "path": "port/host/src/title_app015.cpp",
-      "sha256": "bbd237cd956e5245fefb74e1e1a45aa0e4ebfcd73ef34992ab168a3baa9bf494"
+      "sha256": "60898eb5816f35bdc06fd288189e30e18cd90c402244421cf3c2f18d5836a1a2"
     },
     {
       "path": "port/host/src/uno_2006_tu5_app.h",
@@ -514,7 +514,7 @@
     },
     {
       "path": "port/host/src/uno_download_content.cpp",
-      "sha256": "448cbc82884d1c57ba46762f4f01eacf7e9a109a131d020675ec34160c9bb078"
+      "sha256": "b82cb99379b260cbdff9ecd6cc265c27454307d4e54cf3fe8d9f5c465f316bb4"
     },
     {
       "path": "port/host/src/uno_download_content.h",
@@ -582,7 +582,7 @@
     },
     {
       "path": "port/host/src/uno_progression.cpp",
-      "sha256": "2a391dfddc22d17ba7b2f1b4636c6ad67e19ea54b931be726298eebbd992d612"
+      "sha256": "b2835c69709961767e7a92ff776f3b90df1293e9094275256466b6a4e63b56cd"
     },
     {
       "path": "port/host/src/uno_progression.h",
@@ -626,7 +626,7 @@
     },
     {
       "path": "port/host/src/uno_update_check.h",
-      "sha256": "4e847c969201ada729e9c8b1dd39feb4a75fc41e77bd59eb19e0974618ffa233"
+      "sha256": "cc43c47c95bf34c189b00cfd79e9269d3e3215da442656b57a463caff2351194"
     },
     {
       "path": "port/host/src/uno_vr_startup.h",
@@ -2082,7 +2082,7 @@
     },
     {
       "path": "port/uno_2006_tu5_functions.toml",
-      "sha256": "e92ae19f125a2b09703a2f04d53f581844fdc17a186973ec1a544fd92e050b28"
+      "sha256": "f6cbe272e9b9a62f66884fbb29a2f903960894112ed3ab4915fde88cb6611696"
     },
     {
       "path": "port/uno_2006_tu5_manifest.toml",
@@ -2114,7 +2114,7 @@
     },
     {
       "path": "tools/prepare-src/uno_update_check.h",
-      "sha256": "a4cf3206a17b4bda118747cfe9527ed1613bd685561b1a138f69205c8d41826f"
+      "sha256": "f9e244ab64f1ddd539a9b468ccf2938c19ae3f32eb733d0bab567bc3578efcc5"
     },
     {
       "path": "tools/sdk/bin/SDL3.dll",
@@ -5274,7 +5274,7 @@
     },
     {
       "path": "tools/sdk016-runtime-qualification.json",
-      "sha256": "85f13444874920ff9b1c190ee70edb2a6ec7aece00a86ba2a7d3a622bbc8df12"
+      "sha256": "dbf3f39cedce1154c9fd5b303248ce1bfe06d1e0e6ff18a10fec4d25213db308"
     },
     {
       "path": "tools/uno-build-preflight.ps1",
@@ -5286,7 +5286,7 @@
     },
     {
       "path": "uno_2006_prepare.exe",
-      "sha256": "f37982ac1f2a323dc9eabb698828d5148285503456e51aaf846d221f5bd78e5b"
+      "sha256": "cf51819d71df0213a4af90664339f8e46364d92626995e8c78bda8b6e8e57ea0"
     },
     {
       "path": "vr/UnoVrScreen.exe",
@@ -5295,6 +5295,10 @@
     {
       "path": "port/host/src/uno_clock.h",
       "sha256": "6445af62cecf8f6fc4ff13881cf38007d508b9761b0fdfad32eb6b26eac86fbc"
+    },
+    {
+      "path": "port/host/src/uno_dlc_scan.h",
+      "sha256": "f0afc132f8b60af9971934b7de7fc2c0ca2d7561d47488d55af0c6ff4098e7b2"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_clock.h",

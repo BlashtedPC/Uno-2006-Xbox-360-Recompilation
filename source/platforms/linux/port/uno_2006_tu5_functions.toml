@@ -3,6 +3,9 @@
 # `parent` = a chunk (address-taken sub-entry) of a parent function;
 # `{}`  = a function discovered at runtime by the heal loop.
 
+# 0x9216E968, 0x9216EDB8 and 0x9234D848 are the ends of loops that jump back to
+# the start of their own function, which the recompiler otherwise turns into a crash.
+
 [functions]
 "0x92080CBC" = {}
 "0x92080D6C" = {}
@@ -75,6 +78,7 @@
 "0x9216E89C" = {}
 "0x9216E8B8" = {}
 "0x9216E928" = { parent = 0x9216E848 }
+"0x9216E968" = {}
 "0x9216EA10" = {}
 "0x9216EA40" = { parent = 0x9216E848 }
 "0x9216EABC" = {}
@@ -82,6 +86,7 @@
 "0x9216ECC0" = {}
 "0x9216ED08" = {}
 "0x9216EDAC" = { parent = 0x9216ECC8 }
+"0x9216EDB8" = {}
 "0x9216EDC4" = { parent = 0x9216ECC8 }
 "0x9216EEA0" = {}
 "0x92170CE8" = {}
@@ -168,6 +173,7 @@
 "0x9234D788" = {}
 "0x9234D7C4" = {}
 "0x9234D83C" = { parent = 0x9234D790 }
+"0x9234D848" = {}
 "0x9234D854" = { parent = 0x9234D790 }
 "0x9235EACC" = {}
 "0x9236B198" = {}

@@ -145,7 +145,13 @@ struct AppearanceCache {
   }
 };
 AppearanceCache g_appearance_cache;
-std::deque<std::string> g_notices;
+// `cosmetic` is only shown while Show Cosmetics is on. The unlock itself is
+// already saved either way.
+struct Notice {
+  std::string text;
+  std::string cosmetic;
+};
+std::deque<Notice> g_notices;
 Clock::time_point g_notice_started;
 
 constexpr unsigned LevelCost(unsigned level) {
@@ -649,16 +655,16 @@ void Record(Event event, int64_t challenge_day = 0, unsigned reward_id = 0,
   Apply(event, day, reward_id);
   if(event==Event::kMatch||event==Event::kChallenge)RefreshSharedXp(true);
   const auto rank = RankAt(EffectiveXp());
-  const auto add = [](std::string text) { g_notices.push_back(std::move(text)); };
+  const auto add = [](std::string cosmetic) { g_notices.push_back({{}, std::move(cosmetic)}); };
   if (rank.prestige > previous_rank.prestige) {
     g_progress.most_recent_badge=PrestigeBadgeName(rank.prestige);
     const auto title = rank.prestige == kMasterPrestige ? std::string("Master Prestige")
                                                         : "Prestige " + std::to_string(rank.prestige);
-    add("Congratulations, you've reached " + title + "!\n\n" +
-        std::string(PrestigeBadgeName(rank.prestige)) + " badge earned!");
+    g_notices.push_back({"Congratulations, you've reached " + title + "!",
+                         "\n\n" + std::string(PrestigeBadgeName(rank.prestige)) + " badge earned!"});
     add(std::string(PrestigeBadgeName(rank.prestige)) + " frame unlocked");
   } else if (rank.level > previous_rank.level) {
-    add("Level up! Level " + std::to_string(rank.level));
+    g_notices.push_back({"Level up! Level " + std::to_string(rank.level), {}});
   }
   if (new_reward) {
     if (const auto* reward = FindChallengeReward(reward_id)) {
@@ -794,7 +800,7 @@ bool RecordSeasonResult(uint64_t xuid, std::optional<bool> won) {
   if (!Append(Event::kSeasonResult, now, key, result)) return false;
   Apply(Event::kSeasonResult, key, result);
   if (g_progress.seasonal_progress[key] == rule.target) {
-    g_notices.push_back(std::string(rule.reward) + " nameplate unlocked");
+    g_notices.push_back({{}, std::string(rule.reward) + " nameplate unlocked"});
   }
   return true;
 }
@@ -1057,7 +1063,7 @@ void RecordAchievementCompletion() {
   SelectJournal(profile.signed_in ? profile.xuid : 0);
   if (!g_progress.all_achievements && Append(Event::kAchievementCompletion, now, 1)) {
     Apply(Event::kAchievementCompletion, 1);
-    g_notices.emplace_back("Full Deck Trophy badge earned!");
+    g_notices.push_back({{}, "Full Deck Trophy badge earned!"});
   }
 }
 void RecordProgressionChallenge(int64_t day, unsigned reward_id, ProgressionOwner owner) {
@@ -1065,6 +1071,7 @@ void RecordProgressionChallenge(int64_t day, unsigned reward_id, ProgressionOwne
 }
 
 ProgressionNotice CurrentProgressionNotice() {
+  const bool cosmetics = CosmeticsVisible();
   std::lock_guard lock(g_mutex);
   if (g_notices.empty()) return {};
   const auto now = Clock::now();
@@ -1072,10 +1079,15 @@ ProgressionNotice CurrentProgressionNotice() {
     g_notices.pop_front();
     g_notice_started = {};
   }
+  while (!cosmetics && !g_notices.empty() && g_notices.front().text.empty()) {
+    g_notices.pop_front();
+    g_notice_started = {};
+  }
   if (g_notices.empty()) return {};
   if (g_notice_started == Clock::time_point{}) g_notice_started = now;
   const float remaining = std::chrono::duration<float>(3s - (now - g_notice_started)).count();
-  return {g_notices.front(), std::clamp(remaining / 0.7f, 0.0f, 1.0f)};
+  const auto& notice = g_notices.front();
+  return {cosmetics ? notice.text + notice.cosmetic : notice.text, std::clamp(remaining / 0.7f, 0.0f, 1.0f)};
 }
 
 std::string FavoriteRecordedColor(const std::array<uint64_t, 4>& counts) {

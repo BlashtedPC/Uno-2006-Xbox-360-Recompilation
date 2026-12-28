@@ -61,7 +61,7 @@ The original Xbox 360 release of UNO had four downloadable theme decks:
 - Kameo Theme Deck
 - Street Fighter Theme Deck
 
-These decks are optional and aren’t included with the recompilation. If you have a lawfully acquired copy of a deck, add its files to your DLC folder. Open UNO’s in-game **Download Content** menu to check that the deck was detected. No DLC is required to play the base game.
+These decks are optional and aren’t included with the recompilation. If you have a lawfully acquired copy of a deck, add its files to your DLC folder, either loose or inside folders. Open UNO’s in-game **Download Content** menu to check that the deck was detected. No DLC is required to play the base game.
 
 - **RecompLauncher:** Open UNO’s game settings and click **Open DLC/Mods Folder**.
 - **Standalone on Windows:** Add the files to `C:\Users\yourusername\Documents\uno_2006\DLC/Mods`.

@@ -1,5 +1,6 @@
 #include "uno_download_content.h"
 #include "uno_dlc_paths.h"
+#include "uno_dlc_scan.h"
 #include "../thirdparty/rexglue_guide/src/uno_online_version.h"
 
 #include <algorithm>
@@ -34,16 +35,7 @@ constexpr std::string_view kOnlineDeckErrorMenu = "uno_online_deck_error";
 constexpr uint32_t kUnoTitle = 0x584107F3;
 constexpr auto& kDeckFiles = deck_payload::kCore;
 
-bool IsDeckDirectory(const fs::path& path) {
-  std::error_code ec;
-  if (!fs::is_directory(fs::symlink_status(path, ec))) return false;
-  for (const auto file : kDeckFiles) {
-    if (!fs::is_regular_file(fs::symlink_status(path / file, ec))) {
-      return false;
-    }
-  }
-  return true;
-}
+bool IsDeckDirectory(const fs::path& path) { return dlc_scan::IsDeck(path); }
 
 std::string FoldPath(std::string name) {
   for (char& ch : name) {
@@ -127,7 +119,9 @@ fs::path PrepareDeck(const fs::path& source, const fs::path& cache_root) {
 // UNO advertises the title ID and ThemeInfo's OfferID as a single 64-bit value.
 struct DeckIdentity { uint64_t id; std::string fingerprint; std::string swf; };
 std::optional<DeckIdentity> ReadDeckIdentity(const fs::path& directory) {
-  std::ifstream xml(directory / "UnoTheme.xml", std::ios::binary);
+  const auto theme = deck_payload::FindFile(directory, "UnoTheme.xml");
+  if (!theme) return {};
+  std::ifstream xml(*theme, std::ios::binary);
   std::string prefix(65536, '\0');
   xml.read(prefix.data(), static_cast<std::streamsize>(prefix.size()));
   prefix.resize(static_cast<size_t>(xml.gcount()));
@@ -160,7 +154,9 @@ std::optional<DeckIdentity> ReadDeckIdentity(const fs::path& directory) {
 
   std::string hashes;
   for (const auto file : kDeckFiles) {
-    const auto hash = rex::HashFile(directory / file);
+    const auto input = deck_payload::FindFile(directory, file);
+    if (!input) return {};
+    const auto hash = rex::HashFile(*input);
     if (hash.empty()) return {};
     hashes += hash;
   }
@@ -342,40 +338,27 @@ void DownloadContent::Scan() {
   if (create_error) scan_error_ = "Unable to initialize DLC/Mods. " + create_error.message();
 
   // Preferred platform folder first, other platform spelling second, then
-  // original direct DLC children. Preserve legacy files in place and never
-  // treat the Mods container itself as a deck.
-  const auto scan = [&](const fs::path& dir, bool legacy) {
-    std::error_code ec;
-    if (!fs::is_directory(dir, ec)) return;
-    std::vector<Pack> found;
-    const fs::directory_iterator end;
-    for (fs::directory_iterator it(dir, ec); !ec && it != end; it.increment(ec)) {
-      std::error_code entry_error;
-      const auto status = it->symlink_status(entry_error);
-      if (entry_error || fs::is_symlink(status)) continue;
-      const auto filename = rex::string::PathToUTF8(it->path().filename());
-      if ((legacy && fs::is_directory(status) && dlc_paths::SkipLegacyContainer(it->path(),folders)) ||
-          filename == "dlc-selection.txt" || filename.starts_with("dlc-selection.txt.")) continue;
-      if (IsDeckDirectory(it->path())) {
-        found.push_back({filename, filename, true, "Not loaded", it->path()});
-      } else if (fs::is_regular_file(status)) {
-        const auto metadata = uno_stfs::StfsReader::MarketplaceDisplayName(it->path(), kUnoTitle);
-        if (!metadata) {
-          found.push_back({filename, filename, false, "Unsupported file", it->path()});
-          continue;
-        }
-        std::string title(rex::string::Trim(rex::string::ToUTF8(*metadata)));
+  // original direct DLC children. Files stay where the player put them.
+  for (const auto& folder : dlc_paths::Existing(folders)) {
+    std::string error;
+    try {
+      const auto skip = [&](const fs::path& path) {
+        return folder.legacy && dlc_paths::SkipLegacyContainer(path, folders);
+      };
+      for (const auto& item : dlc_scan::Scan(folder.path, kUnoTitle, skip, error)) {
+        const bool top = item.path == folder.path;
+        const auto filename = rex::string::PathToUTF8(top ? item.path.filename() : item.path.lexically_relative(folder.path));
+        std::string title(rex::string::Trim(rex::string::ToUTF8(item.archive_name)));
         if (title == "35th Anniversary Deck") title = "35th Anniversary Deck Pack";
-        found.push_back({filename, title.empty() ? filename : std::move(title), true, "Not loaded", it->path()});
-      } else if (fs::is_directory(status)) {
-        found.push_back({filename, filename, false, "Unsupported folder", it->path()});
+        if (title.empty()) title = top ? "Deck files in " + filename : filename;
+        packs_.push_back({filename, std::move(title), item.candidate,
+                          item.candidate ? "Not loaded" : item.problem, item.path});
       }
+    } catch (const std::exception& failure) {
+      error = "Unable to read all of DLC/Mods. " + std::string(failure.what());
     }
-    std::ranges::sort(found, {}, &Pack::filename);
-    for (auto& item : found) packs_.push_back(std::move(item));
-    if (ec && scan_error_.empty()) scan_error_ = "Unable to read the DLC/Mods folders. " + ec.message();
-  };
-  for(const auto& folder:dlc_paths::Existing(folders))scan(folder.path,folder.legacy);
+    if (scan_error_.empty()) scan_error_ = error;
+  }
 }
 
 void DownloadContent::Draw(rexglue_guide::Menu& menu) {
@@ -387,7 +370,7 @@ void DownloadContent::Draw(rexglue_guide::Menu& menu) {
   }
   if (!scan_error_.empty()) menu.Text(scan_error_, Tone::kError);
   if (!load_error_.empty()) menu.Text(load_error_, Tone::kError);
-  menu.Text("Add a UNO Xbox 360 deck archive or an unpacked deck folder to DLC/Mods. Older files in the other DLC folder layout still work.");
+  menu.Text("Put UNO Xbox 360 deck files in DLC/Mods, either loose or inside folders. Older files in the other DLC folder layout still work.");
   menu.Text("DLC/Mods Folder: " + rex::string::PathToUTF8(dlc_paths::For(root_).preferred), Tone::kDim);
   menu.Text("Decks in this folder load automatically. Restart UNO after adding or removing a deck.");
 }
