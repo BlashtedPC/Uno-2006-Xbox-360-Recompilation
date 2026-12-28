@@ -293,7 +293,7 @@ void GuideDialog::PlayerGameRows(std::vector<Row>& rows, Page& page) {
     return;
   }
   const bool uno_achievements_only = title_id == "584107F3";
-  if (!f.error.empty() && f.value.achievements.empty() && (uno_achievements_only || f.value.boards.empty())) {
+  if (!f.error.empty() && f.value.achievements.empty()) {
     rows.push_back({.label = "Couldn't load the game", .sub = f.error, .disabled = true});
     return;
   }
@@ -303,14 +303,6 @@ void GuideDialog::PlayerGameRows(std::vector<Row>& rows, Page& page) {
   std::map<uint32_t, rex::Achievement> local;
   if (auto* kernel = running ? REX_RUNTIME() : nullptr) {
     for (const auto& a : kernel->GetAchievementManager().ListAchievements()) local[a.id] = a;
-  }
-  if (!uno_achievements_only) for (const BoardPlace& b : f.value.boards) {
-    Row row{.label = b.name,
-            .sub = "#" + std::to_string(b.rank) + " of " + std::to_string(b.total),
-            .detail = FormatScore(std::llround(b.rating)),
-            .glyph = Glyph::kPeople};
-    if (running) row.activate = [this, b] { Push({PageKind::kLeaderboard, b.name, std::to_string(b.id)}); };
-    rows.push_back(std::move(row));
   }
   for (const AchievementRecord& a : f.value.achievements) {
     Row row{.label = a.label, .sub = AchievementDate(a.unlocked), .detail = std::to_string(a.gamerscore) + " G"};

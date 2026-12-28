@@ -506,6 +506,32 @@ void Apply(Event event, int64_t day, unsigned reward_id = 0) {
   }
 }
 
+// Holiday unlocks in this player's other histories on this install: offline
+// play, the pre-device account journal, and the account's synced devices.
+unsigned HolidaysElsewhere(uint64_t xuid) {
+  const auto scan=[](const std::filesystem::path& file){
+    unsigned mask=0;
+    std::ifstream input(file);
+    for (std::string line; std::getline(input, line);) {
+      std::istringstream row(line);
+      char event=0; int64_t utc=0, day=0;
+      if ((row >> event >> utc >> day) && utc > 0 && day > 0 &&
+          (event == char(Event::kPlay) || event == char(Event::kMatch))) mask |= HolidayMask(day);
+    }
+    return mask;
+  };
+  unsigned mask=scan(g_root / "offline.log");
+  if (!xuid) return mask;
+  mask |= scan(g_root / (std::to_string(xuid) + ".log"));
+  std::error_code error;
+  for (std::filesystem::directory_iterator it(g_root / "Devices" / std::to_string(xuid), error), end;
+       !error && it != end; it.increment(error)) {
+    std::error_code file_error;
+    if (it->path().extension() == ".log" && it->is_regular_file(file_error)) mask |= scan(it->path());
+  }
+  return mask;
+}
+
 void SelectJournal(uint64_t xuid) {
   if (g_xp_owner==xuid && !g_journal.empty()){RefreshSharedXp();return;}
   auto path = g_root / (xuid ? std::to_string(xuid) + ".log" : "offline.log");
@@ -526,6 +552,7 @@ void SelectJournal(uint64_t xuid) {
   ++g_appearance_revision;g_appearance_cache.valid=false;
   g_notices.clear();
   g_notice_started = {};
+  g_progress.holidays = HolidaysElsewhere(xuid);  // before replay, so equips of them apply
   std::ifstream input(g_journal);
   for (std::string line; std::getline(input, line);) {
     if(input.eof())break; // no terminating newline: interrupted record

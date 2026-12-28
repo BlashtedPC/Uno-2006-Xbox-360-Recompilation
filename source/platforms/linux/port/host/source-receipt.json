@@ -2,7 +2,7 @@
   "baseline": "UNO 2.0 Linux R67 authored source; 0.16 native SDK and verified shared timing/UI changes",
   "source_scope": "Player-built locally; no generated guest code or bundled title",
   "actual_cross_linux_title_proof_sha256": "b8b365c64f499782601839729deefb7d717d5f325e3cc65887776c7661461ce5",
-  "sdk_016_archive_sha256": "a2b1e5723d8a6cd65abe85e71c4b8abdefddd49e3e18b1d93333a581493a64a9",
+  "sdk_016_archive_sha256": "9a68d909557e9f32d599cf569317d232542b7b18b61b2f7e172d41db943371f7",
   "generated_game_code": false,
   "compiled_title_bundled": false,
   "note": "Technical candidate; native Linux gameplay/physical hardware not independently available, source and vendor redistribution review separate."

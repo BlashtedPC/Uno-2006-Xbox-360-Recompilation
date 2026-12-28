@@ -19,8 +19,8 @@ from uno_sdk016_linux import SDK_RUNTIME_MODULES, read_policy, runtime_pins, ver
 from pathlib import Path
 
 BUNDLE = Path(__file__).resolve().parent.parent
-VERSION = "2.0.3"
-INSTALL_REVISION = "2.0.3-x86_64-sdk016-r1"
+VERSION = "2.0.4"
+INSTALL_REVISION = "2.0.4-x86_64-sdk016-r1"
 INPUTS = {
     "game/default.xex": "59b20f599ad6adeec432db533f05f752dc92c4c01e2f6d6c6b382dcf962221a7",
     "game/Uno.xzp": "1f5af8ff9731b943c75f9ac0d9b204737a039cd97f29127b809332f42091f5ae",

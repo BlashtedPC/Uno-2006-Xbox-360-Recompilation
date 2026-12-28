@@ -26,8 +26,15 @@ class GuideSettings015 {
  struct Row {const char* group;const char* label;const char* key;};
  static constexpr Row rows_[]{
  {"Display","Show Cosmetics","uno.show_cosmetics"},{"Display","Show FPS","uno.show_fps"},{"Display","Card Counter","uno.card_counter"},
- 
- 
+ {"Display","Show Clock","uno.show_clock"},
+ {"Display","Show Daily Ticker","uno.show_ticker"},
+ {"Display","Show Active Matches","uno.show_active_matches"},
+ {"Display","Show Welcome Message","uno.show_welcome"},
+ {"Display","Show Credits","uno.show_credits"},
+ {"Display","Show Weekend Challenge","uno.show_weekend_challenge"},
+ {"Display","Show Seasonal Challenge","uno.show_seasonal_challenge"},
+ {"Display","Show Unlock Notifications","uno.show_unlock_notices"},
+ {"Display","Render resolution","uno.render_resolution"},
   
  
  
@@ -120,6 +127,13 @@ class GuideSettings015 {
    if(!Editable(f)){menu.Button(name,{.detail=value,.disabled=true,.hint="Set at startup"});return;}
    auto set=[&](std::string v){if(v==f.GetText())draft_.erase(r.key);else draft_[r.key]=std::move(v);};
    if(type==rex::SettingType::kBool){bool b=value=="true"||value=="1";if(menu.Toggle(name,&b))set(b?"true":"false");return;}
+   if(std::string_view(r.key)=="uno.render_resolution"){
+     static const std::vector<std::string> modes{"720p","1080p","1440p","4K","5K","8K"};
+     int i=int(std::find(modes.begin(),modes.end(),value)-modes.begin());
+     if(i>=int(modes.size()))i=0;
+     if(menu.Choice(name,&i,modes)&&i>=0&&size_t(i)<modes.size())set(modes[i]);
+     return;
+   }
    if(std::string_view(r.key)=="gpu.resolution_scale_x"){
      const auto y=REX_SETTINGS().Find("gpu.resolution_scale_y");
      if(!y)return;

@@ -154,7 +154,7 @@
     ],
     "done": [
       "{data}/uno-local-v200/install-ready.txt",
-      "{data}/uno-local-v200/bundle-dffbf730cbfdcc4a28d6654b6072bc6bbcd3c60cc27dbc8dbece7b2be520657a.ready",
+      "{data}/uno-local-v200/bundle-6f805830fa237dfc0db9c2c5df6e3416f8c309976797414c061b3b9add2172af.ready",
       "{data}/uno-local-v200/bin/uno_2006_tu5.exe",
       "{data}/uno-local-v200/bin/rexapp.dll",
       "{data}/uno-local-v200/bin/rexapu-sdl3.dll",
@@ -225,6 +225,228 @@
       ],
       "defaults": {
         "uno/show_fps": "true"
+      }
+    },
+    {
+      "id": "render_resolution",
+      "label": "Render resolution",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "720p",
+          "set": {
+            "uno/render_resolution": "\"720p\""
+          }
+        },
+        {
+          "label": "1080p",
+          "set": {
+            "uno/render_resolution": "\"1080p\""
+          }
+        },
+        {
+          "label": "1440p",
+          "set": {
+            "uno/render_resolution": "\"1440p\""
+          }
+        },
+        {
+          "label": "4K",
+          "set": {
+            "uno/render_resolution": "\"4K\""
+          }
+        },
+        {
+          "label": "5K",
+          "set": {
+            "uno/render_resolution": "\"5K\""
+          }
+        },
+        {
+          "label": "8K",
+          "set": {
+            "uno/render_resolution": "\"8K\""
+          }
+        }
+      ],
+      "defaults": {
+        "uno/render_resolution": "\"720p\""
+      }
+    },
+    {
+      "id": "show_clock",
+      "label": "Show Clock",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_clock": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_clock": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_clock": "true"
+      }
+    },
+    {
+      "id": "show_ticker",
+      "label": "Show Daily Ticker",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_ticker": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_ticker": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_ticker": "true"
+      }
+    },
+    {
+      "id": "show_active_matches",
+      "label": "Show Active Matches",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_active_matches": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_active_matches": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_active_matches": "true"
+      }
+    },
+    {
+      "id": "show_welcome",
+      "label": "Show Welcome Message",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_welcome": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_welcome": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_welcome": "true"
+      }
+    },
+    {
+      "id": "show_credits",
+      "label": "Show Credits",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_credits": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_credits": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_credits": "true"
+      }
+    },
+    {
+      "id": "show_weekend_challenge",
+      "label": "Show Weekend Challenge",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_weekend_challenge": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_weekend_challenge": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_weekend_challenge": "true"
+      }
+    },
+    {
+      "id": "show_seasonal_challenge",
+      "label": "Show Seasonal Challenge",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_seasonal_challenge": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_seasonal_challenge": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_seasonal_challenge": "true"
+      }
+    },
+    {
+      "id": "show_unlock_notices",
+      "label": "Show Unlock Notifications",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_unlock_notices": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_unlock_notices": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_unlock_notices": "true"
       }
     },
     {
@@ -976,6 +1198,15 @@
         "uno/show_cosmetics": "true",
         "uno/show_fps": "true",
         "uno/card_counter": "false",
+        "uno/render_resolution": "\"720p\"",
+        "uno/show_clock": "true",
+        "uno/show_ticker": "true",
+        "uno/show_active_matches": "true",
+        "uno/show_welcome": "true",
+        "uno/show_credits": "true",
+        "uno/show_weekend_challenge": "true",
+        "uno/show_seasonal_challenge": "true",
+        "uno/show_unlock_notices": "true",
         "ui/fullscreen": "true",
         "gpu/driver": "\"d3d12\"",
         "gpu/resolution_scale_x": "1",

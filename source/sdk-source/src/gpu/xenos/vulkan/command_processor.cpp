@@ -14,6 +14,7 @@
 #include <bit>
 #include <cstdint>
 #include <cstring>
+#include <filesystem>
 #include <iterator>
 #include <mutex>
 #include <span>
@@ -27,6 +28,7 @@
 #include <glslang/Public/ShaderLang.h>
 #include <glslang/build_info.h>
 #include <rex/assert.h>
+#include <rex/settings_registry.h>
 #include <rex/platform/perf.h>
 #include <rex/bit.h>
 #include <rex/logging/log_category.h>
@@ -311,6 +313,8 @@ void VulkanCommandProcessor::InvalidateGPUMemory() {
 
 void VulkanCommandProcessor::InitializeShaderStorage(const std::filesystem::path& cache_root,
                                                      u32 title_id, bool blocking) {
+  storage_root_ = cache_root;
+  storage_title_id_ = title_id;
   CommandProcessor::InitializeShaderStorage(cache_root, title_id, blocking);
   pipeline_cache_->InitializeShaderStorage(cache_root, title_id, blocking);
 }
@@ -544,8 +548,9 @@ bool VulkanCommandProcessor::SetupContext() {
   u32 shared_memory_binding_count = UINT32_C(1) << shared_memory_binding_count_log2;
 
   u32 draw_resolution_scale_x, draw_resolution_scale_y;
+  GetWantedDrawResolutionScale(applied_scale_x_, applied_scale_y_);
   bool draw_resolution_scale_not_clamped = TextureCache::GetConfigDrawResolutionScale(
-      GetGraphicsDriver().GetResolutionScaleX(), GetGraphicsDriver().GetResolutionScaleY(),
+      applied_scale_x_, applied_scale_y_,
       draw_resolution_scale_x, draw_resolution_scale_y);
   if (!draw_resolution_scale_not_clamped) {
     REXGPU_WARN(
@@ -2473,6 +2478,43 @@ void VulkanCommandProcessor::IssueSwap([[maybe_unused]] u32 frontbuffer_ptr, u32
 
   // The frame ends even without presenting, otherwise per frame resources leak.
   EndSubmission(true);
+  ApplyRenderResolution();
+}
+
+void VulkanCommandProcessor::GetWantedDrawResolutionScale(u32& scale_x, u32& scale_y) const {
+  if (const auto choice = REX_SETTINGS().Find("uno.render_resolution")) {
+    const std::string value = choice.value()->GetText();
+    scale_x = value == "8K" ? 6 : value == "5K" ? 4 : value == "4K" ? 3
+              : (value == "1440p" || value == "1080p") ? 2 : 1;
+    scale_y = scale_x;
+    return;
+  }
+  scale_x = GetGraphicsDriver().GetResolutionScaleX();
+  scale_y = GetGraphicsDriver().GetResolutionScaleY();
+}
+
+void VulkanCommandProcessor::ApplyRenderResolution() {
+  u32 wanted_x, wanted_y;
+  GetWantedDrawResolutionScale(wanted_x, wanted_y);
+  if ((wanted_x == applied_scale_x_ && wanted_y == applied_scale_y_) || submission_open_) return;
+  REXGPU_INFO("Changing the draw resolution scale to {}x{}", wanted_x, wanted_y);
+  const std::vector<u32> vertex = last_ucode_[0], pixel = last_ucode_[1];
+  const bool had_vertex = active_vertex_shader_ != nullptr;
+  const bool had_pixel = active_pixel_shader_ != nullptr;
+  ShutdownContext();
+  active_vertex_shader_ = nullptr;
+  active_pixel_shader_ = nullptr;
+  if (!SetupContext()) {
+    REXGPU_ERROR("The renderer could not restart at the new resolution");
+    return;
+  }
+  if (!storage_root_.empty()) InitializeShaderStorage(storage_root_, storage_title_id_, false);
+  if (had_vertex && !vertex.empty()) {
+    active_vertex_shader_ = LoadShader(xenos::ShaderType::kVertex, 0, vertex.data(), u32(vertex.size()));
+  }
+  if (had_pixel && !pixel.empty()) {
+    active_pixel_shader_ = LoadShader(xenos::ShaderType::kPixel, 0, pixel.data(), u32(pixel.size()));
+  }
 }
 
 bool VulkanCommandProcessor::PushBufferMemoryBarrier(
@@ -3120,6 +3162,8 @@ void VulkanCommandProcessor::OnPrimaryBufferEnd() {
 Shader* VulkanCommandProcessor::LoadShader(xenos::ShaderType shader_type,
                                            [[maybe_unused]] u32 guest_address,
                                            const u32* host_address, u32 dword_count) {
+  auto& last = last_ucode_[shader_type == xenos::ShaderType::kPixel];
+  if (host_address != last.data()) last.assign(host_address, host_address + dword_count);
   return pipeline_cache_->LoadShader(shader_type, host_address, dword_count);
 }
 

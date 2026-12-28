@@ -180,9 +180,6 @@ void GuideDialog::GamesRows(std::vector<Row>& rows, Page&) {
     rows.push_back({.label = "Progression", .glyph = Glyph::kTrophy,
                     .activate = [this] { Push({PageKind::kUnoProgression, "Progression"}); }});
   }
-  rows.push_back(NeedSignIn({.label = "Leaderboards",
-                             .glyph = Glyph::kPeople,
-                             .activate = [this] { Push({PageKind::kLeaderboards, "Leaderboards"}); }}));
   rows.push_back(NeedSignIn({.label = "Games Played", .glyph = Glyph::kTrophy, .activate = [this] {
                                Push({PageKind::kPlayerGames, "Games Played", backend_->me().gamertag});
                              }}));

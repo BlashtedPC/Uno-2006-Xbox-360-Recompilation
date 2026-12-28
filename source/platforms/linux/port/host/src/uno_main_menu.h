@@ -45,6 +45,7 @@ class MainMenuDialog final : public rex::ui::DialogBase, private rex::ui::IUIEve
   int previous_deadzone_percent_=-1;
   bool capture_mouse_=true,capture_keyboard_=true;
   bool escape_owned_ = false;
+  bool escape_as_back_ = false;  // Escape is being passed on as Back
   std::atomic_bool volume_mouse_owned_{false},volume_mouse_suppressed_{false};
   rexglue_guide::ui::Textures prompt_textures_;
   LiveSettingsFile live_config_;

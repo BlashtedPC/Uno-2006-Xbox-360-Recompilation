@@ -17,9 +17,9 @@
 
 namespace uno_update {
 
-inline constexpr std::string_view kVersion = "2.0.3";
+inline constexpr std::string_view kVersion = "2.0.4";
 using Version = std::array<unsigned, 3>;
-inline constexpr Version kCurrent{2, 0, 3};
+inline constexpr Version kCurrent{2, 0, 4};
 
 inline std::optional<Version> ParseVersion(std::string_view tag) {
   if (!tag.starts_with('v')) return std::nullopt;

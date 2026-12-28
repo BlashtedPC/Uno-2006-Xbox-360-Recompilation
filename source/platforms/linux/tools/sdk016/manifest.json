@@ -6,8 +6,8 @@
   "cli": "0.16.0.0-dev.unknown",
   "archive": {
     "name": "ReXGlue-0.16-Linux-SDK.zip",
-    "size": 15421055,
-    "sha256": "a2b1e5723d8a6cd65abe85e71c4b8abdefddd49e3e18b1d93333a581493a64a9"
+    "size": 15310143,
+    "sha256": "9a68d909557e9f32d599cf569317d232542b7b18b61b2f7e172d41db943371f7"
   },
   "source_receipt_sha256": "a5f8900669f54c86b60ebb9e0886a19eb0701160cc5ed8ea71b61e529fa4c251",
   "files": {
@@ -2968,8 +2968,8 @@
       "size": 922632
     },
     "lib/librexgpu-xenos-vulkan.so": {
-      "sha256": "af2938343b57ce1156c1bdfe38741710e6ccfc921bde45843f187f0b40fb8932",
-      "size": 7357368
+      "sha256": "9a466425e6fab3c632091ac020593ad2d7ab33f261b2bd6cc5372a6e6a23973a",
+      "size": 7517384
     },
     "lib/librexgpu.so": {
       "sha256": "fbf333473d63aa43cf6c928f18d9887623d56310934bf73b1401ceff7b944e25",

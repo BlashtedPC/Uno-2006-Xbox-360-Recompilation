@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "uno-linux-sdk016-vr-qualified",
   "sdk": "0.16.0",
-  "sdk_archive_sha256": "a2b1e5723d8a6cd65abe85e71c4b8abdefddd49e3e18b1d93333a581493a64a9",
+  "sdk_archive_sha256": "9a68d909557e9f32d599cf569317d232542b7b18b61b2f7e172d41db943371f7",
   "build_receipt_sha256": "cedf3e170b1d10195339bd562453e06d0969e0464f10ec18311ff6834e5c1e92",
   "sha256": {
     "libuno-vr.so": "91fe8bb098cfc5c36d4500f61a87f4e4fc4e976d368f117407053b15be210c1a"

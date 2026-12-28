@@ -56,6 +56,7 @@
 
 #include <imgui.h>
 #include <SDL3/SDL_gamepad.h>
+#include <SDL3/SDL_video.h>
 #include <rl_achievements.h>
 #include <rex/settings_registry.h>
 #include <rex/kernel/object/object_table.h>
@@ -86,7 +87,8 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_cosmetics,true,"Display earned cosmetics");
   REX_SETTING(bool, show_other_avatars,true,"Display compatible avatar portraits");
   REX_SETTING(bool, hide_remote_video,false,"Disable receiving webcam video from other players");
-  REX_SETTING(bool, video_chat,true,"Allow webcam preview and video chat");
+  REX_SETTING(std::string, render_resolution,"720p","Render resolution: 720p, 1080p, 1440p, 4K, 5K or 8K");
+  REX_SETTING(bool, video_chat,false,"Allow webcam preview and video chat");
   REX_SETTING(bool, video_friends_only,false,"Limit webcam video to RexLiveless friends");
   REX_SETTING(int32_t, controller_deadzone_percent,0,"Controller left-stick deadzone (%)",rex::Range{0,99});
   REX_SETTING(bool, gamecube_enabled,true,"Enable compatible GameCube USB adapter and WaveBird ports",rex::kRequiresRestart);
@@ -98,6 +100,14 @@ class MenuSettings final: public rex::SettingOwner {
 #endif
   REX_SETTING(bool, card_lightbar,true,"Match PS4 and PS5 light bars to selected card");
   REX_SETTING(bool, show_fps,true,"Show frame rate next to clock");
+  REX_SETTING(bool, show_clock,true,"Show Clock");
+  REX_SETTING(bool, show_ticker,true,"Show Daily Ticker");
+  REX_SETTING(bool, show_active_matches,true,"Show Active Matches");
+  REX_SETTING(bool, show_welcome,true,"Show Welcome Message");
+  REX_SETTING(bool, show_credits,true,"Show Credits");
+  REX_SETTING(bool, show_weekend_challenge,true,"Show Weekend Challenge");
+  REX_SETTING(bool, show_seasonal_challenge,true,"Show Seasonal Challenge");
+  REX_SETTING(bool, show_unlock_notices,true,"Show Unlock Notifications");
   REX_SETTING(bool, card_counter,false,"Show local hand count during a match");
   REX_SETTING(bool, discord_presence,true,"Share only coarse UNO activity with Discord");
   REX_SETTING(std::string, lobby_start_key,"Enter","Start game in lobby");
@@ -1267,9 +1277,9 @@ CommunityEvent GetCommunityEvent(std::time_t now) {
   const auto week = floor<weeks>(today - first_friday).count();
   const auto count = static_cast<int64_t>(challenges.size());
   const auto challenge = static_cast<size_t>((week % count + count) % count);
-  const bool live = local.tm_hour >= 18;
-  return {live ? std::string_view{"Live"} : kEventDays[day_index],
-          &challenges[challenge], today.time_since_epoch().count(), live};
+  // Only a running challenge is shown; there is no preview of an upcoming one.
+  if (local.tm_hour < 18) return {};
+  return {"Live", &challenges[challenge], today.time_since_epoch().count(), true};
 }
 
 std::mutex g_event_progress_mutex;
@@ -2655,7 +2665,7 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
     if (input.keyboard) {
       const auto binding = display_scene == kGameLobbyVtable && position == 5 ?
           "uno_lobby_start_key" : bindings[position];
-      draw_label(position == 1 && DesktopEscapeBack(display_scene) ? "Esc" :
+      draw_label(position == 1 && display_scene != kMatchVtable ? "Esc" :
                  PrimaryKeyLabel(binding), x, y);
     } else {
       if (lobby_bumper && is_switch && textures.KeyIcon(nintendo[position])) {
@@ -2976,7 +2986,27 @@ void DrawCardCounter(const ImGuiViewport& viewport,uint64_t scene) {
   draw->AddText(font,font_size,{start.x+pad,start.y+(height-font_size)*.5f},kPanelGold,label.c_str());
 }
 
+// The player's show/hide switch for one on-screen element.
+// Size of the clock, ticker and info panels: smaller when the game is in a window.
+float HudWindowScale() {
+#if defined(UNO_ANDROID_PORT)
+  return 1.0f;
+#else
+  int count = 0;
+  SDL_Window** windows = SDL_GetWindows(&count);
+  const bool windowed = windows && count > 0 && !(SDL_GetWindowFlags(windows[0]) & SDL_WINDOW_FULLSCREEN);
+  SDL_free(windows);
+  return windowed ? 0.7f : 1.0f;
+#endif
+}
+
+bool HudShown(const char* setting) { return uno::menu015::Text(setting) != "false"; }
+
 void DrawClock(const ImGuiViewport& viewport, bool show_ticker, bool show_clock) {
+  show_ticker = show_ticker && HudShown("uno_show_ticker");
+  const bool fps = show_clock && HudShown("uno_show_fps");
+  const bool time = show_clock && HudShown("uno_show_clock");
+  show_clock = fps || time;
   const auto now = std::time(nullptr);
   static std::time_t previous_minute = -1;
   static std::string clock;
@@ -2986,7 +3016,7 @@ void DrawClock(const ImGuiViewport& viewport, bool show_ticker, bool show_clock)
   }
   if (!show_ticker && (!show_clock || clock.empty())) return;
 
-  const float scale = std::clamp(viewport.Size.y / 540.0f, 0.6f, 4.0f);
+  const float scale = std::clamp(viewport.Size.y / 540.0f, 0.6f, 4.0f) * HudWindowScale();
   const float inset = 16.0f * scale;
   const float pad_x = 9.0f * scale;
   const float pad_y = 4.0f * scale;
@@ -3007,9 +3037,11 @@ void DrawClock(const ImGuiViewport& viewport, bool show_ticker, bool show_clock)
   const std::optional<unsigned> rate = guest_rate && presentation_rate
       ? std::optional<unsigned>(std::min(*guest_rate, *presentation_rate))
       : std::nullopt;
-  const std::string text = (uno::menu015::Text("uno_show_fps")=="true")
-      ? clock + (rate ? "  |  " + std::to_string(*rate) + " FPS" : "  |  -- FPS")
-      : clock;
+  std::string text = time ? clock : std::string();
+  if (fps) {
+    if (!text.empty()) text += "  |  ";
+    text += rate ? std::to_string(*rate) + " FPS" : "-- FPS";
+  }
   const auto size = font->CalcTextSizeA(font_size, FLT_MAX, 0, text.c_str());
   const ImVec2 start{edge.x - size.x - 2 * pad_x, edge.y};
   const float height = font_size + 2 * pad_y;
@@ -3138,7 +3170,9 @@ void DrawSeasonalChallenge(const ImGuiViewport& viewport, ImVec2 edge, float wid
 
 void DrawChallengeStack(const ImGuiViewport& viewport, ImVec2 edge, float width, float scale,
                         bool show_challenge, const ProgressionNotice& notice, bool show_season = false) {
-  if (!notice.text.empty()) {
+  show_challenge = show_challenge && HudShown("uno_show_weekend_challenge");
+  show_season = show_season && HudShown("uno_show_seasonal_challenge");
+  if (!notice.text.empty() && HudShown("uno_show_unlock_notices")) {
     auto* font = rexglue_guide::ui::Semibold();
     const float size = 11 * scale;
     const float pad_x = 6 * scale;
@@ -4053,6 +4087,10 @@ void DrawLobbyCosmetics(const ImGuiViewport& viewport, rexglue_guide::ui::Textur
   }
 }
 
+// Where the signed-out wheel was last drawn on the match table (UI thread only).
+struct OfflineWheel {bool valid=false; ImVec2 lo,hi; ImU32 light=0,dark=0;};
+OfflineWheel g_offline_wheel;
+
 bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
                           rexglue_guide::ui::Textures& textures) {
   std::array<MatchGamerpic, 4> gamer_tiles;
@@ -4080,6 +4118,7 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
   const ImVec2 origin{viewport.Pos.x + (viewport.Size.x - 960 * scale) / 2,
                       viewport.Pos.y + (viewport.Size.y - 540 * scale) / 2};
   bool local_avatar_drawn = false;
+  g_offline_wheel.valid = false;
   std::array<std::string_view,4> peer_tags{};
   for (size_t seat = 0; seat < gamer_tiles.size(); ++seat) {
     if (seat != local_seat && gamer_tiles[seat].corner && !gamer_tiles[seat].gamertag.empty() &&
@@ -4148,6 +4187,7 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
             for (size_t i=0;i<seats.size();++i)
               if (!used[i]) { light=seats[i].light; dark=seats[i].dark; break; }
           draw.AddRectFilledMultiColor(lo,hi,light,light,dark,dark);
+          g_offline_wheel={true,lo,hi,light,dark};
           if (const auto wheel=textures.Picture("uno-default-wheel",wheel_file)) {
             draw.AddImage(wheel,lo,hi);
           }
@@ -4690,11 +4730,23 @@ bool MainMenuDialog::VolumeStagePointer(const rex::InputEvent& event,float& x,fl
   y=(event.y-(height_-540.f*scale)*.5f)/scale;
   return std::isfinite(x)&&std::isfinite(y);
 }
+// The player's own Back key, which Escape stands in for on menus.
+rex::VirtualKey BackKey() {
+  if (const auto setting = REX_SETTINGS().Find("hid.keybind_b")) {
+    if (const auto chords = rex::ParseKeyChordList(setting.value()->GetText()); chords && !chords->empty())
+      return chords->front().key;
+  }
+  return rex::VirtualKey::kBack;
+}
 void MainMenuDialog::OnInputEvent(rex::InputEvent& event) {
   using Type=rex::InputEvent::Type;
   if(event.type==Type::kResize){width_=float(event.width);height_=float(event.height);return;}
   if(event.type==Type::kFocusLost){OnLostFocus();return;}
-  if(event.type==Type::kKeyUp && event.key==rex::VirtualKey::kEscape){if(std::exchange(escape_owned_,false))event.handled=true;return;}
+  if(event.type==Type::kKeyUp && event.key==rex::VirtualKey::kEscape){
+    if(std::exchange(escape_owned_,false))event.handled=true;
+    if(std::exchange(escape_as_back_,false))event.key=BackKey();
+    return;
+  }
   if(event.type==Type::kButtonUp && event.button==rex::MouseButton::kLeft && volume_mouse_owned_.exchange(false)){
     // SDL3 may report stale button-up coordinates after the UI acquires or releases capture.
     // Commit the last actual motion sample; release must not move the slider again.
@@ -4704,11 +4756,18 @@ void MainMenuDialog::OnInputEvent(rex::InputEvent& event) {
     if(volume_mouse_owned_.exchange(false))CancelVolumeSliderPointer();return;
   }
   if(event.type==Type::kKeyDown && event.key==rex::VirtualKey::kEscape){
-    if(event.repeat){if(escape_owned_)event.handled=true;return;}
-    escape_owned_=false;
+    if(event.repeat){if(escape_owned_)event.handled=true;if(escape_as_back_)event.key=BackKey();return;}
+    escape_owned_=false;escape_as_back_=false;
     if(event.modifiers!=rex::KeyModifiers::kNone||capture_keyboard_)return;
     const auto scene=g_pointer_scene.load(std::memory_order_relaxed);const auto vtable=uint32_t(scene>>32);
-    if(!DesktopEscapeBack(vtable))return;
+    // Menus treat Start as Select, so pass Escape on as Back everywhere except
+    // the match table, where it still pauses.
+    if(!DesktopEscapeBack(vtable)){
+      if(vtable!=kMatchVtable&&(LayoutFor(vtable)||DesktopMenuGlyphs(vtable))){
+        escape_as_back_=true;event.key=BackKey();
+      }
+      return;
+    }
     std::lock_guard lock(g_native_prompt_mutex);constexpr size_t kBackPrompt=1;
     // Consume Escape on the exact known back/cancel screens even if their
     // first native prompt sample is pending. Otherwise the guest keyboard
@@ -4797,6 +4856,16 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     return flag&&std::string_view(flag)=="1";
   }();
   if(perf_trace){
+    // The game loop's own rate on every screen: the FPS overlay shows the lower of this and the drawn rate.
+    static auto loop_at=std::chrono::steady_clock::now();
+    static uint64_t loop_frames=0;static unsigned loop_draws=0;
+    ++loop_draws;
+    if(const auto now=std::chrono::steady_clock::now();now-loop_at>=std::chrono::seconds(5)){
+      const double seconds=std::chrono::duration<double>(now-loop_at).count();
+      const uint64_t frames=guest_frame_count.load(std::memory_order_relaxed);
+      REXSYS_INFO("UNO loop rate: game_fps={:.1f} drawn_fps={:.1f}",(frames-loop_frames)/seconds,loop_draws/seconds);
+      loop_at=now;loop_frames=frames;loop_draws=0;
+    }
     static perf::MatchWindow match_perf;
     static uint64_t last_focus_epoch=0;
     static uintptr_t last_runtime=0;
@@ -4897,8 +4966,26 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     if (DrawMatchProgression(*viewport, scene, prompt_textures_)) return;
   }
   else rexglue_guide::net::ClearUnoAvatar();
+  // Command cards and the pause menu cover the table, and the table overlay
+  // stops while they're up. Show the wheel through them, as the other seats are.
+  if ((paused || display_scene == kCommandCardsVtable) && !guide_open && g_offline_wheel.valid) {
+    static const std::vector<uint8_t> wheel_file=[]{
+      const char* root=std::getenv("UNO_GAME_ROOT");
+      if(!root) return std::vector<uint8_t>{};
+      std::ifstream in(std::string(root)+"/Uno.png",std::ios::binary);
+      return std::vector<uint8_t>(std::istreambuf_iterator<char>(in),{});
+    }();
+    auto& back = *ImGui::GetBackgroundDrawList();
+    const auto dim = [](ImU32 color) { return (color & ~IM_COL32_A_MASK) | (90u << IM_COL32_A_SHIFT); };
+    const auto& w = g_offline_wheel;
+    back.AddRectFilledMultiColor(w.lo, w.hi, dim(w.light), dim(w.light), dim(w.dark), dim(w.dark));
+    if (const auto wheel = prompt_textures_.Picture("uno-default-wheel", wheel_file))
+      back.AddImage(wheel, w.lo, w.hi, {0,0}, {1,1}, IM_COL32(255,255,255,90));
+  } else if (display_scene != kMatchVtable && !guide_open) {
+    g_offline_wheel.valid = false;
+  }
   if (paused || (layout != &kMainMenuLayout && !notice.text.empty())) {
-    const float event_scale = std::clamp(viewport->Size.y / 540.0f, 0.6f, 4.0f);
+    const float event_scale = std::clamp(viewport->Size.y / 540.0f, 0.6f, 4.0f) * HudWindowScale();
     const float inset = 16.0f * event_scale;
     DrawChallengeStack(*viewport, {viewport->WorkPos.x + viewport->WorkSize.x - inset,
                                    viewport->WorkPos.y + viewport->WorkSize.y - inset},
@@ -5026,7 +5113,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   // the actual window shrinks. Keep the information panel in the rightmost
   // 42% of the viewport (including its existing right inset) instead of
   // covering native menu rows at small window sizes.
-  const float scale = std::min(base_scale, viewport->WorkSize.x * 0.42f / (426.0f + 24.0f));
+  const float scale = std::min(base_scale, viewport->WorkSize.x * 0.42f / (426.0f + 24.0f)) * HudWindowScale();
 #endif
   const float margin = 24.0f * scale;
   const float pad = 13.0f * scale;
@@ -5066,25 +5153,27 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     ImU32 color;
     bool divider = false;
   };
-  const std::array<MenuText, 4> lines{{
-      {match_count_.c_str(), semibold, kPanelGold},
-      {message_.c_str(), regular, kPanelCream},
-      {kCreator, semibold, kPanelGold, true},
-      {kThanks, regular, kPanelMuted},
-  }};
+  std::vector<MenuText> lines;
+  if (HudShown("uno_show_active_matches")) lines.push_back({match_count_.c_str(), semibold, kPanelGold});
+  if (HudShown("uno_show_welcome")) lines.push_back({message_.c_str(), regular, kPanelCream});
+  if (HudShown("uno_show_credits")) {
+    lines.push_back({kCreator, semibold, kPanelGold, !lines.empty()});
+    lines.push_back({kThanks, regular, kPanelMuted});
+  }
   const float gap = 7.0f * scale;
-  float panel_height = 2 * pad + gap * (lines.size() - 1);
+  float panel_height = lines.empty() ? 0 : 2 * pad + gap * (lines.size() - 1);
   for (const auto& line : lines) panel_height += height(line.font, line.text);
   const ImVec2 end{viewport->WorkPos.x + viewport->WorkSize.x - margin,
                    viewport->WorkPos.y + viewport->WorkSize.y - margin};
   const ImVec2 start{end.x - width, end.y - panel_height};
   if (start.y < viewport->WorkPos.y) return;
 
-  const float event_scale = std::clamp(viewport->Size.y / 540.0f, 0.6f, 4.0f);
+  const float event_scale = std::clamp(viewport->Size.y / 540.0f, 0.6f, 4.0f) * HudWindowScale();
   DrawChallengeStack(*viewport, {end.x, start.y - gap},
                      std::min(136.0f * event_scale, viewport->WorkSize.x * 0.145f),
                      event_scale, true, notice, true);
   auto* draw = ImGui::GetBackgroundDrawList();
+  if (lines.empty()) return;
   DrawUnoPanel(*draw, start, end, 9 * scale);
   const float x = start.x + pad;
   float y = start.y + pad;
