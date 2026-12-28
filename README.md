@@ -28,7 +28,7 @@
 <h2 align="center">Avatars, Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 
 - Bring your own **Xbox 360 Avatar** by dropping an Avatar Aura `.glb` into the **Avatars** folder. Your avatar moves and reacts during matches, and you can hide other players’ avatars in the game settings.
-- Share live webcam video with local preview. Toggle video chat in the game settings to get started.
+- Share live webcam video with local preview. Toggle video chat in the settings to get started.
 - Check your compatible official DLC decks or your unofficial deck mods from the in-game **Download Content** menu.
 - Preview and equip your unlocked frames, flags, nameplates, and badges in the RexLiveless Guide’s **Cosmetics** menu. Turn cosmetics off completely via the game settings if you prefer the original look.
 - Bring your own music to the table. Drop individual WAV tracks into **Music**, or create one folder per playlist under **Music/Playlists**. Open **RexLiveless Guide → Settings → Custom Music** to pick a track, play a playlist, or shuffle. Choose **Off** to restore the original soundtrack.
