@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.blashted.unorecomp.setup" android:versionCode="200083" android:versionName="2.0.2">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.blashted.unorecomp.setup" android:versionCode="200084" android:versionName="2.0.3">
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.software.leanback" android:required="false" />

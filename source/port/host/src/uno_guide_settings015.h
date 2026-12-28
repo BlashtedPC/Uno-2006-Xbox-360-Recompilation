@@ -18,7 +18,7 @@ class GuideSettings015 {
  static constexpr Row rows_[]{
  {"Display","Show Cosmetics","uno.show_cosmetics"},{"Display","Show FPS","uno.show_fps"},{"Display","Card Counter","uno.card_counter"},
  {"Display","Fullscreen","ui.fullscreen"},{"Display","Display resolution (restart recommended)","ui.resolution"},
- {"Display","Variable Refresh Rate","gpu.d3d12.allow_tearing"},
+
   
  
  

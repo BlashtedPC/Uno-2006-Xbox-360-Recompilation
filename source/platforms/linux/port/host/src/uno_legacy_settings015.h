@@ -58,7 +58,7 @@ inline size_t Import(rex::SettingsRegistry& settings,const std::filesystem::path
       {"fullscreen","ui.fullscreen"},{"window_width","ui.window_width"},{"window_height","ui.window_height"},
       {"resolution","ui.resolution"},{"resolution_scale","gpu.resolution_scale_x"},{"resolution_scale","gpu.resolution_scale_y"},
       {"video_mode_refresh_rate","ui.video_mode_refresh_rate"},{"gpu","gpu.driver"},{"anisotropic_override","gpu.anisotropic_override"},
-      {"d3d12_allow_variable_refresh_rate_and_tearing","gpu.d3d12.allow_tearing"},{"vsync","gpu.vsync"},{"uno_hdr","gpu.d3d12.hdr"},{"uno_hdr_paper_white","gpu.d3d12.hdr_brightness"},{"uno_hdr_black_millinits","gpu.d3d12.hdr_black_millinits"},{"uno_color_vision","gpu.d3d12.color_vision"},{"uno_high_contrast","gpu.d3d12.high_contrast"},{"swap_post_effect","gpu.xenos.swap_post_effect"},{"uno_mono_audio","apu.sdl.mono"},{"audio_mute","apu.mute"}
+      {"vsync","gpu.vsync"},{"uno_hdr","gpu.d3d12.hdr"},{"uno_hdr_paper_white","gpu.d3d12.hdr_brightness"},{"uno_hdr_black_millinits","gpu.d3d12.hdr_black_millinits"},{"uno_color_vision","gpu.d3d12.color_vision"},{"uno_high_contrast","gpu.d3d12.high_contrast"},{"swap_post_effect","gpu.xenos.swap_post_effect"},{"uno_mono_audio","apu.sdl.mono"},{"audio_mute","apu.mute"}
     };
     for(const auto& [legacy,current]:keys)apply(legacy,current);
     constexpr std::string_view bindings[]{"keybind_a","keybind_b","keybind_x","keybind_y","keybind_left_shoulder","keybind_right_shoulder",

@@ -27,10 +27,10 @@ class GuideSettings015 {
  static constexpr Row rows_[]{
  {"Display","Show Cosmetics","uno.show_cosmetics"},{"Display","Show FPS","uno.show_fps"},{"Display","Card Counter","uno.card_counter"},
  
- {"Display","Variable Refresh Rate","gpu.d3d12.allow_tearing"},
+ 
   
- {"Display","HDR paper white (nits)","gpu.d3d12.hdr_brightness"},
- {"Display","HDR black level (0.001 nit steps)","gpu.d3d12.hdr_black_millinits"},
+ 
+ 
 #if defined(UNO_ANDROID_PORT)
  {"Display","Color-Vision Support","gpu.vulkan.color_vision"},
  {"Display","High-Contrast Mode","gpu.vulkan.high_contrast"},
