@@ -107,7 +107,7 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_other_avatars,true,"Display compatible avatar portraits");
   REX_SETTING(bool, hide_remote_video,false,"Disable receiving webcam video from other players");
   REX_SETTING(std::string, render_resolution,"720p","Render resolution: 720p, 1080p, 1440p, 4K, 5K or 8K");
-  REX_SETTING(std::string, language,"system","Language: system, en, ja, de, fr, es, it or ko");
+  REX_SETTING(std::string, language,"system","Language: system, en, ja, de, fr, es, it, ko or pt");
   REX_SETTING(bool, video_chat,false,"Allow webcam preview and video chat");
   REX_SETTING(bool, video_friends_only,false,"Limit webcam video to RexLiveless friends");
   REX_SETTING(int32_t, controller_deadzone_percent,0,"Controller left-stick deadzone (%)",rex::Range{0,99});
@@ -3363,12 +3363,14 @@ void DrawClock(const ImGuiViewport& viewport, bool show_ticker, bool show_clock,
   if (!show_ticker && (!show_clock || clock.empty())) return;
 
 #if defined(UNO_ANDROID_PORT)
-  const float scale = std::clamp(std::min(viewport.Size.x/960.f,viewport.Size.y/540.f),0.6f,4.0f)*kHudEnlargement;
+  const float panel_scale = std::clamp(std::min(viewport.Size.x/960.f,viewport.Size.y/540.f),0.6f,4.0f)*kHudEnlargement;
 #else
-  const float scale = std::clamp(viewport.Size.y / 540.0f, 0.6f, 4.0f) * kHudEnlargement;
+  const float panel_scale = std::clamp(viewport.Size.y / 540.0f, 0.6f, 4.0f) * kHudEnlargement;
 #endif
+  // The clock and ticker are 15% smaller than the info panels.
+  const float scale = panel_scale * 0.85f;
 #if !defined(UNO_ANDROID_PORT)
-  const float inset = 16.0f * scale;
+  const float inset = 16.0f * panel_scale;
 #endif
   const float pad_x = 9.0f * scale;
   const float pad_y = 4.0f * scale;

@@ -133,7 +133,7 @@
     "label": "Verify your copy and build UNO locally (may take several minutes)",
     "done": [
       "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/install-ready.txt",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bundle-b10d8ae5120542843d2b95f753db6fe10540cd0bbbda4005c348fcff4ac25e1a.ready",
+      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bundle-ca00ef58a718390eca39b7bc986d1f135109423e8349e1792e59e8ddc5587733.ready",
       "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/uno_2006_tu5",
       "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game/default.xex",
       "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game/default.xexp",
@@ -746,6 +746,12 @@
           "label": "한국어",
           "set": {
             "uno/language": "\"ko\""
+          }
+        },
+        {
+          "label": "Português",
+          "set": {
+            "uno/language": "\"pt\""
           }
         }
       ],

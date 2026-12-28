@@ -154,7 +154,7 @@
     ],
     "done": [
       "{data}/uno-local-v200/install-ready.txt",
-      "{data}/uno-local-v200/bundle-654d844911ced0d275c403c1edf607490a73b209c3a0d95ac334b58fe0a9eb0a.ready",
+      "{data}/uno-local-v200/bundle-612483972c78d8969b892d73e75dd364cb64927608f679a7604f5742ef91fd31.ready",
       "{data}/uno-local-v200/bin/uno_2006_tu5.exe",
       "{data}/uno-local-v200/bin/rexapp.dll",
       "{data}/uno-local-v200/bin/rexapu-sdl3.dll",
@@ -278,6 +278,12 @@
           "label": "한국어",
           "set": {
             "uno/language": "\"ko\""
+          }
+        },
+        {
+          "label": "Português",
+          "set": {
+            "uno/language": "\"pt\""
           }
         }
       ],

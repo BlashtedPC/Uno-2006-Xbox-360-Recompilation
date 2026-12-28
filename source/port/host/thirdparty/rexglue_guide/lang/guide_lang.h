@@ -12,10 +12,10 @@
 
 namespace guide_lang {
 
-enum Language { kEnglish = 0, kJapanese, kGerman, kFrench, kSpanish, kItalian, kKorean };
-inline constexpr std::array<std::string_view, 7> kCodes{"en", "ja", "de", "fr", "es", "it", "ko"};
+enum Language { kEnglish = 0, kJapanese, kGerman, kFrench, kSpanish, kItalian, kKorean, kPortuguese };
+inline constexpr std::array<std::string_view, 8> kCodes{"en", "ja", "de", "fr", "es", "it", "ko", "pt"};
 
-struct Row { const char* text[7]; };
+struct Row { const char* text[8]; };
 inline constexpr Row kRows[] = {
 #include "guide_lang_table.inc"
 };

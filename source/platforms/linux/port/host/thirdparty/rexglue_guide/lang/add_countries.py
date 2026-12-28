@@ -14,7 +14,7 @@ for full, code in names:
     if full in have:
         continue
     cells = [full]
-    for language in ('ja', 'de', 'fr', 'es', 'it', 'ko'):
+    for language in ('ja', 'de', 'fr', 'es', 'it', 'ko', 'pt'):
         buffer, status = ctypes.create_unicode_buffer(120), ctypes.c_int(0)
         icu.uloc_getDisplayCountry(('und_' + code).encode(), language.encode(), buffer, 120, ctypes.byref(status))
         name = buffer.value if status.value <= 0 and buffer.value and buffer.value != code else full.rsplit(' (', 1)[0]

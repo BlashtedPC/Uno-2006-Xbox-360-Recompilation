@@ -1,6 +1,6 @@
 # RexLiveless Guide translations
 
-Japanese, German, French, Spanish, Italian and Korean for the Guide and its on-screen panels.
+Japanese, German, French, Spanish, Italian, Korean and Brazilian Portuguese for the Guide and its on-screen panels.
 The translations were written by Claude and have not been checked by native speakers.
 
 ## Using them in another recomp

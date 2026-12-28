@@ -5,7 +5,7 @@
   "sdk": "0.16.0",
   "qualification": {
     "kind": "actual-sdk016-native-build-runtime-setup",
-    "sha256": "0947bed3429071b12349324f6408378383a1184cf9832cdd9c96e49c563073e0"
+    "sha256": "c8d07285c0d088b99e4c65dafa081171348ba18367dc3a14172ea7aeb9461061"
   },
   "files": [
     {
@@ -442,7 +442,7 @@
     },
     {
       "path": "port/host/src/title_app015.cpp",
-      "sha256": "bca1e8ae49cb574ec760acaeed851f58c25765abad3c0ad674dc84cf655ea142"
+      "sha256": "65f51244c0aa201bd472118e0356edca09aacae5280a4e436455d1794a646c65"
     },
     {
       "path": "port/host/src/uno_2006_tu5_app.h",
@@ -542,7 +542,7 @@
     },
     {
       "path": "port/host/src/uno_guide_settings015.h",
-      "sha256": "510c00fc60f868ac128aedd829ed0ec6a7ad847bebee3b0739c51e2a91e8d275"
+      "sha256": "9dd23052bb4206c143618edd8aff398463adafff66f40272755e2d2512466dcc"
     },
     {
       "path": "port/host/src/uno_legacy_settings015.h",
@@ -558,7 +558,7 @@
     },
     {
       "path": "port/host/src/uno_main_menu.cpp",
-      "sha256": "7ee6e5eaabac2de4018efeef4545773baa416768e7f3b6ea498b347768b1ade4"
+      "sha256": "140635487bde4ba0722d80ccedb49735d4fda86d2e71800bc775298982461851"
     },
     {
       "path": "port/host/src/uno_main_menu.cpp.pre-native015",
@@ -5274,7 +5274,7 @@
     },
     {
       "path": "tools/sdk016-runtime-qualification.json",
-      "sha256": "0947bed3429071b12349324f6408378383a1184cf9832cdd9c96e49c563073e0"
+      "sha256": "c8d07285c0d088b99e4c65dafa081171348ba18367dc3a14172ea7aeb9461061"
     },
     {
       "path": "tools/uno-build-preflight.ps1",
@@ -5302,7 +5302,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/add_countries.py",
-      "sha256": "3ce1bee623471de0b4dd7d76fde0f20830e36a05de31b4f9360fc78440de7238"
+      "sha256": "d28f22a9bab29bef026700845cf5669e7d9a14ed8feb4f3eca4f63d51aef350c"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/coverage.py",
@@ -5310,23 +5310,23 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang.h",
-      "sha256": "a7a5502418c143c9868afef7ef509d31a8a224838ae4b08108c5126b1dcc07bb"
+      "sha256": "307b96d6190aeeee50fd41d7a6558e387ac63f2a1c1d43f6553760e4c1942595"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang.tsv",
-      "sha256": "b0ae653bc9386a6c8a9f8a262196b791f0b61aff5230aaefc86d958927dd1283"
+      "sha256": "9dd24bd43f098a16940d80e5891666d3e538a236835de8ee496c3b0ba7a7d68e"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang_table.inc",
-      "sha256": "0ec4e27412d665f2c0a4fe9b46cd49e66a21d28392ecfd96ce1c7dd3d7fb561c"
+      "sha256": "76b208b9bebd1e4efbadd947b318571fac8a3db38b9fae0321bb58fca784c6fa"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/make_table.py",
-      "sha256": "eccea2e429045fce4a4bfc83383c4ae2f91276b7f9140ebb12db0f776f3625cb"
+      "sha256": "31e6207a140bbbfc90c3718687a15c7075900b13e0cedcd924ee2eefe5373c38"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/README.md",
-      "sha256": "24952abb037fd5a72e9b6e0de7903f8b062683ef80a308c7228db20bef28e3b7"
+      "sha256": "6c38141008034477f8f8023c477f5cacea9dc5ae16e5dd26134e1e708bcb8a83"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_clock.h",

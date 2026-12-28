@@ -45,8 +45,8 @@
 <h2 align="center">Languages</h2>
 
 - **UNO’s own text:** English, Japanese, German, French, Spanish, Italian, and Korean.
-- **RexLiveless Guide and on-screen panels:** English, Japanese, German, French, Spanish, Italian, and Korean. The welcome message, message of the day, daily ticker, and credits stay in English.
-- UNO follows your device’s language and uses English if it isn’t one of these. To pick one yourself, open **RexLiveless Guide → Settings → Game Settings → Language**, or use RecompLauncher’s game settings, then restart UNO.
+- **RexLiveless Guide and on-screen panels:** English, Japanese, German, French, Spanish, Italian, Korean, and Portuguese (Brazil). The welcome message, message of the day, daily ticker, and credits stay in English.
+- UNO follows your device’s language and uses English if it isn’t one of these. In Portuguese, UNO’s own text stays in English. To pick one yourself, open **RexLiveless Guide → Settings → Game Settings → Language**, or use RecompLauncher’s game settings, then restart UNO.
 
 <h2 align="center">Miscellaneous Additions</h2>
 

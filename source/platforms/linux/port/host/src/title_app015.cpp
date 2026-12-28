@@ -167,7 +167,7 @@ class Uno2006Tu5App : public rex::app::TitleApp {
       }
       guide_lang::SetLanguage(code);
       // XLanguage: 1 English ... 7 Korean, in the same order as the Guide's list.
-      REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kLock,"kernel.user_language",std::to_string(int(guide_lang::Current())+1)));
+      REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kLock,"kernel.user_language",std::to_string(guide_lang::Current()==guide_lang::kPortuguese?9:int(guide_lang::Current())+1)));
     }
     REX_TRY_VOID(TitleApp::OnInit());
     if(!GetUI().IsHeadless()) rexglue_guide::ConfigureFonts(&GetUI().GetFonts());

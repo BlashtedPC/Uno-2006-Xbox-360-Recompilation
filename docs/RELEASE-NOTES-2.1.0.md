@@ -1,9 +1,13 @@
 ## New
 
-- **Languages.** The RexLiveless Guide and on-screen panels are now in Japanese, German, French, Spanish, Italian and Korean as well as English. UNO's own text uses the same language.
-- **Language** setting, in the Guide under Settings, Game Settings, and in RecompLauncher. It follows your device's language and uses English if that isn't one of the seven. Restart UNO after changing it.
+- **Languages.** The RexLiveless Guide and on-screen panels are now in Japanese, German, French, Spanish, Italian, Korean and Brazilian Portuguese as well as English. UNO's own text uses the same language, except Portuguese, where it stays in English.
+- **Language** setting, in the Guide under Settings, Game Settings, and in RecompLauncher. It follows your device's language and uses English if that isn't one of the eight. Restart UNO after changing it.
 
 The translations haven't been checked by native speakers yet. Please report anything that reads wrong. The welcome message, message of the day, daily ticker and credits stay in English.
+
+## Changes
+
+- The daily ticker and the clock/FPS box are 15% smaller.
 
 ## Updating
 

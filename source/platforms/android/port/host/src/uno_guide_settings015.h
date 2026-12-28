@@ -128,8 +128,8 @@ class GuideSettings015 {
    if(!Editable(f)){menu.Button(name,{.detail=value,.disabled=true,.hint="Set at startup"});return;}
    auto set=[&](std::string v){if(v==f.GetText())draft_.erase(r.key);else draft_[r.key]=std::move(v);};
    if(key=="uno.language"){
-     static const std::vector<std::string> codes{"system","en","ja","de","fr","es","it","ko"};
-     static const std::vector<std::string> labels{"System language","English","Japanese","Deutsch","Fran\xc3\xa7" "ais","Espa\xc3\xb1ol","Italiano","Korean"};
+     static const std::vector<std::string> codes{"system","en","ja","de","fr","es","it","ko","pt"};
+     static const std::vector<std::string> labels{"System language","English","Japanese","Deutsch","Fran\xc3\xa7" "ais","Espa\xc3\xb1ol","Italiano","Korean","Portugu\xc3\xaas"};
      int i=int(std::find(codes.begin(),codes.end(),value)-codes.begin());
      if(i>=int(codes.size()))i=0;
      if(menu.Choice("Language (restart required)",&i,labels)&&i>=0&&size_t(i)<codes.size())set(codes[i]);
