@@ -7,7 +7,7 @@
 <h1 align="center">Twenty years later, the better UNO is back.</h1>
 
 <p align="center">
-  Originally developed by Carbonated Games, the Xbox Live Arcade classic returns as a native experience on Windows, Linux, and Android.
+  Originally developed by Carbonated Games, the Xbox Live Arcade classic card game UNO returns as a native experience on Windows, Linux, and Android.
 </p>
 
 ---
