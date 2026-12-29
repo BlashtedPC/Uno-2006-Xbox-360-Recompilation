@@ -4,32 +4,56 @@
 #pragma once
 
 #include <array>
+#include <cctype>
 #include <mutex>
 #include <string>
 #include <string_view>
 #include <unordered_map>
 #include <vector>
 
+#include "guide_shape.h"
+#include "guide_shaper.h"
+
 namespace guide_lang {
 
-enum Language { kEnglish = 0, kJapanese, kGerman, kFrench, kSpanish, kItalian, kKorean, kPortuguese };
-inline constexpr std::array<std::string_view, 8> kCodes{"en", "ja", "de", "fr", "es", "it", "ko", "pt"};
+#include "guide_lang_codes.inc"  // kCodes: the table's columns, "en" first (written by make_table.py)
 
-struct Row { const char* text[8]; };
+struct Row { const char* text[kCodes.size()]; };
 inline constexpr Row kRows[] = {
 #include "guide_lang_table.inc"
 };
 
-inline Language& Current() {
-  static Language language = kEnglish;
+// The column in use.
+inline size_t& Current() {
+  static size_t language = 0;
   return language;
 }
+inline std::string_view Code() { return kCodes[Current()]; }
 
 // "ja", "de", ... Anything unsupported is English. Set once at startup.
 inline void SetLanguage(std::string_view code) {
-  Current() = kEnglish;
+  Current() = 0;
   for (size_t i = 0; i < kCodes.size(); ++i)
-    if (code == kCodes[i]) Current() = Language(i);
+    if (code == kCodes[i]) Current() = i;
+}
+
+// The column code for an operating system locale such as ("zh", "TW") or ("iw", "IL").
+inline std::string SystemCode(std::string_view language, std::string_view country) {
+  if (language == "zh") return country == "TW" || country == "HK" || country == "MO" ? "zht" : "zh";
+  if (language == "in") return "id";
+  if (language == "iw") return "he";
+  if (language == "tl") return "fil";
+  if (language == "no" || language == "nn") return "nb";
+  return std::string(language);
+}
+
+// The XLanguage number to give a game: 1 (English) for languages no Xbox 360 game has.
+inline int XboxLanguage() {
+  const std::string_view code = Code();
+  constexpr std::array<std::string_view, 12> kXbox{"en", "ja", "de", "fr", "es", "it", "ko", "zht", "pt", "zh", "pl", "ru"};
+  for (size_t i = 0; i < kXbox.size(); ++i)
+    if (code == kXbox[i]) return int(i) + 1;
+  return 1;
 }
 
 namespace detail {
@@ -100,9 +124,9 @@ inline bool Match(std::string_view key, std::string_view text, std::vector<std::
 
 // The translation of an on-screen string, or the string itself when there is none. The result stays
 // valid long enough to draw it.
-inline std::string_view Tr(std::string_view text) {
-  const Language language = Current();
-  if (language == kEnglish || text.empty()) return text;
+inline std::string_view Lookup(std::string_view text) {
+  const size_t language = Current();
+  if (language == 0 || text.empty()) return text;
   const auto& table = detail::Rows();
   if (const auto it = table.exact.find(text); it != table.exact.end()) return it->second->text[language];
   static std::mutex mutex;
@@ -128,6 +152,27 @@ inline std::string_view Tr(std::string_view text) {
     return filled.emplace(std::string(text), std::move(result)).first->second;
   }
   return text;
+}
+
+// Lookup, ready to measure and draw: joining and stacking scripts are shaped (guide_shaper.h).
+// guide_text.h orders right-to-left scripts when drawing.
+inline std::string_view Tr(std::string_view text) {
+  const std::string_view found = Lookup(text);
+  if (!shaper::Ready()) return found;
+  static std::mutex mutex;
+  static std::unordered_map<std::string, std::string> shaped;
+  std::lock_guard lock(mutex);
+  if (const auto it = shaped.find(std::string(found)); it != shaped.end()) return it->second;
+  if (shaped.size() > 4096) shaped.clear();
+  return shaped.emplace(std::string(found), shaper::Shape(found)).first->second;
+}
+
+// Tr in capitals. Turkish keeps the dot on a capital i.
+inline std::string TrCapitals(std::string_view text) {
+  const std::string_view found = Tr(text);
+  const bool turkish = Code() == "tr" && (found.data() != text.data() ||
+      found.find_first_of("\xC4\xC5\xC3") != std::string_view::npos);
+  return Capitals(found, turkish);
 }
 
 // Tr for the printf-style calls that need a terminated string.

@@ -20,6 +20,7 @@
 #include <vector>
 
 #include <rex/logging/log_category.h>
+#include <rex/settings_registry.h>
 #include <rex/ppc/hook.h>
 #include <rex/memory/endian.h>
 #include <rex/ppc/context.h>
@@ -337,13 +338,29 @@ extern "C" REX_FUNC(__imp__XamUserGetName) {
   SetResult(ctx, 0);
 }
 
+// The title words its "Voice:" and "Video:" lines from these, so they answer from the player's own
+// privacy choices: everyone, friends only, or neither (shown as blocked). All else stays allowed.
+static bool UnoPrivilege(uint32_t privilege) {
+  const auto on = [](const char* name) {
+    const auto setting = REX_SETTINGS().Find(name);
+    return setting && setting.value()->GetText() == "true";
+  };
+  switch (privilege) {
+    case 252: return on("uno.voice_chat") && !on("uno.voice_friends_only");  // communications
+    case 251: return on("uno.voice_chat") && on("uno.voice_friends_only");
+    case 235: return on("uno.video_chat") && !on("uno.video_friends_only");  // video
+    case 234: return on("uno.video_chat") && on("uno.video_friends_only");
+    default: return true;
+  }
+}
+
 // XamUserCheckPrivilege(user_index, privilege, BOOL* result)
 extern "C" REX_FUNC(__imp__XamUserCheckPrivilege) {
   const uint32_t user = ctx.r3.u32;
   // XUSER_INDEX_ANY (0xFF): player 1's account decides.
   if (!UserIdentity(user == 0xFF ? 0 : user).signed_in) return CallOriginal("__imp__XamUserCheckPrivilege", ctx, base);
   GUIDE_TRACE("XamUserCheckPrivilege");
-  if (uint8_t* out = Guest(ctx.r5.u32)) store_and_swap<uint32_t>(out, 1);
+  if (uint8_t* out = Guest(ctx.r5.u32)) store_and_swap<uint32_t>(out, UnoPrivilege(ctx.r4.u32) ? 1 : 0);
   SetResult(ctx, 0);
 }
 

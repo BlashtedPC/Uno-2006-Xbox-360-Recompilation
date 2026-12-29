@@ -85,12 +85,12 @@
     ],
     "game": [
       {
-        "path": "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game"
+        "path": "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/game"
       }
     ],
     "update": [
       {
-        "path": "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/update"
+        "path": "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/update"
       }
     ]
   },
@@ -132,35 +132,35 @@
     ],
     "label": "Verify your copy and build UNO locally (may take several minutes)",
     "done": [
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/install-ready.txt",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bundle-ca00ef58a718390eca39b7bc986d1f135109423e8349e1792e59e8ddc5587733.ready",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/uno_2006_tu5",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game/default.xex",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game/default.xexp",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/game/Uno.xzp",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/update/default.xexp",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/update/Uno.xzp",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexapp.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexapu.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexapu-sdl3.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexbase.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexfilesystem.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexgpu.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexgpu-xenos-vulkan.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexgpu-xenos-null.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexhid.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexhid-sdl3.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexkernel.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexppc.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexui.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexui-sdl3.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexxam.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/librexxbdm.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/libSDL3.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/libSDL3.so.0",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/libSDL3.so.0.4.14",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/bin/libuno-vr.so",
-      "{data}/builds/Linux/2.1.0-x86_64-sdk016-r1/install-integrity.sha256"
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/install-ready.txt",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bundle-b624c397aac485b247676b5eacb3b8686fda157ff67c2cf2b974183f348bb180.ready",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/uno_2006_tu5",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/game/default.xex",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/game/default.xexp",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/game/Uno.xzp",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/update/default.xexp",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/update/Uno.xzp",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexapp.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexapu.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexapu-sdl3.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexbase.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexfilesystem.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexgpu.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexgpu-xenos-vulkan.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexgpu-xenos-null.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexhid.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexhid-sdl3.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexkernel.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexppc.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexui.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexui-sdl3.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexxam.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/librexxbdm.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/libSDL3.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/libSDL3.so.0",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/libSDL3.so.0.4.14",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/bin/libuno-vr.so",
+      "{data}/builds/Linux/2.2.0-x86_64-sdk016-r1/install-integrity.sha256"
     ]
   },
   "settings": [
@@ -713,7 +713,7 @@
           }
         },
         {
-          "label": "日本語",
+          "label": "Japanese",
           "set": {
             "uno/language": "\"ja\""
           }
@@ -743,7 +743,7 @@
           }
         },
         {
-          "label": "한국어",
+          "label": "Korean",
           "set": {
             "uno/language": "\"ko\""
           }
@@ -752,6 +752,318 @@
           "label": "Português",
           "set": {
             "uno/language": "\"pt\""
+          }
+        },
+        {
+          "label": "Chinese",
+          "set": {
+            "uno/language": "\"zh\""
+          }
+        },
+        {
+          "label": "Turkish",
+          "set": {
+            "uno/language": "\"tr\""
+          }
+        },
+        {
+          "label": "Vietnamese",
+          "set": {
+            "uno/language": "\"vi\""
+          }
+        },
+        {
+          "label": "Russian",
+          "set": {
+            "uno/language": "\"ru\""
+          }
+        },
+        {
+          "label": "Arabic",
+          "set": {
+            "uno/language": "\"ar\""
+          }
+        },
+        {
+          "label": "Thai",
+          "set": {
+            "uno/language": "\"th\""
+          }
+        },
+        {
+          "label": "Polish",
+          "set": {
+            "uno/language": "\"pl\""
+          }
+        },
+        {
+          "label": "Traditional Chinese",
+          "set": {
+            "uno/language": "\"zht\""
+          }
+        },
+        {
+          "label": "Indonesian",
+          "set": {
+            "uno/language": "\"id\""
+          }
+        },
+        {
+          "label": "Dutch",
+          "set": {
+            "uno/language": "\"nl\""
+          }
+        },
+        {
+          "label": "Hindi",
+          "set": {
+            "uno/language": "\"hi\""
+          }
+        },
+        {
+          "label": "Swedish",
+          "set": {
+            "uno/language": "\"sv\""
+          }
+        },
+        {
+          "label": "Czech",
+          "set": {
+            "uno/language": "\"cs\""
+          }
+        },
+        {
+          "label": "Ukrainian",
+          "set": {
+            "uno/language": "\"uk\""
+          }
+        },
+        {
+          "label": "Danish",
+          "set": {
+            "uno/language": "\"da\""
+          }
+        },
+        {
+          "label": "Norwegian",
+          "set": {
+            "uno/language": "\"nb\""
+          }
+        },
+        {
+          "label": "Finnish",
+          "set": {
+            "uno/language": "\"fi\""
+          }
+        },
+        {
+          "label": "Hungarian",
+          "set": {
+            "uno/language": "\"hu\""
+          }
+        },
+        {
+          "label": "Romanian",
+          "set": {
+            "uno/language": "\"ro\""
+          }
+        },
+        {
+          "label": "Greek",
+          "set": {
+            "uno/language": "\"el\""
+          }
+        },
+        {
+          "label": "Hebrew",
+          "set": {
+            "uno/language": "\"he\""
+          }
+        },
+        {
+          "label": "Persian",
+          "set": {
+            "uno/language": "\"fa\""
+          }
+        },
+        {
+          "label": "Bengali",
+          "set": {
+            "uno/language": "\"bn\""
+          }
+        },
+        {
+          "label": "Malay",
+          "set": {
+            "uno/language": "\"ms\""
+          }
+        },
+        {
+          "label": "Filipino",
+          "set": {
+            "uno/language": "\"fil\""
+          }
+        },
+        {
+          "label": "Slovak",
+          "set": {
+            "uno/language": "\"sk\""
+          }
+        },
+        {
+          "label": "Bulgarian",
+          "set": {
+            "uno/language": "\"bg\""
+          }
+        },
+        {
+          "label": "Croatian",
+          "set": {
+            "uno/language": "\"hr\""
+          }
+        },
+        {
+          "label": "Serbian",
+          "set": {
+            "uno/language": "\"sr\""
+          }
+        },
+        {
+          "label": "Urdu",
+          "set": {
+            "uno/language": "\"ur\""
+          }
+        },
+        {
+          "label": "Tamil",
+          "set": {
+            "uno/language": "\"ta\""
+          }
+        },
+        {
+          "label": "Lithuanian",
+          "set": {
+            "uno/language": "\"lt\""
+          }
+        },
+        {
+          "label": "Latvian",
+          "set": {
+            "uno/language": "\"lv\""
+          }
+        },
+        {
+          "label": "Estonian",
+          "set": {
+            "uno/language": "\"et\""
+          }
+        },
+        {
+          "label": "Slovenian",
+          "set": {
+            "uno/language": "\"sl\""
+          }
+        },
+        {
+          "label": "Catalan",
+          "set": {
+            "uno/language": "\"ca\""
+          }
+        },
+        {
+          "label": "Icelandic",
+          "set": {
+            "uno/language": "\"is\""
+          }
+        },
+        {
+          "label": "Marathi",
+          "set": {
+            "uno/language": "\"mr\""
+          }
+        },
+        {
+          "label": "Afrikaans",
+          "set": {
+            "uno/language": "\"af\""
+          }
+        },
+        {
+          "label": "Telugu",
+          "set": {
+            "uno/language": "\"te\""
+          }
+        },
+        {
+          "label": "Punjabi",
+          "set": {
+            "uno/language": "\"pa\""
+          }
+        },
+        {
+          "label": "Gujarati",
+          "set": {
+            "uno/language": "\"gu\""
+          }
+        },
+        {
+          "label": "Kannada",
+          "set": {
+            "uno/language": "\"kn\""
+          }
+        },
+        {
+          "label": "Malayalam",
+          "set": {
+            "uno/language": "\"ml\""
+          }
+        },
+        {
+          "label": "Swahili",
+          "set": {
+            "uno/language": "\"sw\""
+          }
+        },
+        {
+          "label": "Amharic",
+          "set": {
+            "uno/language": "\"am\""
+          }
+        },
+        {
+          "label": "Hausa",
+          "set": {
+            "uno/language": "\"ha\""
+          }
+        },
+        {
+          "label": "Burmese",
+          "set": {
+            "uno/language": "\"my\""
+          }
+        },
+        {
+          "label": "Khmer",
+          "set": {
+            "uno/language": "\"km\""
+          }
+        },
+        {
+          "label": "Javanese",
+          "set": {
+            "uno/language": "\"jv\""
+          }
+        },
+        {
+          "label": "Pashto",
+          "set": {
+            "uno/language": "\"ps\""
+          }
+        },
+        {
+          "label": "Uzbek",
+          "set": {
+            "uno/language": "\"uz\""
           }
         }
       ],

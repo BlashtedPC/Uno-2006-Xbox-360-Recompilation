@@ -193,7 +193,7 @@ void GuideDialog::OnDraw(ImGuiIO& io) {
   const float dt = std::min(io.DeltaTime, 0.1f);
   time_ += dt;
   display_ = io.DisplaySize;
-  SetScale(std::clamp(std::min(display_.y / 1080.0f, display_.x / 1920.0f), 0.5f, 4.0f));
+  SetScale(std::clamp(std::min(display_.y / 1080.0f, display_.x / 1920.0f), 0.2f, 4.0f));
   bool signin_changed = false;
   for (int user = 0; user < live::kMaxUsers; ++user) {
     Backend* b = backends_[user].get();

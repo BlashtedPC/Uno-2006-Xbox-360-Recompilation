@@ -1,5 +1,8 @@
 #include "../thirdparty/rexglue_guide/lang/guide_lang.h"
+#include "../thirdparty/rexglue_guide/lang/guide_text.h"
+#include <string>
 #include "uno_clock.h"
+#include "uno_key_layout.h"
 #include "discord_desktop.h"
 #if defined(UNO_HAS_DISCORD_SOCIAL_SDK)
 #include <thread>
@@ -89,7 +92,7 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_other_avatars,true,"Display compatible avatar portraits");
   REX_SETTING(bool, hide_remote_video,false,"Disable receiving webcam video from other players");
   REX_SETTING(std::string, render_resolution,"720p","Render resolution: 720p, 1080p, 1440p, 4K, 5K or 8K");
-  REX_SETTING(std::string, language,"system","Language: system, en, ja, de, fr, es, it, ko or pt");
+  REX_SETTING(std::string, language,"system","Language: system, en, ja, de, fr, es, it, ko, pt, zh, tr or another column code of guide_lang.tsv");
   REX_SETTING(bool, video_chat,false,"Allow webcam preview and video chat");
   REX_SETTING(bool, video_friends_only,false,"Limit webcam video to RexLiveless friends");
   REX_SETTING(int32_t, controller_deadzone_percent,0,"Controller left-stick deadzone (%)",rex::Range{0,99});
@@ -1424,7 +1427,7 @@ std::string PrimaryKeyLabel(std::string_view binding) {
   if (const auto comma = label.find(','); comma != std::string::npos) label.resize(comma);
   if (label == "Ctrl+Control") return "Ctrl";
   if (label == "Return") return "Enter";
-  return label.empty() ? "Unbound" : label;
+  return label.empty() ? "Unbound" : uno::keys::ToLayout(label);
 }
 
 std::span<const std::u16string_view> NativePromptNames(uint32_t vtable) {
@@ -2612,7 +2615,7 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
   if (scale <= 0) return;
   const ImVec2 origin{viewport.Pos.x + (viewport.Size.x - 960 * scale) / 2,
                       viewport.Pos.y + (viewport.Size.y - 540 * scale) / 2};
-  auto* font = guide_lang::Current()==guide_lang::kEnglish?ImGui::GetFont():rexglue_guide::ui::Semibold();
+  auto* font = guide_lang::Current()==0?ImGui::GetFont():rexglue_guide::ui::Semibold();
   auto* draw = ImGui::GetBackgroundDrawList();
   const auto icon_fill = IM_COL32(23, 17, 27, 255);
   const auto draw_icon = [&](std::string_view name, float x, float y, float half_height = 12,
@@ -2650,7 +2653,7 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
     draw->AddRectFilled({right - width, center.y - half_height * scale},
                         {right, center.y + half_height * scale},
                         IM_COL32(23, 17, 27, 255), 4 * scale);
-    draw->AddText(font, size, {right - (width + text.x) / 2, center.y - text.y / 2},
+    guide_lang::AddText(*draw, font, size, {right - (width + text.x) / 2, center.y - text.y / 2},
                   IM_COL32(255, 249, 229, 255), label.data(), label.data() + label.size());
   };
   const auto replace = [&](int position, float x, float y) {
@@ -2785,7 +2788,7 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
         draw->AddCircleFilled(center, 15 * scale, icon_fill);
         draw->AddCircle(center, 9 * scale, color, 0, 1.5f * scale);
         const auto size = font->CalcTextSizeA(12 * scale, FLT_MAX, 0, "R");
-        draw->AddText(font, 12 * scale, {center.x - size.x / 2, center.y - size.y / 2}, color, "R");
+        guide_lang::AddText(*draw, font, 12 * scale, {center.x - size.x / 2, center.y - size.y / 2}, color, "R");
       } else if (uno::menu015::Text("mnk_mouse") == "true") {
         draw_label("Mouse", 213, 435);
       } else {
@@ -2888,10 +2891,11 @@ void DrawDailyTicker(const ImGuiViewport& viewport, ImVec2 clock_start, float he
   static double visible_time = 0;
   static double next_feedback = 60;
   static double last_shown = -1;
-  static float distance = 0;
+  static double distance = 0;
   static float tail = 0;
   static std::deque<TickerItem> items;
-  const double time = ImGui::GetTime();
+  // A steady clock, so uneven frame times do not show up as uneven scrolling.
+  const double time = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 
   if (displayed_day != day_key) {
     displayed_day = day_key;
@@ -2904,7 +2908,7 @@ void DrawDailyTicker(const ImGuiViewport& viewport, ImVec2 clock_start, float he
   last_shown = time;
   if (elapsed > 0 && elapsed < 0.5) {
     visible_time += elapsed;
-    distance += float(elapsed * 34);
+    distance += elapsed * 34;
   }
 
   auto* draw = ImGui::GetBackgroundDrawList();
@@ -2937,15 +2941,18 @@ void DrawDailyTicker(const ImGuiViewport& viewport, ImVec2 clock_start, float he
   }
 
   DrawUnoPanel(*draw, start, end, 5 * scale);
-  draw->AddText(semibold, size, {label_x, y}, kPanelGold, label);
+  guide_lang::AddText(*draw, semibold, size, {label_x, y}, kPanelGold, label);
   draw->AddLine({clip_x - 5 * scale, start.y + 4 * scale},
                 {clip_x - 5 * scale, end.y - 4 * scale}, IM_COL32(209, 154, 79, 105));
   draw->PushClipRect({clip_x, start.y}, {end.x - 6 * scale, end.y}, true);
   for (const auto& item : items) {
-    const float x = clip_x + (item.start - distance) * scale;
+    const float x = clip_x + float(item.start - distance) * scale;
+    // ImGui snaps text to whole pixels, which makes a slow scroll judder: move it back.
+    const int first = draw->VtxBuffer.Size;
     rexglue_guide::ui::Text(draw, semibold, size, {x, y}, kPanelGold, item.label);
     rexglue_guide::ui::Text(draw, regular, size, {x + (item.label_width + 8) * scale, y},
                            kPanelCream, item.text);
+    for (int v = first; v < draw->VtxBuffer.Size; ++v) draw->VtxBuffer[v].pos.x += x - std::trunc(x);
   }
   draw->PopClipRect();
 }
@@ -2966,7 +2973,7 @@ void DrawTurnCountdown(const ImGuiViewport& viewport,uint64_t scene){
   const ImVec2 start{ox+(corner->x+37.5f)*scale-width*.5f,oy+std::max(0.f,corner->y-20.f)*scale};
   auto* draw=ImGui::GetBackgroundDrawList();
   DrawUnoPanel(*draw,start,{start.x+width,start.y+height},4.f*scale);
-  draw->AddText(font,fs,{start.x+pad,start.y+2.f*scale},
+  guide_lang::AddText(*draw, font,fs,{start.x+pad,start.y+2.f*scale},
                 sample->seconds<=5?IM_COL32(255,100,75,255):IM_COL32(255,237,196,255),label.c_str());
 }
 void DrawCardCounter(const ImGuiViewport& viewport,uint64_t scene) {
@@ -2986,7 +2993,7 @@ void DrawCardCounter(const ImGuiViewport& viewport,uint64_t scene) {
   const ImVec2 start{ox+(sample->left+sample->right)*scale*.5f-width*.5f,oy+687.f*scale};
   auto* draw=ImGui::GetBackgroundDrawList();
   DrawUnoPanel(*draw,start,{start.x+width,start.y+height},5.f*scale);
-  draw->AddText(font,font_size,{start.x+pad,start.y+(height-font_size)*.5f},kPanelGold,label.c_str());
+  guide_lang::AddText(*draw, font,font_size,{start.x+pad,start.y+(height-font_size)*.5f},kPanelGold,label.c_str());
 }
 
 // The player's show/hide switch for one on-screen element.
@@ -3053,7 +3060,7 @@ void DrawClock(const ImGuiViewport& viewport, bool show_ticker, bool show_clock)
   if (show_ticker) DrawDailyTicker(viewport, show_clock ? start : edge, height, scale, now);
   if (!show_clock || clock.empty()) return;
   DrawUnoPanel(*draw, start, {edge.x, edge.y + height}, 5 * scale);
-  draw->AddText(font, font_size, {start.x + pad_x, start.y + pad_y}, kPanelGold, text.c_str());
+  guide_lang::AddText(*draw, font, font_size, {start.x + pad_x, start.y + pad_y}, kPanelGold, text.c_str());
 }
 
 void DrawProgressBar(ImDrawList& draw, ImFont* font, float size, ImVec2 at, float right,
@@ -3073,7 +3080,7 @@ void DrawProgressBar(ImDrawList& draw, ImFont* font, float size, ImVec2 at, floa
                          kPanelGold, 2 * scale);
     }
   }
-  draw.AddText(font, size, {count_x, at.y}, kPanelGold, label.c_str());
+  guide_lang::AddText(draw, font, size, {count_x, at.y}, kPanelGold, label.c_str());
 }
 
 float DrawCommunityEvent(const ImGuiViewport& viewport, ImVec2 edge, float width, float scale) {
@@ -3112,16 +3119,16 @@ float DrawCommunityEvent(const ImGuiViewport& viewport, ImVec2 edge, float width
 
   const float x = start.x + pad;
   float y = start.y + pad;
-  draw->AddText(semibold, title_size, {x, y}, kPanelGold, title);
+  guide_lang::AddText(*draw, semibold, title_size, {x, y}, kPanelGold, title);
   y += heading.y + gap;
-  draw->AddText(regular, schedule_size, {x, y}, kPanelMuted, schedule.c_str(), nullptr, wrap);
+  guide_lang::AddText(*draw, regular, schedule_size, {x, y}, kPanelMuted, schedule.c_str(), nullptr, wrap);
   y += time.y + gap;
-  draw->AddText(regular, body_size, {x, y}, kPanelCream, challenge.c_str(), nullptr, wrap);
+  guide_lang::AddText(*draw, regular, body_size, {x, y}, kPanelCream, challenge.c_str(), nullptr, wrap);
 
   y += body.y;
   if (!reward.empty()) {
     y += gap;
-    draw->AddText(regular, schedule_size, {x, y}, kPanelMuted, reward.c_str(), nullptr, wrap);
+    guide_lang::AddText(*draw, regular, schedule_size, {x, y}, kPanelMuted, reward.c_str(), nullptr, wrap);
     y += reward_size.y;
   }
   if (show_progress) {
@@ -3162,12 +3169,12 @@ void DrawSeasonalChallenge(const ImGuiViewport& viewport, ImVec2 edge, float wid
   DrawUnoPanel(*draw, start, edge, 5 * scale);
   const float x = start.x + pad;
   float y = start.y + pad;
-  draw->AddText(bold, title_size, {x, y}, kPanelGold, title.c_str(), nullptr, wrap);
+  guide_lang::AddText(*draw, bold, title_size, {x, y}, kPanelGold, title.c_str(), nullptr, wrap);
   y += title_size_y + gap;
-  draw->AddText(regular, body_size, {x, y}, kPanelCream,
+  guide_lang::AddText(*draw, regular, body_size, {x, y}, kPanelCream,
                 objective.c_str(), nullptr, wrap);
   y += body_y + gap;
-  draw->AddText(regular, body_size, {x, y}, kPanelMuted,
+  guide_lang::AddText(*draw, regular, body_size, {x, y}, kPanelMuted,
                 reward, nullptr, wrap);
   y += reward_y + 2 * gap;
   DrawProgressBar(*draw, bold, body_size, {x, y}, edge.x - pad, scale,
@@ -3194,7 +3201,7 @@ void DrawChallengeStack(const ImGuiViewport& viewport, ImVec2 edge, float width,
       if (start.y >= viewport.WorkPos.y) {
         auto* draw = ImGui::GetBackgroundDrawList();
         DrawUnoPanel(*draw, start, edge, 5 * scale, notice.opacity);
-        draw->AddText(font, size, {start.x + pad_x, start.y + pad_y},
+        guide_lang::AddText(*draw, font, size, {start.x + pad_x, start.y + pad_y},
                       IM_COL32(255, 225, 155, int(255 * notice.opacity)),
                       shown.c_str(), nullptr, wrap);
         edge.y = start.y - 5 * scale;
@@ -4904,18 +4911,18 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     auto* mask=ImGui::GetBackgroundDrawList();
     const ImVec2 end{viewport->Pos.x+viewport->Size.x,viewport->Pos.y+viewport->Size.y};
     mask->AddRectFilled(viewport->Pos,end,IM_COL32(17,21,37,255));
-    auto* mask_font=guide_lang::Current()==guide_lang::kEnglish?ImGui::GetFont():rexglue_guide::ui::Semibold();
+    auto* mask_font=guide_lang::Current()==0?ImGui::GetFont():rexglue_guide::ui::Semibold();
     const float mask_size=ImGui::GetFontSize();
     const auto mask_text=[&](const char* value){return mask_font->CalcTextSizeA(mask_size,FLT_MAX,0,value);};
     const auto translated_hidden=guide_lang::Trs("Streamer Mode: online lobby details hidden");
     const char* hidden=translated_hidden.c_str();
     const auto size=mask_text(hidden);
-    mask->AddText(mask_font,mask_size,{viewport->Pos.x+(viewport->Size.x-size.x)*0.5f,
+    guide_lang::AddText(*mask, mask_font,mask_size,{viewport->Pos.x+(viewport->Size.x-size.x)*0.5f,
                    viewport->Pos.y+(viewport->Size.y-size.y)*0.5f},IM_COL32_WHITE,hidden);
     const auto translated_hint=guide_lang::Trs("To browse or edit the lobby, turn off Streamer Mode in Game Settings.");
     const char* hint=translated_hint.c_str();
     const auto hint_size=mask_text(hint);
-    mask->AddText(mask_font,mask_size,{viewport->Pos.x+(viewport->Size.x-hint_size.x)*0.5f,
+    guide_lang::AddText(*mask, mask_font,mask_size,{viewport->Pos.x+(viewport->Size.x-hint_size.x)*0.5f,
                    viewport->Pos.y+viewport->Size.y*0.54f},IM_COL32(177,195,214,255),hint);
     if (!guide_open && scene) {
       std::lock_guard lock(g_native_prompt_mutex);
@@ -4933,7 +4940,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
         const bool hot=ImGui::IsMousePosValid() && !io.WantCaptureMouse &&
           io.MousePos.x>=lo.x && io.MousePos.x<=hi.x && io.MousePos.y>=lo.y && io.MousePos.y<=hi.y;
         mask->AddRectFilled(lo,hi,hot?IM_COL32(53,103,147,255):IM_COL32(40,66,95,255),8);
-        mask->AddText(mask_font,mask_size,{center.x-size.x*0.5f,center.y-size.y*0.5f},IM_COL32_WHITE,translated_button.c_str());
+        guide_lang::AddText(*mask, mask_font,mask_size,{center.x-size.x*0.5f,center.y-size.y*0.5f},IM_COL32_WHITE,translated_button.c_str());
         if(hot && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
 #if defined(UNO_ANDROID_PORT)
           if (io.MouseSource != ImGuiMouseSource_TouchScreen || uno::android_ui::TouchControlsEnabled()) {
@@ -5199,7 +5206,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     if (line.divider) {
       draw->AddLine({x, y - gap / 2}, {end.x - pad, y - gap / 2}, IM_COL32(167, 112, 65, 130));
     }
-    draw->AddText(line.font, size, {x, y}, line.color, line.text, nullptr, wrap);
+    guide_lang::AddText(*draw, line.font, size, {x, y}, line.color, line.text, nullptr, wrap);
     y += height(line.font, line.text) + gap;
   }
 }

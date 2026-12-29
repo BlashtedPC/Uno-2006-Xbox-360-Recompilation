@@ -57,6 +57,7 @@ function(rexglue_guide_attach target)
     ${dir}/src/ui.cpp
     ${dir}/src/xam_keyboard.cpp
     ${dir}/src/xam_live.cpp
+    ${dir}/lang/guide_shaper.cpp
   )
   target_sources(${target} PRIVATE ${sources})
   # src/assets.cpp includes "<asset>.inc" for each file in assets/: the bytes as

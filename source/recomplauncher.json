@@ -154,7 +154,7 @@
     ],
     "done": [
       "{data}/uno-local-v200/install-ready.txt",
-      "{data}/uno-local-v200/bundle-612483972c78d8969b892d73e75dd364cb64927608f679a7604f5742ef91fd31.ready",
+      "{data}/uno-local-v200/bundle-3f65c7bc4604dc53b32128735f2c964c123c45ee94f05f33637d291b60ce394f.ready",
       "{data}/uno-local-v200/bin/uno_2006_tu5.exe",
       "{data}/uno-local-v200/bin/rexapp.dll",
       "{data}/uno-local-v200/bin/rexapu-sdl3.dll",
@@ -245,7 +245,7 @@
           }
         },
         {
-          "label": "日本語",
+          "label": "Japanese",
           "set": {
             "uno/language": "\"ja\""
           }
@@ -275,7 +275,7 @@
           }
         },
         {
-          "label": "한국어",
+          "label": "Korean",
           "set": {
             "uno/language": "\"ko\""
           }
@@ -284,6 +284,318 @@
           "label": "Português",
           "set": {
             "uno/language": "\"pt\""
+          }
+        },
+        {
+          "label": "Chinese",
+          "set": {
+            "uno/language": "\"zh\""
+          }
+        },
+        {
+          "label": "Turkish",
+          "set": {
+            "uno/language": "\"tr\""
+          }
+        },
+        {
+          "label": "Vietnamese",
+          "set": {
+            "uno/language": "\"vi\""
+          }
+        },
+        {
+          "label": "Russian",
+          "set": {
+            "uno/language": "\"ru\""
+          }
+        },
+        {
+          "label": "Arabic",
+          "set": {
+            "uno/language": "\"ar\""
+          }
+        },
+        {
+          "label": "Thai",
+          "set": {
+            "uno/language": "\"th\""
+          }
+        },
+        {
+          "label": "Polish",
+          "set": {
+            "uno/language": "\"pl\""
+          }
+        },
+        {
+          "label": "Traditional Chinese",
+          "set": {
+            "uno/language": "\"zht\""
+          }
+        },
+        {
+          "label": "Indonesian",
+          "set": {
+            "uno/language": "\"id\""
+          }
+        },
+        {
+          "label": "Dutch",
+          "set": {
+            "uno/language": "\"nl\""
+          }
+        },
+        {
+          "label": "Hindi",
+          "set": {
+            "uno/language": "\"hi\""
+          }
+        },
+        {
+          "label": "Swedish",
+          "set": {
+            "uno/language": "\"sv\""
+          }
+        },
+        {
+          "label": "Czech",
+          "set": {
+            "uno/language": "\"cs\""
+          }
+        },
+        {
+          "label": "Ukrainian",
+          "set": {
+            "uno/language": "\"uk\""
+          }
+        },
+        {
+          "label": "Danish",
+          "set": {
+            "uno/language": "\"da\""
+          }
+        },
+        {
+          "label": "Norwegian",
+          "set": {
+            "uno/language": "\"nb\""
+          }
+        },
+        {
+          "label": "Finnish",
+          "set": {
+            "uno/language": "\"fi\""
+          }
+        },
+        {
+          "label": "Hungarian",
+          "set": {
+            "uno/language": "\"hu\""
+          }
+        },
+        {
+          "label": "Romanian",
+          "set": {
+            "uno/language": "\"ro\""
+          }
+        },
+        {
+          "label": "Greek",
+          "set": {
+            "uno/language": "\"el\""
+          }
+        },
+        {
+          "label": "Hebrew",
+          "set": {
+            "uno/language": "\"he\""
+          }
+        },
+        {
+          "label": "Persian",
+          "set": {
+            "uno/language": "\"fa\""
+          }
+        },
+        {
+          "label": "Bengali",
+          "set": {
+            "uno/language": "\"bn\""
+          }
+        },
+        {
+          "label": "Malay",
+          "set": {
+            "uno/language": "\"ms\""
+          }
+        },
+        {
+          "label": "Filipino",
+          "set": {
+            "uno/language": "\"fil\""
+          }
+        },
+        {
+          "label": "Slovak",
+          "set": {
+            "uno/language": "\"sk\""
+          }
+        },
+        {
+          "label": "Bulgarian",
+          "set": {
+            "uno/language": "\"bg\""
+          }
+        },
+        {
+          "label": "Croatian",
+          "set": {
+            "uno/language": "\"hr\""
+          }
+        },
+        {
+          "label": "Serbian",
+          "set": {
+            "uno/language": "\"sr\""
+          }
+        },
+        {
+          "label": "Urdu",
+          "set": {
+            "uno/language": "\"ur\""
+          }
+        },
+        {
+          "label": "Tamil",
+          "set": {
+            "uno/language": "\"ta\""
+          }
+        },
+        {
+          "label": "Lithuanian",
+          "set": {
+            "uno/language": "\"lt\""
+          }
+        },
+        {
+          "label": "Latvian",
+          "set": {
+            "uno/language": "\"lv\""
+          }
+        },
+        {
+          "label": "Estonian",
+          "set": {
+            "uno/language": "\"et\""
+          }
+        },
+        {
+          "label": "Slovenian",
+          "set": {
+            "uno/language": "\"sl\""
+          }
+        },
+        {
+          "label": "Catalan",
+          "set": {
+            "uno/language": "\"ca\""
+          }
+        },
+        {
+          "label": "Icelandic",
+          "set": {
+            "uno/language": "\"is\""
+          }
+        },
+        {
+          "label": "Marathi",
+          "set": {
+            "uno/language": "\"mr\""
+          }
+        },
+        {
+          "label": "Afrikaans",
+          "set": {
+            "uno/language": "\"af\""
+          }
+        },
+        {
+          "label": "Telugu",
+          "set": {
+            "uno/language": "\"te\""
+          }
+        },
+        {
+          "label": "Punjabi",
+          "set": {
+            "uno/language": "\"pa\""
+          }
+        },
+        {
+          "label": "Gujarati",
+          "set": {
+            "uno/language": "\"gu\""
+          }
+        },
+        {
+          "label": "Kannada",
+          "set": {
+            "uno/language": "\"kn\""
+          }
+        },
+        {
+          "label": "Malayalam",
+          "set": {
+            "uno/language": "\"ml\""
+          }
+        },
+        {
+          "label": "Swahili",
+          "set": {
+            "uno/language": "\"sw\""
+          }
+        },
+        {
+          "label": "Amharic",
+          "set": {
+            "uno/language": "\"am\""
+          }
+        },
+        {
+          "label": "Hausa",
+          "set": {
+            "uno/language": "\"ha\""
+          }
+        },
+        {
+          "label": "Burmese",
+          "set": {
+            "uno/language": "\"my\""
+          }
+        },
+        {
+          "label": "Khmer",
+          "set": {
+            "uno/language": "\"km\""
+          }
+        },
+        {
+          "label": "Javanese",
+          "set": {
+            "uno/language": "\"jv\""
+          }
+        },
+        {
+          "label": "Pashto",
+          "set": {
+            "uno/language": "\"ps\""
+          }
+        },
+        {
+          "label": "Uzbek",
+          "set": {
+            "uno/language": "\"uz\""
           }
         }
       ],

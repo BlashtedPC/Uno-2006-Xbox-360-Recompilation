@@ -102,7 +102,8 @@ void GuideDialog::AskGamertag(const std::string& title, std::function<void(std::
                       return;
                     }
                     next(*text);
-                  }});
+                  },
+                  true});
 }
 
 void GuideDialog::ChooseGamerpic(int index) {

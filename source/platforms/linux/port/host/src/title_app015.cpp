@@ -163,11 +163,12 @@ class Uno2006Tu5App : public rex::app::TitleApp {
         int count=0;
         SDL_Locale** locales=SDL_GetPreferredLocales(&count);
         code=locales&&count>0&&locales[0]->language?std::string(locales[0]->language):std::string("en");
+        code=guide_lang::SystemCode(code,locales&&count>0&&locales[0]->country?locales[0]->country:"");
         SDL_free(locales);
       }
       guide_lang::SetLanguage(code);
       // XLanguage: 1 English ... 7 Korean, in the same order as the Guide's list.
-      REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kLock,"kernel.user_language",std::to_string(guide_lang::Current()==guide_lang::kPortuguese?9:int(guide_lang::Current())+1)));
+      REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kLock,"kernel.user_language",std::to_string(guide_lang::XboxLanguage())));
     }
     REX_TRY_VOID(TitleApp::OnInit());
     if(!GetUI().IsHeadless()) rexglue_guide::ConfigureFonts(&GetUI().GetFonts());
@@ -201,7 +202,7 @@ class Uno2006Tu5App : public rex::app::TitleApp {
     uno::SetFreshGamerpicDefault(!profile.empty()&&!std::filesystem::exists(profile/"63E83FFF",ec)&&!ec);
     uno::LoadStartupSoundVolume(title);
     uno::InstallQuietMenuAnimation(title);
-    rl_ach_set_info(nullptr,"2.1.0");rl_ach_init("x360",nullptr,nullptr);
+    rl_ach_set_info(nullptr,"2.2.0");rl_ach_init("x360",nullptr,nullptr);
     achievements_started_=true;
     rexglue_guide::stats::ConfigureUnoLauncherLeaderboard(user);
     uno::SetCommunityProgressRoot(user);uno::SetProgressionRoot(user,root/"ProgressionDevice.id");
@@ -219,7 +220,7 @@ class Uno2006Tu5App : public rex::app::TitleApp {
       main_menu_=std::make_unique<uno::MainMenuDialog>(GetUI(),cfg);
       menu_guard_=GetUI().AddDialog(*main_menu_);
       rexglue_guide::Install(GetUI(),{.title_name="UNO",.data_dir=root/"guide",.on_quit=[this]{RequestShutdown();},
-        .player_for_controller=[](int controller){return controller==0?0:-1;},.config_file=cfg,.build="2.1.0",
+        .player_for_controller=[](int controller){return controller==0?0:-1;},.config_file=cfg,.build="2.2.0",
         .sign_in_description="Sign in to play UNO online and add friends."});
       rexglue_guide::AddMenu({.id="uno.my_avatars",.title="My Avatars",.place=rexglue_guide::MenuPlace::kGamesRow,.build=uno::avatars::DrawMenu});
       auto settings_menu=std::make_shared<uno::GuideSettings015>(cfg);

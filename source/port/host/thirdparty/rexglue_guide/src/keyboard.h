@@ -26,6 +26,7 @@ struct KeyboardRequest {
   size_t max_length = 32;  // characters
   // Once, on the Guide's drawing thread: the text, or nullopt if cancelled.
   std::function<void(std::optional<std::string>)> done;
+  bool latin = false;       // English characters only (gamertags; passwords always are)
 };
 
 class Keyboard {
@@ -74,6 +75,13 @@ class Keyboard {
   void Move(int d_row, int d_col);
   void Activate(const Target& target);
   void Insert(char16_t ch);
+  bool LatinOnly() const { return request_.latin || request_.masked; }
+  // The next alphabet/symbols/accents page; there are no accents when only English is taken.
+  Page Turn(int step) const {
+    int next = (int(page_) + step) % 3;
+    if (LatinOnly() && Page(next) == Page::kAccents) next = (next + step) % 3;
+    return Page(next);
+  }
   void Backspace();
   void MoveCaret(int delta);
   char16_t KeyChar(int row, int col) const;

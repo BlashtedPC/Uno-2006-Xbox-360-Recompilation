@@ -1,6 +1,7 @@
 // Message boxes, the busy box and toasts.
 
 #include "../lang/guide_lang.h"
+#include "../lang/guide_text.h"
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
@@ -39,7 +40,7 @@ void GuideDialog::DrawMessage(ImDrawList* dl) {
     dl->AddRectFilled(p0, p1, color::kBlade, Px(12));
   }
   Text(dl, Semibold(), Px(30), ImVec2(p0.x + Px(32), p0.y + Px(24)), color::kText, box.title);
-  dl->AddText(Regular(), Px(22), ImVec2(p0.x + Px(32), p0.y + Px(76)), color::kTextDim, guide_lang::Trs(box.body).c_str(), nullptr, wrap);
+  guide_lang::AddText(*dl, Regular(), Px(22), ImVec2(p0.x + Px(32), p0.y + Px(76)), color::kTextDim, guide_lang::Trs(box.body).c_str(), nullptr, wrap);
   message_buttons_.clear();
   float y = p0.y + Px(84) + body.y + Px(20);
   for (size_t i = 0; i < box.buttons.size(); ++i) {

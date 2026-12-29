@@ -1,7 +1,9 @@
 #pragma once
 // Reuse the title's original six-category Guide settings presentation, using
 // actual SDK 0.15 names rather than editing an incompatible legacy TOML file.
+#include "../thirdparty/rexglue_guide/lang/guide_fonts.h"
 #include <rex/settings_registry.h>
+#include "uno_key_layout.h"
 #include "uno_wii_runtime.h"
 #include <rexglue_guide/guide.h>
 #include <algorithm>
@@ -107,11 +109,11 @@ class GuideSettings015 {
    const auto& c=f.GetConstraints();const auto type=f.GetType();
    std::string name=r.label;if(c.mode==rex::SettingMode::kRequiresRestart)name+=" (restart required)";
    auto value=f.GetText();if(auto it=draft_.find(r.key);it!=draft_.end())value=it->second;
-   if(!Editable(f)){menu.Button(name,{.detail=value,.disabled=true,.hint="Set at startup"});return;}
+   if(!Editable(f)){menu.Button(name,{.detail=uno::keys::IsKeySetting(r.key)?uno::keys::ToLayout(value):value,.disabled=true,.hint="Set at startup"});return;}
    auto set=[&](std::string v){if(v==f.GetText())draft_.erase(r.key);else draft_[r.key]=std::move(v);};
    if(key=="uno.language"){
-     static const std::vector<std::string> codes{"system","en","ja","de","fr","es","it","ko","pt"};
-     static const std::vector<std::string> labels{"System language","English","Japanese","Deutsch","Fran\xc3\xa7" "ais","Espa\xc3\xb1ol","Italiano","Korean","Portugu\xc3\xaas"};
+     static const std::vector<std::string> codes=[]{std::vector<std::string> v{"system"};for(auto c:guide_lang::kCodes)v.emplace_back(c);return v;}();
+     static const std::vector<std::string> labels=[]{std::vector<std::string> v{"System language"};for(auto c:guide_lang::kCodes)v.emplace_back(guide_lang::LanguageName(c));return v;}();
      int i=int(std::find(codes.begin(),codes.end(),value)-codes.begin());
      if(i>=int(codes.size()))i=0;
      if(menu.Choice("Language (restart required)",&i,labels)&&i>=0&&size_t(i)<codes.size())set(codes[i]);
@@ -194,7 +196,10 @@ class GuideSettings015 {
      if(type==rex::SettingType::kF64){float v=float(std::strtod(value.c_str(),nullptr))*(percent?100.f:1.f);if(menu.Slider(name,&v,float(*c.min)*(percent?100.f:1.f),float(*c.max)*(percent?100.f:1.f),percent?1.f:0.f,percent?"%.0f%%":"%.2f"))set(std::to_string(v/(percent?100.f:1.f)));}
      else {int v=int(std::strtol(value.c_str(),nullptr,10));if(menu.Number(name,&v,int(*c.min),int(*c.max)))set(std::to_string(v));}return;
    }
-   if(type==rex::SettingType::kString&&menu.TextField(name,&value,96))set(std::move(value));
+   // Key names are shown and typed as the player's keyboard has them; the setting keeps the position.
+   const bool keys=uno::keys::IsKeySetting(r.key);
+   if(keys)value=uno::keys::ToLayout(value);
+   if(type==rex::SettingType::kString&&menu.TextField(name,&value,96))set(keys?uno::keys::FromLayout(value):std::move(value));
  }
  void Save(){
    // No arbitrary keys, credentials or paths are writable here. Avoid writing

@@ -1,6 +1,7 @@
 // Drawing a page's contents: rows, the gamer card and the gamerpic grid.
 
 #include "../lang/guide_lang.h"
+#include "../lang/guide_text.h"
 #include <algorithm>
 #include <chrono>
 #include <ctime>
@@ -178,9 +179,11 @@ void GuideDialog::DrawList(ImDrawList* dl, ListView& v, std::vector<Page>& stack
       const auto& hit = v.row_hits.back();
       if (hit.first.y < hit.second.y && ImGui::IsMouseHoveringRect(hit.first, hit.second, false)) {
         ImGui::BeginTooltip();
-        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + Px(450));
-        ImGui::TextUnformatted(guide_lang::Trs(row.hint).c_str());
-        ImGui::PopTextWrapPos();
+        const std::string hint = guide_lang::Trs(row.hint);
+        const ImVec2 extent = ImGui::GetFont()->CalcTextSizeA(ImGui::GetFontSize(), FLT_MAX, Px(450), hint.c_str());
+        guide_lang::AddText(*ImGui::GetWindowDrawList(), ImGui::GetFont(), ImGui::GetFontSize(), ImGui::GetCursorScreenPos(),
+                            ImGui::GetColorU32(ImGuiCol_Text), hint.c_str(), nullptr, Px(450));
+        ImGui::Dummy(extent);
         ImGui::EndTooltip();
       }
     }
@@ -270,7 +273,7 @@ void GuideDialog::DrawRow(ImDrawList* dl, const Row& row, ImVec2 r0, ImVec2 r1, 
     return;
   }
   if (!row.text.empty()) {
-    dl->AddText(Regular(), Px(22), ImVec2(r0.x + Px(18), r0.y + Px(6)), WithAlpha(row.text_color.value_or(color::kTextDim), a),
+    guide_lang::AddText(*dl, Regular(), Px(22), ImVec2(r0.x + Px(18), r0.y + Px(6)), WithAlpha(row.text_color.value_or(color::kTextDim), a),
                 guide_lang::Trs(row.text).c_str(), nullptr, r1.x - r0.x - Px(36));
     return;
   }

@@ -280,7 +280,8 @@ void GuideDialog::AddFriend() {
                         if (r.ok) ShowToast({.glyph = Glyph::kAddPerson, .line1 = "Friend request sent", .line2 = "to " + gt});
                       else ShowMessage({"Add Friend", r.error, {"OK"}});
                     });
-                  }});
+                  },
+                  true});
 }
 
 void GuideDialog::AnswerRequest(const std::string& gamertag) {

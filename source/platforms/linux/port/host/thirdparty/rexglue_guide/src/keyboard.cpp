@@ -1,4 +1,8 @@
+#if __has_include(<SDL3/SDL_keyboard.h>)
+#include <SDL3/SDL_keyboard.h>
+#endif
 #include "../lang/guide_lang.h"
+#include "../lang/guide_text.h"
 #include "uno_clock.h"
 #include "uno_name_filter.h"
 #include "keyboard.h"
@@ -375,8 +379,35 @@ void Keyboard::Move(int d_row, int d_col) {
   }
 }
 
+namespace {
+
+// What an English keyboard types where `c` is typed on the player's layout (Russian, Greek, ...), or 0.
+char32_t English(char32_t c) {
+  if (c <= 0x7E) return c;
+  if (c >= 0xFF01 && c <= 0xFF5E) return c - 0xFEE0;  // full-width forms from an input method
+  if (c == 0x3000) return ' ';
+#if __has_include(<SDL3/SDL_keyboard.h>)
+  char32_t lower = c;
+  if ((c >= 0x0410 && c <= 0x042F) || (c >= 0x0391 && c <= 0x03AB)) lower = c + 32;
+  else if (c >= 0x0400 && c <= 0x040F) lower = c + 80;
+  const bool capital = lower != c;
+  const SDL_Scancode code = SDL_GetScancodeFromKey(SDL_Keycode(lower), nullptr);
+  if (code >= SDL_SCANCODE_A && code <= SDL_SCANCODE_Z) return (capital ? 'A' : 'a') + (code - SDL_SCANCODE_A);
+  static constexpr struct { SDL_Scancode code; char plain, shifted; } kMarks[] = {
+      {SDL_SCANCODE_GRAVE, '`', '~'},       {SDL_SCANCODE_MINUS, '-', '_'},       {SDL_SCANCODE_EQUALS, '=', '+'},
+      {SDL_SCANCODE_LEFTBRACKET, '[', '{'}, {SDL_SCANCODE_RIGHTBRACKET, ']', '}'}, {SDL_SCANCODE_BACKSLASH, '\\', '|'},
+      {SDL_SCANCODE_SEMICOLON, ';', ':'},   {SDL_SCANCODE_APOSTROPHE, '\'', '"'},  {SDL_SCANCODE_COMMA, ',', '<'},
+      {SDL_SCANCODE_PERIOD, '.', '>'},      {SDL_SCANCODE_SLASH, '/', '?'}};
+  for (const auto& mark : kMarks)
+    if (mark.code == code) return capital ? mark.shifted : mark.plain;
+#endif
+  return 0;
+}
+
+}  // namespace
+
 void Keyboard::Insert(char16_t ch) {
-  if (text_.size() >= request_.max_length) return;
+  if (text_.size() >= request_.max_length || (LatinOnly() && ch > 0x7E)) return;
   text_.insert(text_.begin() + ptrdiff_t(caret_), ch);
   ++caret_;
 }
@@ -400,8 +431,8 @@ void Keyboard::Activate(const Target& target) {
     case Action::kKey: Insert(target.ch); break;
     case Action::kLeft: MoveCaret(-1); break;
     case Action::kRight: MoveCaret(1); break;
-    case Action::kNextPage: page_ = Page((int(page_) + 1) % 3); break;
-    case Action::kPrevPage: page_ = Page((int(page_) + 2) % 3); break;
+    case Action::kNextPage: page_ = Turn(1); break;
+    case Action::kPrevPage: page_ = Turn(2); break;
     case Action::kCaps:
       if (CapsEnabled()) caps_ = !caps_;
       break;
@@ -489,11 +520,11 @@ void Keyboard::PollPad(const NavInput& in, float dt) {
     flash(Action::kRight);
   }
   if (now.lt > kStick && prev.lt <= kStick) {
-    page_ = Page((int(page_) + 1) % 3);
+    page_ = Turn(1);
     flash(Action::kNextPage);
   }
   if (now.rt > kStick && prev.rt <= kStick) {
-    page_ = Page((int(page_) + 2) % 3);
+    page_ = Turn(2);
     flash(Action::kPrevPage);
   }
   if (pressed(SDL_GAMEPAD_BUTTON_LEFT_STICK) && CapsEnabled()) {
@@ -514,7 +545,9 @@ void Keyboard::PollKeys(ImGuiIO& io) {
   for (int i = 0; i < io.InputQueueCharacters.Size; ++i) {
     const ImWchar c = io.InputQueueCharacters[i];
     if (c < 0x20 || c == 0x7F || (c >= 0xD800 && c < 0xE000) || c > 0xFFFF) continue;
-    Insert(char16_t(c));
+    const char32_t typed_char = LatinOnly() ? English(c) : char32_t(c);
+    if (!typed_char) continue;
+    Insert(char16_t(typed_char));
     typed = true;
   }
   auto key = [](ImGuiKey k, bool repeat) { return ImGui::IsKeyPressed(k, repeat); };
@@ -523,7 +556,7 @@ void Keyboard::PollKeys(ImGuiIO& io) {
     text_.erase(caret_,NextScalar(text_,caret_)-caret_), typed = true;
   if (key(ImGuiKey_LeftArrow, true)) MoveCaret(-1), typed = true;
   if (key(ImGuiKey_RightArrow, true)) MoveCaret(1), typed = true;
-  if (key(ImGuiKey_Tab, false)) page_ = Page((int(page_) + (io.KeyShift ? 2 : 1)) % 3), typed = true;
+  if (key(ImGuiKey_Tab, false)) page_ = Turn(io.KeyShift ? 2 : 1), typed = true;
   if (key(ImGuiKey_CapsLock, false) && CapsEnabled()) caps_ = !caps_, typed = true;
   if (typed) pad_device_ = false;
   if (key(ImGuiKey_Enter, false) || key(ImGuiKey_KeypadEnter, false)) return Finish(true);
@@ -689,7 +722,7 @@ void Keyboard::Draw(ImDrawList* dl, Textures& textures, ImVec2 display, bool dim
   dl->AddLine(P(0.0f, kUpperH), P(kPanelW, kUpperH), Mix(body, Rgb(255, 255, 255), 0.6f), std::max(1.0f, 2.0f * s));
 
   if (!request_.description.empty()) {
-    dl->AddText(font, 30.0f * s, P(50.0f, 46.0f), color::kText, guide_lang::Trs(request_.description).c_str(), nullptr, 1250.0f * s);
+    guide_lang::AddText(*dl, font, 30.0f * s, P(50.0f, 46.0f), color::kText, guide_lang::Trs(request_.description).c_str(), nullptr, 1250.0f * s);
   }
 
   // The text field, scrolled to keep the caret in view.
@@ -754,8 +787,8 @@ void Keyboard::Draw(ImDrawList* dl, Textures& textures, ImVec2 display, bool dim
     switch (t.action) {
       case Action::kLeft: label = "Left"; break;
       case Action::kRight: label = "Right"; break;
-      case Action::kNextPage: label = kPageNames[(int(page_) + 1) % 3]; break;
-      case Action::kPrevPage: label = kPageNames[(int(page_) + 2) % 3]; break;
+      case Action::kNextPage: label = kPageNames[int(Turn(1))]; break;
+      case Action::kPrevPage: label = kPageNames[int(Turn(2))]; break;
       case Action::kCaps: label = "Caps"; break;
       case Action::kBackspace: label = "Backspace"; break;
       case Action::kSpace: label = "Space"; break;

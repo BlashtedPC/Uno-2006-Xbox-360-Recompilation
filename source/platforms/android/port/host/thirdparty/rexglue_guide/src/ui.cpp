@@ -1,6 +1,8 @@
 #include <filesystem>
 #include <system_error>
 #include "../lang/guide_lang.h"
+#include "../lang/guide_text.h"
+#include "../lang/guide_fonts.h"
 #include "ui.h"
 
 #include "image.h"
@@ -96,37 +98,9 @@ std::string ClipLabel(std::string_view text,float width,MeasureWidth measure){
 
 }  // namespace
 
-// Japanese and Korean need the system's CJK font merged in; without one the Guide stays English.
-static std::string CjkFontPath() {
-  const bool korean = guide_lang::Current() == guide_lang::kKorean;
-  std::vector<std::string> paths{"/system/fonts/NotoSansCJK-Regular.ttc",
-      "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
-      "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc", "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc"};
-  if (korean) paths.insert(paths.begin(), "C:/Windows/Fonts/malgun.ttf");
-  else paths.insert(paths.begin(), {"C:/Windows/Fonts/YuGothR.ttc", "C:/Windows/Fonts/meiryo.ttc", "C:/Windows/Fonts/msgothic.ttc"});
-  std::error_code error;
-  for (const std::string& path : paths)
-    if (std::filesystem::exists(path, error)) return path;
-  return {};
-}
-
 void ConfigureFonts(ImFontAtlas* atlas) {
-  std::string cjk;
-  static ImVector<ImWchar> cjk_ranges;
-  if (guide_lang::Current() == guide_lang::kJapanese || guide_lang::Current() == guide_lang::kKorean) {
-    cjk = CjkFontPath();
-    if (cjk.empty()) guide_lang::SetLanguage("en");
-    else {
-      // Only the characters the translations use, to keep the atlas small.
-      ImFontGlyphRangesBuilder builder;
-      for (const guide_lang::Row& row : guide_lang::kRows) builder.AddText(row.text[guide_lang::Current()]);
-      cjk_ranges.clear();
-      builder.BuildRanges(&cjk_ranges);
-    }
-  }
-  // Latin-1, OE/oe, S/s caron, Y diaeresis, Euro, dashes and ellipses.
-  static const ImWchar kRanges[] = {0x0020, 0x00FF, 0x0152, 0x0153, 0x0160, 0x0161, 0x0178, 0x0178,
-                                    0x2013, 0x2026, 0x20AC, 0x20AC, 0};
+  guide_lang::LoadLanguageFont();
+  const ImWchar* const kRanges = guide_lang::kBaseRanges;
   for (size_t i = 0; i < size_t(assets::Font::kCount); ++i) {
     const auto ttf = assets::FontTtf(assets::Font(i));
     for (float size : {kSmallBake, kLargeBake}) {
@@ -135,14 +109,10 @@ void ConfigureFonts(ImFontAtlas* atlas) {
       config.OversampleH = 2;
       config.OversampleV = 1;
       config.PixelSnapH = false;
+      config.GlyphExcludeRanges = guide_lang::kShapedRange;
       ImFont* font = atlas->AddFontFromMemoryTTF(const_cast<uint8_t*>(ttf.data()), int(ttf.size()),
                                                  size, &config, kRanges);
-      if (!cjk.empty()) {
-        ImFontConfig extra;
-        extra.MergeMode = true;
-        extra.FontNo = guide_lang::Current() == guide_lang::kKorean && cjk.ends_with("Regular.ttc") ? 1 : 0;
-        atlas->AddFontFromFileTTF(cjk.c_str(), size, &extra, cjk_ranges.Data);
-      }
+      guide_lang::MergeLanguageFont(atlas, size);
       (size == kSmallBake ? g_faces[i].low : g_faces[i].high) = font;
     }
   }
@@ -181,7 +151,7 @@ ImVec2 Measure(ImFont* font, float size, std::string_view text) {
 void Text(ImDrawList* dl, ImFont* font, float size, ImVec2 pos, ImU32 col, std::string_view text) {
   text = guide_lang::Tr(text);
   font = Pick(font ? font : Regular(), size);
-  dl->AddText(font, size, ImVec2(std::floor(pos.x), std::floor(pos.y)), col, text.data(),
+  guide_lang::AddText(*dl, font, size, ImVec2(std::floor(pos.x), std::floor(pos.y)), col, text.data(),
               text.data() + text.size());
 }
 
@@ -211,20 +181,12 @@ void TextVertical(ImDrawList* dl, ImFont* font, float size, ImVec2 center, ImU32
 }
 
 std::string Upper(std::string_view text) {
-  std::string out(text);
-  for (char& c : out) {
-    if (static_cast<unsigned char>(c) < 0x80) c = char(std::toupper(static_cast<unsigned char>(c)));
-  }
-  // Accented Latin-1 lowercase letters (UTF-8 C3 A0..BE, except the division sign).
-  for (size_t i = 0; i + 1 < out.size(); ++i) {
-    const auto next = static_cast<unsigned char>(out[i + 1]);
-    if (static_cast<unsigned char>(out[i]) == 0xC3 && next >= 0xA0 && next <= 0xBE && next != 0xB7) out[i + 1] = char(next - 0x20);
-  }
-  return out;
+  return guide_lang::Capitals(text, false);
 }
 
 float CapsWidth(ImFont* font, float size, std::string_view text, float spacing) {
-  const std::string upper = Upper(guide_lang::Tr(text));
+  const std::string upper = guide_lang::TrCapitals(text);
+  if (guide_lang::WholeWords(upper)) return Measure(font, size, upper).x;
   return Measure(font, size, upper).x + spacing * float(std::max<size_t>(Utf8ScalarCount(upper), 1) - 1);
 }
 
@@ -235,7 +197,8 @@ std::string FitCapsLabel(ImFont* font,float size,std::string_view text,float spa
 
 void Caps(ImDrawList* dl, ImFont* font, float size, ImVec2 pos, ImU32 col, std::string_view text,
           float spacing) {
-  const std::string upper = Upper(guide_lang::Tr(text));
+  const std::string upper = guide_lang::TrCapitals(text);
+  if (guide_lang::WholeWords(upper)) return Text(dl, font, size, pos, col, upper);
   float x = pos.x;
   size_t i = 0;
   while (i < upper.size()) {
@@ -577,3 +540,7 @@ void Image(ImDrawList* dl, TextureRef tex, ImVec2 min, ImVec2 max, ImU32 tint, f
 }
 
 }  // namespace rexglue_guide::ui
+
+// Android: the shaper (and HarfBuzz) is part of this unit, because the on-device installer links a fixed
+// list of objects. Keep it last; HarfBuzz changes compiler warning settings.
+#include "../lang/guide_shaper.cpp"
