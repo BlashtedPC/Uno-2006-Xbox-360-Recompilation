@@ -5,7 +5,7 @@
   "sdk": "0.16.0",
   "qualification": {
     "kind": "actual-sdk016-native-build-runtime-setup",
-    "sha256": "4ffd799e4936c96faeca4f5258d2c2ff7b01d7db6834c6add6973623d51c993f"
+    "sha256": "cc891594ee8139b245b9579f520002c919d46df35ad86aa3ae4269520d4c556f"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "path": "port/CMakeLists.txt",
-      "sha256": "dc3a915b4cab31894a048af6ce0fa2f9c443a13659f0174706af308079e6794d"
+      "sha256": "4939cdc17f8f5e3b29d9d482c1ecc8d8912599df46a1ca477eb7845dd3b818f2"
     },
     {
       "path": "port/build/rexglue_guide_assets/fonts/OFL.txt.inc",
@@ -442,7 +442,7 @@
     },
     {
       "path": "port/host/src/title_app015.cpp",
-      "sha256": "703892e896d216e1ba46a9f409f532b5fd0d93b374bc2fd74a6e5b5a09a7f454"
+      "sha256": "c02f128b771bc5bf33e7eb87b5cea7ab1c20ee90475ce078c02b1d190958a4fe"
     },
     {
       "path": "port/host/src/uno_2006_tu5_app.h",
@@ -626,7 +626,7 @@
     },
     {
       "path": "port/host/src/uno_update_check.h",
-      "sha256": "7ab0b1484d26b0f93400d93fed5dcf1debad2e40dfe6ca381c85d8ae9313df55"
+      "sha256": "5158eb8c91c02abae10c48df5a56d174ca265a37a879e923f7c5a48ccc8cbcdb"
     },
     {
       "path": "port/host/src/uno_vr_startup.h",
@@ -2114,7 +2114,7 @@
     },
     {
       "path": "tools/prepare-src/uno_update_check.h",
-      "sha256": "50a97b5be2c8c96adeb916f85b1b7f36e36f7d5193dc1bf20683cf6bbaf9a7a2"
+      "sha256": "fd97bcf4d8df711068d0462e2914365b650c7473373c0501111ecef1a039401f"
     },
     {
       "path": "tools/sdk/bin/SDL3.dll",
@@ -5274,7 +5274,7 @@
     },
     {
       "path": "tools/sdk016-runtime-qualification.json",
-      "sha256": "4ffd799e4936c96faeca4f5258d2c2ff7b01d7db6834c6add6973623d51c993f"
+      "sha256": "cc891594ee8139b245b9579f520002c919d46df35ad86aa3ae4269520d4c556f"
     },
     {
       "path": "tools/uno-build-preflight.ps1",
@@ -5310,7 +5310,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_fonts.h",
-      "sha256": "0745005ec53481f5fba0eb14e212e42219a7d341a98c2ff803503809975cf9be"
+      "sha256": "5f08978c89e5e46c8b83df8247e5e879236de8e38ad06a6e03c9dee43e254133"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang.h",
@@ -5334,11 +5334,11 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_shaper.cpp",
-      "sha256": "823ef6affb2ff6264e3d55e8811f4c03b859be8f6ae8f0d5a74f8faa1017a7d0"
+      "sha256": "f8ed221216af2b96607e7cdf6488d12b8eb0d0ae08f90f166b981721fea65128"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_shaper.h",
-      "sha256": "3dc768bbf04bf0ebfe41222ffeb3cc89c5be620ae9ad9877001cc09d3297201c"
+      "sha256": "20a163ae99b8afcb24533562bde55d5579c3e1507033134237ee139e4d7e831d"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_text.h",

@@ -113,6 +113,17 @@ public class SetupActivity extends Activity {
             installOffered=pending;
             run.status="Return here after allowing installs from UNO Setup.";
         }
+        // A fresh Setup process remembers nothing. Ask Android what is installed, and failing that
+        // offer the APK already built, so a game that crashed at startup needs no rebuild.
+        if(!run.running && !run.scanning && !run.installed && !run.awaitingInstall && run.output==null) {
+            if(CatalogLaunch.isCurrentGame(this,expectedGamePackage())) {
+                run.installed=true;
+                run.status="UNO is installed. Use Play UNO, or build it again to repair it.";
+            } else {
+                run.output=builtApk();
+                if(run.output!=null) run.status="UNO is ready to install.";
+            }
+        }
         ScrollView scroll=new ScrollView(this);
         LinearLayout body=new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(24),dp(45),dp(24),dp(32)); scroll.addView(body);
@@ -167,6 +178,26 @@ public class SetupActivity extends Activity {
             // Only the resumed current observer may launch or install.
             if(resumed && run.observer==runObserver)continueReadyActions();
         });
+    }
+
+    // The newest APK kept in ready/ that is not older than this Setup, or null.
+    private String builtApk() {
+        java.io.File[] files=new java.io.File(getFilesDir(),"ready").listFiles();
+        if(files==null) return null;
+        String newest=null;
+        long modified=0;
+        try {
+            final long setup=getPackageManager().getPackageInfo(getPackageName(),0).getLongVersionCode();
+            for(java.io.File file:files) {
+                if(!SetupFiles.validApkName(file.getName()) || file.lastModified()<=modified ||
+                        !Files.isRegularFile(file.toPath(),LinkOption.NOFOLLOW_LINKS)) continue;
+                android.content.pm.PackageInfo built=getPackageManager().getPackageArchiveInfo(file.getPath(),0);
+                if(built==null || built.getLongVersionCode()<setup) continue;
+                newest=file.getName();
+                modified=file.lastModified();
+            }
+        } catch(android.content.pm.PackageManager.NameNotFoundException unavailable) { return null; }
+        return newest;
     }
 
     protected final Button button(LinearLayout body,Runnable action) {
