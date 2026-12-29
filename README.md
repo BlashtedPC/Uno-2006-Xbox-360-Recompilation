@@ -176,6 +176,8 @@ If you want to play without RecompLauncher, download the latest Linux ZIP from R
 
 <p align="center">
 This is an independent, noncommercial, fan-made research project created with the help of AI tools. It is not affiliated with or endorsed by Microsoft Corporation, Carbonated Games, Xbox, Ubisoft, Google, or Mattel, Inc., and it is not endorsed by the ReXGlue, RexLiveless, RecompLauncher, Avatar Aura, or AvatarEditorRecomp teams. This independent fan project is not affiliated with or endorsed by the developers or maintainers of the third-party tools it uses, including CMake, Ninja, LLVM/Clang, FFmpeg, Python, Microsoft’s Visual Studio Build Tools and Windows SDK, Google’s Android SDK and NDK, and Termux. UNO is a trademark of Mattel, Inc. See <code>Licensing.Windows.zip</code>, <code>Licensing.Linux.zip</code>, and <code>Licensing.Android.zip</code> for details regarding licensing for respective operating systems.
+
+The RexLiveless Guide is an original recreation inspired by the Xbox 360 Guide. Nothing in it was extracted from Microsoft's software. Some of its artwork and its font come from other creators, who are credited in the project's notices. Xbox, Xbox 360 and related names and designs belong to Microsoft, and no ownership of them is claimed.
 </p>
 
 <p align="center">
