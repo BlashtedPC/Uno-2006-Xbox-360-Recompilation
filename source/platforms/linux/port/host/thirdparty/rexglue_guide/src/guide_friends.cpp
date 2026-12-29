@@ -116,15 +116,18 @@ void GuideDialog::GamercardRows(std::vector<Row>& rows, Page& page) {
       const bool muted = net::UnoVoiceMuted(*xuid);
       rows.push_back({.label = muted ? "Unmute Voice" : "Mute Voice",
                       .activate = [id = *xuid, muted] { net::SetUnoVoiceMuted(id, !muted); }});
-      const bool hidden = net::UnoVideoHidden(*xuid);
-      rows.push_back({
-          .label = hidden ? "Show Webcam" : "Hide Webcam",
-          .activate = [this, id = *xuid, hidden] {
-            net::SetUnoVideoHidden(id, !hidden);
-            ShowMessage({hidden ? "Show Webcam" : "Hide Webcam",
-                         "Takes effect the next time UNO connects video with this player.",
-                         {"OK"}});
-          }});
+      // Webcams are UNO's; no other game has this row.
+      if (CurrentTitleId() == "584107F3") {
+        const bool hidden = net::UnoVideoHidden(*xuid);
+        rows.push_back({
+            .label = hidden ? "Show Webcam" : "Hide Webcam",
+            .activate = [this, id = *xuid, hidden] {
+              net::SetUnoVideoHidden(id, !hidden);
+              ShowMessage({hidden ? "Show Webcam" : "Hide Webcam",
+                           "Takes effect the next time UNO connects video with this player.",
+                           {"OK"}});
+            }});
+      }
     }
   }
   // Historical aliases are safe to display, but the backend's social APIs
@@ -136,6 +139,7 @@ void GuideDialog::GamercardRows(std::vector<Row>& rows, Page& page) {
     rows.push_back({.label = "Current gamertag unavailable",
                     .sub = "Social actions need the current gamertag for this account.",
                     .disabled = true});
+    PlayerReviewRows(rows);
     return;
   }
   // Their games, achievements and leaderboard places.
@@ -202,6 +206,37 @@ void GuideDialog::GamercardRows(std::vector<Row>& rows, Page& page) {
                                    }});
                     }});
   }
+  if (!mine) PlayerReviewRows(rows);
+}
+
+void GuideDialog::NotSupported(const std::string& title, const std::string& text) {
+  ShowMessage({title, text, {"OK"}});
+}
+
+// Another player's card: the 360's Send Feedback and Report. RexLiveless can't
+// take either yet, so each says so, and every card shows five empty stars.
+void GuideDialog::PlayerReviewRows(std::vector<Row>& rows) {
+  rows.push_back(NeedSignIn({.label = "Send Feedback", .activate = [this] {
+                               NotSupported("Send Feedback", "RexLiveless does not currently support sending player feedback.");
+                             }}));
+  rows.push_back(NeedSignIn({.label = "Report Player", .activate = [this] {
+                               NotSupported("Report Player", "RexLiveless does not currently support reporting players.");
+                             }}));
+}
+
+// The club page every member sees. Club Settings sits under it for the owner
+// only. RexLiveless has no clubs yet, so it is empty and nobody owns one.
+void GuideDialog::ClubsRows(std::vector<Row>& rows) {
+  const auto unsupported = [this] { NotSupported("Clubs", "RexLiveless does not currently support clubs."); };
+  static constexpr const char* kFields[][2] = {
+      {"Club Name", "None"},     {"Club Logo", "None"},         {"Members", "0"},
+      {"Created", "Never"},      {"Favorite Game", "Not Set"},  {"Clan Tag", "None"},
+  };
+  for (const auto& field : kFields) rows.push_back({.label = field[0], .detail = field[1]});
+  const bool owner = false;  // the signed-in player owns this club
+  if (owner) rows.push_back({.label = "Club Settings", .activate = unsupported});
+  rows.push_back({.label = "Create Club", .glyph = Glyph::kAddPerson, .activate = unsupported});
+  rows.push_back({.label = "Join Club", .glyph = Glyph::kPeople, .activate = unsupported});
 }
 
 const Friend* GuideDialog::FindFriend(const std::string& gamertag) const {

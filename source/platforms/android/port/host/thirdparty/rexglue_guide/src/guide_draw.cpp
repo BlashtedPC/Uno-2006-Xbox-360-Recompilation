@@ -258,10 +258,27 @@ void GuideDialog::DrawHeader(ImDrawList* dl, ImVec2 p0, ImVec2 p1, float a) {
     dl->AddCircleFilled(pic_c, r, WithAlpha(IM_COL32(90, 100, 115, 255), a), 48);
     DrawGlyph(dl, Glyph::kPeople, pic_c, Px(40), WithAlpha(color::kText, a));
   }
+  // Controller battery, top left as on the 360; a plug for one with no battery to read.
+  if (const int battery = PadBattery(); battery == kPadNoLevel) {
+    const ImVec2 c(p0.x + Px(20), p0.y - Px(24));
+    const ImU32 ink = WithAlpha(color::kText, a);
+    dl->AddRectFilled(ImVec2(c.x - Px(8), c.y - Px(3)), ImVec2(c.x + Px(6), c.y + Px(8)), ink, Px(3));
+    for (const float x : {c.x - Px(5), c.x + Px(1)})
+      dl->AddRectFilled(ImVec2(x, c.y - Px(11)), ImVec2(x + Px(3), c.y - Px(3)), ink);
+    dl->AddRectFilled(ImVec2(c.x - Px(3), c.y + Px(8)), ImVec2(c.x + Px(1), c.y + Px(14)), ink);
+  } else if (battery >= 0) {
+    const ImVec2 b0(p0.x + Px(4), p0.y - Px(31)), b1(b0.x + Px(34), b0.y + Px(17));
+    const ImU32 ink = WithAlpha(color::kText, a);
+    dl->AddRect(b0, b1, ink, Px(3), 0, Px(2));
+    dl->AddRectFilled(ImVec2(b1.x + Px(1), b0.y + Px(5)), ImVec2(b1.x + Px(4), b1.y - Px(5)), ink);
+    const float fill = (Px(34) - Px(8)) * float(std::min(battery, 100)) / 100.0f;
+    dl->AddRectFilled(ImVec2(b0.x + Px(4), b0.y + Px(4)), ImVec2(b0.x + Px(4) + fill, b1.y - Px(4)),
+                      battery <= 20 ? WithAlpha(IM_COL32(235, 80, 70, 255), a) : ink);
+  }
   // Clock.
   const std::string clock = uno::ClockText();
   const ImVec2 cs = Measure(Regular(), Px(26), clock);
-  Text(dl, Regular(), Px(26), ImVec2(p1.x - cs.x - Px(4), p0.y - Px(48) - cs.y * 0.5f), WithAlpha(color::kText, a), clock);
+  Text(dl, Regular(), Px(26), ImVec2(p1.x - cs.x - Px(4), p0.y - Px(23) - cs.y * 0.5f), WithAlpha(color::kText, a), clock);
 }
 
 void GuideDialog::DrawLegend(ImDrawList* dl, ImVec2 pos, float a) {

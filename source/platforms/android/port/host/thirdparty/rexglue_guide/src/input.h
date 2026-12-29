@@ -106,6 +106,12 @@ struct NavInput {
 constexpr int kGuideFromSdl = 4;
 constexpr int kGuideFromKeyboard = 5;  // the app's keyboard pad (SetKeyboardPad)
 
+// For the Guide's header: the battery of the controller in use, in percent;
+// kPadNoLevel for one that reports none (wired, GameCube); kNoPad without one.
+constexpr int kNoPad = -1;
+constexpr int kPadNoLevel = -2;
+int PadBattery();
+
 class Input {
  public:
   // The app's UI thread, where the pads are read when the Guide draws on

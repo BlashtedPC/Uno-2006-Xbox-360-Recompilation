@@ -11,6 +11,9 @@
 #include <vector>
 
 #include <SDL3/SDL.h>
+#if defined(__ANDROID__)
+#include <jni.h>
+#endif
 
 #include <chrono>
 #include <mutex>
@@ -250,11 +253,94 @@ PromptInput TitlePromptInput() {
 // SDK 0.15 shares SDL with the actual device driver.
 static uint64_t RuntimeControllerCaps() { return 0; }
 
+static std::atomic<int> g_pad_battery{kNoPad};
+int PadBattery() { return g_pad_battery; }
+
+#if defined(__ANDROID__)
+// SDL's Android driver reports no level; Android 12 and later does, per device.
+static int SystemPadBattery(SDL_Gamepad*) {
+  static uint64_t next = 0;
+  static int level = -1;
+  const uint64_t now = SDL_GetTicks();
+  if (now < next) return level;
+  next = now + 5000;
+  level = -1;
+  auto* env = static_cast<JNIEnv*>(SDL_GetAndroidJNIEnv());
+  if (SDL_GetAndroidSDKVersion() < 31 || !env || env->PushLocalFrame(16)) return level;
+  jclass device = env->FindClass("android/view/InputDevice");
+  jclass state = device ? env->FindClass("android/hardware/BatteryState") : nullptr;
+  if (state) {
+    jmethodID ids_of = env->GetStaticMethodID(device, "getDeviceIds", "()[I");
+    jmethodID get = env->GetStaticMethodID(device, "getDevice", "(I)Landroid/view/InputDevice;");
+    jmethodID sources = env->GetMethodID(device, "getSources", "()I");
+    jmethodID battery = env->GetMethodID(device, "getBatteryState", "()Landroid/hardware/BatteryState;");
+    jmethodID present = env->GetMethodID(state, "isPresent", "()Z");
+    jmethodID capacity = env->GetMethodID(state, "getCapacity", "()F");
+    auto ids = static_cast<jintArray>(env->CallStaticObjectMethod(device, ids_of));
+    const jsize count = ids ? env->GetArrayLength(ids) : 0;
+    for (jsize i = 0; i < count && level < 0; ++i) {
+      jint id = 0;
+      env->GetIntArrayRegion(ids, i, 1, &id);
+      jobject pad = env->CallStaticObjectMethod(device, get, id);
+      if (!pad) continue;
+      const jint kind = env->CallIntMethod(pad, sources);
+      if ((kind & 0x401) == 0x401 || (kind & 0x1000010) == 0x1000010) {  // gamepad or joystick
+        jobject report = env->CallObjectMethod(pad, battery);
+        if (report && env->CallBooleanMethod(report, present)) {
+          const float part = env->CallFloatMethod(report, capacity);
+          if (part >= 0.0f) level = int(part * 100.0f + 0.5f);
+        }
+        if (report) env->DeleteLocalRef(report);
+      }
+      env->DeleteLocalRef(pad);
+    }
+  }
+  if (env->ExceptionCheck()) env->ExceptionClear();
+  env->PopLocalFrame(nullptr);
+  return level;
+}
+#elif defined(_WIN32)
+// Xbox pads SDL reads through XInput report no level to it; XInput has four.
+static int SystemPadBattery(SDL_Gamepad* pad) {
+  const auto type = SDL_GetGamepadType(pad);
+  if (type != SDL_GAMEPAD_TYPE_XBOX360 && type != SDL_GAMEPAD_TYPE_XBOXONE) return -1;
+  struct Information {
+    unsigned char type, level;
+  };
+  using Query = unsigned long(__stdcall*)(unsigned long, unsigned char, Information*);
+  static const Query query = [] {
+    const HMODULE module = LoadLibraryW(L"xinput1_4.dll");
+    return module ? reinterpret_cast<Query>(GetProcAddress(module, "XInputGetBatteryInformation")) : nullptr;
+  }();
+  const int slot = SDL_GetGamepadPlayerIndex(pad);
+  Information info{};
+  if (!query || slot < 0 || slot > 3 || query(static_cast<unsigned long>(slot), 0, &info) != 0) return -1;
+  // 2 and 3 are the battery types; wired and unknown have no level to show.
+  static constexpr int kLevels[] = {5, 25, 60, 100};
+  return (info.type == 2 || info.type == 3) && info.level < 4 ? kLevels[info.level] : -1;
+}
+#else
+static int SystemPadBattery(SDL_Gamepad*) { return -1; }  // SDL reads Linux's own
+#endif
+
+static int BatteryOf(SDL_Gamepad* pad) {
+  if (!pad) return kNoPad;
+  int percent = -1;
+  const SDL_PowerState power = SDL_GetGamepadPowerInfo(pad, &percent);
+  if ((power == SDL_POWERSTATE_ON_BATTERY || power == SDL_POWERSTATE_CHARGING || power == SDL_POWERSTATE_CHARGED) &&
+      percent >= 0)
+    return percent;
+  const int level = SystemPadBattery(pad);
+  return level >= 0 ? level : kPadNoLevel;
+}
+
 Input::Pad Input::Sample() {
   Pad p;
   uint64_t revision = 0;
   SDL_Gamepad* pad = ActivePad(&revision);
   const uint64_t caps = RuntimeControllerCaps();
+  // A GameCube pad is read by the runtime, not SDL.
+  g_pad_battery = caps & 0x10000u ? kPadNoLevel : BatteryOf(pad);
   if (caps & 0x10000u) {
     p.style.family = PadFamily::kGameCube;
     for (int i = 0; i < 4; ++i) p.style.face_labels[i] = (caps >> (4 * i)) & 15;

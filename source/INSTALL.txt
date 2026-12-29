@@ -1,4 +1,4 @@
-UNO (2006) Xbox 360 Recompilation v2.2.1
+UNO (2006) Xbox 360 Recompilation v2.3.0
 Windows x64 setup tools
 
 You need your own lawfully acquired Xbox 360 copy of UNO and Title Update 5.

@@ -62,6 +62,7 @@ enum class PageKind {
   // then a kMenuPath and the id of each page in from its first; the last, after
   // a kMenuList, a choice whose options it lists.
   kMenu,
+  kClubs,
 };
 
 constexpr char kMenuPath = '\x1f';

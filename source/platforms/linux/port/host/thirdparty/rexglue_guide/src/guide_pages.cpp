@@ -71,6 +71,7 @@ std::vector<Row> GuideDialog::BuildRows(Page& page) {
     case PageKind::kLeaderboards: LeaderboardsRows(rows, page); break;
     case PageKind::kLeaderboard: LeaderboardRows(rows, page); break;
     case PageKind::kGamercard: GamercardRows(rows, page); break;
+    case PageKind::kClubs: ClubsRows(rows); break;
     case PageKind::kPreferences: PreferencesRows(rows, page); break;
     case PageKind::kThemes: break;  // drawn as a gallery
     case PageKind::kMessages: MessagesRows(rows, page); break;
@@ -120,6 +121,9 @@ void GuideDialog::HomeRows(std::vector<Row>& rows, Page&) {
   }
   friends.detail = std::to_string(online) + " online";
   rows.push_back(NeedSignIn(std::move(friends)));
+  rows.push_back(NeedSignIn({.label = "Party", .glyph = Glyph::kPeople, .activate = [this] {
+                               NotSupported("Party", "RexLiveless does not currently support party chat.");
+                             }}));
   int unread = 0;
   for (const auto& n : backend_->notifications()) unread += n.unread;
   rows.push_back(NeedSignIn({.label = "Notifications",
@@ -153,6 +157,8 @@ void GuideDialog::SocialRows(std::vector<Row>& rows, Page&) {
                              .detail = std::to_string(online) + " online",
                              .glyph = Glyph::kPeople,
                              .activate = [this] { Push({PageKind::kFriends, "Friends"}); }}));
+  rows.push_back(NeedSignIn({.label = "Clubs", .glyph = Glyph::kPeople,
+                             .activate = [this] { Push({PageKind::kClubs, "Clubs"}); }}));
   rows.push_back(NeedSignIn({.label = "Recent Players", .glyph = Glyph::kPeople,
                              .activate = [this] { Push({PageKind::kRecentPlayers, "Recent Players"}); }}));
   const size_t requests = backend_->friend_requests().size();

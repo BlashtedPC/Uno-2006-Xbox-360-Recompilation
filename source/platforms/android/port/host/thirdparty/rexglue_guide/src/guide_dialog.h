@@ -105,6 +105,10 @@ class GuideDialog final : public rex::ui::DialogBase {
   void RequestsRows(std::vector<Row>& rows, Page& page);
   void NotificationsRows(std::vector<Row>& rows, Page& page);
   void GamercardRows(std::vector<Row>& rows, Page& page);
+  void ClubsRows(std::vector<Row>& rows);
+  void PlayerReviewRows(std::vector<Row>& rows);
+  // For menus kept in their 360 places before RexLiveless can do what they offer.
+  void NotSupported(const std::string& title, const std::string& text);
   const Friend* FindFriend(const std::string& gamertag) const;
   // The gamertag of a player by XUID: the signed-in account, a friend, or a
   // player hosting a session of this title. Empty when not known.

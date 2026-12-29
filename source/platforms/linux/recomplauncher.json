@@ -85,12 +85,12 @@
     ],
     "game": [
       {
-        "path": "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/game"
+        "path": "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/game"
       }
     ],
     "update": [
       {
-        "path": "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/update"
+        "path": "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/update"
       }
     ]
   },
@@ -132,35 +132,35 @@
     ],
     "label": "Verify your copy and build UNO locally (may take several minutes)",
     "done": [
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/install-ready.txt",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bundle-58819f55abe9b8cb8eb132cd2218b173b73228ad43f44360e6c9e42bc8714a5b.ready",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/uno_2006_tu5",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/game/default.xex",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/game/default.xexp",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/game/Uno.xzp",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/update/default.xexp",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/update/Uno.xzp",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexapp.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexapu.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexapu-sdl3.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexbase.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexfilesystem.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexgpu.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexgpu-xenos-vulkan.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexgpu-xenos-null.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexhid.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexhid-sdl3.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexkernel.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexppc.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexui.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexui-sdl3.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexxam.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/librexxbdm.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/libSDL3.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/libSDL3.so.0",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/libSDL3.so.0.4.14",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/bin/libuno-vr.so",
-      "{data}/builds/Linux/2.2.1-x86_64-sdk016-r1/install-integrity.sha256"
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/install-ready.txt",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bundle-5b1ee3bcb5e18f88598a95e0849528d97f5acaffec600d9c2af0eac21a8b38f1.ready",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/uno_2006_tu5",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/game/default.xex",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/game/default.xexp",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/game/Uno.xzp",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/update/default.xexp",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/update/Uno.xzp",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexapp.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexapu.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexapu-sdl3.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexbase.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexfilesystem.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexgpu.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexgpu-xenos-vulkan.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexgpu-xenos-null.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexhid.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexhid-sdl3.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexkernel.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexppc.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexui.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexui-sdl3.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexxam.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/librexxbdm.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/libSDL3.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/libSDL3.so.0",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/libSDL3.so.0.4.14",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/bin/libuno-vr.so",
+      "{data}/builds/Linux/2.3.0-x86_64-sdk016-r1/install-integrity.sha256"
     ]
   },
   "settings": [

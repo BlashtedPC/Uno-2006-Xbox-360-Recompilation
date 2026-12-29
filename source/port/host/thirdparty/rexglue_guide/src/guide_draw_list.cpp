@@ -486,10 +486,36 @@ float GuideDialog::DrawGamercard(ImDrawList* dl, ImVec2 pos, float right, const 
         found && (!page.profile_xuid || found->xuid == page.profile_xuid))
       profile = *found;
   }
-  const float s = Px(112);
-  const ImVec2 c0(pos.x + Px(14), pos.y), c1(right - Px(4), pos.y + s + Px(20));
+  const float s = Px(112), band = Px(48);
+  const ImVec2 c0(pos.x + Px(14), pos.y), c1(right - Px(4), pos.y + band + s + Px(20));
   dl->AddRectFilled(c0, c1, WithAlpha(IM_COL32(255, 255, 255, 16), a), Px(8));
-  const ImVec2 i0(c0.x + Px(10), c0.y + Px(10));
+  // The gamertag sits on a gold line, as with a 360 Gold membership, ending in
+  // the player's whole years on RexLiveless once there's at least one.
+  const ImVec2 g1(c1.x, c0.y + band);
+  dl->AddRectFilled(c0, g1, WithAlpha(IM_COL32(176, 128, 30, 255), a), Px(8), ImDrawFlags_RoundCornersTop);
+  dl->AddRectFilled(ImVec2(c0.x, g1.y - Px(3)), g1, WithAlpha(IM_COL32(245, 205, 96, 255), a));
+  int years = 0;
+  if (profile.created_at > 0) {
+    using namespace std::chrono;
+    const year_month_day joined{floor<days>(sys_seconds(seconds(profile.created_at)))};
+    const year_month_day today{floor<days>(sys_seconds(seconds(std::time(nullptr))))};
+    years = int(today.year()) - int(joined.year());
+    const auto anniversary = today.year() / joined.month() / joined.day();
+    const auto anniversary_day = anniversary.ok() ? sys_days(anniversary) :
+        sys_days(today.year() / joined.month() / last);
+    if (sys_days(today) < anniversary_day) --years;
+  }
+  float name_right = c1.x - Px(14);
+  if (years > 0) {
+    const std::string value = std::to_string(years);
+    name_right -= Measure(Semibold(), Px(30), value).x;
+    Text(dl, Semibold(), Px(30), ImVec2(name_right, c0.y + Px(6)), WithAlpha(color::kWhite, a), value);
+    name_right -= Px(12);
+  }
+  TextFit(dl, Semibold(), Px(32), ImVec2(c0.x + Px(12), c0.y + Px(5)), WithAlpha(color::kWhite, a), profile.gamertag,
+          name_right - c0.x - Px(12));
+
+  const ImVec2 i0(c0.x + Px(10), g1.y + Px(10));
   if (profile.gamerpic >= 0) {
     Image(dl, textures_.Gamerpic(profile.gamerpic), i0, ImVec2(i0.x + s, i0.y + s), WithAlpha(color::kWhite, a), Px(6));
   } else {
@@ -497,14 +523,23 @@ float GuideDialog::DrawGamercard(ImDrawList* dl, ImVec2 pos, float right, const 
     DrawGlyph(dl, Glyph::kPeople, ImVec2(i0.x + s / 2, i0.y + s / 2), s * 0.55f, WithAlpha(color::kTextDim, a));
   }
   const float tx = i0.x + s + Px(20);
-  Text(dl, Semibold(), Px(32), ImVec2(tx, i0.y + Px(2)), WithAlpha(color::kText, a), profile.gamertag);
+  // Five-star rating from player feedback: empty until RexLiveless collects it.
+  for (int star = 0; star < 5; ++star) {
+    const ImVec2 c(tx + Px(12) + star * Px(28), i0.y + Px(16));
+    ImVec2 points[10];
+    for (int k = 0; k < 10; ++k) {
+      const float angle = -1.5707963f + k * 0.62831853f, r = k % 2 ? Px(5) : Px(11.5f);
+      points[k] = ImVec2(c.x + std::cos(angle) * r, c.y + std::sin(angle) * r);
+    }
+    dl->AddConcavePolyFilled(points, 10, WithAlpha(IM_COL32(255, 255, 255, 60), a));
+  }
   Text(dl, Regular(), Px(20), ImVec2(tx, i0.y + Px(44)), WithAlpha(color::kTextDim, a),
        std::to_string(profile.gamerscore) + " G");
   TextFit(dl, Regular(), Px(20), ImVec2(tx, i0.y + Px(70)), WithAlpha(color::kTextDim, a), status, right - tx - Px(14));
-  float badge_y = c0.y + Px(14);
+  float badge_y = g1.y + Px(12);
   if (!profile.motto.empty()) {
     const ImVec2 ms = Measure(Regular(), Px(18), "\"" + profile.motto + "\"");
-    Text(dl, Regular(), Px(18), ImVec2(c1.x - ms.x - Px(14), c0.y + Px(14)), WithAlpha(color::kTextDim, a),
+    Text(dl, Regular(), Px(18), ImVec2(c1.x - ms.x - Px(14), badge_y), WithAlpha(color::kTextDim, a),
          "\"" + profile.motto + "\"");
     badge_y += ms.y + Px(8);
   }
@@ -514,25 +549,6 @@ float GuideDialog::DrawGamercard(ImDrawList* dl, ImVec2 pos, float right, const 
   for (const std::string& platform : profile.platforms) {
     PlatformBadge(dl, textures_, platform, ImVec2(bx, badge_y), badge, a);
     bx += badge + gap;
-  }
-  if (backend_->signed_in() && profile.xuid == backend_->me().xuid && profile.created_at > 0) {
-    using namespace std::chrono;
-    const year_month_day joined{floor<days>(sys_seconds(seconds(profile.created_at)))};
-    const year_month_day today{floor<days>(sys_seconds(seconds(std::time(nullptr))))};
-    int complete_years = int(today.year()) - int(joined.year());
-    const auto anniversary = today.year() / joined.month() / joined.day();
-    const auto anniversary_day = anniversary.ok() ? sys_days(anniversary) :
-        sys_days(today.year() / joined.month() / last);
-    if (sys_days(today) < anniversary_day) --complete_years;
-    const auto value = std::to_string(std::max(0, complete_years));
-    const float size = Px(28);
-    const float width = Px(38) + Measure(Semibold(), size, value).x;
-    const ImVec2 end(c1.x - Px(12), c1.y - Px(10));
-    const ImVec2 start(end.x - width, end.y - Px(36));
-    dl->AddRectFilled(start, end, WithAlpha(IM_COL32(75, 48, 14, 235), a), Px(6));
-    dl->AddRect(start, end, WithAlpha(IM_COL32(220, 177, 70, 240), a), Px(6));
-    Text(dl, Semibold(), size, ImVec2(start.x + Px(12), start.y + Px(2)),
-         WithAlpha(IM_COL32(255, 213, 102, 255), a), value);
   }
   return c1.y + Px(12);
 }
