@@ -52,7 +52,8 @@ std::wstring Quote(std::wstring_view value) {
 }
 
 int Run(const fs::path& program, const std::vector<std::wstring>& args,
-        const fs::path& directory, bool wait, DWORD creation_flags = 0) {
+        const fs::path& directory, bool wait, DWORD creation_flags = 0,
+        bool release_console = false) {
   auto command = Quote(program.native());
   for (const auto& arg : args) {
     command.push_back(L' ');
@@ -67,6 +68,9 @@ int Run(const fs::path& program, const std::vector<std::wstring>& args,
                              std::to_string(GetLastError()) + ").");
   }
   CloseHandle(process.hThread);
+  // The game has its own window. Let go of the command window so it closes
+  // instead of sitting behind the game until it exits.
+  if (release_console) FreeConsole();
   DWORD code = 0;
   if (wait && (WaitForSingleObject(process.hProcess, INFINITE) != WAIT_OBJECT_0 ||
                !GetExitCodeProcess(process.hProcess, &code))) code = 1;
@@ -495,7 +499,7 @@ int wmain(int argc, wchar_t** argv) {
           try {
             return Run(exe, {L"--play", L"--out=" + (*newer / "prepared").native(),
                              L"--standalone-update-root=" + updates.native()},
-                       exe.parent_path(), true);
+                       exe.parent_path(), true, CREATE_NO_WINDOW, true);
           } catch (const std::exception&) {
             // If the staged launcher itself cannot start, retain this copy.
           }
@@ -516,7 +520,7 @@ int wmain(int argc, wchar_t** argv) {
       } else {
         SetEnvironmentVariableW(L"UNO_UPDATE_TOOL", nullptr);
       }
-      return Run(path / "bin" / "uno_2006_tu5.exe", arguments, path / "bin", true);
+      return Run(path / "bin" / "uno_2006_tu5.exe", arguments, path / "bin", true, 0, true);
     } catch (const std::exception& e) {
       std::cerr << e.what() << '\n';
       return 2;

@@ -45,6 +45,8 @@ void RequestFriends(int user);
 void RefreshUnoGamerpic(Backend& backend);
 std::shared_ptr<const std::vector<uint8_t>> LocalUnoGamerpicRgba(AccountIdentity expected);
 void RecordUnoLeaderboardGamerpic(uint64_t viewer, uint64_t xuid, int id);
+// The picture on a player's RexLiveless profile; -1 if unknown. Blocks on the server.
+int ProfileGamerpic(const std::string& gamertag);
 
 // Why leaderboard scores and replays can't be posted now (Config::
 // leaderboard_block), empty when they can. Any thread.

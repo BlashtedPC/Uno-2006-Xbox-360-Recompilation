@@ -986,6 +986,10 @@ std::optional<BoardRow> CachedBoardPlayer(uint64_t xuid) {
 
 }  // namespace rexglue_guide::stats
 
+int rexglue_guide::live::ProfileGamerpic(const std::string& gamertag) {
+  return rexglue_guide::stats::ProfilePicture(gamertag);
+}
+
 using namespace rexglue_guide::stats;
 
 // XamUserCreateStatsEnumerator(title id, kind, pivot, rows, spec count,

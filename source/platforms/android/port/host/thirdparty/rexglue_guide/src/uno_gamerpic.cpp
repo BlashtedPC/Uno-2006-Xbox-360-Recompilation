@@ -20,6 +20,7 @@
 #include "assets.h"
 #include "guest.h"
 #include "image.h"
+#include "live_sessions.h"
 #include "uno_picture_owner.h"
 #include "uno_relay_scope.h"
 
@@ -49,6 +50,9 @@ struct RowTile { int id; std::shared_ptr<const Tile> pixels; };
 std::mutex g_rows_lock;
 std::map<uint64_t, RowTile> g_row_tiles;
 uint64_t g_rows_viewer = 0;
+// Gamertags of the players the game has seated, to find their pictures.
+std::mutex g_members_lock;
+std::map<uint64_t, std::string> g_members;
 thread_local uint64_t g_picture_owner = 0;
 struct OwnerScope {
   uint64_t saved = g_picture_owner;
@@ -217,6 +221,29 @@ void live::RefreshUnoGamerpic(Backend& backend) {
 
 }  // namespace rexglue_guide
 
+// UNO adds a player to its session here, on the host and on every joiner. The
+// record holds the gamertag (+8, UTF-16) and XUID (+40). Without this another
+// player's picture was only known if a leaderboard had listed them.
+REX_HOOK_RAW(sub_920F90F0) {
+  using namespace rexglue_guide;
+  if (REX_RUNTIME()->GetTitleID() == 0x584107F3) {
+    if (const auto* record = guest::At(ctx.r5.u32)) {
+      std::string tag;
+      for (int i = 0; i < 16; ++i) {
+        const uint8_t high = record[8 + i * 2], low = record[9 + i * 2];
+        if (high || !low) break;  // gamertags are English characters
+        tag.push_back(char(low));
+      }
+      if (const uint64_t xuid = guest::Load64(record + 40); xuid && !tag.empty()) {
+        std::lock_guard lock(g_members_lock);
+        if (g_members.size() >= 256) g_members.clear();
+        g_members[xuid] = tag;
+      }
+    }
+  }
+  __imp__sub_920F90F0(ctx, base);
+}
+
 // Only UNO's local gamerpic creation site changes size. The native allocator
 // computes the texture footprint, pitch, and descriptor from these dimensions.
 REX_HOOK_RAW(sub_920DBA88) {
@@ -285,6 +312,16 @@ extern "C" REX_FUNC(__imp__XamReadTileToTexture) {
     if (const auto local = LoadGuideTile(); local && local->owner == owner)
       tile = local->pixels;
   } else if (route == uno_picture::Route::kRemote && self.signed_in) {
+    std::string tag;
+    {
+      std::lock_guard lock(g_members_lock);
+      if (const auto it = g_members.find(owner); it != g_members.end()) tag = it->second;
+    }
+    // A host in the custom match list hasn't been seated with us yet.
+    if (tag.empty()) tag = sessions::HostGamertag(owner);
+    // The game reads this picture once, so look it up before answering.
+    if (const int picture = tag.empty() ? -1 : live::ProfileGamerpic(tag); picture >= 0)
+      live::RecordUnoLeaderboardGamerpic(self.xuid, owner, picture);
     std::lock_guard lock(g_rows_lock);
     if (const auto it = g_row_tiles.find(owner); g_rows_viewer == self.xuid && it != g_row_tiles.end())
       tile = it->second.pixels;

@@ -186,8 +186,9 @@ try {
       [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information)
   }
 
-  & $exe --play "--out=$out"
-  exit $LASTEXITCODE
+  # Start the game without keeping this command window open behind it.
+  Start-Process -FilePath $exe -ArgumentList '--play', ('"--out=' + $out + '"') -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
+  exit 0
 } catch {
   [Console]::Error.WriteLine($_.Exception.Message)
   exit 1

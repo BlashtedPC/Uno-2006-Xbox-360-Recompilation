@@ -5,7 +5,7 @@
   "sdk": "0.16.0",
   "qualification": {
     "kind": "actual-sdk016-native-build-runtime-setup",
-    "sha256": "a33b6e221ff9f65c62cac05c75ae18991fcf60d1983634ea3866adfddd2f085f"
+    "sha256": "e5982a1acdc9efbd81f403059103ac0e9c688b1ec1cf15e02cee5e91dfaa6b26"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "path": "port/CMakeLists.txt",
-      "sha256": "79f04bc333bda2e3f4514fcac3c2964d0490b3af17f03de70559eb434463b00f"
+      "sha256": "6fbe59ac476a1cc7b735c22e273ff5972ea6aa9e72875be7834218005fe63071"
     },
     {
       "path": "port/build/rexglue_guide_assets/fonts/OFL.txt.inc",
@@ -442,7 +442,7 @@
     },
     {
       "path": "port/host/src/title_app015.cpp",
-      "sha256": "71e4ccca32e266fd17a21de749e14bac4370baa990f4b1ee39c5a96da0a6f47d"
+      "sha256": "77ea0c54f31d1aea08e7e9380bbf83a91808d1d1a18fb9fe4bbea0cf133dbc9b"
     },
     {
       "path": "port/host/src/uno_2006_tu5_app.h",
@@ -558,7 +558,7 @@
     },
     {
       "path": "port/host/src/uno_main_menu.cpp",
-      "sha256": "81c7f37adb7291dca07f0df5c94b319ca25dc17a4400788a962fc739b2ebc7f3"
+      "sha256": "70fc1746b617b6e7e02ef611d71c67d0989cfd2a6dcc04bba09dc1046924163e"
     },
     {
       "path": "port/host/src/uno_main_menu.cpp.pre-native015",
@@ -626,7 +626,7 @@
     },
     {
       "path": "port/host/src/uno_update_check.h",
-      "sha256": "039e636d9e8e0ac2aa41c85526cb8d42e19170fb7618d591ebbc2e26efecc4c3"
+      "sha256": "e52d2f9c00a468f3aba2e9dbdfa05a6e550fc194341a80250f4ce3364bb6ec24"
     },
     {
       "path": "port/host/src/uno_vr_startup.h",
@@ -1114,7 +1114,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_account.cpp",
-      "sha256": "e46a831eda8ba3cdfb60e5c1fb9dc57c4e703ef2376225d88aa3fd87559d9171"
+      "sha256": "cb293be6092056bbca83fc4839c8acb7d8cd7464dbca0a61b11c8942c1df0b0a"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_common.h",
@@ -1202,7 +1202,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/input.cpp",
-      "sha256": "42fa50e94715c4b6200d95a5f56bb1ec2fb93680996a1d8519073466f3d382c9"
+      "sha256": "341e13b4f3adfb0aaee7e4ff89a0658875deb8793938a63fedb46bd7ed635de8"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/input.h",
@@ -1218,7 +1218,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/keyboard.cpp",
-      "sha256": "47a7e042ce13cd857bdea17e4824168364e8fb91fce553d8afa5d1474d04fa35"
+      "sha256": "77616d4075603a1c47dca6ea82884b5e078909a23969cca9449f678908c9b275"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/keyboard.h",
@@ -1302,11 +1302,11 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live.h",
-      "sha256": "b4490286909c0c40d1e8b352a05d1924487c1482475ec5a7f56b7e88a2930746"
+      "sha256": "04c2347a36ff97be4b9f756a1591d3f524dd878de219b01fa55f04e89549e763"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live_sessions.cpp",
-      "sha256": "4436eb59fb74b447ac63d32496ceecfc9cfb43b91a43e06eb4912d39ae6f2cf1"
+      "sha256": "011a3ca2533d22108dc6f42bb84390f3ce7945ac990f533095f863e62f79fb2b"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live_sessions.h",
@@ -1314,7 +1314,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live_stats.cpp",
-      "sha256": "17ba75bc36ec4e0f5a5ef1fc2bc47df2c16a7914c5cc428638aead290ce7494a"
+      "sha256": "b475ee6461e9de2e41ad14fec916d44fbe088127e9eb17ba9071529690734462"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live_stats.h",
@@ -1414,7 +1414,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_gamerpic.cpp",
-      "sha256": "70855964e4f5cd1cb0ed718822e062771c3f3a60239c89890215da673e87b075"
+      "sha256": "dce388fb3be3fb93fe4763cf98a1014ddb3c35eeebe500123f343094ac7cbd7f"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_guide_streamer_privacy.h",
@@ -2090,7 +2090,7 @@
     },
     {
       "path": "standalone-build.ps1",
-      "sha256": "41b619d3a27b6e746f92d72f3fde3817fb18f67395e8ae8791f7db613c838e8f"
+      "sha256": "23a09eb231d6dbf8b94fa78dc17f2cc806447892f8f0632074321e6fbf7b8c4d"
     },
     {
       "path": "tools/build-uno.ps1",
@@ -2110,11 +2110,11 @@
     },
     {
       "path": "tools/prepare-src/uno_tu5_prepare.cpp",
-      "sha256": "7da49e9926eaea68184843151ea21ecbcabb3d9df7984731b2a55725e8f49b9f"
+      "sha256": "e09d0474eee5998c23578f39d8d92ffb64b5e3fa4a383b3a7c34256cd51f8391"
     },
     {
       "path": "tools/prepare-src/uno_update_check.h",
-      "sha256": "4aaa61937ae403ce524a2f0fcdb97c8b9840357a817d22bedebf752f974b16d4"
+      "sha256": "ac68f0d0262e87bf604d6d34ef50400ac9b4924906db159ee77e43d94ba2c5bb"
     },
     {
       "path": "tools/sdk/bin/SDL3.dll",
@@ -5274,7 +5274,7 @@
     },
     {
       "path": "tools/sdk016-runtime-qualification.json",
-      "sha256": "a33b6e221ff9f65c62cac05c75ae18991fcf60d1983634ea3866adfddd2f085f"
+      "sha256": "e5982a1acdc9efbd81f403059103ac0e9c688b1ec1cf15e02cee5e91dfaa6b26"
     },
     {
       "path": "tools/uno-build-preflight.ps1",
@@ -5286,7 +5286,7 @@
     },
     {
       "path": "uno_2006_prepare.exe",
-      "sha256": "3cf082602efb0c29070c0629e5bd4a2f7c43dbfa83a2bc666068d6210890f15f"
+      "sha256": "6e57132f5f2623a77ee57d0429bb332fb9d6aa1272a82d12214dba0ca68645ca"
     },
     {
       "path": "vr/UnoVrScreen.exe",
@@ -5318,7 +5318,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang.tsv",
-      "sha256": "de850dff386e4b3aec6fcf4f3464ed6f5ca15d374f378c98e4bbd7ec06e162ba"
+      "sha256": "d2c78f3cbb773adc103de6541b46ef2d988060b9581e2b9bbefc600a5a08d207"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang_codes.inc",
@@ -5326,7 +5326,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang_table.inc",
-      "sha256": "e8888c09d1b48b514f45f9d56dbb3171f2985fa6b0f1e98a6d2bfbf4d04b22c8"
+      "sha256": "9f9b0a498d7c65f8474d5c7eee96119db5a2d76e59e7625dbd42234e17f41de5"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_shape.h",

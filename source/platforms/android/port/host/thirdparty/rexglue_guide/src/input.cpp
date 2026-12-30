@@ -29,9 +29,7 @@
 #include "imgui.h"
 namespace uno {
 void ObserveMenuScene();
-#if defined(UNO_ANDROID_PORT)
-uint16_t TakeSummaryTouchKey(uint32_t requested_user,uint32_t flags,uint32_t& actual_user);
-#endif
+uint16_t TakePromptKey(uint32_t requested_user, uint32_t flags, uint32_t& actual_user, uint16_t& key);
 }
 
 namespace rexglue_guide {
@@ -688,10 +686,8 @@ extern "C" REX_FUNC(__imp__XamInputGetKeystrokeEx) {
   }
   auto* user = rexglue_guide::IsOpen() ? requested_user : nullptr;
   const auto previous_user = user ? Load32(user) : 0;
-#if defined(UNO_ANDROID_PORT)
-  const uint32_t request=requested_user?Load32(requested_user):UINT32_MAX;
-  const uint32_t flags=ctx.r4.u32, output=ctx.r5.u32;
-#endif
+  const uint32_t request = requested_user ? Load32(requested_user) : UINT32_MAX;
+  const uint32_t flags = ctx.r4.u32, output = ctx.r5.u32;
   CallOriginal("__imp__XamInputGetKeystrokeEx", ctx, base);
   uno::ObserveMenuScene();
   if (user && ctx.r3.u32 == 0) {
@@ -699,22 +695,23 @@ extern "C" REX_FUNC(__imp__XamInputGetKeystrokeEx) {
     Store32(user, previous_user);
     Return(ctx, rex::kernel::X_ERROR_EMPTY);
   }
-#if defined(UNO_ANDROID_PORT)
-  else if(ctx.r3.u32==rex::kernel::X_ERROR_EMPTY && requested_user && memory &&
-          output && !rexglue_guide::IsOpen()) {
-    if(auto bytes=memory->GetWritableSpan(output,8);bytes) {
-      uint32_t actual_user=0;
-      if(const auto key_flag=uno::TakeSummaryTouchKey(request,flags,actual_user)) {
-        auto* key=reinterpret_cast<uint8_t*>(bytes->data());
-        Store16(key,0x5800); // VK_PAD_A
-        Store16(key+2,0);Store16(key+4,key_flag);
-        key[6]=static_cast<uint8_t>(actual_user);key[7]=0;
-        if(flags&(1u<<30))Store32(requested_user,actual_user);
-        Return(ctx,rex::kernel::X_ERROR_SUCCESS);
+  else if (ctx.r3.u32 == rex::kernel::X_ERROR_EMPTY && requested_user && memory &&
+           output && !rexglue_guide::IsOpen()) {
+    if (auto bytes = memory->GetWritableSpan(output, 8); bytes) {
+      uint32_t actual_user = 0;
+      uint16_t pad_key = 0;
+      if (const auto key_flag = uno::TakePromptKey(request, flags, actual_user, pad_key)) {
+        auto* stroke = reinterpret_cast<uint8_t*>(bytes->data());
+        Store16(stroke, pad_key);
+        Store16(stroke + 2, 0);
+        Store16(stroke + 4, key_flag);
+        stroke[6] = static_cast<uint8_t>(actual_user);
+        stroke[7] = 0;
+        if (flags & (1u << 30)) Store32(requested_user, actual_user);
+        Return(ctx, rex::kernel::X_ERROR_SUCCESS);
       }
     }
   }
-#endif
 }
 
 

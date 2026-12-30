@@ -319,6 +319,21 @@ struct NativePointerTap {
 NativePointerTap g_native_pointer_tap;
 std::mutex g_native_prompt_mutex;
 NativeMenuPrompts g_native_prompts;
+// A clicked or tapped prompt or card reaches the title as the controller
+// buttons it stands for: the scene's own press handler ignores most of them.
+struct PromptKeys {
+  uint64_t scene = 0;
+  uint32_t user = 0;
+  std::vector<uint16_t> keys;  // XINPUT virtual keys, pressed in order
+  size_t next = 0;
+  bool release = false;
+  std::chrono::steady_clock::time_point expires{};
+};
+PromptKeys g_prompt_keys;  // g_native_prompt_mutex
+constexpr bool PulsesPrompts(uint32_t v) {
+  return v == kGameListVtable || v == kGameLobbyVtable ||
+         v == kRoundSummaryVtable || v == kGameSummaryVtable;
+}
 enum class CameraPrompts { kHidden, kZoom, kAdjustView, kAdjustViewAndPreview };
 std::atomic<CameraPrompts> g_camera_prompts{CameraPrompts::kHidden};
 std::mutex g_pointer_mutex;
@@ -1989,6 +2004,7 @@ bool DesktopEscapeBack(uint32_t vtable) {
 
 bool DesktopMenuGlyphs(uint32_t vtable) {
   switch (vtable) {
+    case kRoundSummaryVtable:
     case kHowToPlayVtable: case kGameSummaryVtable: case kLeaderboardsVtable:
     case kQuickMatchVtable: case kGameConnectVtable: case kGameListVtable:
     case kGameFilterVtable: case kGameLobbyVtable: case kGameRulesVtable:
@@ -1996,6 +2012,111 @@ bool DesktopMenuGlyphs(uint32_t vtable) {
       return true;
     default: return false;
   }
+}
+
+// Clickable rows of the lobby browser and player cards of the lobby and the
+// summaries, read from the title's own XUI lists as they are on screen.
+struct ListRow { uint32_t index = 0; ImVec2 min{}, max{}; };
+struct ListRows { uint64_t key = 0; uint32_t list = 0; std::vector<ListRow> rows; };
+std::mutex g_list_rows_mutex;
+ListRows g_list_rows;
+struct ListRowClick { uint64_t key = 0; uint32_t list = 0, index = 0; };
+ListRowClick g_list_row_click;
+
+bool QueueListRow(uint64_t key, float x, float y) {
+  std::lock_guard lock(g_list_rows_mutex);
+  if (!key || key != g_list_rows.key) return false;
+  for (const auto& row : g_list_rows.rows) {
+    if (x < row.min.x || x >= row.max.x || y < row.min.y || y >= row.max.y) continue;
+    g_list_row_click = {key, g_list_rows.list, row.index};
+    return true;
+  }
+  return false;
+}
+
+void ObserveListRows(uno::native015::Runtime& kernel, uint64_t key) {
+  const auto vtable = uint32_t(key >> 32);
+  const auto scene = uint32_t(key);
+  ListRowClick click;
+  {
+    std::lock_guard lock(g_list_rows_mutex);
+    click = std::exchange(g_list_row_click, {});
+    if (!key || !PulsesPrompts(vtable)) {
+      g_list_rows = {};
+      return;
+    }
+  }
+  static uint64_t previous = 0;
+  static auto next = std::chrono::steady_clock::time_point{};
+  const auto now = std::chrono::steady_clock::now();
+  if (!click.key && key == previous && now < next) return;
+  previous = key;
+  next = now + std::chrono::milliseconds(150);
+  ListRows frame{key, 0, {}};
+  const auto probe = [&] {
+    constexpr uint32_t kVisualItem = 0x9209CB00, kGetExtent = 0x9209CA90, kItemCount = 0x920A27A8;
+    auto* thread = uno::native015::ThreadState::Get();
+    uno::native015::Memory memory(kernel);
+    uno::native015::Dispatcher dispatcher(kernel);
+    if (!thread || rexglue_guide::IsOpen()) return;
+    for (auto fn : {kVisualItem, kGetExtent, kItemCount, kGetElementPosition, kFindElement,
+                    kGetListSelection, kSetListSelection})
+      if (!dispatcher.GetFunction(fn)) return;
+    const auto word = [&](uint32_t a) {
+      return memory.Readable(a, 4) ? rex::memory::load_and_swap<uint32_t>(memory.TranslateVirtual(a)) : 0u;
+    };
+    const auto call = [&](uint32_t fn, auto... args) -> uint32_t {
+      uint64_t a[]{uint64_t(args)...};
+      return uint32_t(dispatcher.ExecuteTrap(thread, fn, a, sizeof...(args)));
+    };
+    if (word(scene) != vtable) return;
+    const uint32_t root = word(scene + 4);
+    if (!root) return;
+    const uint32_t scratch = memory.SystemHeapAlloc(96);
+    if (!scratch) return;
+    struct Scratch { uno::native015::Memory& mem; uint32_t p; ~Scratch() { mem.SystemHeapFree(p); } } scoped{memory, scratch};
+    const auto find = [&](uint32_t parent, std::u16string_view name) -> uint32_t {
+      std::memset(memory.TranslateVirtual(scratch + 32), 0, 64);
+      rex::memory::store_and_swap<std::u16string_view>(memory.TranslateVirtual(scratch + 48), name);
+      return int32_t(call(kFindElement, parent, scratch + 48, scratch + 32)) >= 0 ? word(scratch + 32) : 0;
+    };
+    const auto point = [&](uint32_t h, bool extent) -> std::optional<ImVec2> {
+      std::memset(memory.TranslateVirtual(scratch), 0, 16);
+      const auto result = extent ? call(kGetExtent, h, scratch, scratch + 4)
+                                 : call(kGetElementPosition, h, scratch);
+      if (int32_t(result) < 0) return {};
+      const auto read = [&](uint32_t a) { return rex::memory::load_and_swap<float>(memory.TranslateVirtual(a)); };
+      const ImVec2 v{read(scratch), read(scratch + 4)};
+      if (!std::isfinite(v.x) || !std::isfinite(v.y)) return {};
+      return v;
+    };
+    frame.list = find(root, vtable == kGameListVtable ? u"lstGames" : u"lstPlayers");
+    if (!frame.list) return;
+    const auto origin = point(frame.list, false);
+    const int count = int32_t(call(kItemCount, frame.list));
+    if (!origin || count <= 0 || count > 64) return;
+    for (int i = 0; i < count; ++i) {
+      const uint32_t visual = call(kVisualItem, frame.list, i);
+      if (!visual) continue;
+      const auto at = point(visual, false), size = point(visual, true);
+      if (!at || !size || size->x < 12 || size->x > 1280 || size->y < 12 || size->y > 720) continue;
+      const ImVec2 min{(origin->x + at->x) * .75f, (origin->y + at->y) * .75f};
+      frame.rows.push_back({uint32_t(i), min, {min.x + size->x * .75f, min.y + size->y * .75f}});
+    }
+    if (click.key != key || click.list != frame.list || click.index >= uint32_t(count)) return;
+    if (call(kGetListSelection, frame.list) != click.index)
+      call(kSetListSelection, frame.list, click.index);
+    if (call(kGetListSelection, frame.list) != click.index || vtable != kGameListVtable) return;
+    // A click on a lobby joins it; a player card is only highlighted.
+    const uint32_t user = word(kActiveMenuUser) & 0xff;
+    std::lock_guard lock(g_native_prompt_mutex);
+    if (!g_prompt_keys.scene)
+      g_prompt_keys = {key, user < 4 ? user : 0u, {uint16_t(0x5800)}, 0, false,
+                       std::chrono::steady_clock::now() + std::chrono::milliseconds(600)};
+  };
+  probe();
+  std::lock_guard lock(g_list_rows_mutex);
+  g_list_rows = std::move(frame);
 }
 
 void ApplyNativePointerTap(uno::native015::Runtime& kernel, uint64_t key) {
@@ -2010,6 +2131,18 @@ void ApplyNativePointerTap(uno::native015::Runtime& kernel, uint64_t key) {
   }
   if (!target || rexglue_guide::IsOpen()) return;
   const auto vtable = uint32_t(key >> 32);
+  if (!tap.keyboard_back && PulsesPrompts(vtable)) {
+    // Prompt slots are A, B, X, Y, right bumper, Start.
+    static constexpr std::array<uint16_t, 6> kPadKeys{0x5800, 0x5801, 0x5802, 0x5803, 0x5804, 0x5814};
+    uno::native015::Memory memory(kernel);
+    if (tap.index >= kPadKeys.size() || !memory.Readable(kActiveMenuUser, 4)) return;
+    const uint32_t user = rex::memory::load_and_swap<uint32_t>(memory.TranslateVirtual(kActiveMenuUser)) & 0xff;
+    std::lock_guard lock(g_native_prompt_mutex);
+    if (!g_prompt_keys.scene)
+      g_prompt_keys = {key, user < 4 ? user : 0u, {kPadKeys[tap.index]}, 0, false,
+                       std::chrono::steady_clock::now() + std::chrono::milliseconds(600)};
+    return;
+  }
   if (tap.keyboard_back ? !DesktopEscapeBack(vtable) : !DesktopMenuGlyphs(vtable)) return;
   uno::native015::Memory memory_storage(kernel); auto* memory = &memory_storage;
   uno::native015::Dispatcher dispatcher_storage(kernel); auto* dispatcher = &dispatcher_storage;
@@ -2595,7 +2728,6 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
   const bool is_steam = input.style.family == PadFamily::kSteamController;
   const bool is_wii = input.style.family == PadFamily::kWii;
   if ((!scene && display_scene != kPlayerSettingsVtable && NativePromptNames(display_scene).empty()) ||
-      rexglue_guide::IsOpen() ||
       (!input.keyboard && !is_playstation && !is_switch && !is_gamecube && !is_wii && !is_steam)) return;
 
   constexpr std::array<std::string_view, 6> bindings{
@@ -4482,6 +4614,31 @@ void SetCameraPreferenceTracking(bool active) {
   uno::camera015::SetUsbCamHostCaptureAllowed(false);
 }
 
+// Called only after the title's own keystroke poll returns EMPTY, so real
+// input keeps priority. Returns XINPUT_KEYSTROKE flags: 1 down, 2 up, 0 none.
+uint16_t TakePromptKey(uint32_t requested_user, uint32_t flags, uint32_t& actual_user, uint16_t& key) {
+  std::lock_guard lock(g_native_prompt_mutex);
+  auto& queue = g_prompt_keys;
+  if (!queue.scene) return 0;
+  if (rexglue_guide::IsOpen() || std::chrono::steady_clock::now() >= queue.expires ||
+      queue.next >= queue.keys.size() ||
+      (!queue.release && queue.scene != g_pointer_scene.load(std::memory_order_relaxed))) {
+    queue = {};
+    return 0;
+  }
+  const uint32_t devices = flags & 0xff;
+  if ((devices && !(devices & 1)) || (!(flags & (1u << 30)) && requested_user != queue.user)) return 0;
+  actual_user = queue.user;
+  key = queue.keys[queue.next];
+  if (!queue.release) {
+    queue.release = true;
+    return 1;
+  }
+  queue.release = false;
+  if (++queue.next == queue.keys.size()) queue = {};
+  return 2;
+}
+
 void ObserveMenuScene() {
   auto* kernel = REX_RUNTIME();
   if (!kernel || kernel->GetTitleID() != 0x584107F3) {
@@ -4632,6 +4789,7 @@ void ObserveMenuScene() {
   g_discord_activity.store(discord::PackActivity(public_scene,public_round),std::memory_order_relaxed);
 #endif
   ApplyNativePointerTap(*kernel, scene_key);
+  ObserveListRows(*kernel, scene_key);
   ApplyMenuPointer(*kernel, scene_key);
   ApplyMatchPointer(*kernel, scene_key);
   ObserveStreamerMatch(*kernel, scene_key);
@@ -4738,6 +4896,7 @@ void MainMenuDialog::OnLostFocus() {
   volume_mouse_suppressed_.store(false,std::memory_order_relaxed);
   CancelVolumeSliderPointer();
   std::lock_guard lock(g_native_prompt_mutex);
+  g_prompt_keys={};
   if(g_native_pointer_tap.keyboard_back)g_native_pointer_tap={};
 }
 bool MainMenuDialog::VolumeStagePointer(const rex::InputEvent& event,float& x,float& y) const {
@@ -5092,6 +5251,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
         }
       }
     }
+    if (clicked && PulsesPrompts(display_scene) && QueueListRow(scene, x, y)) return;
     if (!layout) {
       std::lock_guard lock(g_pointer_mutex);
       if (clicked || !g_match_pointer.pressed) {

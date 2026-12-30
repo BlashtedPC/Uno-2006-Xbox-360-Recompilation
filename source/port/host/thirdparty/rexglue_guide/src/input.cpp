@@ -29,6 +29,7 @@
 #include "guest.h"
 #include "imgui.h"
 namespace uno { void ObserveMenuScene(); }
+namespace uno { uint16_t TakePromptKey(uint32_t requested_user, uint32_t flags, uint32_t& actual_user, uint16_t& key); }
 
 namespace rexglue_guide {
 namespace {
@@ -670,12 +671,31 @@ extern "C" REX_FUNC(__imp__XamInputGetKeystrokeEx) {
   }
   auto* user = rexglue_guide::IsOpen() ? requested_user : nullptr;
   const auto previous_user = user ? Load32(user) : 0;
+  const uint32_t request = requested_user ? Load32(requested_user) : UINT32_MAX;
+  const uint32_t flags = ctx.r4.u32, output = ctx.r5.u32;
   CallOriginal("__imp__XamInputGetKeystrokeEx", ctx, base);
   uno::ObserveMenuScene();
   if (user && ctx.r3.u32 == 0) {
     // Drain the queued keystroke so closing the Guide can't replay it in UNO.
     Store32(user, previous_user);
     Return(ctx, rex::kernel::X_ERROR_EMPTY);
+  }
+  else if (ctx.r3.u32 == rex::kernel::X_ERROR_EMPTY && requested_user && memory &&
+           output && !rexglue_guide::IsOpen()) {
+    if (auto bytes = memory->GetWritableSpan(output, 8); bytes) {
+      uint32_t actual_user = 0;
+      uint16_t pad_key = 0;
+      if (const auto key_flag = uno::TakePromptKey(request, flags, actual_user, pad_key)) {
+        auto* stroke = reinterpret_cast<uint8_t*>(bytes->data());
+        Store16(stroke, pad_key);
+        Store16(stroke + 2, 0);
+        Store16(stroke + 4, key_flag);
+        stroke[6] = static_cast<uint8_t>(actual_user);
+        stroke[7] = 0;
+        if (flags & (1u << 30)) Store32(requested_user, actual_user);
+        Return(ctx, rex::kernel::X_ERROR_SUCCESS);
+      }
+    }
   }
 }
 

@@ -51,6 +51,8 @@ std::shared_ptr<const std::vector<uint8_t>> LocalUnoGamerpicRgba(AccountIdentity
 // Borrow the exact current Guide-owned texture for the current UI frame only.
 ui::TextureRef ExactGuideLocalGamerpic(AccountIdentity expected,int picture_id);
 void RecordUnoLeaderboardGamerpic(uint64_t viewer, uint64_t xuid, int id);
+// The picture on a player's RexLiveless profile; -1 if unknown. Blocks on the server.
+int ProfileGamerpic(const std::string& gamertag);
 
 // Why leaderboard scores and replays can't be posted now (Config::
 // leaderboard_block), empty when they can. Any thread.
