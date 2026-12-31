@@ -15,6 +15,7 @@
 #include "uno_fact_rotation.h"
 #include "../thirdparty/rexglue_guide/src/live_sessions.h"
 #include "uno_main_menu.h"
+#include "uno_cosmetic_art.h"
 #include "uno_card_counter.h"
 #include "uno_turn_clock.h"
 #if defined(UNO_ANDROID_PORT)
@@ -603,6 +604,7 @@ struct MatchGamerpic {
   std::string gamertag;
   float name_width = 0;
   bool picture_visible = false;
+  bool video = false;  // the game is showing webcam video in this tile
 };
 std::array<MatchGamerpic, 4> g_match_gamerpics;
 uint32_t g_match_local_seat = 4;
@@ -765,6 +767,29 @@ void ObserveStreamerMatch(uno::native015::Runtime& kernel,uint64_t key) {
 
 
 
+MatchPromptPositions ReadMatchTray(FlashProperties& properties) {
+  MatchPromptPositions positions;
+  if (properties.Read("_root.ButtonTray._visible") == "true") {
+    const auto tray_x = properties.Number("_root.ButtonTray._x");
+    const auto tray_y = properties.Number("_root.ButtonTray._y");
+    if (tray_x && tray_y) {
+      constexpr std::array<std::string_view, 4> buttons{"AButton", "BButton", "XButton", "YButton"};
+      for (size_t index = 0; index < buttons.size(); ++index) {
+        const std::string clip = "_root.ButtonTray." + std::string(buttons[index]) + ".";
+        if (properties.Read(clip + "_visible") != "true") continue;
+        const auto x = properties.Number(clip + "_x");
+        const auto y = properties.Number(clip + "_y");
+        if (x && y) {
+          // Convert the native sprite position from the 1280x720 Flash stage.
+          positions[index] = ImVec2{(*tray_x + *x - 13.5f) * 0.75f,
+                                   (*tray_y + *y + 13.8f) * 0.75f};
+        }
+      }
+    }
+  }
+  return positions;
+}
+
 void ObserveMatchPrompts(uno::native015::Runtime& kernel, uint64_t scene_key) {
   if ((scene_key >> 32) != kMatchVtable) {
     {std::lock_guard lock(g_card_counter_mutex);g_card_counter.reset();}
@@ -778,7 +803,27 @@ void ObserveMatchPrompts(uno::native015::Runtime& kernel, uint64_t scene_key) {
         g_hand_light_scene = 0;
       }
     }
+    std::optional<MatchPromptPositions> behind;
+    if ((scene_key >> 32) == kCommandCardsVtable) {
+      // This popup can open before the table's prompts were first read, so read them behind it.
+      static auto next = std::chrono::steady_clock::time_point{};
+      if (const auto now = std::chrono::steady_clock::now(); now >= next) {
+        next = now + std::chrono::milliseconds(64);
+        uno::native015::Memory memory(kernel);
+        const auto word = [&](uint32_t a) {
+          return a && a % 4 == 0 && memory.Readable(a, 4)
+                     ? rex::memory::load_and_swap<uint32_t>(memory.TranslateVirtual(a)) : 0u;
+        };
+        const auto board = word(kMatchBoard);
+        const auto flash = board && board <= UINT32_MAX - 12 ? word(board + 8) : 0u;
+        if (flash && word(flash)) {
+          FlashProperties properties(kernel, flash);
+          if (properties) behind = ReadMatchTray(properties);
+        }
+      }
+    }
     std::lock_guard lock(g_match_prompt_mutex);
+    if (behind) g_match_prompt_positions = *behind;
     g_match_prompt_scene = 0;
     g_match_turn_clock.reset();
     g_match_gamerpics = {};
@@ -861,6 +906,9 @@ void ObserveMatchPrompts(uno::native015::Runtime& kernel, uint64_t scene_key) {
       slot.corner = ImVec2{(*x + *picture_x) * 0.75f + 14, (*y + *picture_y) * 0.75f + 23};
       slot.gamertag = std::move(tag);
       slot.picture_visible = properties.Read(picture + "._visible") == "true";
+      // UnoClassic_Xenon.swf labels frames 5-10 of this clip "Vision": the tile is showing webcam video.
+      const auto clip_frame = properties.Number(picture + "._currentframe");
+      slot.video = clip_frame && *clip_frame >= 5 && *clip_frame < 11;
       const auto width = properties.Number(tile + ".gamertag._width");
       slot.name_width = width && *width < 320 ? *width * 0.75f : 0;
     }
@@ -896,25 +944,7 @@ void ObserveMatchPrompts(uno::native015::Runtime& kernel, uint64_t scene_key) {
       }
     }
   }
-  MatchPromptPositions positions;
-  if (properties.Read("_root.ButtonTray._visible") == "true") {
-    const auto tray_x = properties.Number("_root.ButtonTray._x");
-    const auto tray_y = properties.Number("_root.ButtonTray._y");
-    if (tray_x && tray_y) {
-      constexpr std::array<std::string_view, 4> buttons{"AButton", "BButton", "XButton", "YButton"};
-      for (size_t index = 0; index < buttons.size(); ++index) {
-        const std::string clip = "_root.ButtonTray." + std::string(buttons[index]) + ".";
-        if (properties.Read(clip + "_visible") != "true") continue;
-        const auto x = properties.Number(clip + "_x");
-        const auto y = properties.Number(clip + "_y");
-        if (x && y) {
-          // Convert the native sprite position from the 1280x720 Flash stage.
-          positions[index] = ImVec2{(*tray_x + *x - 13.5f) * 0.75f,
-                                   (*tray_y + *y + 13.8f) * 0.75f};
-        }
-      }
-    }
-  }
+  const MatchPromptPositions positions = ReadMatchTray(properties);
 
   if (uno::menu015::Text("uno_voice_chat") == "true") (void)uno::menu015::Set("uno_voice_chat", "false");
   g_local_native_timer.store(properties.Read("_root.GamerTile0.Timer._visible")=="true" ||
@@ -1887,6 +1917,7 @@ void ObserveLobbyCosmetics(uno::native015::Runtime& kernel, uint32_t scene) {
 
 }  // namespace
 extern "C" uint32_t UnoMyScoreRank(uint64_t* xuid);
+extern "C" uint32_t UnoBoardView();
 namespace {
 struct LeaderboardPointerRow {
   uint32_t index = 0, handle = 0;
@@ -2742,7 +2773,7 @@ void ObserveRuleChoosers(uno::native015::Runtime& kernel, uint64_t key) {
   {
     std::lock_guard lock(g_rule_pointer_mutex);
     tap = std::exchange(g_rule_tap, {});
-    if (uint32_t(key >> 32) != kGameRulesVtable) {
+    if (uint32_t(key >> 32) != kGameRulesVtable && uint32_t(key >> 32) != kGameFilterVtable) {
       g_rule_pointer_scene = 0;
       return;
     }
@@ -2835,6 +2866,7 @@ bool QueueRuleArrow(uint64_t key, float x, float y, bool touch) {
   // precise hit on the tiny triangle. Vertical routing still picks the
   // nearest row, and desktop mouse targets stay narrow.
   const float outer_x = touch ? 70.0f : 5.0f;
+  const bool filter = uint32_t(key >> 32) == kGameFilterVtable;
   const float outer_y = touch ? 16.0f : 5.0f;
   uint32_t best_handle = 0;
   float best_distance = 200.0f;
@@ -2844,7 +2876,11 @@ bool QueueRuleArrow(uint64_t key, float x, float y, bool touch) {
     const float edge = touch ? row.extent.x * 0.46f : std::min(row.extent.x * 0.28f, 20.0f);
     const float right = row.start.x + row.extent.x;
     if (x < row.start.x - outer_x || x > right + outer_x) continue;
-    const int direction = x <= row.start.x + edge ? -1 : x >= right - edge ? 1 : 0;
+    // A filter row spans its label too: its left arrow sits just past the middle.
+    const float left_from = filter ? row.start.x + row.extent.x * 0.51f : row.start.x - outer_x;
+    const float left_to = filter ? row.start.x + row.extent.x * (touch ? 0.72f : 0.56f) : row.start.x + edge;
+    const float right_from = filter && touch ? row.start.x + row.extent.x * 0.82f : right - edge;
+    const int direction = x >= left_from && x <= left_to ? -1 : x >= right_from ? 1 : 0;
     const float distance = std::abs(y - (row.start.y + row.extent.y * 0.5f));
     if (direction && distance < best_distance) {
       best_handle = row.handle;
@@ -3019,7 +3055,10 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
       const auto binding = display_scene == kGameLobbyVtable && position == 5 ?
           "uno_lobby_start_key" : bindings[position];
       draw_label((position == 1 && !table_style) ||
-                 (position == 2 && display_scene == kCommandCardsVtable) ? "Esc" :
+                 (position == 2 && display_scene == kCommandCardsVtable && !table_style) ? "Esc" :
+#if !defined(UNO_ANDROID_PORT)
+                 lobby_bumper ? uno::keys::ToLayout("J") :
+#endif
                  PrimaryKeyLabel(binding), x, y);
     } else {
       if (lobby_bumper && is_switch && textures.KeyIcon(nintendo[position])) {
@@ -3177,6 +3216,16 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
     replace(0, 537, 415);
     replace(1, 348, 415);
   } else if (display_scene == kCommandCardsVtable) {
+    MatchPromptPositions behind;
+    {
+      std::lock_guard lock(g_match_prompt_mutex);
+      behind = g_match_prompt_positions;
+    }
+    table_style = true;
+    for (size_t i = 0; i < behind.size(); ++i) {
+      if (const auto& pos = behind[i]) replace(static_cast<int>(i), pos->x, pos->y);
+    }
+    table_style = false;
     replace(0, 602, 451);
     replace(2, 226, 451);
   } else {
@@ -4097,50 +4146,43 @@ void DrawRewardBadge(ImDrawList& draw, ImVec2 center, float scale, unsigned id) 
   const auto point = [&](float x, float y) {
     return ImVec2{center.x + x * scale, center.y + y * scale};
   };
-  const ImVec2 border[] = {point(-14, -6), point(-9, -12), point(0, -14), point(9, -12),
-                            point(14, -6), point(13, 7), point(0, 14), point(-13, 7)};
-  draw.AddConvexPolyFilled(border, IM_ARRAYSIZE(border), colors.dark);
-  draw.AddPolyline(border, IM_ARRAYSIZE(border), colors.accent, ImDrawFlags_Closed, 2.4f * scale);
-  draw.AddLine(point(-9, -11), point(0, -13), colors.light, 1.1f * scale);
-  draw.AddLine(point(9, -11), point(12, -7), colors.light, 0.85f * scale);
+  uno::art::Medal(draw, center, scale,
+                  std::array<ImVec2, 8>{ImVec2{-14, -6}, {-9, -12}, {0, -14}, {9, -12}, {14, -6}, {13, 7}, {0, 14},
+                                        {-13, 7}},
+                  colors.dark, colors.accent, float(id));
   DrawRewardMark(draw, center, scale, id, colors);
+}
+
+// Which pattern a challenge or holiday frame wears.
+uno::art::FrameStyle RewardFrameStyle(unsigned id) {
+  using uno::art::Motif;
+  const auto colors = RewardPalette(id);
+  Motif motif;
+  if (FindHolidayReward(id)) {
+    constexpr std::array holiday{Motif::kConfetti, Motif::kHeart, Motif::kClover, Motif::kEgg,
+                                 Motif::kFirework, Motif::kBat, Motif::kLeaf, Motif::kCandy};
+    motif = holiday[(id - kFirstHolidayCosmetic) % holiday.size()];
+  } else if (id == 41) {
+    motif = Motif::kChain;
+  } else if (id == 61) {
+    motif = Motif::kVine;
+  } else {
+    constexpr std::array challenge{Motif::kStar, Motif::kWave, Motif::kBolt, Motif::kScale, Motif::kSun,
+                                   Motif::kRing, Motif::kChevron, Motif::kQuad, Motif::kCard, Motif::kSnow,
+                                   Motif::kLaurel, Motif::kFan, Motif::kDrawTwo, Motif::kArrow, Motif::kGem};
+    motif = challenge[id % challenge.size()];
+  }
+  return {uno::art::Darken(colors.accent, .48f), colors.accent, colors.light, motif, 2, false};
 }
 
 void DrawRewardFrame(ImDrawList& draw, ImVec2 start, ImVec2 end, float scale, unsigned id) {
   const auto colors = RewardPalette(id);
-  draw.AddRect({start.x - 2 * scale, start.y - 2 * scale},
-               {end.x + 2 * scale, end.y + 2 * scale}, colors.dark, 5 * scale, 0, 7 * scale);
-  draw.AddRect(start, end, colors.accent, 4 * scale, 0, 3 * scale);
-  draw.AddRect({start.x + 3 * scale, start.y + 3 * scale},
-               {end.x - 3 * scale, end.y - 3 * scale}, colors.light, 2 * scale, 0, scale);
-  const bool chain = id == 41;
-  const bool vines = id == 61 || id == kFirstHolidayCosmetic + unsigned(Holiday::Halloween) ||
-                     id == kFirstHolidayCosmetic + unsigned(Holiday::Christmas);
-  if (chain || vines) {
-    for (int i = 1; i < 8; ++i) {
-      const float step = (end.y - start.y) / 8 * i;
-      for (float edge : {start.x, end.x}) {
-        const ImVec2 center{edge, start.y + step};
-        if (chain) {
-          const float width = (i % 2 == 0 ? 4.0f : 2.4f) * scale;
-          draw.AddRect({center.x - width, center.y - 5 * scale},
-                       {center.x + width, center.y + 5 * scale},
-                       i % 2 == 0 ? colors.light : colors.accent, 3.8f * scale, 0, 1.6f * scale);
-        } else {
-          const float sign = i % 2 == 0 ? 1.0f : -1.0f;
-          draw.AddEllipseFilled({center.x + sign * 2.5f * scale, center.y},
-                                {4.4f * scale, 1.9f * scale},
-                                IM_COL32(79, 197, 113, 255), sign * 0.65f);
-          if (id == kFirstHolidayCosmetic + unsigned(Holiday::Christmas) && i % 2 == 0) {
-            draw.AddCircleFilled(center, 2.1f * scale, colors.accent);
-          }
-        }
-      }
-    }
-  }
-  const ImVec2 crest{(start.x + end.x) / 2, start.y};
-  draw.AddCircleFilled(crest, 8.7f * scale, colors.dark);
-  DrawRewardMark(draw, crest, 0.73f * scale, id, colors);
+  uno::art::Frame(draw, start, end, scale, RewardFrameStyle(id));
+  const ImVec2 crest{(start.x + end.x) / 2, start.y - 2 * scale};
+  draw.AddCircleFilled(crest, 8.6f * scale, IM_COL32(18, 8, 22, 255));
+  draw.AddCircleFilled(crest, 7.6f * scale, colors.accent);
+  draw.AddCircleFilled(crest, 6.4f * scale, colors.dark);
+  DrawRewardMark(draw, crest, 0.62f * scale, id, colors);
 }
 
 void DrawProgressionBadge(ImDrawList& draw, ImVec2 center, float scale, ProgressionBadge badge) {
@@ -4151,8 +4193,10 @@ void DrawProgressionBadge(ImDrawList& draw, ImVec2 center, float scale, Progress
     };
     const auto gold = IM_COL32(255, 211, 94, 255);
     const auto light = IM_COL32(255, 241, 175, 255);
-    draw.AddCircleFilled(center, 13 * scale, IM_COL32(50, 19, 42, 255));
-    draw.AddCircle(center, 13 * scale, gold, 0, 1.7f * scale);
+    uno::art::Medal(draw, center, scale,
+                    std::array<ImVec2, 8>{ImVec2{-5.4f, -13}, {5.4f, -13}, {13, -5.4f}, {13, 5.4f}, {5.4f, 13},
+                                          {-5.4f, 13}, {-13, 5.4f}, {-13, -5.4f}},
+                    IM_COL32(50, 19, 42, 255), gold);
     draw.AddRect(at(-9, -7), at(9, 0), gold, 2 * scale, 0, 1.5f * scale);
     draw.AddQuadFilled(at(-6, -8), at(6, -8), at(4, 3), at(-4, 3), gold);
     draw.AddLine(at(-4, -6), at(-2, 1), light, 1.2f * scale);
@@ -4180,10 +4224,9 @@ void DrawProgressionBadge(ImDrawList& draw, ImVec2 center, float scale, Progress
   const ImU32 outer = founder ? IM_COL32(255, 216, 125, 255) :
       badge == ProgressionBadge::kWildHand ? IM_COL32(174, 222, 255, 255)
                                            : IM_COL32(255, 194, 106, 255);
-  const ImVec2 shield[] = {point(-12, -9), point(-8, -13), point(8, -13), point(12, -9),
-                           point(12, 5), point(0, 14), point(-12, 5)};
-  draw.AddConvexPolyFilled(shield, IM_ARRAYSIZE(shield), IM_COL32(28, 12, 30, 255));
-  draw.AddPolyline(shield, IM_ARRAYSIZE(shield), outer, ImDrawFlags_Closed, 2.2f * scale);
+  uno::art::Medal(draw, center, scale,
+                  std::array<ImVec2, 7>{ImVec2{-12, -9}, {-8, -13}, {8, -13}, {12, -9}, {12, 5}, {0, 14}, {-12, 5}},
+                  IM_COL32(40, 18, 46, 255), outer, float(id));
   if (badge == ProgressionBadge::kReverseRally) {
     constexpr auto orange = IM_COL32(255, 126, 55, 255);
     constexpr auto cream = IM_COL32(255, 227, 161, 255);
@@ -4218,11 +4261,10 @@ void DrawPrestigeBadge(ImDrawList& draw, ImVec2 center, float scale, unsigned ti
   const auto point = [&](float x, float y) {
     return ImVec2{center.x + x * scale, center.y + y * scale};
   };
-  const ImVec2 border[] = {point(0, -16), point(13, -10), point(15, 0),
-                           point(11, 11), point(0, 16), point(-11, 11),
-                           point(-15, 0), point(-13, -10)};
-  draw.AddConvexPolyFilled(border, IM_ARRAYSIZE(border), IM_COL32(33, 17, 38, 255));
-  draw.AddPolyline(border, IM_ARRAYSIZE(border), accent, ImDrawFlags_Closed, 2.3f * scale);
+  uno::art::Medal(draw, center, scale,
+                  std::array<ImVec2, 8>{ImVec2{0, -16}, {13, -10}, {15, 0}, {11, 11}, {0, 16}, {-11, 11}, {-15, 0},
+                                        {-13, -10}},
+                  IM_COL32(42, 22, 50, 255), accent, float(tier));
   const auto card = [&](float x, float y, ImU32 color) {
     draw.AddRectFilled(point(x - 3.3f, y - 5), point(x + 3.3f, y + 5), color, 1.2f * scale);
   };
@@ -4306,76 +4348,65 @@ void DrawPrestigeBadge(ImDrawList& draw, ImVec2 center, float scale, unsigned ti
 }
 
 void DrawProgressionCard(ImDrawList& layers, ImVec2 top_left, float scale,
-                         const ProgressionAppearance& progress, bool awards = true) {
-  // The native tile (including its rim) fills 75 pixels in a 960x540 viewport.
-  const ImVec2 bottom_right{top_left.x + 75 * scale, top_left.y + 75 * scale};
+                         const ProgressionAppearance& progress, bool awards = true, bool video = false) {
+  // The native tile (including its rim) fills 75 pixels in a 960x540 viewport. Webcam video is the game's own larger
+  // 4:3 window around the same spot (UnoClassic_Xenon.swf), so everything moves out to its edges.
+  const ImVec2 bottom_right{top_left.x + (video ? 95 : 75) * scale, top_left.y + (video ? 71 : 75) * scale};
+  if (video) top_left = {top_left.x - 21 * scale, top_left.y - 15 * scale};
   auto* draw = &layers;
-  constexpr std::array<ImU32, 7> frame_colors{
-      0, IM_COL32(255, 116, 52, 255), IM_COL32(255, 208, 76, 255), IM_COL32(239, 64, 88, 255),
-      IM_COL32(103, 213, 246, 255), IM_COL32(212, 146, 255, 255), IM_COL32(255, 209, 108, 255)};
   const auto frame_index = static_cast<size_t>(progress.frame);
-  const bool prestige_frame = progress.frame >= ProgressionFrame::kPrestige1 &&
-                              progress.frame <= ProgressionFrame::kMasterPrestige;
-  const auto frame = prestige_frame ? kPrestigeColors[frame_index - size_t(ProgressionFrame::kPrestige1)]
-                     : progress.frame == ProgressionFrame::kNightShift ? IM_COL32(149, 226, 255, 255)
-                     : frame_index < frame_colors.size() ? frame_colors[frame_index] : 0;
-  const bool founder = progress.frame == ProgressionFrame::kFounder;
-  const bool master_frame = progress.frame == ProgressionFrame::kMasterPrestige;
   const auto* challenge_frame = FindChallengeReward(unsigned(frame_index));
   if ((challenge_frame && !challenge_frame->badge) || FindHolidayReward(unsigned(frame_index))) {
     DrawRewardFrame(*draw, top_left, bottom_right, scale, unsigned(frame_index));
-  } else if (frame) {
-    draw->AddRect({top_left.x - 2 * scale, top_left.y - 2 * scale},
-                  {bottom_right.x + 2 * scale, bottom_right.y + 2 * scale},
-                  IM_COL32(37, 14, 21, 255), 4 * scale, 0, (founder || prestige_frame ? 8 : 5) * scale);
-    draw->AddRect(top_left, bottom_right, frame, 3 * scale, 0,
-                  (founder || prestige_frame ? 3.5f : 2) * scale);
-    if (master_frame) {
-      const auto dark = IM_COL32(76, 14, 33, 255);
-      const auto ivory = IM_COL32(255, 240, 188, 255);
-      draw->AddRect({top_left.x + 4 * scale, top_left.y + 4 * scale},
-                    {bottom_right.x - 4 * scale, bottom_right.y - 4 * scale},
-                    ivory, 2 * scale);
-      constexpr std::array jewels{IM_COL32(250, 63, 86, 255), IM_COL32(68, 169, 250, 255),
-                                  IM_COL32(255, 220, 116, 255), IM_COL32(59, 199, 126, 255)};
-      const ImVec2 corners[] = {top_left, {bottom_right.x, top_left.y},
-                                {top_left.x, bottom_right.y}, bottom_right};
-      for (size_t i = 0; i < jewels.size(); ++i) {
-        const auto c = corners[i];
-        const ImVec2 diamond[] = {{c.x - 5 * scale, c.y}, {c.x, c.y - 5 * scale},
-                                  {c.x + 5 * scale, c.y}, {c.x, c.y + 5 * scale}};
-        draw->AddConvexPolyFilled(diamond, IM_ARRAYSIZE(diamond), jewels[i]);
-        draw->AddPolyline(diamond, IM_ARRAYSIZE(diamond), ivory, ImDrawFlags_Closed, scale);
+  } else if (progress.frame != ProgressionFrame::kNone && progress.frame <= ProgressionFrame::kNightShift) {
+    using uno::art::Motif;
+    const bool prestige_frame = progress.frame >= ProgressionFrame::kPrestige1 &&
+                                progress.frame <= ProgressionFrame::kPrestige10;
+    uno::art::FrameStyle style{};
+    if (prestige_frame) {
+      const size_t tier = frame_index - size_t(ProgressionFrame::kPrestige1);
+      constexpr std::array motifs{Motif::kCard, Motif::kChevron, Motif::kArrow, Motif::kRing, Motif::kQuad,
+                                  Motif::kScale, Motif::kFan, Motif::kBolt, Motif::kDrawTwo, Motif::kSun};
+      const auto accent = kPrestigeColors[tier];
+      style = {uno::art::Darken(accent, .52f), accent, uno::art::Lighten(accent, .65f), motifs[tier],
+               tier >= 6 ? 3 : 2};
+    } else {
+      switch (progress.frame) {
+        case ProgressionFrame::kHotStreak:
+          style = {IM_COL32(120, 42, 26, 255), IM_COL32(255, 128, 48, 255), IM_COL32(255, 222, 130, 255),
+                   Motif::kFlame, 2};
+          break;
+        case ProgressionFrame::kGold:
+          style = {IM_COL32(172, 122, 32, 255), IM_COL32(255, 208, 76, 255), IM_COL32(255, 245, 190, 255),
+                   Motif::kCoin, 2};
+          break;
+        case ProgressionFrame::kRuby:
+          style = {IM_COL32(112, 20, 44, 255), IM_COL32(239, 54, 84, 255), IM_COL32(255, 190, 200, 255),
+                   Motif::kGem, 2};
+          break;
+        case ProgressionFrame::kDiamond:
+          style = {IM_COL32(48, 100, 134, 255), IM_COL32(103, 213, 246, 255), IM_COL32(236, 253, 255, 255),
+                   Motif::kDiamond, 2};
+          break;
+        case ProgressionFrame::kChampion:
+          style = {IM_COL32(86, 46, 128, 255), IM_COL32(206, 140, 255, 255), IM_COL32(255, 232, 160, 255),
+                   Motif::kStar, 2};
+          break;
+        case ProgressionFrame::kFounder:
+          style = {IM_COL32(138, 98, 34, 255), IM_COL32(255, 209, 108, 255), IM_COL32(255, 246, 198, 255),
+                   Motif::kCrown, 3};
+          break;
+        case ProgressionFrame::kNightShift:
+          style = {IM_COL32(30, 32, 80, 255), IM_COL32(149, 226, 255, 255), IM_COL32(255, 238, 186, 255),
+                   Motif::kMoon, 2};
+          break;
+        default:  // the master frame
+          style = {IM_COL32(120, 22, 44, 255), IM_COL32(255, 194, 79, 255), IM_COL32(255, 245, 214, 255),
+                   Motif::kQuad, 3};
+          break;
       }
-      const ImVec2 top{(top_left.x + bottom_right.x) / 2, top_left.y};
-      const ImVec2 crown[] = {{top.x - 13 * scale, top.y - 7 * scale},
-                              {top.x - 6 * scale, top.y - 3 * scale},
-                              {top.x, top.y - 11 * scale},
-                              {top.x + 6 * scale, top.y - 3 * scale},
-                              {top.x + 13 * scale, top.y - 7 * scale},
-                              {top.x + 9 * scale, top.y + 5 * scale},
-                              {top.x - 9 * scale, top.y + 5 * scale}};
-      draw->AddConcavePolyFilled(crown, IM_ARRAYSIZE(crown), dark);
-      draw->AddPolyline(crown, IM_ARRAYSIZE(crown), frame, ImDrawFlags_Closed, 2 * scale);
-      draw->AddCircleFilled({top.x, top.y - 1.5f * scale}, 2 * scale, ivory);
-    } else if (founder) {
-      const auto gilded = IM_COL32(255, 246, 195, 255);
-      for (const auto corner : {top_left, ImVec2{top_left.x, bottom_right.y},
-                                ImVec2{bottom_right.x, top_left.y}, bottom_right}) {
-        draw->AddQuadFilled({corner.x, corner.y - 4 * scale}, {corner.x + 4 * scale, corner.y},
-                            {corner.x, corner.y + 4 * scale}, {corner.x - 4 * scale, corner.y},
-                            gilded);
-      }
-    } else if (prestige_frame) {
-      const ImVec2 inner_min{top_left.x + 3.5f * scale, top_left.y + 3.5f * scale};
-      const ImVec2 inner_max{bottom_right.x - 3.5f * scale, bottom_right.y - 3.5f * scale};
-      draw->AddRect(inner_min, inner_max, IM_COL32(255, 243, 209, 205), 1.5f * scale);
-      const ImVec2 top_center{(top_left.x + bottom_right.x) * 0.5f, top_left.y};
-      draw->AddQuadFilled({top_center.x - 6 * scale, top_center.y},
-                          {top_center.x, top_center.y - 4 * scale},
-                          {top_center.x + 6 * scale, top_center.y},
-                          {top_center.x, top_center.y + 4 * scale}, frame);
     }
+    uno::art::Frame(*draw, top_left, bottom_right, scale, style);
   }
 
   if (!awards) return;
@@ -4388,16 +4419,24 @@ void DrawProgressionCard(ImDrawList& layers, ImVec2 top_left, float scale,
   const auto half_width = std::max(13 * scale, text.x * 0.5f + 5 * scale);
   const ImVec2 level_min{level_center.x - half_width, level_center.y - 10 * scale};
   const ImVec2 level_max{level_center.x + half_width, level_center.y + 10 * scale};
-  draw->AddRectFilled(level_min, level_max, IM_COL32(122, 24, 43, 255), 6 * scale);
-  draw->AddRect(level_min, level_max, IM_COL32(255, 212, 106, 255), 6 * scale, 0, 1.5f * scale);
+  draw->AddRectFilled({level_min.x - 1.5f * scale, level_min.y}, {level_max.x + 1.5f * scale, level_max.y + 2.5f * scale},
+                      IM_COL32(16, 10, 20, 255), 8 * scale);
+  int first = draw->VtxBuffer.Size;
+  draw->AddRectFilled(level_min, level_max, IM_COL32_WHITE, 6.5f * scale);
+  uno::art::Shine(*draw, first, level_min.y, level_max.y, IM_COL32(186, 48, 70, 255), IM_COL32(128, 24, 46, 255),
+                  IM_COL32(74, 12, 30, 255));
+  first = draw->VtxBuffer.Size;
+  draw->AddRect(level_min, level_max, IM_COL32_WHITE, 6.5f * scale, 0, 1.8f * scale);
+  uno::art::Shine(*draw, first, level_min.y, level_max.y, IM_COL32(255, 244, 196, 255), IM_COL32(255, 206, 96, 255),
+                  IM_COL32(150, 98, 30, 255));
   rexglue_guide::ui::Text(draw, font, text_size,
                          {level_center.x - text.x / 2, level_center.y - text.y / 2},
                          IM_COL32(255, 247, 205, 255), number);
-  const float badge_scale = 0.72f * scale;
-  const ImVec2 badge_pos{award_column, top_left.y + 12 * scale};
-  DrawPrestigeBadge(*draw, badge_pos, badge_scale, progress.prestige_badge);
-  DrawProgressionBadge(*draw, {badge_pos.x, badge_pos.y + (progress.prestige_badge ? 26 : 0) * scale},
-                       badge_scale, progress.badge);
+  // One badge a player: the one they picked, else their prestige badge.
+  const float badge_scale = 1.05f * scale;
+  const ImVec2 badge_pos{award_column + 3 * scale, top_left.y + 17 * scale};
+  if (progress.badge != ProgressionBadge::kNone) DrawProgressionBadge(*draw, badge_pos, badge_scale, progress.badge);
+  else DrawPrestigeBadge(*draw, badge_pos, badge_scale, progress.prestige_badge);
 }
 
 void PaintSeasonalNameplate(ImDrawList& draw, ImVec2 start, ImVec2 end, float scale, unsigned season) {
@@ -4472,10 +4511,28 @@ void DrawNameplate(ImDrawList& layers, ImVec2 tile, float scale, std::string_vie
       IM_COL32(236, 231, 219, 255),
   };
   static_assert(backgrounds.size() == rexglue_guide::net::kUnoNameplatePrestige.size());
-  const ImVec2 start{center - half, tile.y + 76 * scale};
+  const ImVec2 start{center - half, tile.y + (style.frame == ProgressionFrame::kNone ? 76 : 80) * scale};
   const ImVec2 end{center + half, start.y + 23 * scale};
-  if (seasonal) PaintSeasonalNameplate(*draw, start, end, scale, nameplate - seasonal_start);
-  else draw->AddRectFilled(start, end, backgrounds[nameplate], 1.3f * scale);
+  if (seasonal) {
+    PaintSeasonalNameplate(*draw, start, end, scale, nameplate - seasonal_start);
+    draw->AddRect({start.x - scale, start.y - scale}, {end.x + scale, end.y + scale}, IM_COL32(18, 8, 22, 255),
+                  2 * scale, 0, 1.6f * scale);
+  } else {
+    using uno::art::Motif;
+    constexpr std::array trim{Motif::kRivet, Motif::kHeart, Motif::kClover, Motif::kGem,
+                              Motif::kStar, Motif::kSnow, Motif::kCoin};
+    constexpr std::array accents{
+        IM_COL32(52, 92, 168, 255), IM_COL32(186, 44, 66, 255), IM_COL32(38, 134, 76, 255),
+        IM_COL32(112, 78, 180, 255), IM_COL32(186, 116, 24, 255), IM_COL32(30, 140, 164, 255),
+        IM_COL32(150, 130, 92, 255),
+    };
+    static_assert(trim.size() == rexglue_guide::net::kUnoNameplatePrestige.size());
+    if (gold)
+      uno::art::Plate(*draw, start, end, scale, IM_COL32(70, 20, 38, 255), Motif::kCrown,
+                      IM_COL32(255, 196, 84, 255));
+    else
+      uno::art::Plate(*draw, start, end, scale, backgrounds[nameplate], trim[nameplate], accents[nameplate]);
+  }
   const float text_x = center - text.x / 2;
   const float text_y = start.y + (23 * scale - text.y) / 2;
   if (!gold) {
@@ -4626,10 +4683,12 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
   const auto local = CurrentProgressionAppearance();
   const bool show_cosmetics = CosmeticsVisible();
   auto& draw = *ImGui::GetBackgroundDrawList();
-  const auto draw_tile = [&](ImVec2 position, const MatchGamerpic& tile, const ProgressionAppearance& style) {
+  const auto draw_tile = [&](ImVec2 position, const MatchGamerpic& tile, const ProgressionAppearance& style, bool video) {
     const auto visible = show_cosmetics ? style : ProgressionAppearance{.level = style.level};
-    DrawProgressionCard(draw, position, scale, visible);
-    DrawCountryFlag(textures, draw, position, scale, visible.country_flag);
+    DrawProgressionCard(draw, position, scale, visible, true, video);
+    DrawCountryFlag(textures, draw,
+                    video ? ImVec2{position.x - 21 * scale, position.y - 15 * scale} : position, scale,
+                    visible.country_flag);
     DrawNameplate(draw, position, scale, tile.gamertag, visible, tile.name_width);
   };
   const ImVec2 origin{viewport.Pos.x + (viewport.Size.x - 960 * scale) / 2,
@@ -4748,7 +4807,7 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
         SDL_Log("UNO Android tile route: allowed=%d live=%d avatar=%d stock_visible=%d owner=%d tag=%d drawn=%d",camera_allowed,camera,painted,tile.picture_visible,signed_in,tag_match,fallback_drawn);
       }
 #endif
-      draw_tile(top_left, tile, local);
+      draw_tile(top_left, tile, local, camera || tile.video);
       continue;
     }
     const auto& peer = peer_views[seat];
@@ -4764,10 +4823,12 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
     const ProgressionAppearance appearance{
         cosmetic.level, static_cast<ProgressionBadge>(cosmetic.badge), static_cast<ProgressionFrame>(cosmetic.frame),
         cosmetic.prestige, cosmetic.prestige_badge, cosmetic.country_flag, cosmetic.nameplate};
-    draw_tile(top_left, tile, appearance);
+    draw_tile(top_left, tile, appearance, tile.video);
     // Preserve the peer identity from the same snapshot used for its cosmetics.
     {
-      const ImVec2 center{top_left.x - 12 * scale, top_left.y + 10 * scale};
+      // With video, inside the bottom left corner of the picture.
+      const ImVec2 center = tile.video ? ImVec2{top_left.x - 10 * scale, top_left.y + 60 * scale}
+                                       : ImVec2{top_left.x - 12 * scale, top_left.y + 10 * scale};
       const ImVec2 min{center.x - 8 * scale, center.y - 8 * scale};
       const ImVec2 max{center.x + 8 * scale, center.y + 8 * scale};
       const auto& io = ImGui::GetIO();
@@ -5171,7 +5232,7 @@ void ObserveMenuScene() {
   g_camera_prompts.store(camera_prompts, std::memory_order_relaxed);
   ObserveNativeMenuPrompts(*kernel, scene, vtable);
   ObserveLeaderboardPointer(*kernel, scene_key);
-  ObserveLobbyCosmetics(*kernel, vtable == kGameLobbyVtable ? scene : 0);
+  // No cosmetics in the lobby (Bradley): they cover its Wins, Losses and Rank. They show at the table.
   ObservePlayerMatchPointer(*kernel, scene_key);
   ObservePrivateSeats(*kernel, scene_key);
   ObserveVolumeSliders(*kernel, scene_key);
@@ -5827,6 +5888,39 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     if (HandlePrivateSeatsPointer(scene, x, y, pointer && clicked, pointer && ImGui::IsMouseDown(ImGuiMouseButton_Left))) return;
   }
 
+#if !defined(UNO_ANDROID_PORT)
+  {
+    // The wheel steps through a menu and right click is Back, as controller presses. Never on the match table;
+    // the leaderboards scroll their own rows below.
+    static float wheel_travel = 0;
+    static uint64_t wheel_scene = 0;
+    if (wheel_scene != uint64_t(scene)) { wheel_scene = scene; wheel_travel = 0; }
+    const bool menu = !rexglue_guide::IsOpen() && !io.WantCaptureMouse && display_scene != kMatchVtable &&
+                      (LayoutFor(display_scene) || DesktopMenuGlyphs(display_scene) || DesktopEscapeBack(display_scene));
+    uint16_t pad_key = 0;
+    if (menu && io.MouseWheel != 0 && display_scene != kLeaderboardsVtable) {
+      wheel_travel += io.MouseWheel;
+      if (std::abs(wheel_travel) >= 1) {
+        pad_key = wheel_travel > 0 ? 0x5810 : 0x5811;  // D-pad up, down
+        wheel_travel = 0;
+      }
+    }
+    if (menu && ImGui::IsMouseClicked(ImGuiMouseButton_Right)) pad_key = 0x5801;  // B
+    // J changes seat in the lobby, as the right shoulder does.
+    if (menu && display_scene == kGameLobbyVtable && ImGui::IsKeyPressed(ImGuiKey_J, false))
+      pad_key = 0x5804;
+    if (pad_key) {
+      uno::native015::Memory memory(REX_RUNTIME());
+      if (memory.Readable(kActiveMenuUser, 4)) {
+        const uint32_t user = rex::memory::load_and_swap<uint32_t>(memory.TranslateVirtual(kActiveMenuUser)) & 0xff;
+        std::lock_guard lock(g_native_prompt_mutex);
+        if (!g_prompt_keys.scene)
+          g_prompt_keys = {scene, user < 4 ? user : 0u, {pad_key}, 0, false,
+                           std::chrono::steady_clock::now() + std::chrono::milliseconds(600)};
+      }
+    }
+  }
+#endif
   if ((clicked || moved || (display_scene == kLeaderboardsVtable && io.MouseWheel != 0)) &&
       menu_scale > 0 && !rexglue_guide::IsOpen() && !io.WantCaptureMouse &&
       ImGui::IsMousePosValid()) {
@@ -5834,7 +5928,37 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
                      (viewport->Size.x - 960 * menu_scale) / 2) / menu_scale;
     const float y = (io.MousePos.y - viewport->Pos.y -
                      (viewport->Size.y - 540 * menu_scale) / 2) / menu_scale;
-    if (clicked && display_scene == kGameRulesVtable && QueueRuleArrow(scene, x, y, false)) return;
+    if (clicked && (display_scene == kGameRulesVtable || display_scene == kGameFilterVtable) &&
+        QueueRuleArrow(scene, x, y, false)) return;
+    if (clicked) {
+      std::vector<uint16_t> keys;
+      if (display_scene == kLeaderboardsVtable && y >= 78 && y <= 140) {
+        // Tabs left to right, with the board each one reads.
+        constexpr std::array<uint32_t, 4> kViews{1, 5, 4, 0xFFFF0000u};
+        constexpr std::array<float, 5> kEdges{255, 381, 512, 643, 775};
+        const uint32_t view = UnoBoardView();
+        for (int tab = 0; tab < 4; ++tab) {
+          if (x < kEdges[tab] || x >= kEdges[tab + 1]) continue;
+          for (int open = 0; open < 4; ++open) {
+            if (kViews[open] != view) continue;
+            const int right = (tab - open + 4) % 4;
+            if (right == 3) keys = {0x5812};
+            else keys.assign(right, 0x5813);
+          }
+        }
+      }
+      if (!keys.empty()) {
+        uno::native015::Memory memory(REX_RUNTIME());
+        if (memory.Readable(kActiveMenuUser, 4)) {
+          const uint32_t user = rex::memory::load_and_swap<uint32_t>(memory.TranslateVirtual(kActiveMenuUser)) & 0xff;
+          std::lock_guard lock(g_native_prompt_mutex);
+          if (!g_prompt_keys.scene)
+            g_prompt_keys = {scene, user < 4 ? user : 0u, std::move(keys), 0, false,
+                             std::chrono::steady_clock::now() + std::chrono::milliseconds(900)};
+        }
+        return;
+      }
+    }
     if (display_scene == kLeaderboardsVtable) {
       if(clicked && io.MouseSource==ImGuiMouseSource_TouchScreen && QueueAndroidLeaderboardTab(scene,x,y)) return;
       QueueLeaderboardPointerScroll(scene, x, y, io.MouseWheel);

@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include "uno_social_identity.h"
+#include <filesystem>
 #include <functional>
 #include <optional>
 #include <string>
@@ -20,6 +21,10 @@ void SetUnoMountedDeck(uint64_t id, std::string fingerprint);
 std::string_view OfficialUnoDeckName(uint64_t id, std::string_view fingerprint);
 std::optional<unsigned> UnoProgressionDeck(uint64_t native_id);
 bool UnoLocalDeckConflictsWithHost(uint64_t id);
+
+// Where this device remembers the lobbies it hosted, and their removal as the game closes.
+void SetLobbyFolder(const std::filesystem::path& folder);
+void RemoveHostedLobby();
 
 // Hex session id of the LIVE session this title hosts, or empty.
 std::string HostedSessionId();

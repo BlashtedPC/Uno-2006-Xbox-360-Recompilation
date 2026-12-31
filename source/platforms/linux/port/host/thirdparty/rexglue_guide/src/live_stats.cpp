@@ -564,6 +564,11 @@ namespace {
 
 // --------------------------------------------------------------- reading --
 
+std::atomic<uint32_t> g_uno_board_view{1};
+}  // namespace
+extern "C" uint32_t UnoBoardView() { return g_uno_board_view.load(); }
+namespace {
+
 struct Spec {
   uint32_t view;
   std::vector<uint16_t> columns;
@@ -810,6 +815,7 @@ uint32_t ReadStats(const uint8_t* buf) {
   }
   WriteResults(out_ptr, out_size, specs, views);
   REXSYS_INFO("RexLiveless: XUserReadStats {} view(s), {} player(s)", specs.size(), players.size());
+  if (!specs.empty()) g_uno_board_view.store(specs[0].view);  // which leaderboard tab is open
   return kSuccess;
 }
 

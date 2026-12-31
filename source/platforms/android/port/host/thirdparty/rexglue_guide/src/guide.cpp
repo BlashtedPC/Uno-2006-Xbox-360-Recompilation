@@ -33,6 +33,7 @@
 #include "imgui.h"
 #include "imgui_internal.h"
 #include "live.h"
+#include "live_sessions.h"
 
 namespace rexglue_guide {
 
@@ -160,6 +161,7 @@ GuideDialog::GuideDialog(rex::ui::IUISystem& ui, Config config)
   // REXGLUE_GUIDE_DATA lets a second copy on the same PC use another account.
   if (const char* dir = std::getenv("REXGLUE_GUIDE_DATA"); dir && *dir) config_.data_dir = dir;
   if (config_.data_dir.empty()) config_.data_dir = rex::platform::GetExecutableFolder() / "guide";
+  sessions::SetLobbyFolder(config_.data_dir);
   if (config_.title_name.empty()) config_.title_name = "This Game";
   LoadPreferences();
   LayoutBlades();
@@ -695,6 +697,7 @@ void CancelTitleKeyboards() { if(g_dialog)g_dialog->CancelKeyboards(); }
 
 void Shutdown() {
   if (g_dialog) {
+    sessions::RemoveHostedLobby();
     g_dialog_guard.Reset();
     delete g_dialog;
     g_dialog = nullptr;
