@@ -60,10 +60,3 @@ update from ever starting the new version. It is fixed from 2.4.0 on.
 - Update downloads and installs from inside UNO, remembers your game files and keeps your saves.
   (This starts with updates after 2.4.0.)
 - Setup offers a one-tap Update when the installed game is older.
-
-## Updating
-
-- Windows, Linux and Android are all 2.4.0. Online play requires the latest version.
-- RecompLauncher users on Windows and Linux: update, then let setup rebuild the game once. Saves are kept.
-- Android: install the new APK over the old one. Do not uninstall first.
-- Android: after installing, open Setup and let it rebuild the game. Choose your UNO game file and Title Update 5 again if asked.
