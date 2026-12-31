@@ -131,7 +131,20 @@ class GuideSettings015 {
    if(key=="uno.voice_chat_volume"||key=="uno.voice_open_mic"||key=="uno.push_to_talk_key")return;
    std::string name=r.label;if(c.mode==rex::SettingMode::kRequiresRestart)name+=" (restart required)";
    auto value=f.GetText();if(auto it=draft_.find(r.key);it!=draft_.end())value=it->second;
-   if(!Editable(f)){menu.Button(name,{.detail=uno::keys::IsKeySetting(r.key)?uno::keys::ToLayout(value):value,.disabled=true,.hint="Set at startup"});return;}
+   if(!Editable(f)){
+     auto shown=uno::keys::IsKeySetting(r.key)?uno::keys::ToLayout(value):value;
+     if(key=="uno.language"){
+       shown="System language";
+       for(auto code:guide_lang::kCodes)if(value==code)shown=guide_lang::LanguageName(code);
+     }else if(key=="ui.fullscreen"){
+       const auto exclusive=REX_SETTINGS().Find("ui.fullscreen_exclusive");
+       shown=value!="true"?"Windowed":exclusive&&exclusive.value()->GetText()=="true"?"Fullscreen":"Borderless";
+     }else if(key=="ui.monitor"){
+       if(value=="0")shown="Default";
+     }else if(type==rex::SettingType::kBool){
+       shown=value=="true"||value=="1"?"On":"Off";
+     }
+     menu.Button(name,{.detail=shown,.disabled=true,.hint="Set at startup"});return;}
    auto set=[&](std::string v){if(v==f.GetText())draft_.erase(r.key);else draft_[r.key]=std::move(v);};
    if(key=="uno.language"){
      static const std::vector<std::string> codes=[]{std::vector<std::string> v{"system"};for(auto c:guide_lang::kCodes)v.emplace_back(c);return v;}();

@@ -110,8 +110,8 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_seasonal_challenge,true,"Show Seasonal Challenge");
   REX_SETTING(bool, show_unlock_notices,true,"Show Unlock Notifications");
   REX_SETTING(bool, card_counter,false,"Show local hand count during a match");
-  REX_SETTING(bool, skip_intro,false,"Skip Intro Videos");
-  REX_SETTING(bool, card_shapes,false,"Card Shapes");
+  REX_SETTING(bool, skip_intro,false,"Skip Intro Videos",rex::kRequiresRestart);
+  REX_SETTING(bool, card_shapes,false,"Card Shapes",rex::kRequiresRestart);
 #ifdef _WIN32
   REX_SETTING(bool, vr_enabled,false,"Start optional UNO VR virtual screen",rex::kRequiresRestart);
   REX_SETTING(std::string, vr_input_mode,"controller","VR input mode",rex::kRequiresRestart);

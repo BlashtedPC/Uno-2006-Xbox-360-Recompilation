@@ -121,6 +121,21 @@ class Uno2006Tu5App : public rex::app::TitleApp {
         const auto s=REX_SETTINGS().Find(key);
         return s && s.value()->GetLayer()<=rex::SettingLayer::kTitle;
       };
+      // Render at the desktop's own size until the player chooses another.
+      const auto size_setting=REX_SETTINGS().Find("uno.render_resolution");
+      const bool automatic=size_setting&&size_setting.value()->GetText()=="auto";
+      if(automatic||untouched("uno.render_resolution")){
+        if(auto native=GetUI().GetNativeWindow();native&&native->sdl){
+          const auto display=SDL_GetDisplayForWindow(static_cast<SDL_Window*>(native->sdl));
+          if(const auto* mode=display?SDL_GetDesktopDisplayMode(display):nullptr){
+            const int lines=static_cast<int>(mode->h*(mode->pixel_density>0?mode->pixel_density:1.0f));
+            const char* size=lines>=4320?"8K":lines>=2880?"5K":lines>=2160?"4K":
+                             lines>=1440?"1440p":lines>=1080?"1080p":"720p";
+            REX_TRY_VOID(REX_SETTINGS().SetText(automatic?rex::SettingLayer::kRuntime:rex::SettingLayer::kTitle,
+                "uno.render_resolution",size));
+          }
+        }
+      }
       if(untouched("ui.resolution")&&untouched("ui.window_width")&&
          untouched("ui.window_height")&&untouched("ui.video_mode_width")&&
          untouched("ui.video_mode_height")){
