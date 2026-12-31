@@ -1,4 +1,5 @@
 // UNO 2.0: official 0.15 title lifecycle, isolated candidate.
+#include "thirdparty/rexglue_guide/src/uno_cross_game.h"
 #include "../thirdparty/rexglue_guide/lang/guide_lang.h"
 #include <SDL3/SDL_locale.h>
 #include <rex/app/title_app.h>
@@ -256,6 +257,7 @@ class Uno2006Tu5App : public rex::app::TitleApp {
       auto settings_menu=std::make_shared<uno::GuideSettings015>(cfg);
       rexglue_guide::AddMenu({.id="uno.game_settings",.title="Game Settings",.place=rexglue_guide::MenuPlace::kSettingsRow,.build=[settings_menu](rexglue_guide::Menu& m){settings_menu->Draw(m);}});
       uno::InstallProgressionMenu();uno::InstallCommunicationPrivacy(cfg);
+      rexglue_guide::cross_game::RecordThisGame("584107F3","UNO");
     }
     return rex::Ok();
   }

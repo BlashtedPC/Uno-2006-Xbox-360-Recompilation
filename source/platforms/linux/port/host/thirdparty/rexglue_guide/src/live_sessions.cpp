@@ -28,6 +28,7 @@
 #include <vector>
 
 #include <nlohmann/json.hpp>
+#include "uno_cross_game.h"
 #include <rex/settings_registry.h>
 #include <rex/kernel/thread_registry.h>
 #include <rex/kernel/object/notification_broadcaster.h>
@@ -921,6 +922,36 @@ void NotifyUnoGameSummary() {
 std::string HostedSessionId() {
   std::lock_guard lock(g_mutex);
   return live::MatchesSessionOwner(g_hosted_owner) ? g_hosted_id : std::string{};
+}
+
+std::string OtherGameOfInvite(const std::string& session_id, const std::string& inviter_playing) {
+  const auto upper = [](std::string text) {
+    for (char& c : text) c = char(std::toupper(static_cast<unsigned char>(c)));
+    return text;
+  };
+  const auto account = live::Snapshot();
+  if (session_id.empty() || !session_scope::Owner::Capture(account).Matches(account)) return {};
+  const auto r = Api(account, "GET", "/api/sessions/" + session_id);
+  if (r.status != 200) return {};
+  std::string title;
+  try {
+    title = json::parse(r.body).at("session").value("title_id", "");
+  } catch (...) {
+    return {};
+  }
+  // A server that doesn't say: the friend list says what the inviter plays.
+  if (title.empty()) title = inviter_playing;
+  return title.empty() || upper(title) == upper(TitleId()) ? std::string() : upper(title);
+}
+
+void ResumeCrossGameInvite() {
+  const auto account = live::Snapshot();
+  if (!session_scope::Owner::Capture(account).Matches(account)) return;
+  const auto invite = cross_game::Take(TitleId(), account.me.xuid);
+  if (!invite) return;
+  std::string error;
+  if (!AcceptInvite(invite->session, invite->inviter, &error))
+    REXSYS_WARN("RexLiveless: couldn't join the invite from another game ({})", error);
 }
 
 bool AcceptInvite(const std::string& session_id, uint64_t inviter, std::string* error) {

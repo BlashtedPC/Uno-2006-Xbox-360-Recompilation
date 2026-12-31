@@ -2383,18 +2383,22 @@ extern "C" REX_FUNC(__imp__NetDll_XNetQosLookup) {
   // entries in the same block so XNetQosRelease frees it too.
   std::vector<std::vector<uint8_t>> data(count);
   const uint8_t* kids = At(Arg(ctx, 3));
+  // Fetched together: the game waits for this call, however many lobbies it found.
+  std::vector<std::thread> fetches;
   for (uint32_t i = 0; i < consoles && kids; ++i) {
-    if (const uint8_t* kid = At(Load32(kids + 4 * i))) rexglue_guide::sessions::FetchQos(kid, &data[i]);
+    if (const uint8_t* kid = At(Load32(kids + 4 * i)))
+      fetches.emplace_back([kid, out = &data[i]] { rexglue_guide::sessions::FetchQos(kid, out); });
   }
-  uint32_t size = 8 + 32 * count;
+  for (auto& fetch : fetches) fetch.join();
+  uint32_t size = 8 + 24 * count;  // XNQOS header, then one XNQOSINFO of 24 bytes each
   for (const auto& d : data) size += uint32_t((d.size() + 7) & ~size_t(7));
   const uint32_t qos = REX_RUNTIME()->GetGuestHeap().SystemHeapAlloc(size);
   uint8_t* q = At(qos);
   std::memset(q, 0, size);
   Store32(q, count);
-  uint32_t data_at = qos + 8 + 32 * count;
+  uint32_t data_at = qos + 8 + 24 * count;
   for (uint32_t i = 0; i < count; ++i) {
-    uint8_t* info = q + 8 + 32 * i;
+    uint8_t* info = q + 8 + 24 * i;
     info[0] = 0x01 | 0x02;  // COMPLETE | TARGET_CONTACTED
     Store16(info + 2, 4);
     Store16(info + 4, 4);

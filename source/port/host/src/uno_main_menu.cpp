@@ -21,6 +21,7 @@
 #include "uno_avatars.h"
 #include "uno_avatar_preferences.h"
 #include "uno_custom_music.h"
+#include "thirdparty/rexglue_guide/src/live_sessions.h"
 #include "uno_progression.h"
 #include "uno_country_flags.h"
 #include "thirdparty/rexglue_guide/src/image.h"
@@ -5229,6 +5230,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     const auto now = std::chrono::steady_clock::now();
     if (now >= next_check) {
       RecordProgressionVisit();
+      rexglue_guide::sessions::ResumeCrossGameInvite();
       next_check = now + std::chrono::seconds(1);
     }
   }
