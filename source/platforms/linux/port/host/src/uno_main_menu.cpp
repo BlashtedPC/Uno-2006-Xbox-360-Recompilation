@@ -2760,9 +2760,13 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
   bool table_style = display_scene == kMatchVtable;  // also set while drawing the table behind the pause menu
   const auto draw_label = [&](std::string_view label, float x, float y, float half_height = 12) {
     label = guide_lang::Tr(label);
-    const float size = 11 * scale;
+    float size = 11 * scale;
     const ImVec2 center{origin.x + x * scale, origin.y + y * scale};
-    const auto text = font->CalcTextSizeA(size, FLT_MAX, 0, label.data(), label.data() + label.size());
+    auto text = font->CalcTextSizeA(size, FLT_MAX, 0, label.data(), label.data() + label.size());
+    if (display_scene == kGameLobbyVtable && text.x > 28 * scale) {
+      size *= 28 * scale / text.x;
+      text = font->CalcTextSizeA(size, FLT_MAX, 0, label.data(), label.data() + label.size());
+    }
     const bool match_prompt = table_style;
     const float right = center.x + (match_prompt ? 6 : 12) * scale;
     const float width = std::max(24 * scale, text.x + 8 * scale);
