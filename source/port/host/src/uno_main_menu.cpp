@@ -85,6 +85,15 @@
 #include <rex/ui/window.h>
 #include <rexglue_guide/guide.h>
 
+// Paths as UTF-8: path.string() throws on Windows for names outside the code page.
+#ifndef UNO_PATH_UTF8
+#define UNO_PATH_UTF8
+inline std::string PathUtf8(const std::filesystem::path& p) {
+  const auto u = p.u8string();
+  return std::string(u.begin(), u.end());
+}
+#endif
+
 namespace uno::menu015 {
 class MenuSettings final: public rex::SettingOwner {
  public:
@@ -4649,7 +4658,7 @@ void RepairLauncherConfig(const std::filesystem::path& path) {
     if (!error) return;
   }
   std::filesystem::remove(staged, error);
-  REXLOG_WARN("UNO could not repair the HDR brightness value in {}", path.string());
+  REXLOG_WARN("UNO could not repair the HDR brightness value in {}", PathUtf8(path));
 }
 
 void InstallCommunicationPrivacy(std::filesystem::path config_path) {

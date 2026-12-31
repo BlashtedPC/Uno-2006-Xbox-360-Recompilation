@@ -13,6 +13,15 @@
 #include <unordered_set>
 #include <vector>
 
+// Paths as UTF-8: path.string() throws on Windows for names outside the code page.
+#ifndef UNO_PATH_UTF8
+#define UNO_PATH_UTF8
+inline std::string PathUtf8(const std::filesystem::path& p) {
+  const auto u = p.u8string();
+  return std::string(u.begin(), u.end());
+}
+#endif
+
 namespace uno_stfs {
 namespace fs = std::filesystem;
 
@@ -213,7 +222,7 @@ public:
 
             fs::create_directories(destination.parent_path());
             std::ofstream out(destination, std::ios::binary | std::ios::trunc);
-            if (!out) throw std::runtime_error("Cannot create output file: " + destination.string());
+            if (!out) throw std::runtime_error("Cannot create output file: " + PathUtf8(destination));
 
             uint32_t block = e.start_block;
             uint64_t remaining = e.size;

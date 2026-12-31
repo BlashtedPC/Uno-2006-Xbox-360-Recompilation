@@ -15,6 +15,15 @@
 #include <string>
 #include <string_view>
 #include <vector>
+// Paths as UTF-8: path.string() throws on Windows for names outside the code page.
+#ifndef UNO_PATH_UTF8
+#define UNO_PATH_UTF8
+inline std::string PathUtf8(const std::filesystem::path& p) {
+  const auto u = p.u8string();
+  return std::string(u.begin(), u.end());
+}
+#endif
+
 namespace uno::xp_sync {
 namespace fs=std::filesystem;
 constexpr uint64_t kLimit=32ull*1024*1024;
@@ -177,7 +186,7 @@ inline Merged Merge(const fs::path& root,uint64_t owner,Rules rules,std::string_
   const auto dir=root/"Devices"/std::to_string(owner);
   std::vector<fs::path> paths;
   for(fs::directory_iterator it(dir,e),end;!e&&it!=end;it.increment(e)){
-    const auto& p=it->path();if(p.extension()!=".log"||!DeviceId(p.stem().string()))continue;
+    const auto& p=it->path();if(p.extension()!=".log"||!DeviceId(PathUtf8(p.stem())))continue;
     if(paths.size()>=kMaxDevices)return {};
     paths.push_back(p);
   }
@@ -186,11 +195,11 @@ inline Merged Merge(const fs::path& root,uint64_t owner,Rules rules,std::string_
   for(const auto& p:paths){
     auto data=Read(p);if(!data)continue;
     bytes+=data->size();if(bytes>4*kLimit)return {};
-    auto ledger=Scan(*data,owner,p.stem().string(),rules,true);if(!ledger)continue;
+    auto ledger=Scan(*data,owner,PathUtf8(p.stem()),rules,true);if(!ledger)continue;
     ++count;baseline=std::max(baseline,ledger->baseline);
     playtime_baseline=std::max(playtime_baseline,ledger->playtime_before);
     playtime_after=recomp::playtime::Add(playtime_after,ledger->playtime_after);
-    if(p.stem().string()==local_device){
+    if(PathUtf8(p.stem())==local_device){
       local_playtime=recomp::playtime::Add(ledger->playtime_before,ledger->playtime_after);
       local_valid=true;
     }

@@ -36,6 +36,15 @@
 #include "sync_owner_envelope.h"
 #include "catalogue_retry.h"
 
+// Paths as UTF-8: path.string() throws on Windows for names outside the code page.
+#ifndef UNO_PATH_UTF8
+#define UNO_PATH_UTF8
+inline std::string PathUtf8(const std::filesystem::path& p) {
+  const auto u = p.u8string();
+  return std::string(u.begin(), u.end());
+}
+#endif
+
 namespace rexglue_guide {
 namespace {
 
@@ -1384,7 +1393,7 @@ class ServerBackend final : public Backend {
   void LoadAccount() {
     std::ifstream file(account_path_);
     if (!file) {
-      REXSYS_INFO("RexLiveless: no saved account at {}", account_path_.string());
+      REXSYS_INFO("RexLiveless: no saved account at {}", PathUtf8(account_path_));
       return;
     }
     try {
@@ -1402,10 +1411,10 @@ class ServerBackend final : public Backend {
       remembered_ = std::move(next);
       token_ = std::move(next_token);
     } catch (...) {
-      REXSYS_WARN("RexLiveless: {} is not valid JSON", account_path_.string());
+      REXSYS_WARN("RexLiveless: {} is not valid JSON", PathUtf8(account_path_));
       return;
     }
-    REXSYS_INFO("RexLiveless: saved account {} at {} ({})", remembered_.gamertag, account_path_.string(),
+    REXSYS_INFO("RexLiveless: saved account {} at {} ({})", remembered_.gamertag, PathUtf8(account_path_),
                  token_.empty() ? "signed out" : "signed in");
   }
 
@@ -1416,7 +1425,7 @@ class ServerBackend final : public Backend {
     std::error_code ec;
     std::filesystem::create_directories(account_path_.parent_path(), ec);
     if (ec) {
-      REXSYS_WARN("RexLiveless: can't create {} to save the account: {}", account_path_.parent_path().string(),
+      REXSYS_WARN("RexLiveless: can't create {} to save the account: {}", PathUtf8(account_path_.parent_path()),
                    ec.message());
       return;
     }
@@ -1433,24 +1442,24 @@ class ServerBackend final : public Backend {
     {
       std::ofstream file(temp, std::ios::trunc);
       if (!file) {
-        REXSYS_WARN("RexLiveless: can't write {}: {}", temp.string(), std::strerror(errno));
+        REXSYS_WARN("RexLiveless: can't write {}: {}", PathUtf8(temp), std::strerror(errno));
         return;
       }
       file << j.dump(2);
       file.close();
       if (!file) {
-        REXSYS_WARN("RexLiveless: couldn't finish writing {}", temp.string());
+        REXSYS_WARN("RexLiveless: couldn't finish writing {}", PathUtf8(temp));
         std::filesystem::remove(temp, ec);
         return;
       }
     }
     std::filesystem::rename(temp, account_path_, ec);
     if (ec) {
-      REXSYS_WARN("RexLiveless: can't save the account to {}: {}", account_path_.string(), ec.message());
+      REXSYS_WARN("RexLiveless: can't save the account to {}: {}", PathUtf8(account_path_), ec.message());
       std::filesystem::remove(temp, ec);
       return;
     }
-    REXSYS_INFO("RexLiveless: saved the account to {}", account_path_.string());
+    REXSYS_INFO("RexLiveless: saved the account to {}", PathUtf8(account_path_));
   }
 
   void ForgetToken() {
