@@ -346,7 +346,7 @@ void GuideDialog::OpenNotification(const Notification& n) {
                      if (const auto other = sessions::OtherGameOfInvite(n.session_id, playing); !other.empty()) {
                        const auto game = cross_game::Find(other);
                        if (!game || !config_.on_quit) {
-                         ShowMessage({"Game Invite", "The game for this invite isn't installed on this device.", {"OK"}});
+                         ShowMessage({"Game Invite", "The game for this invite isn't installed on this device, so you can't accept the invite.", {"OK"}});
                          return;
                        }
                        ShowMessage({"Game Invite", "This game will close and the other one will start. Any progress since your last save will be lost.",
