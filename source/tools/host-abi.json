@@ -5,7 +5,7 @@
   "sdk": "0.16.0",
   "qualification": {
     "kind": "actual-sdk016-native-build-runtime-setup",
-    "sha256": "e5982a1acdc9efbd81f403059103ac0e9c688b1ec1cf15e02cee5e91dfaa6b26"
+    "sha256": "7fdd0d68478b458d97b4d93847ed8731ad29bb8338046993ad7fea2f0f424139"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "path": "port/CMakeLists.txt",
-      "sha256": "6fbe59ac476a1cc7b735c22e273ff5972ea6aa9e72875be7834218005fe63071"
+      "sha256": "e4327a91a0000c805dbf8620d555e18c6c6f6dc5a7144d255f3635488e17d91a"
     },
     {
       "path": "port/build/rexglue_guide_assets/fonts/OFL.txt.inc",
@@ -442,11 +442,11 @@
     },
     {
       "path": "port/host/src/title_app015.cpp",
-      "sha256": "77ea0c54f31d1aea08e7e9380bbf83a91808d1d1a18fb9fe4bbea0cf133dbc9b"
+      "sha256": "b714441125f0bbe0c112480c4cf916ef27772fb78999a2cffc4c87adc402a71c"
     },
     {
       "path": "port/host/src/uno_2006_tu5_app.h",
-      "sha256": "32236e1c9eedab9e239ed45104937b7212ad3adec7d61cd051befd37455ff898"
+      "sha256": "960880f0c85cb17a3022ba144e856c2aa882e160a2ac7cf1c35acc941c713d7c"
     },
     {
       "path": "port/host/src/uno_android_camera_gate.h",
@@ -470,7 +470,7 @@
     },
     {
       "path": "port/host/src/uno_avatars.cpp",
-      "sha256": "5ec8659ca3870687751f3ea80e5d495022df1170b7acb55e20d807f8ef836275"
+      "sha256": "d37301e2a6e8a8e3653c372c004f7c9ba85bbc4d33ce0e50ec9fe25793915873"
     },
     {
       "path": "port/host/src/uno_avatars.h",
@@ -498,11 +498,11 @@
     },
     {
       "path": "port/host/src/uno_custom_music.cpp",
-      "sha256": "4cd6f68ffd50e02d1e5acd4523bf04c89d2d08e5546e2b3c7e4f2aaf72a68d17"
+      "sha256": "f17bd3c9d17176e17ec7dab626ab9e8a1eeb8b46b7b35952a1401b6a5ef9daf6"
     },
     {
       "path": "port/host/src/uno_custom_music.h",
-      "sha256": "45c8c1af547a4b7df5670b1b19006f75691ddd1c2f3666696b503504116bb765"
+      "sha256": "4ec433dd2fe272c9c643af0c72b429922cc3271541de0103c9906500796b2d09"
     },
     {
       "path": "port/host/src/uno_deck_payload.h",
@@ -514,7 +514,7 @@
     },
     {
       "path": "port/host/src/uno_download_content.cpp",
-      "sha256": "b82cb99379b260cbdff9ecd6cc265c27454307d4e54cf3fe8d9f5c465f316bb4"
+      "sha256": "86e27baafe72776a13a9791cf82894dce8eb33b17e537a16df144533b3365088"
     },
     {
       "path": "port/host/src/uno_download_content.h",
@@ -542,11 +542,11 @@
     },
     {
       "path": "port/host/src/uno_guide_settings015.h",
-      "sha256": "d19c9ac8f4fec1876fe42a3f881e4ee334f25c99c7ec1ec807e2aaa50f697f3d"
+      "sha256": "e0098d631f97e71661fded737554c75cf2c0401f27e44d7729c5b2cd6201c4db"
     },
     {
       "path": "port/host/src/uno_legacy_settings015.h",
-      "sha256": "c6c8da98c95d888518983f3e16c3b50ee1349848e78ea922634a55e458ae1bed"
+      "sha256": "7f2e6d5e39c2638c89625cebbc8c5e7cf8bc6b4b57af79f5e5ecc361569c859f"
     },
     {
       "path": "port/host/src/uno_lightbar_windows.h",
@@ -554,11 +554,11 @@
     },
     {
       "path": "port/host/src/uno_live_settings.h",
-      "sha256": "251331da44568561ff5b1b35e47bd5cde6c119b8a291dbbd644aa99917c48684"
+      "sha256": "6c4a05496854c21d823594c705f06e15bd3dee24a8cb2d96129051b78175aea1"
     },
     {
       "path": "port/host/src/uno_main_menu.cpp",
-      "sha256": "70fc1746b617b6e7e02ef611d71c67d0989cfd2a6dcc04bba09dc1046924163e"
+      "sha256": "6ce1d1e08dd8fb311dee76331cecc709d4f8bba755433d79d53589786d8f8516"
     },
     {
       "path": "port/host/src/uno_main_menu.cpp.pre-native015",
@@ -582,7 +582,7 @@
     },
     {
       "path": "port/host/src/uno_progression.cpp",
-      "sha256": "8ea6a969e674eb81292bb98cc6ba234c7b3a6c011a23058162072b7b4b64c055"
+      "sha256": "2bacf157022828980b1b508a1d0538974dbd6a528722209877e73c1d688397eb"
     },
     {
       "path": "port/host/src/uno_progression.h",
@@ -602,19 +602,7 @@
     },
     {
       "path": "port/host/src/uno_stfs.h",
-      "sha256": "5a32a139766f3032cb81eb3f918cdc6e9f7e57352f705dd61b4fd1f21ca9acfa"
-    },
-    {
-      "path": "port/host/src/uno_streamer_server.cpp",
-      "sha256": "5e877d145f1702510c8d548a6908d78c89d070fb786826bd64d9dc0eea1ba8f0"
-    },
-    {
-      "path": "port/host/src/uno_streamer_server.h",
-      "sha256": "41f709a9bb7a5c2878aadfccbe9629a39eef77fa41765d6d796599883eb7c30a"
-    },
-    {
-      "path": "port/host/src/uno_streamer_state.h",
-      "sha256": "bf638fa180d38de0e1b01c2ee25cef6d35a1123f6af461c2956a4b8e41125aaf"
+      "sha256": "58fe33769c8ebeb798b0ee26d9ff6bcc6d299126941fae0122def1c4f47cdd5a"
     },
     {
       "path": "port/host/src/uno_tu5_prepare.cpp",
@@ -626,7 +614,7 @@
     },
     {
       "path": "port/host/src/uno_update_check.h",
-      "sha256": "e52d2f9c00a468f3aba2e9dbdfa05a6e550fc194341a80250f4ce3364bb6ec24"
+      "sha256": "362de9df4d4a0436a787051ed5afc4006ca603b700c8340d2dc275856c234b08"
     },
     {
       "path": "port/host/src/uno_vr_startup.h",
@@ -670,7 +658,7 @@
     },
     {
       "path": "port/host/src/uno_xp_sync.h",
-      "sha256": "0a4ef5ba4685e941d41ee24fa46406edb49bb66772533dec03dd62aee30a6579"
+      "sha256": "631bf307da4b3b06fcc49df834d20a3d718745e125f00fc5aac6be614bdd3935"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/.gitattributes",
@@ -1110,15 +1098,15 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide.cpp",
-      "sha256": "ec8596e80e82f1f96c1ae31d2ccc531f891cd7da682a2971a2ad85a3173c9f58"
+      "sha256": "3fd0e93287f2892d8f1c4a31521b26be53bba161b0f3af24735c3a8ed7b93f92"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_account.cpp",
-      "sha256": "cb293be6092056bbca83fc4839c8acb7d8cd7464dbca0a61b11c8942c1df0b0a"
+      "sha256": "49aeda1dc0b80fa3da3b0b7618683e3d9c14fc4e0f39027441fd1dd90cb6ad97"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_common.h",
-      "sha256": "bd9666bb3b5b254f35ce1fa3be6068a46774c214d31efbfe52a627b0cf75e5d5"
+      "sha256": "50b5821c2f5c699a248b547e5cfbfde683ff3de1b44c0aa199b53f77a6172a53"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_config.cpp",
@@ -1126,19 +1114,19 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_dialog.h",
-      "sha256": "e5c0914e48436afe780f753eabb2f7d4940584040054188ad9ffc80da4178caa"
+      "sha256": "bf8d38b22377ddcbd43989593c2032e5b2151903097b77f31c19d67848b9e656"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_draw.cpp",
-      "sha256": "76c17bedd801e1236cafe83b21b1388ffbfbb82f4d58f712bbd400bc08fef42c"
+      "sha256": "0656da79397c6f40abf4a042eb8b92d6fcf8626a3c57e3eb599326c221df438b"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_draw_list.cpp",
-      "sha256": "8228e15b3ca6751fbc329650ddfacfe25372c489e4e1f094694b08d0ef3a4c57"
+      "sha256": "7f36167c37fd31e14707e44987d1bfab02ed1c9c2d5534f9e94f61e7931a2c91"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_friends.cpp",
-      "sha256": "fd928ad26625496c7960cafbfe8ba498589b63c6c3190f204148c93495598d05"
+      "sha256": "4587fb4209d3e9d96118648d7c6769b8455fd5ccef31359c2b2af5e534f7db44"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_game_gamerpics.cpp",
@@ -1146,7 +1134,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_games.cpp",
-      "sha256": "2c6dc51ea1f9c5e424091bafed90bd9a25c5334553d544c1ace20d5d321e45c7"
+      "sha256": "a9182c849122dfd09232de3ad6cfaf5d24a4f17e8789946ba2d339a580f73b8c"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_glass.cpp",
@@ -1154,7 +1142,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_input.cpp",
-      "sha256": "0670063ed3e6b25decf10bd0c335e19233303e44deb9df2625f1b0f66dda3459"
+      "sha256": "842cacf8891494181467e8da82861ade2038cc834a356d8766d42970413682a8"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_menu_rows.cpp",
@@ -1166,15 +1154,15 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_messages.cpp",
-      "sha256": "484e57338973b6d46d18ff2af7c5c55f21aeaeffc834c40ae854bc54852f65bf"
+      "sha256": "12e4c3284994989c2ffc8036ab1ae310e83b9b3b85b40b5abb1bc5d6dd5e1c23"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_pages.cpp",
-      "sha256": "a183efe6560868d593c48f0768c68aadc43855b27f9e656f18904c75fb8e85fe"
+      "sha256": "c2603748e846afc0c5ba1655704e77480bac046bd94c3631cb80bad94798a1ad"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_popups.cpp",
-      "sha256": "dad8321c61a6f1301fa7ef3bb98a4a5a85b60f6e6488675d1dc5c91e26f7fb01"
+      "sha256": "91e1c3210f455cacd24e80832a76e9364ab6975b0f73809f0131092f617bab65"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/guide_preferences.cpp",
@@ -1202,11 +1190,11 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/input.cpp",
-      "sha256": "341e13b4f3adfb0aaee7e4ff89a0658875deb8793938a63fedb46bd7ed635de8"
+      "sha256": "0f6c5baaf2fe114a6fee392d16c5442d5fadfa08c2328fa9666357cca9995cf0"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/input.h",
-      "sha256": "ba0140effed2d0adb95e68069f9d7008398422578106a3f16ab8c7568ac92aa4"
+      "sha256": "3e0b501309c7ee13accc55deb0a19842f444bbdd3639648183f5eeb9b7582988"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/key_icons.cpp",
@@ -1218,7 +1206,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/keyboard.cpp",
-      "sha256": "77616d4075603a1c47dca6ea82884b5e078909a23969cca9449f678908c9b275"
+      "sha256": "712983237ab15826efb5f02f008b37f7eeff92dd2d94610531e3d16effdc2f32"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/keyboard.h",
@@ -1302,19 +1290,19 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live.h",
-      "sha256": "04c2347a36ff97be4b9f756a1591d3f524dd878de219b01fa55f04e89549e763"
+      "sha256": "125a559bee103ea919e57dd8bcc24a2f4ec296a9c8003e1bafe7187b3f64029d"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live_sessions.cpp",
-      "sha256": "011a3ca2533d22108dc6f42bb84390f3ce7945ac990f533095f863e62f79fb2b"
+      "sha256": "b33f90b2e5c2550f80f5bb23de748f43f7a4782240b24f96fb34f3ed97e548a3"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live_sessions.h",
-      "sha256": "d4071242a2f92fcc4905363a6f4766a56aa0e21b5fce1f9ff5f7848cede4b94d"
+      "sha256": "0ae5c5c709140a08640710ed69e2ad82be85830bbc050ddcd561901e90e80a54"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live_stats.cpp",
-      "sha256": "b475ee6461e9de2e41ad14fec916d44fbe088127e9eb17ba9071529690734462"
+      "sha256": "aab2f6986ad2abb72dc76f614b172cff0d7a532ea1e069b525d12cc850bc9a2a"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/live_stats.h",
@@ -1338,7 +1326,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/net.cpp",
-      "sha256": "23fe20319d3bf5d2f0ea396d58e0ef3fd7eed444fb972ccdaa74c359bfbf984b"
+      "sha256": "931a476803eee905793cbb063f3369dbc35d2ff3014759d556264e6dfc02544e"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/net.h",
@@ -1358,7 +1346,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/server_backend.cpp",
-      "sha256": "601f56127b6c39814ec69d3c20923b55c2e1468e03411723aaa71bcd2ed83faa"
+      "sha256": "c5cf0b41f99e0bcb9fe3ac0146acc685dfdab3c430e6c34d705aa38f1a2ebc43"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/session_owner_scope.h",
@@ -1418,7 +1406,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_guide_streamer_privacy.h",
-      "sha256": "16145e6d10d77942dae705a788f1dc37459d70ee9a19bfb87a2d03d80aa099f7"
+      "sha256": "f8301ecf88b49b27a0f58fac887b27174a3171410d369d80fe976210b4cffe8c"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_online_version.h",
@@ -1426,7 +1414,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_online_wire.h",
-      "sha256": "53947a97e8f95932d21c255af07823ea2bccc4f5f1603675c8ff43c25df099a8"
+      "sha256": "12f0392689c643071a23ea74d93a59913c6121208af28849939ab4bc33433859"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_picture_owner.h",
@@ -1450,7 +1438,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/xam_live.cpp",
-      "sha256": "f5337d1362985306a3c06b8bb6a63a65e2cab445dd69a400498c09394bdeab41"
+      "sha256": "83ac8577416a5c4c34fee35792f5999e0adca09ef58fe6211557eb2914427093"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/xlivebase_app.h",
@@ -2106,15 +2094,15 @@
     },
     {
       "path": "tools/prepare-src/uno_stfs.h",
-      "sha256": "5a32a139766f3032cb81eb3f918cdc6e9f7e57352f705dd61b4fd1f21ca9acfa"
+      "sha256": "5d90daaf6ca409d01a2391fd6f522da229c4706449a3238c83d92b269d880214"
     },
     {
       "path": "tools/prepare-src/uno_tu5_prepare.cpp",
-      "sha256": "e09d0474eee5998c23578f39d8d92ffb64b5e3fa4a383b3a7c34256cd51f8391"
+      "sha256": "ec1318535646f295a55a08d917a6a8c3fa4d0fd8d01c513e60c8e36b16501526"
     },
     {
       "path": "tools/prepare-src/uno_update_check.h",
-      "sha256": "ac68f0d0262e87bf604d6d34ef50400ac9b4924906db159ee77e43d94ba2c5bb"
+      "sha256": "d12df704faeb5387918e3bb76d96df6a3b3a23e415c218ad0780e3b5807c79ad"
     },
     {
       "path": "tools/sdk/bin/SDL3.dll",
@@ -5274,7 +5262,7 @@
     },
     {
       "path": "tools/sdk016-runtime-qualification.json",
-      "sha256": "e5982a1acdc9efbd81f403059103ac0e9c688b1ec1cf15e02cee5e91dfaa6b26"
+      "sha256": "7fdd0d68478b458d97b4d93847ed8731ad29bb8338046993ad7fea2f0f424139"
     },
     {
       "path": "tools/uno-build-preflight.ps1",
@@ -5286,15 +5274,23 @@
     },
     {
       "path": "uno_2006_prepare.exe",
-      "sha256": "6e57132f5f2623a77ee57d0429bb332fb9d6aa1272a82d12214dba0ca68645ca"
+      "sha256": "e36b99be905334358a68583cf53ca2149ea6bb0b1e38e4d50ef18cc2a674ab28"
     },
     {
       "path": "vr/UnoVrScreen.exe",
       "sha256": "f4b5efa8f1a09da3716669cd20902eced026e45c81631f8ab58161f6299457ef"
     },
     {
+      "path": "port/host/src/uno_card_shapes.h",
+      "sha256": "0da9d9f78bee55b5cf06acc2ddb4d48b470f34d71036b381518488a5617a6b5f"
+    },
+    {
       "path": "port/host/src/uno_clock.h",
       "sha256": "6445af62cecf8f6fc4ff13881cf38007d508b9761b0fdfad32eb6b26eac86fbc"
+    },
+    {
+      "path": "port/host/src/uno_cosmetic_art.h",
+      "sha256": "cbd925bf955f53397913fe5f78b4b1129f58ed664ff8e8667fba4985394a7a28"
     },
     {
       "path": "port/host/src/uno_dlc_scan.h",
@@ -5318,7 +5314,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang.tsv",
-      "sha256": "d2c78f3cbb773adc103de6541b46ef2d988060b9581e2b9bbefc600a5a08d207"
+      "sha256": "13ccdbf62f3bc3f96b1c6ce193fbb72cd55b32182a714576364a59a6c1a78f4f"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang_codes.inc",
@@ -5326,7 +5322,7 @@
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_lang_table.inc",
-      "sha256": "9f9b0a498d7c65f8474d5c7eee96119db5a2d76e59e7625dbd42234e17f41de5"
+      "sha256": "af788a65223bc643ebb3982f7546d7b885c3e7798ce37fc125e369e66e1390b1"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/lang/guide_shape.h",
@@ -5357,12 +5353,20 @@
       "sha256": "6445af62cecf8f6fc4ff13881cf38007d508b9761b0fdfad32eb6b26eac86fbc"
     },
     {
+      "path": "port/host/thirdparty/rexglue_guide/src/uno_cross_game.h",
+      "sha256": "fed65933187664a8ccb837bcc7b8c9ecc1170edab750ce7a7e20893aea7028f2"
+    },
+    {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_message_privacy.h",
       "sha256": "fd946d7b7083d767543d0542fd55e3d6da8ee7d9b989857b7e042cdab7ba340f"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_name_filter.h",
-      "sha256": "8c5c427d50b2ce465e1e512931ea1f032a53c45bed12da662ddf4d419f03e522"
+      "sha256": "e8a30b8498721de0b73081ac99f2ca9b3004258a04506cef795a735db5923ea6"
+    },
+    {
+      "path": "port/host/thirdparty/rexglue_guide/src/uno_path_probe.h",
+      "sha256": "96a42b138c9f13e0697a5b4b57b24fb185e66bbdf9ba2900e312ce493015d170"
     },
     {
       "path": "port/host/thirdparty/rexglue_guide/src/uno_public_profile.h",

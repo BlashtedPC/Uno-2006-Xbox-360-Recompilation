@@ -70,8 +70,8 @@
   },
   "files": {
     "BUILDING.md": "39f5bed3aa63a9799ec1ec94a16a10a2a5d542bbf323f9a48dd2cc6550177cde",
-    "android/Game.XR.AndroidManifest.xml": "5c3fb881f55a396c9d9c23797af930be376472c20c724dc6807da76b22a988d4",
-    "android/Setup.AndroidManifest.xml": "2aec4313a6c4e4e5325cd010dcab00d7405954e7ad792ac60fe8f884e6df2490",
+    "android/Game.XR.AndroidManifest.xml": "87f4d0ed79e56f2e1fc53711a8701f8057882341d1e5bccf3a6ce5faaab2a597",
+    "android/Setup.AndroidManifest.xml": "217930fb2cc78981c2912ff4e96a42dd5eb80db650ac54d8ef18eaeb4cfc40ba",
     "android/build-manifest-parity.py": "512ffb6cca480c04ce14c4ccb3f4a28a00f0a1d14039ab392418e8e7ebb7c577",
     "android/game/GameEntryActivity.java": "3b8b862551768f60e6a22fca96f52bce53cc8eceb6475af24f5db7676dff8278",
     "android/game/GuidePictureRequest.java": "dff40a9b37b8b9c1a69aab7aadaef658cf7a0a3009ef7dae2effa4ccbc7008e0",

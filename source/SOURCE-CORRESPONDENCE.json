@@ -586,8 +586,8 @@
     "UNO-Country-Flags.png": "8387de45a61ba34dc72c4e61139b39fa6739bf9f74f3c9a4771818d88b1fc46f",
     "UNO-Country-Flags.txt": "7d796a5bd961c9b00911a6c7284df29f57597bbb217beb462ae88968a94c9ea9",
     "UNO-Daily-Notes.txt": "6eea2dfb5a0a99e790b8e982abce1f747fe8dd6258876e2abdd42066445b0f52",
-    "tools/host-abi.json": "c2f793a7c5d9e96a7c72911c14e281a232ed420c3b1cc9e2fa05e953fcc78d76",
-    "tools/sdk016-runtime-qualification.json": "e5982a1acdc9efbd81f403059103ac0e9c688b1ec1cf15e02cee5e91dfaa6b26",
+    "tools/host-abi.json": "bd7c312eabc27166ae9544410257e04cc71aa624ebfd948fd6515aaa15824aac",
+    "tools/sdk016-runtime-qualification.json": "7fdd0d68478b458d97b4d93847ed8731ad29bb8338046993ad7fea2f0f424139",
     "port/host/src/uno_dlc_scan.h": "f0afc132f8b60af9971934b7de7fc2c0ca2d7561d47488d55af0c6ff4098e7b2"
   },
   "omitted_compiled_vendor_or_provider_runtime_pins": {

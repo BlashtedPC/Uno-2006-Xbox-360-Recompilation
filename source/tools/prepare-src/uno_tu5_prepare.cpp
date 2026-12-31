@@ -21,6 +21,15 @@
 #include "uno_stfs.h"
 #include "uno_update_check.h"
 
+// Paths as UTF-8: path.string() throws on Windows for names outside the code page.
+#ifndef UNO_PATH_UTF8
+#define UNO_PATH_UTF8
+inline std::string PathUtf8(const std::filesystem::path& p) {
+  const auto u = p.u8string();
+  return std::string(u.begin(), u.end());
+}
+#endif
+
 namespace fs = std::filesystem;
 
 namespace {
@@ -337,12 +346,12 @@ bool CreateMenuAliases(const fs::path& root, std::string& error) {
   ec.clear();
   for (fs::directory_iterator it(root, ec), end; !ec && it != end; it.increment(ec)) {
     if (!it->is_regular_file()) continue;
-    const auto filename = it->path().filename().string();
+    const auto filename = PathUtf8(it->path().filename());
     std::string lower = filename;
     std::transform(lower.begin(), lower.end(), lower.begin(),
                    [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
     if (lower.rfind("menu", 0) != 0 || it->path().extension() != ".swf") continue;
-    const auto alias = root / ("en_" + filename);
+    const auto alias = root / fs::u8path("en_" + filename);
     ec.clear();
     fs::copy_file(it->path(), alias, fs::copy_options::none, ec);
     if (ec && ec != std::errc::file_exists) {
@@ -366,7 +375,7 @@ std::optional<fs::path> NewerPreparedRelease(const fs::path& root) {
   auto best = uno_update::kCurrent;
   std::optional<fs::path> result;
   for (fs::directory_iterator it(root, ec), end; !ec && it != end; it.increment(ec)) {
-    const auto tag = it->path().filename().string();
+    const auto tag = PathUtf8(it->path().filename());
     const auto version = uno_update::ParseVersion(tag);
     if (!version || *version <= best || !it->is_directory(ec) || ec) continue;
     const auto path = it->path();
