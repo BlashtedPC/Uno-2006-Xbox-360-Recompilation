@@ -130,7 +130,7 @@
       "--game={input:game}",
       "--tu5={input:update}"
     ],
-    "label": "Verify your copy and build UNO locally (may take several minutes)",
+    "label": "Verify your copy and build UNO locally (may take a couple minutes)",
     "done": [
       "{data}/builds/Linux/2.3.1-x86_64-sdk016-r1/install-ready.txt",
       "{data}/builds/Linux/2.3.1-x86_64-sdk016-r1/bundle-4a0be7b59c4e48d2331476e8a50d3c6cbb04cf8aaa8c36a4a75b451816c74437.ready",

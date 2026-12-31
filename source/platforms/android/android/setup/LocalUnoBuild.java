@@ -34,7 +34,7 @@ final class LocalUnoBuild {
             throw new IOException("Invalid internal build folder.");
         stage(report,meter,"Translating UNO. Keep Setup open.");
         LocalUnoCodegen.generate(context,owned);
-        stage(report,meter,"Compiling UNO on this device. This may take several minutes.");
+        stage(report,meter,"Compiling UNO on this device. This may take a couple minutes.");
         Path game=LocalUnoCompiler.build(context,tools.readPinnedCompilePlan(),port,tools.runtimeSourceRoot(),
             build,tools.sysroot(),tools.resourceDirectory(),(done,total)->{
                 percent.accept(done*100/total);

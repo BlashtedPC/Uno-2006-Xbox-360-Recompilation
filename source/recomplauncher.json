@@ -139,7 +139,7 @@
         "id": "vs_build_tools",
         "required": true,
         "label": "Install missing Microsoft Visual Studio Build Tools",
-        "note": "Uses existing compatible tools when available. A first-time install may take several minutes and ask for administrator approval. If it fails, setup lists the tools to install manually.",
+        "note": "Uses existing compatible tools when available. A first-time install may take a couple minutes and ask for administrator approval. If it fails, setup lists the tools to install manually.",
         "os": [
           "windows"
         ],

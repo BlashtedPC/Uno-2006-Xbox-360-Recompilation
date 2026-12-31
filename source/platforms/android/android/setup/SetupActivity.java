@@ -152,7 +152,7 @@ public class SetupActivity extends Activity {
             run.installed=false; run.downloadUpdate();
         } else if((game==null || update==null) && !run.running && !run.scanning && run.output==null) restoreFiles();
         TextView duration=new TextView(this);
-        duration.setText("Building UNO may take several minutes. Keep Setup open until the build finishes.");
+        duration.setText("Building UNO may take a couple minutes. Keep Setup open until the build finishes.");
         duration.setTextSize(14);
         duration.setPadding(0,dp(14),0,dp(8));
         body.addView(duration);
