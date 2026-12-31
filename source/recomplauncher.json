@@ -154,7 +154,7 @@
     ],
     "done": [
       "{data}/uno-local-v200/install-ready.txt",
-      "{data}/uno-local-v200/bundle-c2f793a7c5d9e96a7c72911c14e281a232ed420c3b1cc9e2fa05e953fcc78d76.ready",
+      "{data}/uno-local-v200/bundle-bd7c312eabc27166ae9544410257e04cc71aa624ebfd948fd6515aaa15824aac.ready",
       "{data}/uno-local-v200/bin/uno_2006_tu5.exe",
       "{data}/uno-local-v200/bin/rexapp.dll",
       "{data}/uno-local-v200/bin/rexapu-sdl3.dll",
@@ -183,50 +183,6 @@
     ]
   },
   "settings": [
-    {
-      "id": "show_cosmetics",
-      "label": "Show Cosmetics (applies live)",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "uno/show_cosmetics": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "uno/show_cosmetics": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "uno/show_cosmetics": "true"
-      }
-    },
-    {
-      "id": "show_fps",
-      "label": "Show FPS",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "uno/show_fps": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "uno/show_fps": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "uno/show_fps": "true"
-      }
-    },
     {
       "id": "language",
       "label": "Language",
@@ -604,10 +560,112 @@
       }
     },
     {
+      "id": "fullscreen",
+      "label": "Window Mode",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Fullscreen",
+          "set": {
+            "ui/fullscreen": "true",
+            "ui/fullscreen_exclusive": "true"
+          }
+        },
+        {
+          "label": "Borderless",
+          "set": {
+            "ui/fullscreen": "true",
+            "ui/fullscreen_exclusive": "false"
+          }
+        },
+        {
+          "label": "Windowed",
+          "set": {
+            "ui/fullscreen": "false",
+            "ui/fullscreen_exclusive": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "ui/fullscreen": "true",
+        "ui/fullscreen_exclusive": "false"
+      }
+    },
+    {
+      "id": "monitor",
+      "label": "Monitor",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Default",
+          "set": {
+            "ui/monitor": "0"
+          }
+        },
+        {
+          "label": "1",
+          "set": {
+            "ui/monitor": "1"
+          }
+        },
+        {
+          "label": "2",
+          "set": {
+            "ui/monitor": "2"
+          }
+        },
+        {
+          "label": "3",
+          "set": {
+            "ui/monitor": "3"
+          }
+        },
+        {
+          "label": "4",
+          "set": {
+            "ui/monitor": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "ui/monitor": "0"
+      },
+      "help": "Which display the game opens on."
+    },
+    {
+      "id": "skip_intro",
+      "label": "Skip Intro Videos",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/skip_intro": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/skip_intro": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/skip_intro": "false"
+      },
+      "help": "Go straight to the main menu. Takes effect the next time the game starts."
+    },
+    {
       "id": "render_resolution",
       "label": "Render resolution",
       "group": "Display",
       "choices": [
+        {
+          "label": "Match desktop",
+          "set": {
+            "uno/render_resolution": "\"auto\""
+          }
+        },
         {
           "label": "720p",
           "set": {
@@ -646,7 +704,73 @@
         }
       ],
       "defaults": {
-        "uno/render_resolution": "\"720p\""
+        "uno/render_resolution": "\"auto\""
+      }
+    },
+    {
+      "id": "renderer",
+      "label": "Renderer (restart required)",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "DirectX 12",
+          "set": {
+            "gpu/driver": "\"d3d12\""
+          }
+        },
+        {
+          "label": "Vulkan",
+          "set": {
+            "gpu/driver": "\"vulkan\""
+          }
+        }
+      ],
+      "defaults": {
+        "gpu/driver": "\"d3d12\""
+      }
+    },
+    {
+      "id": "show_cosmetics",
+      "label": "Show Cosmetics (applies live)",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_cosmetics": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_cosmetics": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_cosmetics": "true"
+      }
+    },
+    {
+      "id": "show_fps",
+      "label": "Show FPS",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/show_fps": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/show_fps": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/show_fps": "true"
       }
     },
     {
@@ -849,114 +973,50 @@
       "help": "Show the local hand count during a match."
     },
     {
-      "id": "fullscreen",
-      "label": "Fullscreen",
-      "group": "Display",
+      "id": "streamer_mode",
+      "label": "Hide Notifications",
+      "help": "Hides message, invite and friend request pop-ups.",
+      "group": "Privacy",
       "choices": [
         {
           "label": "Off",
           "set": {
-            "ui/fullscreen": "false"
+            "uno/streamer_mode": "false"
           }
         },
         {
           "label": "On",
           "set": {
-            "ui/fullscreen": "true"
+            "uno/streamer_mode": "true"
           }
         }
       ],
       "defaults": {
-        "ui/fullscreen": "true"
+        "uno/streamer_mode": "false"
       }
     },
     {
-      "id": "renderer",
-      "label": "Renderer (restart required)",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "DirectX 12",
-          "set": {
-            "gpu/driver": "\"d3d12\""
-          }
-        },
-        {
-          "label": "Vulkan",
-          "set": {
-            "gpu/driver": "\"vulkan\""
-          }
-        }
-      ],
-      "defaults": {
-        "gpu/driver": "\"d3d12\""
-      }
-    },
-    {
-      "id": "color_vision",
-      "label": "Color-Vision Support",
-      "group": "Display",
+      "id": "discord_presence",
+      "label": "Discord Rich Presence",
+      "group": "Privacy",
       "choices": [
         {
           "label": "Off",
           "set": {
-            "gpu.d3d12/color_vision": "0",
-            "gpu.vulkan/color_vision": "0"
-          }
-        },
-        {
-          "label": "Deuteranopia",
-          "set": {
-            "gpu.d3d12/color_vision": "1",
-            "gpu.vulkan/color_vision": "1"
-          }
-        },
-        {
-          "label": "Protanopia",
-          "set": {
-            "gpu.d3d12/color_vision": "2",
-            "gpu.vulkan/color_vision": "2"
-          }
-        },
-        {
-          "label": "Tritanopia",
-          "set": {
-            "gpu.d3d12/color_vision": "3",
-            "gpu.vulkan/color_vision": "3"
-          }
-        }
-      ],
-      "defaults": {
-        "gpu.d3d12/color_vision": "0",
-        "gpu.vulkan/color_vision": "0"
-      },
-      "help": "Applies to DirectX 12 or Vulkan SDR presentation."
-    },
-    {
-      "id": "high_contrast",
-      "label": "High-Contrast Mode",
-      "group": "Display",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "gpu.d3d12/high_contrast": "false",
-            "gpu.vulkan/high_contrast": "false"
+            "uno/discord_presence": "false"
           }
         },
         {
           "label": "On",
           "set": {
-            "gpu.d3d12/high_contrast": "true",
-            "gpu.vulkan/high_contrast": "true"
+            "uno/discord_presence": "true"
           }
         }
       ],
       "defaults": {
-        "gpu.d3d12/high_contrast": "false",
-        "gpu.vulkan/high_contrast": "false"
+        "uno/discord_presence": "true"
       },
-      "help": "Applies to DirectX 12 or Vulkan SDR presentation."
+      "help": "Uses the title-specific Discord client where configured."
     },
     {
       "id": "show_other_avatars",
@@ -1022,28 +1082,6 @@
       ],
       "defaults": {
         "apu/mute": "false"
-      }
-    },
-    {
-      "id": "card_lightbar",
-      "label": "PS4/PS5 card-color light bar",
-      "group": "Controls",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "uno/card_lightbar": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "uno/card_lightbar": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "uno/card_lightbar": "true"
       }
     },
     {
@@ -1147,25 +1185,25 @@
       }
     },
     {
-      "id": "guide",
-      "label": "Guide button",
+      "id": "card_lightbar",
+      "label": "PS4/PS5 card-color light bar",
       "group": "Controls",
       "choices": [
         {
           "label": "Off",
           "set": {
-            "hid/guide_button": "false"
+            "uno/card_lightbar": "false"
           }
         },
         {
           "label": "On",
           "set": {
-            "hid/guide_button": "true"
+            "uno/card_lightbar": "true"
           }
         }
       ],
       "defaults": {
-        "hid/guide_button": "true"
+        "uno/card_lightbar": "true"
       }
     },
     {
@@ -1188,6 +1226,28 @@
       ],
       "defaults": {
         "hid/mnk_mode": "true"
+      }
+    },
+    {
+      "id": "guide",
+      "label": "Guide button",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "hid/guide_button": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "hid/guide_button": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "hid/guide_button": "true"
       }
     },
     {
@@ -1423,50 +1483,70 @@
       }
     },
     {
-      "id": "streamer_mode",
-      "label": "Hide Notifications",
-      "help": "Hides message, invite and friend request pop-ups.",
-      "group": "Privacy",
+      "id": "color_vision",
+      "label": "Color-Vision Support",
+      "group": "Display",
       "choices": [
         {
           "label": "Off",
           "set": {
-            "uno/streamer_mode": "false"
+            "gpu.d3d12/color_vision": "0",
+            "gpu.vulkan/color_vision": "0"
           }
         },
         {
-          "label": "On",
+          "label": "Deuteranopia",
           "set": {
-            "uno/streamer_mode": "true"
+            "gpu.d3d12/color_vision": "1",
+            "gpu.vulkan/color_vision": "1"
+          }
+        },
+        {
+          "label": "Protanopia",
+          "set": {
+            "gpu.d3d12/color_vision": "2",
+            "gpu.vulkan/color_vision": "2"
+          }
+        },
+        {
+          "label": "Tritanopia",
+          "set": {
+            "gpu.d3d12/color_vision": "3",
+            "gpu.vulkan/color_vision": "3"
           }
         }
       ],
       "defaults": {
-        "uno/streamer_mode": "false"
-      }
+        "gpu.d3d12/color_vision": "0",
+        "gpu.vulkan/color_vision": "0"
+      },
+      "help": "Applies to DirectX 12 or Vulkan SDR presentation."
     },
     {
-      "id": "discord_presence",
-      "label": "Discord Rich Presence",
-      "group": "Privacy",
+      "id": "high_contrast",
+      "label": "High-Contrast Mode",
+      "group": "Display",
       "choices": [
         {
           "label": "Off",
           "set": {
-            "uno/discord_presence": "false"
+            "gpu.d3d12/high_contrast": "false",
+            "gpu.vulkan/high_contrast": "false"
           }
         },
         {
           "label": "On",
           "set": {
-            "uno/discord_presence": "true"
+            "gpu.d3d12/high_contrast": "true",
+            "gpu.vulkan/high_contrast": "true"
           }
         }
       ],
       "defaults": {
-        "uno/discord_presence": "true"
+        "gpu.d3d12/high_contrast": "false",
+        "gpu.vulkan/high_contrast": "false"
       },
-      "help": "Uses the title-specific Discord client where configured."
+      "help": "Applies to DirectX 12 or Vulkan SDR presentation."
     },
     {
       "id": "vr_screen",
@@ -1533,6 +1613,29 @@
       "defaults": {
         "uno/vr_gaze_dwell_ms": "1250"
       }
+    },
+    {
+      "id": "card_shapes",
+      "label": "Card Shapes",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "uno/card_shapes": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "uno/card_shapes": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "uno/card_shapes": "false"
+      },
+      "help": "Adds a white shape for each card color: a circle on red, square on blue, triangle on green, star on yellow."
     }
   ],
   "config": [
@@ -1553,7 +1656,7 @@
         "uno/show_cosmetics": "true",
         "uno/show_fps": "true",
         "uno/card_counter": "false",
-        "uno/render_resolution": "\"720p\"",
+        "uno/render_resolution": "\"auto\"",
         "uno/show_clock": "true",
         "uno/show_ticker": "true",
         "uno/show_active_matches": "true",

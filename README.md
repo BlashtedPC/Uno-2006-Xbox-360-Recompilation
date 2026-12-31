@@ -14,13 +14,14 @@
 
 <h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
 
-- The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Open Friends and Achievements directly from UNO’s menus or via the Guide. On Windows and Linux, press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**. On Android phones, tap the on-screen **RexLiveless Guide** button. 
+- The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Messages are kept as one chat per friend, and Guide pop-ups open with a click or a tap. Open Friends and Achievements directly from UNO’s menus or via the Guide. On Windows and Linux, press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**. On Android phones, tap the on-screen **RexLiveless Guide** button. 
 - More of the 360 Guide is back in its original places: your controller’s battery level at the top of the Guide (a plug if it reports none), a gamertag on a gold line with your years on RexLiveless, plus **Party**, **Clubs**, **Send Feedback**, **Report Player** and a five-star rating. These last five are **not supported yet**: RexLiveless has no party chat, clubs, feedback or reporting, so the menus say so and every player shows five grey stars.
 - Play locally with bots, find players through online matchmaking, create your own match, or join a ranked lobby.
 - **Cross-game invites** *(new in 2.4.0, Windows and Linux)*: accept an invite from another of my recompilations that supports them. UNO asks first, closes, starts that game and joins your friend. That game has to be installed.
 - **Hide Notifications** *(new in 2.4.0)* turns off message, game invite and friend request pop-ups. Everything still waits for you in the Guide.
 - Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your level, ranked placement when available, match record, and achievement progress.
 - Windows, Linux, and Android builds use the same matchmaking and hosting pool, allowing for live cross-play between platforms. 
+- Online play needs the latest version of UNO. Offline play works on any version.
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration (if used). 
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher (if used). 
 - Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the top right of the main menu to see what’s live.
@@ -38,9 +39,10 @@
 
 <h2 align="center">Controls, Accessibility, and Graphics</h2>
 
-- Play with a compatible controller or use the mouse to navigate menus and select cards. Remap keyboard controls inspired by modern UNO in the game settings.
+- Play with a compatible controller or use the mouse to navigate menus and select cards. Leaderboard tabs and filter arrows are clickable, the mouse wheel scrolls menus and right click goes back. Remap keyboard controls inspired by modern UNO in the game settings.
 - Steam Deck is officially supported. **Use the current Linux build for Steam Deck**, with an included optional helper to add UNO to Steam as a non-Steam game.
 - On Android phones, tap cards to play or switch to Slide controls to browse your hand. On Android TV, navigate and play with your remote, with on-screen prompts that switch between the remote or a connected controller.
+- The Guide’s on-screen keyboard can be clicked, and holding **Shift** types capitals. *(Shift is new in 2.4.0.)*
 - Prompts switch automatically between your current keybinds and **Xbox, PlayStation, Nintendo Switch, Steam Deck, or Android TV Remote** button icons.
 - Play in **Fullscreen, Borderless or Windowed** mode, with the picture following your screen resolution. On Windows and Linux you can also pick the **monitor**. *(Window Mode and Monitor are new in 2.4.0.)*
 - *(New in 2.4.0, Windows and Linux)* On 4:3 screens and windows, UNO shows its original **4:3 layout**. Other shapes, including 21:9 and 32:9 ultrawide, show the 16:9 picture with black bars and nothing stretched.
@@ -122,7 +124,7 @@ These decks are optional and aren’t included with the recompilation. If you ha
 <h1 align="center">Recommended Installation via RecompLauncher</h1>
 
 <p align="center">
-  <strong>Windows, Linux, and Steam Deck:</strong> Search for UNO (Xbox 360) in the catalog, select <strong>Install</strong>, then <strong>Easy Setup</strong>. Select your UNO (<code>.stfs</code>) and Title Update #5. Setup checks for compatible build tools and downloads what’s missing. The first build may take a few minutes.
+  <strong>Windows, Linux, and Steam Deck:</strong> Search for UNO (Xbox 360) in the catalog, select <strong>Install</strong>, then <strong>Easy Setup</strong>. Select your UNO (<code>.stfs</code>) and Title Update #5. Setup checks for compatible build tools and downloads what’s missing. The first build may take a couple minutes.
 </p>
 <p align="center">
   <strong>Android phones and Android TV:</strong> Open the UNO Setup APK from the RecompLauncher catalog, then follow the same on-device setup steps as the standalone APK below.
@@ -143,7 +145,7 @@ If you want to play without RecompLauncher, download the latest Windows ZIP from
 <p align="center"><strong>Standalone Installation for Linux and Steam Deck:</strong></p>
 
 <p align="center">
-If you want to play without RecompLauncher, download the latest Linux ZIP from Releases and extract it. On Steam Deck, do this in <strong>Desktop Mode</strong>. Open <strong>Start UNO</strong> and select your own Xbox 360 UNO (<code>.stfs</code>) and Title Update #5. Setup checks for compatible build tools and downloads and caches only what’s missing, without using <code>sudo</code>. The first build may take a few minutes. For future sessions, open <strong>Start UNO</strong> again. To change your standalone game settings, open <strong>UNO Settings</strong> from the same folder. If you prefer the terminal, use <code>Start UNO.sh</code> or <code>UNO Settings.sh</code>. On Steam Deck, you can add UNO to Steam as a non-Steam game to access it from Gaming Mode. <code>Licensing.Linux.zip</code> isn’t needed to install or play.
+If you want to play without RecompLauncher, download the latest Linux ZIP from Releases and extract it. On Steam Deck, do this in <strong>Desktop Mode</strong>. Open <strong>Start UNO</strong> and select your own Xbox 360 UNO (<code>.stfs</code>) and Title Update #5. Setup checks for compatible build tools and downloads and caches only what’s missing, without using <code>sudo</code>. The first build may take a couple minutes. For future sessions, open <strong>Start UNO</strong> again. To change your standalone game settings, open <strong>UNO Settings</strong> from the same folder. If you prefer the terminal, use <code>Start UNO.sh</code> or <code>UNO Settings.sh</code>. On Steam Deck, you can add UNO to Steam as a non-Steam game to access it from Gaming Mode. <code>Licensing.Linux.zip</code> isn’t needed to install or play.
 </p>
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
