@@ -209,6 +209,9 @@ void GuideDialog::SignedInToast(int user) {
   const auto& backend = BackendFor(user);
   if (!backend.signed_in()) return;
   const Profile& me = backend.me();
+  // Greet an account once; signing out clears it (PumpSignedInFriends).
+  if (greeted_[user] == me.xuid) return;
+  greeted_[user] = me.xuid;
   // Players 2-4 say which player they are.
   Toast t;
   t.gamerpic = me.gamerpic;
@@ -226,6 +229,7 @@ void GuideDialog::PumpSignedInFriends() {
   if (UnoStreamerPrivacyActive()) return;
   for (int user = 0; user < live::kMaxUsers; ++user) {
     const auto& backend = backends_[user];
+    if (!backend || !backend->signed_in()) greeted_[user] = 0;
     if (!backend || !backend->signed_in()) continue;
     const auto& me = backend->me();
     const sign_in_friends::Identity current{me.xuid, backend->auth_generation()};
@@ -245,7 +249,12 @@ void GuideDialog::EditMotto() {
   if(!owner.Matches(backend_))return;
   OpenKeyboard({"Motto", "Tell people a little about yourself.", backend_->me().motto, false, 21,
                   [this,owner](std::optional<std::string> text) {
-                    if (text && owner.Matches(backend_)) backend_->SetMotto(*text);
+                    if (!text || !owner.Matches(backend_)) return;
+                    if (names::IsProhibitedText(*text)) {
+                      ShowMessage({"Motto", "Prohibited text. Choose a different motto.", {"OK"}});
+                      return;
+                    }
+                    backend_->SetMotto(*text);
                   }});
 }
 

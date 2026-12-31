@@ -25,6 +25,7 @@ namespace uno {
 void LoadStartupSoundVolume(rex::kernel::TitleRuntime& kernel);
 void FinishStartupAudio();
 void InstallQuietMenuAnimation(rex::kernel::TitleRuntime& runtime);
+void InstallIntroSkip(rex::kernel::TitleRuntime& runtime);
 
 class CustomMusic {
  public:

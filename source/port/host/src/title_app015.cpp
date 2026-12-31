@@ -92,6 +92,8 @@ class Uno2006Tu5App : public rex::app::TitleApp {
       {"hid.keybind_y", "H"},
       {"hid.keybind_start", "Escape"},
       {"ui.video_mode_refresh_rate", "60.0"},
+      {"ui.video_mode_width", "1280"},
+      {"ui.video_mode_height", "720"},
       {"hid.guide_button", "true"}
     };
     for (const auto& [key,value] : values)
@@ -131,6 +133,32 @@ class Uno2006Tu5App : public rex::app::TitleApp {
                     std::to_string(width)+"x"+std::to_string(height)));
             }
           }
+        }
+      }
+    }
+#endif
+#if !defined(UNO_ANDROID_PORT) && !defined(__ANDROID__)
+    // A 4:3 or 5:4 screen (or window) gets UNO's own 4:3 layout. The mode must
+    // be a little taller than 4:3: exactly 4:3 is reported as widescreen.
+    if(!GetUI().IsHeadless()){
+      if(auto native=GetUI().GetNativeWindow();native&&native->sdl){
+        const auto text=[](const char* key){const auto s=REX_SETTINGS().Find(key);return s?s.value()->GetText():std::string();};
+        int width=0,height=0;
+        if(text("ui.fullscreen")=="false"){
+          width=std::atoi(text("ui.window_width").c_str());
+          height=std::atoi(text("ui.window_height").c_str());
+        }else{
+          auto display=SDL_GetDisplayForWindow(static_cast<SDL_Window*>(native->sdl));
+          int count=0;
+          SDL_DisplayID* displays=SDL_GetDisplays(&count);
+          const int chosen=std::atoi(text("ui.monitor").c_str());
+          if(displays&&chosen>0&&chosen<=count)display=displays[chosen-1];
+          SDL_free(displays);
+          if(display)if(const auto* mode=SDL_GetDesktopDisplayMode(display)){width=mode->w;height=mode->h;}
+        }
+        if(width>0&&height>0&&width*2<=height*3){
+          REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kTitle,"ui.video_mode_width","960"));
+          REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kTitle,"ui.video_mode_height","722"));
         }
       }
     }
@@ -193,7 +221,8 @@ class Uno2006Tu5App : public rex::app::TitleApp {
     uno::SetFreshGamerpicDefault(!profile.empty()&&!std::filesystem::exists(profile/"63E83FFF",ec)&&!ec);
     uno::LoadStartupSoundVolume(title);
     uno::InstallQuietMenuAnimation(title);
-    rl_ach_set_info(nullptr,"2.3.1");rl_ach_init("x360",nullptr,nullptr);
+    uno::InstallIntroSkip(title);
+    rl_ach_set_info(nullptr,"2.4.0");rl_ach_init("x360",nullptr,nullptr);
     achievements_started_=true;
     rexglue_guide::stats::ConfigureUnoLauncherLeaderboard(user);
     uno::SetCommunityProgressRoot(user);uno::SetProgressionRoot(user,root/"ProgressionDevice.id");
@@ -206,7 +235,7 @@ class Uno2006Tu5App : public rex::app::TitleApp {
       main_menu_=std::make_unique<uno::MainMenuDialog>(GetUI(),cfg);
       menu_guard_=GetUI().AddDialog(*main_menu_);
       rexglue_guide::Install(GetUI(),{.title_name="UNO",.data_dir=root/"guide",.on_quit=[this]{RequestShutdown();},
-        .player_for_controller=[](int controller){return controller==0?0:-1;},.config_file=cfg,.build="2.3.1",
+        .player_for_controller=[](int controller){return controller==0?0:-1;},.config_file=cfg,.build="2.4.0",
         .sign_in_description="Sign in to play UNO online and add friends."});
       rexglue_guide::AddMenu({.id="uno.my_avatars",.title="My Avatars",.place=rexglue_guide::MenuPlace::kGamesRow,.build=uno::avatars::DrawMenu});
       auto settings_menu=std::make_shared<uno::GuideSettings015>(cfg);

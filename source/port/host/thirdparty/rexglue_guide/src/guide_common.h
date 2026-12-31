@@ -92,6 +92,7 @@ struct Page {
   std::string title;
   std::string arg;
   int selected = 0;
+  bool tab_focus = false;  // the tab bar, rather than a row, has the selection
   // An app menu's: its rows' keys as last built, for the selection to follow.
   std::vector<std::string> row_keys;
   std::map<std::string, InnerState> inner;  // by row key
@@ -104,6 +105,7 @@ struct Page {
   uint64_t profile_xuid = 0;
   int profile_gamerpic = -1;
   bool profile_name_verified = true;
+  int feed_rows = 0;  // a message thread's rows when last built
 };
 
 inline void HoldScroll(Page& page) {
@@ -275,7 +277,9 @@ struct Toast {
   uint32_t achievement_id = 0;
   uint64_t achievement_epoch = 0;
   int ring_player = -1;  // a sign-in: the Ring of Light around the picture, this player lit
+  uint64_t notification_id = 0;  // an invite, friend request and so on: what opening it shows
   float t = 0.0f;
+  bool pointed = false;  // the mouse moved or clicked on it
 };
 
 enum Blade { kSocialBlade, kGamesBlade, kHomeBlade, kSettingsBlade, kBladeCount };

@@ -16,7 +16,9 @@ public final class NativeSetupActivity extends SetupActivity {
 
     @Override protected boolean openFromCatalog() {
         if (!CatalogLaunch.needsRepair(this) && CatalogLaunch.openBuiltGame(this,expectedGamePackage())) return true;
-        CatalogLaunch.setupIcon(this,true);
+        // An installed but older game keeps its icon: this screen offers the update.
+        try { getPackageManager().getPackageInfo(expectedGamePackage(),0); }
+        catch (android.content.pm.PackageManager.NameNotFoundException removed) { CatalogLaunch.setupIcon(this,true); }
         return false;
     }
 

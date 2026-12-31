@@ -126,6 +126,7 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_seasonal_challenge,true,"Show Seasonal Challenge");
   REX_SETTING(bool, show_unlock_notices,true,"Show Unlock Notifications");
   REX_SETTING(bool, card_counter,false,"Show local hand count during a match");
+  REX_SETTING(bool, skip_intro,false,"Skip Intro Videos");
   REX_SETTING(bool, discord_presence,true,"Share only coarse UNO activity with Discord");
   REX_SETTING(std::string, lobby_start_key,"Enter","Start game in lobby");
   REX_SETTING(std::string, steam_trackpad,"auto","Steam trackpad mouse route: auto, steam-input, native-left, native-right");
@@ -158,6 +159,8 @@ namespace {
 #if defined(UNO_ANDROID_PORT)
 std::atomic<uint64_t> g_android_perf_focus_epoch{1};
 #endif
+// Set when the window loses focus; a single-player hand then pauses.
+std::atomic_bool g_pause_wanted{false};
 
 // The TU5 scene manager writes the current scene at 0x9242E404.
 constexpr uint32_t kActiveScene = 0x9242E404;
@@ -373,6 +376,7 @@ struct PromptKeys {
   size_t next = 0;
   bool release = false;
   std::chrono::steady_clock::time_point expires{};
+  bool through_guide = false;  // the pause press is delivered behind an open Guide
 };
 PromptKeys g_prompt_keys;  // g_native_prompt_mutex
 constexpr bool IsSummaryScene(uint32_t v) {
@@ -3002,7 +3006,8 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
     if (input.keyboard) {
       const auto binding = display_scene == kGameLobbyVtable && position == 5 ?
           "uno_lobby_start_key" : bindings[position];
-      draw_label(position == 1 && display_scene != kMatchVtable ? "Esc" :
+      draw_label((position == 1 && display_scene != kMatchVtable) ||
+                 (position == 2 && display_scene == kCommandCardsVtable) ? "Esc" :
                  PrimaryKeyLabel(binding), x, y);
     } else {
       if (lobby_bumper && is_switch && textures.KeyIcon(nintendo[position])) {
@@ -4999,7 +5004,7 @@ uint16_t TakePromptKey(uint32_t requested_user, uint32_t flags, uint32_t& actual
   std::lock_guard lock(g_native_prompt_mutex);
   auto& queue = g_prompt_keys;
   if (!queue.scene) return 0;
-  if (rexglue_guide::IsOpen() || std::chrono::steady_clock::now() >= queue.expires ||
+  if ((rexglue_guide::IsOpen() && !queue.through_guide) || std::chrono::steady_clock::now() >= queue.expires ||
       queue.next >= queue.keys.size() ||
       (!queue.release && queue.scene != g_pointer_scene.load(std::memory_order_relaxed))) {
     queue = {};
@@ -5122,6 +5127,25 @@ void ObserveMenuScene() {
       rex::memory::load_and_swap<uint32_t>(memory->TranslateVirtual(scene+128))==0
           ? scene_key : 0,std::memory_order_release);
   g_pointer_scene.store(scene_key, std::memory_order_relaxed);
+  // Opening the Guide pauses a single-player hand too, so the pause menu is there behind it.
+  static bool guide_was_open = false;
+  const bool guide_open_now = rexglue_guide::IsOpen();
+  if (guide_open_now && !std::exchange(guide_was_open, true)) g_pause_wanted.store(true, std::memory_order_relaxed);
+  if (!guide_open_now) guide_was_open = false;
+  if (g_pause_wanted.exchange(false, std::memory_order_relaxed) && vtable == kMatchVtable) {
+    // Offline only: press Start so the game's own pause menu opens. Online hands carry on.
+    const auto read=[&](uint32_t a)->std::optional<uint32_t>{if(!a||a%4||!memory->Readable(a,4))return {};return rex::memory::load_and_swap<uint32_t>(memory->TranslateVirtual(a));};
+    std::optional<uint32_t> online;
+    if(auto board=read(kMatchBoard);board&&*board&&*board<=UINT32_MAX-1592)
+      if(auto mode=read(*board+1588);mode&&*mode&&*mode<=UINT32_MAX-4)
+        if(auto model=read(*mode);model&&*model&&read(*model)==0x92061C78) online=read(*mode+4);  // the game model
+    if (online && !*online) {
+      const auto user = read(kActiveMenuUser).value_or(0) & 0xff;
+      std::lock_guard lock(g_native_prompt_mutex);
+      g_prompt_keys = {scene_key, user < 4 ? user : 0u, {uint16_t(0x5814)}, 0, false,
+                       std::chrono::steady_clock::now() + std::chrono::seconds(2), true};
+    }
+  }
   g_camera_prompts.store(camera_prompts, std::memory_order_relaxed);
   ObserveNativeMenuPrompts(*kernel, scene, vtable);
   ObserveLeaderboardPointer(*kernel, scene_key);
@@ -5285,6 +5309,7 @@ void MainMenuDialog::OnLostFocus() {
 #if defined(UNO_ANDROID_PORT)
   g_android_perf_focus_epoch.fetch_add(1,std::memory_order_relaxed);
 #endif
+  g_pause_wanted.store(true,std::memory_order_relaxed);
   FlushProgressionPlaytime();
   escape_owned_=false;
   volume_mouse_owned_.store(false,std::memory_order_relaxed);
@@ -5334,6 +5359,13 @@ void MainMenuDialog::OnInputEvent(rex::InputEvent& event) {
     escape_owned_=false;escape_as_back_=false;
     if(event.modifiers!=rex::KeyModifiers::kNone||capture_keyboard_)return;
     const auto scene=g_pointer_scene.load(std::memory_order_relaxed);const auto vtable=uint32_t(scene>>32);
+    if(vtable==kCommandCardsVtable){
+      // Escape is "Do Not Show Again" here: the X button, as a click on the prompt sends it.
+      std::lock_guard lock(g_native_prompt_mutex);
+      if(!g_prompt_keys.scene)
+        g_prompt_keys={scene,0u,{uint16_t(0x5802)},0,false,std::chrono::steady_clock::now()+std::chrono::seconds(1)};
+      escape_owned_=true;event.handled=true;return;
+    }
     // Menus treat Start as Select, so pass Escape on as Back everywhere except
     // the match table, where it still pauses.
     if(!DesktopEscapeBack(vtable)){
@@ -5949,8 +5981,6 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
 namespace {
 constexpr uint32_t kUnoGameModelVtable = 0x92061C78;
 constexpr uint32_t kUnoAdvanceTurn = 0x920B0D48;
-constexpr uint32_t kUnoNetManager = 0x9242E4B0;
-constexpr uint32_t kUnoNetSeatOrder = 0x923EDF04;
 
 template <class T>
 std::optional<T> ReadUnoTurnWord(uno::native015::Memory& memory, uint32_t address) {
@@ -6028,32 +6058,24 @@ REX_HOOK_RAW(sub_920BC910) {
       REX_LOAD_U32(input + 2256) == 2) PassUnoExpiredTurn(*kernel, expired);
 }
 
-REX_HOOK_RAW(sub_920C3988) {
+// The game's "turn timed out" command: it is replicated, so every machine runs it
+// once for the same seat and passes the turn there. (The timed-out player's own
+// machine has already passed in sub_920BC910, so the seat no longer matches.)
+REX_HOOK_RAW(sub_920B9970) {
   auto* kernel = REX_RUNTIME();
-  auto* thread = uno::native015::ThreadState::Get();
-  const uint32_t match = ctx.r3.u32, peer = ctx.r4.u32, message = ctx.r5.u32;
-  UnoTimedTurn expired;
-  if (kernel && thread && match && peer && message && ctx.r6.u32 == 2 &&
-      REX_LOAD_U8(message) == 28 && REX_LOAD_U32(match + 120) == 0) {
-    uno::native015::Memory memory_storage(kernel); auto* memory = &memory_storage;
-    uno::native015::Dispatcher dispatcher_storage(kernel); auto* dispatcher = &dispatcher_storage;
-    const auto model = REX_LOAD_U32(match + 16);
-    const auto active = ObserveUnoTimedTurn(*memory, model);
-    const uint32_t seat = REX_LOAD_U8(message + 1);
-    if (active && active->active == seat) {
-      const auto manager = REX_LOAD_U32(kUnoNetManager);
-      const auto vtable = manager ? REX_LOAD_U32(manager) : 0;
-      const auto lookup = vtable ? REX_LOAD_U32(vtable + 204) : 0;
-      if (lookup && dispatcher->GetFunction(lookup)) {
-        uint64_t args[] = {manager, REX_LOAD_U32(kUnoNetSeatOrder + 4 * seat)};
-        if (dispatcher->ExecuteTrap(thread, lookup, args, 2) == peer)
-          expired = *active;
-      }
-    }
+  const uint32_t command = ctx.r3.u32, model = ctx.r4.u32;
+  uint32_t seat = UINT32_MAX;
+  std::optional<UnoTimedTurn> turn;
+  if (kernel && command && model) {
+    uno::native015::Memory memory(kernel);
+    seat = REX_LOAD_U32(command + 4);
+    turn = ObserveUnoTimedTurn(memory, model);
   }
-  __imp__sub_920C3988(ctx, base);
-  if (expired.model && REX_LOAD_U32(match + 16) == expired.model &&
-      REX_LOAD_U32(match + 120) == 0) PassUnoExpiredTurn(*kernel, expired);
+  __imp__sub_920B9970(ctx, base);
+  const bool pass = turn && turn->active == seat;
+  REXSYS_INFO("UNO turn timeout: seat {} active {} {}", seat,
+              turn ? static_cast<int>(turn->active) : -1, pass ? "passed" : "not passed");
+  if (pass) PassUnoExpiredTurn(*kernel, *turn);
 }
 
 // These two native lookups decide whether to request the host's deck. An

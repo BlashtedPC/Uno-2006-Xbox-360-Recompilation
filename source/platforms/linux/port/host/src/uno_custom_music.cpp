@@ -511,6 +511,76 @@ void InstallQuietMenuAnimation(rex::kernel::TitleRuntime& runtime) {
   }
 }
 
+// "Skip Intro Videos": the logos are one timed animation, so a cached copy of it
+// jumps straight to its last frames. The player's own file is only read.
+void InstallIntroSkip(rex::kernel::TitleRuntime& runtime) {
+  const auto setting = REX_SETTINGS().Find("uno.skip_intro");
+  if (!setting || setting.value()->GetText() != "true") return;
+  const auto cache_setting = REX_SETTINGS().Find("app.cache_root");
+  if (!cache_setting || cache_setting.value()->GetText().empty()) return;
+  const auto cache = rex::string::to_path(cache_setting.value()->GetText()) / "skip-intro";
+  std::error_code ec;
+  fs::create_directories(cache, ec);
+  if (ec) return;
+  constexpr size_t kHeader = 8, kLimit = 4 * 1024 * 1024;
+  constexpr std::array names{"Uno_Splash_Xenon.swf", "en_Uno_Splash_Xenon.swf"};
+  std::array<bool, names.size()> patched{};
+  for (size_t i = 0; i < names.size(); ++i) {
+    const auto original = runtime.GetTitlePaths().game_root.Get() / names[i];
+    const auto length = fs::file_size(original, ec);
+    if (ec || length <= kHeader || length > kLimit) continue;
+    std::string source(static_cast<size_t>(length), '\0');
+    if (!std::ifstream(original, std::ios::binary).read(source.data(), source.size())) continue;
+    const size_t size = static_cast<uint8_t>(source[4]) | static_cast<uint8_t>(source[5]) << 8 |
+        static_cast<uint8_t>(source[6]) << 16 | static_cast<size_t>(static_cast<uint8_t>(source[7])) << 24;
+    if (size <= kHeader + 8 || size > kLimit) continue;
+    std::string movie = std::move(source);
+    if (movie.starts_with("CWS")) {
+      // This title's header can understate the unpacked size by a few bytes.
+      std::string inflated;
+      for (size_t extra = 0; extra <= 64 && inflated.empty(); ++extra) {
+        std::string attempt(size + extra, '\0');
+        movie.copy(attempt.data(), kHeader);
+        if (rexglue_guide::image::InflateZlib(std::span<const char>(movie).subspan(kHeader),
+                                             std::span<char>(attempt).subspan(kHeader)))
+          inflated = std::move(attempt);
+      }
+      if (inflated.empty()) continue;
+      inflated[0] = 'F';
+      movie = std::move(inflated);
+    } else if (!movie.starts_with("FWS") || movie.size() != size) {
+      continue;
+    }
+    // Stage rectangle, then frame rate and frame count, then the first tag.
+    const size_t rect = (5 + (static_cast<uint8_t>(movie[kHeader]) >> 3) * 4 + 7) / 8;
+    const size_t at = kHeader + rect + 4;
+    if (at >= movie.size()) continue;
+    const unsigned frames = static_cast<uint8_t>(movie[at - 2]) | static_cast<uint8_t>(movie[at - 1]) << 8;
+    if (frames < 4) continue;
+    const unsigned frame = frames - 3;
+    // DoAction: go to that frame, then play on to the normal ending.
+    const char tag[] = {0x07, 0x03, static_cast<char>(0x81), 0x02, 0x00,
+                        static_cast<char>(frame & 0xFF), static_cast<char>(frame >> 8), 0x06, 0x00};
+    movie.insert(at, tag, sizeof(tag));
+    for (size_t byte = 0; byte < 4; ++byte)
+      movie[4 + byte] = static_cast<char>((movie.size() >> (byte * 8)) & 0xFF);
+    std::ofstream output(cache / names[i], std::ios::binary);
+    output.write(movie.data(), movie.size());
+    output.close();
+    patched[i] = static_cast<bool>(output);
+  }
+  if (std::ranges::none_of(patched, [](bool result) { return result; })) return;
+  constexpr std::string_view kMount = "\\Device\\UnoIntroAssets";
+  auto& vfs = runtime.GetFileSystem();
+  if (!vfs.Mount({.path = std::string(kMount), .type = rex::filesystem::ProviderType::kHostDirectory,
+                  .source = cache})) return;
+  for (size_t i = 0; i < names.size(); ++i) {
+    if (!patched[i]) continue;
+    const auto file = std::string("\\") + names[i];
+    (void)vfs.Link("\\Device\\Harddisk0\\Partition1" + file, std::string(kMount) + file);
+  }
+}
+
 }  // namespace uno
 
 extern "C" REX_FUNC(__imp__XAudioSubmitRenderDriverFrame) {

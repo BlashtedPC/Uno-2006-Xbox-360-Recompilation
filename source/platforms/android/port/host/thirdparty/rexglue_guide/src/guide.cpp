@@ -44,6 +44,7 @@ namespace {
 // The XUID of the gamer card a title asked for (XShowGamerCardUI), until the
 // Guide opens on it; 0 for none.
 std::atomic<uint64_t> g_gamercard_request{0};
+std::atomic<bool> g_review_request{false};
 std::atomic<bool> g_signin_request{false};
 std::atomic<int> g_achievements_request{-1};
 std::atomic<int> g_friends_request{-1};
@@ -273,6 +274,7 @@ void GuideDialog::OnDraw(ImGuiIO& io) {
 #endif
     }
   } input_capture{*this};
+  NoteWindowFocus(ui_system_.IsFocused());
 
   // A host that compiles its own ImGui into the executable (reNut, for its
   // overlay) runs the Guide's ImGui calls on that copy, whose current context
@@ -334,6 +336,13 @@ void GuideDialog::OnDraw(ImGuiIO& io) {
 
   NavInput in = input_.Poll(dt, keyboard_.active(), screen_ == Screen::kClosed ? -1 : controller_);
   pad_ = in.pad_used;
+  // A click on the Back / Close hint does what the key does.
+  if (screen_ != Screen::kClosed && !keyboard_.active() && back_hint_.z > back_hint_.x &&
+      ImGui::IsMouseClicked(ImGuiMouseButton_Left) &&
+      ImGui::IsMouseHoveringRect({back_hint_.x, back_hint_.y}, {back_hint_.z, back_hint_.w}, false)) {
+    in.back = true;
+  }
+  back_hint_ = {};  // set again when it is drawn
   Startup();
 
   // The app's keyboard is up for the Guide: it has the screen and the input.
@@ -392,7 +401,7 @@ void GuideDialog::OnDraw(ImGuiIO& io) {
 #endif
   if (toggle_requested_.exchange(false)) {
     // The keyboard's Guide key belongs to player 1.
-    if ((opened_mail = OpenAchievementToast(0, -1) || OpenMailToast(0, -1, dt))) {
+    if ((opened_mail = OpenToast(0, -1, dt))) {
       drain_ = true;
     } else if (screen_ != Screen::kClosed && !closing_) Close();
     else if (screen_ == Screen::kClosed) OpenFor(0, -1);
@@ -400,7 +409,7 @@ void GuideDialog::OnDraw(ImGuiIO& io) {
     const int player = PlayerFor(in.guide_from);
     if (player < 0) {
       // A controller that's no player: nothing to open.
-    } else if ((opened_mail = OpenAchievementToast(player, in.guide_from) || OpenMailToast(player, in.guide_from, dt))) {
+    } else if ((opened_mail = OpenToast(player, in.guide_from, dt))) {
       drain_ = true;
     } else if (screen_ == Screen::kClosed) {
       OpenFor(player, in.guide_from);
@@ -412,6 +421,10 @@ void GuideDialog::OnDraw(ImGuiIO& io) {
   }
   const uint64_t requested_gamercard = g_gamercard_request.exchange(0);
   if (requested_gamercard) ShowTitleGamercard(requested_gamercard);
+  if (g_review_request.exchange(false)) {
+    if (screen_ == Screen::kClosed) OpenFor(0, -1);
+    NotSupported("Send Feedback", "RexLiveless does not currently support sending player feedback.");
+  }
   const bool opened_gamercard = requested_gamercard && screen_ == Screen::kGuide;
   if (g_signin_request.exchange(false)) ShowTitleSignIn();
   if (screen_ != Screen::kSignIn) {
@@ -715,6 +728,10 @@ void RequestSettingsFromTouch(){g_touch_settings_requested=true;}
 #endif
 bool SignedIn(int user) {
   return live::Identity(user).signed_in;
+}
+
+void live::RequestPlayerReview() {
+  g_review_request = true;
 }
 
 void live::RequestGamercard(uint64_t xuid) {

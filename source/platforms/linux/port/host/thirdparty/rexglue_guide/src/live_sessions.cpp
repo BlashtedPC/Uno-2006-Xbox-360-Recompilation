@@ -579,6 +579,40 @@ uint32_t WriteSessionStats(const uint8_t* buf) {
   }
   return result;
 }
+// XSessionMigrateHost: {session, XSESSION_INFO*, user index}. The host left and
+// another player takes over. The new host passes its own user index, gets the
+// session info to hand to the others and lists the lobby; the others pass no
+// user and the info they were given. The session ID and key stay the same.
+uint32_t SessionMigrate(const uint8_t* buf) {
+  std::lock_guard lock(g_mutex);
+  const auto it = g_sessions.find(Load32(buf));
+  uint8_t* info = At(Load32(buf + 4));
+  if (it == g_sessions.end() || !info) return kSuccess;
+  auto& session = it->second;
+  const bool online = (session.info[0] & 0xF0) == 0x80;
+  if (Load32(buf + 8) < rexglue_guide::live::kMaxUsers) {
+    session.host = true;
+    session.owner = session_scope::Owner::Capture(live::Snapshot());
+    net::LocalXnAddr().Write(session.info + 8);
+    std::memcpy(info, session.info, 60);
+    if (online) {
+      g_hosted_id = Hex(session.info, 8);
+      g_hosted_owner = session.owner;
+      PublishLocked(session);
+    }
+    REXSYS_INFO("RexLiveless: this device now hosts session {}", Hex(session.info, 8));
+  } else {
+    if (session.host && g_hosted_id == Hex(session.info, 8)) {
+      g_hosted_id.clear();
+      g_hosted_owner = {};
+    }
+    session.host = false;
+    std::memcpy(session.info, info, 60);
+    REXSYS_INFO("RexLiveless: session {} has a new host", Hex(session.info, 8));
+  }
+  return kSuccess;
+}
+
 uint32_t SessionDelete(const uint8_t* buf) {
   std::lock_guard lock(g_mutex);
   auto it = g_sessions.find(Load32(buf));
@@ -695,7 +729,10 @@ uint32_t SessionSearch(const uint8_t* buf) {
   if (sessions.is_array()) {
     for (size_t i = 0; i < sessions.size() && count < inspected; ++i) {
       try {
-        if (!CompatibleUnoDeck(sessions[i], REX_RUNTIME()->GetTitleID() == kUnoTitleId)) continue;
+        if (!CompatibleUnoDeck(sessions[i], REX_RUNTIME()->GetTitleID() == kUnoTitleId)) {
+          REXSYS_INFO("RexLiveless: search skipped a lobby with other rules or deck");
+          continue;
+        }
         if (WriteSearchResult(sessions[i], results_ptr + count * kSearchResultSize, space,
                               filter_props, num_props, filter_ctx, num_ctx)) ++count;
       } catch (const std::exception& error) {
@@ -705,7 +742,8 @@ uint32_t SessionSearch(const uint8_t* buf) {
   }
   Store32(out, count);
   Store32(out + 4, count ? results_ptr : 0);
-  REXSYS_INFO("RexLiveless: XSessionSearchEx -> {} session(s)", count);
+  REXSYS_INFO("RexLiveless: XSessionSearchEx -> {} session(s) of {} listed (HTTP {})", count,
+               sessions.is_array() ? sessions.size() : size_t{0}, r.status);
   return kSuccess;
 }
 
@@ -1245,8 +1283,10 @@ bool FriendJoinableSession(uint64_t xuid, uint8_t kid[8]) {
 
 OnlineActivity GetOnlineActivity() {
   const auto account = live::Identity();
-  OnlineActivity result{.signed_in = account.signed_in};
-  if (!account.signed_in || !REX_RUNTIME()) return result;
+  // A saved profile with no server connection is not signed in as far as matches go.
+  const bool online = account.signed_in && account.connected;
+  OnlineActivity result{.signed_in = online};
+  if (!online || !REX_RUNTIME()) return result;
 
   const auto title = sessions::TitleId();
   std::lock_guard lock(sessions::g_joinable_mutex);
@@ -1299,7 +1339,7 @@ extern "C" REX_FUNC(__imp__XMsgStartIORequest) {
         }
         break;
       case 0x000B001E:  // migrate host
-        if (signed_in) return Complete(ctx, overlapped, 0);
+        if (signed_in) return Complete(ctx, overlapped, SessionMigrate(buf));
         break;
       case 0x000B001C:
         if (signed_in) {

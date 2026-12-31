@@ -4,7 +4,7 @@
 #include <cstdint>
 
 namespace rexglue_guide::uno_online_wire {
-inline constexpr std::array<uint8_t, 8> kRulesTag{'U','N','O','R',0,0,0,1};
+inline constexpr std::array<uint8_t, 8> kRulesTag{'U','N','O','R',0,0,0,2};
 
 inline bool HasCurrentRules(const uint8_t* online) {
   return std::equal(kRulesTag.begin(), kRulesTag.end(), online + 12);

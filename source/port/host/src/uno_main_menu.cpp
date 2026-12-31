@@ -109,6 +109,7 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_seasonal_challenge,true,"Show Seasonal Challenge");
   REX_SETTING(bool, show_unlock_notices,true,"Show Unlock Notifications");
   REX_SETTING(bool, card_counter,false,"Show local hand count during a match");
+  REX_SETTING(bool, skip_intro,false,"Skip Intro Videos");
 #ifdef _WIN32
   REX_SETTING(bool, vr_enabled,false,"Start optional UNO VR virtual screen",rex::kRequiresRestart);
   REX_SETTING(std::string, vr_input_mode,"controller","VR input mode",rex::kRequiresRestart);
@@ -144,6 +145,8 @@ void uno_note_guest_frame() {
 namespace uno {
 namespace {
 std::atomic<uint64_t> g_match_perf_focus_epoch{1};
+// Set when the window loses focus; a single-player hand then pauses.
+std::atomic_bool g_pause_wanted{false};
 
 // The TU5 scene manager writes the current scene at 0x9242E404.
 constexpr uint32_t kActiveScene = 0x9242E404;
@@ -328,6 +331,7 @@ struct PromptKeys {
   size_t next = 0;
   bool release = false;
   std::chrono::steady_clock::time_point expires{};
+  bool through_guide = false;  // the pause press is delivered behind an open Guide
 };
 PromptKeys g_prompt_keys;  // g_native_prompt_mutex
 constexpr bool PulsesPrompts(uint32_t v) {
@@ -2676,6 +2680,32 @@ rexglue_guide::ui::TextureRef CurrentMenuGamerpic(rexglue_guide::ui::Textures& t
   return OwnedMenuGamerpic(textures,rexglue_guide::live::Display(),"uno-stats-current-profile");
 }
 
+// True when the game was told the screen is 4:3 and draws that layout.
+bool NarrowPicture() {
+#if defined(UNO_ANDROID_PORT)
+  return false;
+#else
+  static const bool narrow = [] {
+    const int w = std::atoi(uno::menu015::Text("video_mode_width").c_str());
+    const int h = std::atoi(uno::menu015::Text("video_mode_height").c_str());
+    return w > 0 && h > 0 && w * 3 < h * 4;
+  }();
+  return narrow;
+#endif
+}
+// Where the game's own coordinates are. A 4:3 picture shows the middle of the
+// 16:9 stage, so the stage is wider than the picture.
+ImGuiViewport StageViewport(const ImGuiViewport& window) {
+  ImGuiViewport stage = window;
+  if (!NarrowPicture()) return stage;
+  const float height = std::min(window.Size.y, window.Size.x * 3.0f / 4.0f);
+  stage.Size = {height * 16.0f / 9.0f, height};
+  stage.Pos = {window.Pos.x + (window.Size.x - stage.Size.x) * 0.5f,
+               window.Pos.y + (window.Size.y - stage.Size.y) * 0.5f};
+  stage.WorkPos = stage.Pos;
+  stage.WorkSize = stage.Size;
+  return stage;
+}
 void DrawMenuGamerpicRect(const ImGuiViewport& viewport, rexglue_guide::ui::TextureRef picture,
                          ImVec2 pos, ImVec2 extent) {
   if (!picture || extent.x <= 0 || extent.y <= 0) return;
@@ -2811,7 +2841,8 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
     if (input.keyboard) {
       const auto binding = display_scene == kGameLobbyVtable && position == 5 ?
           "uno_lobby_start_key" : bindings[position];
-      draw_label(position == 1 && display_scene != kMatchVtable ? "Esc" :
+      draw_label((position == 1 && display_scene != kMatchVtable) ||
+                 (position == 2 && display_scene == kCommandCardsVtable) ? "Esc" :
                  PrimaryKeyLabel(binding), x, y);
     } else {
       if (lobby_bumper && is_switch && textures.KeyIcon(nintendo[position])) {
@@ -3148,6 +3179,22 @@ float HudWindowScale() {
   SDL_free(windows);
   return windowed ? 0.7f : 1.0f;
 #endif
+}
+
+// The part of the window the 16:9 game picture covers. On-screen panels stay
+// inside it instead of following the window's edges into the black bars.
+ImGuiViewport PictureViewport(const ImGuiViewport& window) {
+  ImGuiViewport picture = window;
+#if !defined(UNO_ANDROID_PORT)
+  const float across = NarrowPicture() ? 4.0f : 16.0f, down = NarrowPicture() ? 3.0f : 9.0f;
+  const float unit = std::min(window.Size.x / across, window.Size.y / down);
+  picture.Size = {across * unit, down * unit};
+  picture.Pos = {window.Pos.x + (window.Size.x - picture.Size.x) * 0.5f,
+                 window.Pos.y + (window.Size.y - picture.Size.y) * 0.5f};
+  picture.WorkPos = picture.Pos;
+  picture.WorkSize = picture.Size;
+#endif
+  return picture;
 }
 
 bool HudShown(const char* setting) { return uno::menu015::Text(setting) != "false"; }
@@ -4650,7 +4697,7 @@ uint16_t TakePromptKey(uint32_t requested_user, uint32_t flags, uint32_t& actual
   std::lock_guard lock(g_native_prompt_mutex);
   auto& queue = g_prompt_keys;
   if (!queue.scene) return 0;
-  if (rexglue_guide::IsOpen() || std::chrono::steady_clock::now() >= queue.expires ||
+  if ((rexglue_guide::IsOpen() && !queue.through_guide) || std::chrono::steady_clock::now() >= queue.expires ||
       queue.next >= queue.keys.size() ||
       (!queue.release && queue.scene != g_pointer_scene.load(std::memory_order_relaxed))) {
     queue = {};
@@ -4772,6 +4819,25 @@ void ObserveMenuScene() {
       rex::memory::load_and_swap<uint32_t>(memory->TranslateVirtual(scene+128))==0
           ? scene_key : 0,std::memory_order_release);
   g_pointer_scene.store(scene_key, std::memory_order_relaxed);
+  // Opening the Guide pauses a single-player hand too, so the pause menu is there behind it.
+  static bool guide_was_open = false;
+  const bool guide_open_now = rexglue_guide::IsOpen();
+  if (guide_open_now && !std::exchange(guide_was_open, true)) g_pause_wanted.store(true, std::memory_order_relaxed);
+  if (!guide_open_now) guide_was_open = false;
+  if (g_pause_wanted.exchange(false, std::memory_order_relaxed) && vtable == kMatchVtable) {
+    // Offline only: press Start so the game's own pause menu opens. Online hands carry on.
+    const auto read=[&](uint32_t a)->std::optional<uint32_t>{if(!a||a%4||!memory->Readable(a,4))return {};return rex::memory::load_and_swap<uint32_t>(memory->TranslateVirtual(a));};
+    std::optional<uint32_t> online;
+    if(auto board=read(kMatchBoard);board&&*board&&*board<=UINT32_MAX-1592)
+      if(auto mode=read(*board+1588);mode&&*mode&&*mode<=UINT32_MAX-4)
+        if(auto model=read(*mode);model&&*model&&read(*model)==0x92061C78) online=read(*mode+4);  // the game model
+    if (online && !*online) {
+      const auto user = read(kActiveMenuUser).value_or(0) & 0xff;
+      std::lock_guard lock(g_native_prompt_mutex);
+      g_prompt_keys = {scene_key, user < 4 ? user : 0u, {uint16_t(0x5814)}, 0, false,
+                       std::chrono::steady_clock::now() + std::chrono::seconds(2), true};
+    }
+  }
   g_camera_prompts.store(camera_prompts, std::memory_order_relaxed);
   ObserveNativeMenuPrompts(*kernel, scene, vtable);
   ObserveLeaderboardPointer(*kernel, scene_key);
@@ -4919,6 +4985,7 @@ void MainMenuDialog::OnUIEvent(const rex::ui::UIEvent& event) {
   if(event.GetType()==rex::ui::UIEvent::Type::kFocus && !ui_.IsFocused())OnLostFocus();
 }
 void MainMenuDialog::OnLostFocus() {
+  g_pause_wanted.store(true,std::memory_order_relaxed);
   g_match_perf_focus_epoch.fetch_add(1,std::memory_order_relaxed);
   FlushProgressionPlaytime();
   escape_owned_=false;
@@ -4930,7 +4997,7 @@ void MainMenuDialog::OnLostFocus() {
   if(g_native_pointer_tap.keyboard_back)g_native_pointer_tap={};
 }
 bool MainMenuDialog::VolumeStagePointer(const rex::InputEvent& event,float& x,float& y) const {
-  const auto scale=std::min(width_/960.f,height_/540.f);
+  const auto scale=NarrowPicture()?std::min(height_,width_*.75f)/540.f:std::min(width_/960.f,height_/540.f);
   if(!(scale>0))return false;
   x=(event.x-(width_-960.f*scale)*.5f)/scale;
   y=(event.y-(height_-540.f*scale)*.5f)/scale;
@@ -4966,6 +5033,13 @@ void MainMenuDialog::OnInputEvent(rex::InputEvent& event) {
     escape_owned_=false;escape_as_back_=false;
     if(event.modifiers!=rex::KeyModifiers::kNone||capture_keyboard_)return;
     const auto scene=g_pointer_scene.load(std::memory_order_relaxed);const auto vtable=uint32_t(scene>>32);
+    if(vtable==kCommandCardsVtable){
+      // Escape is "Do Not Show Again" here: the X button, as a click on the prompt sends it.
+      std::lock_guard lock(g_native_prompt_mutex);
+      if(!g_prompt_keys.scene)
+        g_prompt_keys={scene,0u,{uint16_t(0x5802)},0,false,std::chrono::steady_clock::now()+std::chrono::seconds(1)};
+      escape_owned_=true;event.handled=true;return;
+    }
     // Menus treat Start as Select, so pass Escape on as Back everywhere except
     // the match table, where it still pauses.
     if(!DesktopEscapeBack(vtable)){
@@ -5047,6 +5121,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   const auto scene = g_pointer_scene.load(std::memory_order_relaxed);
   const auto* layout = LayoutFor(static_cast<uint32_t>(scene >> 32));
   const ImGuiViewport* viewport = ImGui::GetMainViewport();
+  const ImGuiViewport picture = viewport ? PictureViewport(*viewport) : ImGuiViewport{};
   const auto display_scene = g_display_scene.load(std::memory_order_relaxed);
   SampleProgressionPlaytime(display_scene != 0 && ui_.IsFocused(), static_cast<uint64_t>(reinterpret_cast<uintptr_t>(this)));
   if(display_scene==kMainMenuVtable && layout!=nullptr && ui_.IsFocused() &&
@@ -5157,29 +5232,30 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     }
   }
   const auto notice = guide_open ? ProgressionNotice{} : CurrentProgressionNotice();
-  DrawPrompts(*viewport, scene, scene ? static_cast<uint32_t>(scene >> 32) : display_scene,
+  const ImGuiViewport stage = StageViewport(*viewport);
+  DrawPrompts(stage, scene, scene ? static_cast<uint32_t>(scene >> 32) : display_scene,
               rexglue_guide::TitlePromptInput(), prompt_textures_);
   // The in-match Stats screen has no portrait frame; only the main menu one does.
   static bool stats_in_match = false;
   if (display_scene == kMatchVtable || display_scene == kPauseMenuVtable) stats_in_match = true;
   else if (display_scene == kMainMenuVtable) stats_in_match = false;
-  if (!guide_open && !stats_in_match && display_scene == kPlayerStatsVtable) DrawStatsGamerpic(*viewport, prompt_textures_);
-  if (!guide_open && display_scene == kPlayerSettingsVtable) DrawPlayerSettingsGamerpic(*viewport, prompt_textures_);
+  if (!guide_open && !stats_in_match && display_scene == kPlayerStatsVtable) DrawStatsGamerpic(stage, prompt_textures_);
+  if (!guide_open && display_scene == kPlayerSettingsVtable) DrawPlayerSettingsGamerpic(stage, prompt_textures_);
   if (layout || display_scene == kMatchVtable || paused) {
     const bool main_menu = layout == &kMainMenuLayout;
-    DrawClock(*viewport, main_menu && !guide_open, true);
-    if(display_scene==kMatchVtable&&!guide_open){DrawCardCounter(*viewport,scene);}
+    DrawClock(picture, main_menu && !guide_open, true);
+    if(display_scene==kMatchVtable&&!guide_open){DrawCardCounter(stage,scene);}
   }
   if (display_scene == kGameLobbyVtable) {
     const auto local = CurrentProgressionAppearance();
-    if (!guide_open) DrawLobbyCosmetics(*viewport, prompt_textures_, local);
+    if (!guide_open) DrawLobbyCosmetics(stage, prompt_textures_, local);
   }
   if (g_offline_wheel.valid && (display_scene != kMatchVtable || guide_open || paused)) {
     TraceGamerpic("table overlay off: screen=" + std::to_string(display_scene) +
                   " guide=" + std::to_string(guide_open) + " paused=" + std::to_string(paused));
   }
   if (display_scene == kMatchVtable && !guide_open) {
-    if (DrawMatchProgression(*viewport, scene, prompt_textures_)) return;
+    if (DrawMatchProgression(stage, scene, prompt_textures_)) return;
   }
   else rexglue_guide::net::ClearUnoAvatar();
   // Command cards and the pause menu cover the table, and the table overlay
@@ -5201,16 +5277,16 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     g_offline_wheel.valid = false;
   }
   if (paused || (layout != &kMainMenuLayout && !notice.text.empty())) {
-    const float event_scale = std::clamp(viewport->Size.y / 540.0f, 0.6f, 4.0f) * HudWindowScale();
+    const float event_scale = std::clamp(picture.Size.y / 540.0f, 0.6f, 4.0f) * HudWindowScale();
     const float inset = 16.0f * event_scale;
-    DrawChallengeStack(*viewport, {viewport->WorkPos.x + viewport->WorkSize.x - inset,
-                                   viewport->WorkPos.y + viewport->WorkSize.y - inset},
-                       std::min(136.0f * event_scale, viewport->WorkSize.x * 0.145f),
+    DrawChallengeStack(picture, {picture.WorkPos.x + picture.WorkSize.x - inset,
+                                 picture.WorkPos.y + picture.WorkSize.y - inset},
+                       std::min(136.0f * event_scale, picture.WorkSize.x * 0.145f),
                        event_scale, paused, notice);
   }
   if (!scene) return;
 
-  const float menu_scale = std::min(viewport->Size.x / 960.0f, viewport->Size.y / 540.0f);
+  const float menu_scale = std::min(stage.Size.x / 960.0f, stage.Size.y / 540.0f);
   const bool clicked = ImGui::IsMouseClicked(ImGuiMouseButton_Left);
   // MainMenuDialog draws before the Guide. Reserve the exact rectangle of
   // the visible toast before queuing a native click, including a touch that
@@ -5231,8 +5307,8 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   const bool volume_owned=volume_mouse_owned_.load(std::memory_order_relaxed);
   if(display_scene==kHelpOptionsVtable&&!guide_open&&menu_scale>0&&ImGui::IsMousePosValid()&&
      (volume_owned||(!io.WantCaptureMouse&&!popup))){
-    const float x=(io.MousePos.x-viewport->Pos.x-(viewport->Size.x-960*menu_scale)*.5f)/menu_scale;
-    const float y=(io.MousePos.y-viewport->Pos.y-(viewport->Size.y-540*menu_scale)*.5f)/menu_scale;
+    const float x=(io.MousePos.x-stage.Pos.x-(stage.Size.x-960*menu_scale)*.5f)/menu_scale;
+    const float y=(io.MousePos.y-stage.Pos.y-(stage.Size.y-540*menu_scale)*.5f)/menu_scale;
     const bool down=ImGui::IsMouseDown(ImGuiMouseButton_Left);
     if(down&&HandleVolumeSliderPointer(scene,x,y,clicked&&!volume_owned,true)){
       volume_mouse_owned_.store(true,std::memory_order_relaxed);volume_suppressed=true;
@@ -5248,18 +5324,18 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
         && (uno::android_ui::TouchControlsEnabled() || io.MouseSource != ImGuiMouseSource_TouchScreen)
 #endif
         ;
-    const float x = pointer ? (io.MousePos.x - viewport->Pos.x - (viewport->Size.x - 960 * menu_scale) / 2) / menu_scale : -1000;
-    const float y = pointer ? (io.MousePos.y - viewport->Pos.y - (viewport->Size.y - 540 * menu_scale) / 2) / menu_scale : -1000;
+    const float x = pointer ? (io.MousePos.x - stage.Pos.x - (stage.Size.x - 960 * menu_scale) / 2) / menu_scale : -1000;
+    const float y = pointer ? (io.MousePos.y - stage.Pos.y - (stage.Size.y - 540 * menu_scale) / 2) / menu_scale : -1000;
     if (HandlePrivateSeatsPointer(scene, x, y, pointer && clicked, pointer && ImGui::IsMouseDown(ImGuiMouseButton_Left))) return;
   }
 
   if ((clicked || moved || (display_scene == kLeaderboardsVtable && io.MouseWheel != 0)) &&
       menu_scale > 0 && !rexglue_guide::IsOpen() && !io.WantCaptureMouse &&
       ImGui::IsMousePosValid()) {
-    const float x = (io.MousePos.x - viewport->Pos.x -
-                     (viewport->Size.x - 960 * menu_scale) / 2) / menu_scale;
-    const float y = (io.MousePos.y - viewport->Pos.y -
-                     (viewport->Size.y - 540 * menu_scale) / 2) / menu_scale;
+    const float x = (io.MousePos.x - stage.Pos.x -
+                     (stage.Size.x - 960 * menu_scale) / 2) / menu_scale;
+    const float y = (io.MousePos.y - stage.Pos.y -
+                     (stage.Size.y - 540 * menu_scale) / 2) / menu_scale;
     if (clicked && display_scene == kGameRulesVtable && QueueRuleArrow(scene, x, y, false)) return;
     if (display_scene == kLeaderboardsVtable) {
       QueueLeaderboardPointerScroll(scene, x, y, io.MouseWheel);
@@ -5321,8 +5397,8 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   }
 
   if (layout != &kMainMenuLayout) return;
-  const float base_scale = std::clamp(std::min(io.DisplaySize.y / 1080.0f,
-                                               io.DisplaySize.x / 1920.0f), 0.6f, 3.0f);
+  const float base_scale = std::clamp(std::min(picture.Size.y / 1080.0f,
+                                               picture.Size.x / 1920.0f), 0.6f, 3.0f);
 #if defined(UNO_ANDROID_PORT)
   const float scale = base_scale;
 #else
@@ -5330,11 +5406,11 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   // the actual window shrinks. Keep the information panel in the rightmost
   // 42% of the viewport (including its existing right inset) instead of
   // covering native menu rows at small window sizes.
-  const float scale = std::min(base_scale, viewport->WorkSize.x * 0.42f / (426.0f + 24.0f)) * HudWindowScale();
+  const float scale = std::min(base_scale, picture.WorkSize.x * 0.42f / (426.0f + 24.0f)) * HudWindowScale();
 #endif
   const float margin = 24.0f * scale;
   const float pad = 13.0f * scale;
-  const float width = std::min(426.0f * scale, viewport->WorkSize.x - 2 * margin);
+  const float width = std::min(426.0f * scale, picture.WorkSize.x - 2 * margin);
   if (width < 2 * pad) return;
 
   const auto now = std::time(nullptr);
@@ -5381,14 +5457,14 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   const float gap = 7.0f * scale;
   float panel_height = lines.empty() ? 0 : 2 * pad + gap * (lines.size() - 1);
   for (const auto& line : lines) panel_height += height(line.font, line.text);
-  const ImVec2 end{viewport->WorkPos.x + viewport->WorkSize.x - margin,
-                   viewport->WorkPos.y + viewport->WorkSize.y - margin};
+  const ImVec2 end{picture.WorkPos.x + picture.WorkSize.x - margin,
+                   picture.WorkPos.y + picture.WorkSize.y - margin};
   const ImVec2 start{end.x - width, end.y - panel_height};
-  if (start.y < viewport->WorkPos.y) return;
+  if (start.y < picture.WorkPos.y) return;
 
-  const float event_scale = std::clamp(viewport->Size.y / 540.0f, 0.6f, 4.0f) * HudWindowScale();
-  DrawChallengeStack(*viewport, {end.x, start.y - gap},
-                     std::min(136.0f * event_scale, viewport->WorkSize.x * 0.145f),
+  const float event_scale = std::clamp(picture.Size.y / 540.0f, 0.6f, 4.0f) * HudWindowScale();
+  DrawChallengeStack(picture, {end.x, start.y - gap},
+                     std::min(136.0f * event_scale, picture.WorkSize.x * 0.145f),
                      event_scale, true, notice, true);
   auto* draw = ImGui::GetBackgroundDrawList();
   if (lines.empty()) return;
@@ -5413,8 +5489,6 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
 namespace {
 constexpr uint32_t kUnoGameModelVtable = 0x92061C78;
 constexpr uint32_t kUnoAdvanceTurn = 0x920B0D48;
-constexpr uint32_t kUnoNetManager = 0x9242E4B0;
-constexpr uint32_t kUnoNetSeatOrder = 0x923EDF04;
 
 template <class T>
 std::optional<T> ReadUnoTurnWord(uno::native015::Memory& memory, uint32_t address) {
@@ -5492,32 +5566,24 @@ REX_HOOK_RAW(sub_920BC910) {
       REX_LOAD_U32(input + 2256) == 2) PassUnoExpiredTurn(*kernel, expired);
 }
 
-REX_HOOK_RAW(sub_920C3988) {
+// The game's "turn timed out" command: it is replicated, so every machine runs it
+// once for the same seat and passes the turn there. (The timed-out player's own
+// machine has already passed in sub_920BC910, so the seat no longer matches.)
+REX_HOOK_RAW(sub_920B9970) {
   auto* kernel = REX_RUNTIME();
-  auto* thread = uno::native015::ThreadState::Get();
-  const uint32_t match = ctx.r3.u32, peer = ctx.r4.u32, message = ctx.r5.u32;
-  UnoTimedTurn expired;
-  if (kernel && thread && match && peer && message && ctx.r6.u32 == 2 &&
-      REX_LOAD_U8(message) == 28 && REX_LOAD_U32(match + 120) == 0) {
-    uno::native015::Memory memory_storage(kernel); auto* memory = &memory_storage;
-    uno::native015::Dispatcher dispatcher_storage(kernel); auto* dispatcher = &dispatcher_storage;
-    const auto model = REX_LOAD_U32(match + 16);
-    const auto active = ObserveUnoTimedTurn(*memory, model);
-    const uint32_t seat = REX_LOAD_U8(message + 1);
-    if (active && active->active == seat) {
-      const auto manager = REX_LOAD_U32(kUnoNetManager);
-      const auto vtable = manager ? REX_LOAD_U32(manager) : 0;
-      const auto lookup = vtable ? REX_LOAD_U32(vtable + 204) : 0;
-      if (lookup && dispatcher->GetFunction(lookup)) {
-        uint64_t args[] = {manager, REX_LOAD_U32(kUnoNetSeatOrder + 4 * seat)};
-        if (dispatcher->ExecuteTrap(thread, lookup, args, 2) == peer)
-          expired = *active;
-      }
-    }
+  const uint32_t command = ctx.r3.u32, model = ctx.r4.u32;
+  uint32_t seat = UINT32_MAX;
+  std::optional<UnoTimedTurn> turn;
+  if (kernel && command && model) {
+    uno::native015::Memory memory(kernel);
+    seat = REX_LOAD_U32(command + 4);
+    turn = ObserveUnoTimedTurn(memory, model);
   }
-  __imp__sub_920C3988(ctx, base);
-  if (expired.model && REX_LOAD_U32(match + 16) == expired.model &&
-      REX_LOAD_U32(match + 120) == 0) PassUnoExpiredTurn(*kernel, expired);
+  __imp__sub_920B9970(ctx, base);
+  const bool pass = turn && turn->active == seat;
+  REXSYS_INFO("UNO turn timeout: seat {} active {} {}", seat,
+              turn ? static_cast<int>(turn->active) : -1, pass ? "passed" : "not passed");
+  if (pass) PassUnoExpiredTurn(*kernel, *turn);
 }
 
 // These two native lookups decide whether to request the host's deck. An

@@ -197,6 +197,29 @@ static bool MnkEnabled() {
   return value && (*value)->GetText() == "true";
 }
 
+static std::atomic<bool> g_window_focused{true};
+static std::atomic<long long> g_focus_back_ms{-1000};
+static std::atomic<bool> g_focus_seen{false};
+static long long SteadyMs() {
+  return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+
+void NoteWindowFocus(bool focused) {
+  if (!focused) {
+    if (g_focus_seen) g_window_focused = false;
+  } else {
+    g_focus_seen = true;
+    if (!g_window_focused.exchange(true)) g_focus_back_ms = SteadyMs();
+  }
+}
+
+// Alt+Tab and the Windows key, and whatever arrives as the window comes back, are not the player
+// picking a device.
+static bool PromptSettling() {
+  const ImGuiIO& io = ImGui::GetIO();
+  return !g_window_focused || SteadyMs() - g_focus_back_ms < 500 || io.KeyAlt || io.KeySuper;
+}
+
 PromptInput TitlePromptInput() {
   const unsigned wii = WiiInputState();
   static unsigned wii_revision = 0;
@@ -204,6 +227,11 @@ PromptInput TitlePromptInput() {
   wii_revision = wii >> 8;
   static PromptInput prompt{.keyboard = MnkEnabled()};
   static uint64_t previous_revision = 0;
+  if (PromptSettling()) {
+    std::lock_guard lock(g_game_pads_mutex);
+    previous_revision = g_prompt_pad_revision;
+    return prompt;
+  }
   {
     std::lock_guard lock(g_game_pads_mutex);
     if (g_prompt_pad_revision != previous_revision) {
@@ -577,9 +605,11 @@ NavInput Input::Poll(float dt, bool text_entry, int controller) {
   }
   const bool kb_any = kb_direction ||
                       keys_any || in.accept || in.back || ImGui::GetIO().InputQueueCharacters.Size > 0;
-  if (pad_any) pad_used_ = true;
-  if (kb_any && !pad_any) pad_used_ = false;
-  if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) pad_used_ = false;
+  if (!PromptSettling()) {
+    if (pad_any) pad_used_ = true;
+    if (kb_any && !pad_any) pad_used_ = false;
+    if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) pad_used_ = false;
+  }
 
   in.up = up_.Tick(pad_dir[0] || kb_dir[0], dt);
   in.down = down_.Tick(pad_dir[1] || kb_dir[1], dt);
@@ -696,7 +726,7 @@ extern "C" REX_FUNC(__imp__XamInputGetKeystrokeEx) {
     Return(ctx, rex::kernel::X_ERROR_EMPTY);
   }
   else if (ctx.r3.u32 == rex::kernel::X_ERROR_EMPTY && requested_user && memory &&
-           output && !rexglue_guide::IsOpen()) {
+           output) {  // TakePromptKey holds prompt presses back while the Guide is open
     if (auto bytes = memory->GetWritableSpan(output, 8); bytes) {
       uint32_t actual_user = 0;
       uint16_t pad_key = 0;

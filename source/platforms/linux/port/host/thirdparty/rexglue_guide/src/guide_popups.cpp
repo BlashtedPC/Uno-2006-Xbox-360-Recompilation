@@ -119,9 +119,11 @@ void GuideDialog::DrawToasts(ImDrawList* dl, float dt) {
   const float h = Px(76);
   const float text_w = std::max(Measure(Semibold(), Px(24), t.line1).x, Measure(Regular(), Px(20), t.line2).x);
   const float w = std::max(Px(420), text_w + h + Px(48));
-  const ImVec2 p0(std::floor((display_.x - w) * 0.5f), std::floor(display_.y - Px(150) + (1.0f - in) * Px(30)));
+  // Above the bottom of the 16:9 picture, not down in a black bar under it.
+  const float picture_bottom = (display_.y + std::min(display_.y, display_.x * 9.0f / 16.0f)) * 0.5f;
+  const ImVec2 p0(std::floor((display_.x - w) * 0.5f), std::floor(picture_bottom - Px(150) + (1.0f - in) * Px(30)));
   const ImVec2 p1(p0.x + w, p0.y + h);
-  if(t.achievement_id && t.achievement_epoch==achievement_epoch_.load(std::memory_order_acquire) && a>0.5f &&
+  if(a>0.5f && t.line1 != "Gamer card unavailable" &&
       popups_ && screen_!=Screen::kSignIn && !busy_ && !keyboard_.active() && !external_keyboard_open_) {
     achievement_toast_min_=p0;achievement_toast_max_=p1;
     achievement_toast_bounds_valid_=true;
@@ -129,8 +131,18 @@ void GuideDialog::DrawToasts(ImDrawList* dl, float dt) {
     achievement_toast_bounds_expiry_=std::chrono::steady_clock::now()+
         std::chrono::duration_cast<std::chrono::steady_clock::duration>(remaining);
     const ImVec2 mouse=ImGui::GetIO().MousePos;
-    achievement_toast_hover_=mouse.x>=p0.x&&mouse.x<=p1.x&&mouse.y>=p0.y&&mouse.y<=p1.y;
-    if(achievement_toast_hover_&&ImGui::IsMouseClicked(ImGuiMouseButton_Left,false)&&OpenAchievementToast(0,-1))return;
+    const bool inside=mouse.x>=p0.x&&mouse.x<=p1.x&&mouse.y>=p0.y&&mouse.y<=p1.y;
+    const ImVec2 moved=ImGui::GetIO().MouseDelta;
+    if(inside&&(moved.x!=0||moved.y!=0||ImGui::IsMouseClicked(ImGuiMouseButton_Left,false)))t.pointed=true;
+    achievement_toast_hover_=inside&&t.pointed;
+    if(achievement_toast_hover_&&ImGui::IsMouseClicked(ImGuiMouseButton_Left,false)) {
+      if(OpenToast(0,-1,0.0f)) { drain_=true; return; }
+      if(screen_==Screen::kClosed) {  // nothing of its own to show: the Guide
+        sign_in_friends::Shared().Unqueue(&t);toasts_.pop_front();
+        achievement_toast_hover_=false;achievement_toast_bounds_valid_=false;
+        OpenFor(0,-1);drain_=true;return;
+      }
+    }
   }
   if (!GlassPanel(dl, p0, p1, h * 0.5f, color::kPopup, 0.6f, a)) {
     Shadow(dl, p0, p1, h * 0.5f, Px(20), a);
@@ -205,16 +217,37 @@ bool GuideDialog::OpenMailToast(int user, int controller, float dt) {
   // Use the current authenticated inbox name for the matching authoritative
   // message ID, never copy a conversations route out of untrusted toast text.
   const std::string sender = found->with;
-  const std::string body = found->text;
-  const auto time = found->time;
   sequence.Unqueue(&toast);
   toasts_.pop_front();
   OpenFor(user, controller);
   blade_ = BladeOf(kSocialBlade);
   Push({PageKind::kMessages, "Messages"});
   OpenConversation(sender);  // Existing read semantics apply only upon opening.
-  ShowMessage({sender + " - " + TimeAgo(time), body, {"Reply", "Close"}, 0,
-               [this, sender](int selected) { if (selected == 0) Compose(sender); }});
+  return true;
+}
+
+bool GuideDialog::OpenToast(int user, int controller, float dt) {
+  return OpenAchievementToast(user, controller) || OpenMailToast(user, controller, dt) ||
+         OpenNotificationToast(user, controller);
+}
+
+bool GuideDialog::OpenNotificationToast(int user, int controller) {
+  if (!popups_ || closing_ || busy_ || keyboard_.active() || draft_ || UnoStreamerPrivacyActive() ||
+      user < 0 || user >= live::kMaxUsers || toasts_.empty()) return false;
+  const uint64_t id = toasts_.front().notification_id;
+  const auto& backend = backends_[user];
+  if (!id || !backend || !backend->signed_in()) return false;
+  const auto& list = backend->notifications();
+  const auto found = std::ranges::find(list, id, &Notification::id);
+  if (found == list.end()) return false;
+  const Notification n = *found;
+  sign_in_friends::Shared().Unqueue(&toasts_.front());
+  toasts_.pop_front();
+  achievement_toast_hover_ = false;
+  achievement_toast_bounds_valid_ = false;
+  OpenFor(user, controller);
+  blade_ = BladeOf(kSocialBlade);
+  OpenNotification(n);
   return true;
 }
 
@@ -231,6 +264,7 @@ void GuideDialog::OnNotification(int user, const Notification& n) {
   if (n.from.empty()) t.glyph = Glyph::kInfo;
   t.line1 = n.from.empty() ? "RexLiveless" : n.from;
   t.line2 = n.text;
+  t.notification_id = n.id;
   ShowToast(std::move(t));
 }
 

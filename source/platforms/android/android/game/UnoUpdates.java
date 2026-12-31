@@ -104,12 +104,21 @@ final class UnoUpdates {
                     done.accept(SetupHandoff.Check.READY);
             };
             new AlertDialog.Builder(activity).setTitle("UNO update available")
-                .setMessage("UNO "+tag.substring(1)+" is available. Update downloads it. Open the downloaded file to install it, then open UNO Setup to finish.")
+                .setMessage("UNO "+tag.substring(1)+" is available. Update downloads and installs it. Your saves are kept.")
                 .setNegativeButton("Later",(d,w) -> later.run())
                 .setOnCancelListener(d -> later.run())
                 .setPositiveButton("Update",(d,w) -> {
+                    // UNO Setup 2.4.0 and later downloads and installs the update itself.
+                    try {
+                        if (activity.getPackageManager().getPackageInfo(SETUP,0).getLongVersionCode()>=200100) {
+                            activity.startActivity(new Intent().setClassName(SETUP,SETUP+".NativeSetupActivity")
+                                .putExtra("UNO_UPDATE","1")
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP));
+                            return;
+                        }
+                    } catch (Exception noSetup) { /* Fall back to the release page. */ }
                     try { activity.startActivity(new Intent(Intent.ACTION_VIEW,
-                        Uri.parse("https://github.com/"+REPO+"/releases/download/"+tag+"/UnoRecomp-"+tag+"-android-arm64.apk"))); }
+                        Uri.parse("https://github.com/"+REPO+"/releases/tag/"+tag))); }
                     catch (RuntimeException unavailable) { later.run(); }
                 }).show();
         });

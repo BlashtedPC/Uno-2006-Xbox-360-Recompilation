@@ -6,6 +6,7 @@
 #include "uno_key_layout.h"
 #include "uno_wii_runtime.h"
 #include <rexglue_guide/guide.h>
+#include <SDL3/SDL_video.h>
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -19,7 +20,8 @@ class GuideSettings015 {
  struct Row {const char* group;const char* label;const char* key;};
  static constexpr Row rows_[]{
  {"Display","Language","uno.language"},
- {"Display","Show Cosmetics","uno.show_cosmetics"},{"Display","Show FPS","uno.show_fps"},{"Display","Card Counter","uno.card_counter"},
+ {"Display","Window Mode","ui.fullscreen"},{"Display","Monitor","ui.monitor"},
+ {"Display","Card Counter","uno.card_counter"},{"Display","Show Cosmetics","uno.show_cosmetics"},{"Display","Show FPS","uno.show_fps"},
  {"Display","Show Clock","uno.show_clock"},
  {"Display","Show Daily Ticker","uno.show_ticker"},
  {"Display","Show Active Matches","uno.show_active_matches"},
@@ -28,7 +30,8 @@ class GuideSettings015 {
  {"Display","Show Weekend Challenge","uno.show_weekend_challenge"},
  {"Display","Show Seasonal Challenge","uno.show_seasonal_challenge"},
  {"Display","Show Unlock Notifications","uno.show_unlock_notices"},
- {"Display","Fullscreen","ui.fullscreen"},{"Display","Display resolution (restart recommended)","ui.resolution"},
+ {"Display","Skip Intro Videos","uno.skip_intro"},
+ {"Display","Display resolution (restart recommended)","ui.resolution"},
  {"Display","Render resolution","uno.render_resolution"},
 
   
@@ -118,6 +121,26 @@ class GuideSettings015 {
      if(i>=int(codes.size()))i=0;
      if(menu.Choice("Language (restart required)",&i,labels)&&i>=0&&size_t(i)<codes.size())set(codes[i]);
      menu.Text("Sets the Guide's language, and UNO's own text where UNO has that language.",Menu::Tone::kDim);
+     return;
+   }
+   if(key=="ui.fullscreen"){
+     // Borderless covers the screen without changing its video mode.
+     const auto exclusive=REX_SETTINGS().Find("ui.fullscreen_exclusive");if(!exclusive)return;
+     auto x=exclusive.value()->GetText();if(auto it=draft_.find("ui.fullscreen_exclusive");it!=draft_.end())x=it->second;
+     static const std::vector<std::string> modes{"Fullscreen","Borderless","Windowed"};
+     int i=value!="true"?2:x=="true"?0:1;
+     if(menu.Choice(name,&i,modes)&&i>=0&&i<3){
+       set(i==2?"false":"true");
+       const std::string wanted=i==0?"true":"false";
+       if(wanted==exclusive.value()->GetText())draft_.erase("ui.fullscreen_exclusive");else draft_["ui.fullscreen_exclusive"]=wanted;
+     }
+     return;
+   }
+   if(key=="ui.monitor"){
+     int count=0;SDL_free(SDL_GetDisplays(&count));
+     std::vector<std::string> labels{"Default"};for(int n=1;n<=count;++n)labels.push_back(std::to_string(n));
+     int i=int(std::strtol(value.c_str(),nullptr,10));if(i<0||i>=int(labels.size()))i=0;
+     if(menu.Choice(name,&i,labels)&&i>=0&&size_t(i)<labels.size())set(std::to_string(i));
      return;
    }
    if(type==rex::SettingType::kBool){bool b=value=="true"||value=="1";if(menu.Toggle(name,&b))set(b?"true":"false");return;}

@@ -49,6 +49,13 @@ class Uno2006Tu5App : public rex::ReXApp {
     uno::SetCameraPreferenceTracking(true);
     rex::cvar::SetFlagByName("fixed_guest_60hz", "true");
     rex::cvar::SetFlagByName("video_mode_refresh_rate", "60.0");
+    // UNO draws a 16:9 layout or a 4:3 one. Told of any other shape it
+    // stretches, so it gets 720p (other shapes get bars) unless the 4:3 mode
+    // was chosen for a 4:3 screen.
+    if (rex::cvar::GetFlagByName("video_mode_width") != "960") {
+      rex::cvar::SetFlagByName("video_mode_width", "1280");
+      rex::cvar::SetFlagByName("video_mode_height", "720");
+    }
     // UNO's main menu routes the pointer to the native scene controls.
     rex::cvar::SetFlagByName("mnk_mouse_menu", "false");
     const auto select = rex::cvar::GetFlagByName("keybind_a");
@@ -176,6 +183,7 @@ class Uno2006Tu5App : public rex::ReXApp {
     uno::SetFreshGamerpicDefault(portrait_migration == uno::GamerpicMigration::kFresh);
     uno::LoadStartupSoundVolume(*runtime()->kernel_state());
     uno::InstallQuietMenuAnimation(*runtime());
+    uno::InstallIntroSkip(*runtime());
     rl_ach_set_info(nullptr, UNO_TU5_BUILD_VERSION);
     rl_ach_init("x360", nullptr, nullptr);
     rexglue_guide::stats::ConfigureUnoLauncherLeaderboard(runtime()->user_data_root());

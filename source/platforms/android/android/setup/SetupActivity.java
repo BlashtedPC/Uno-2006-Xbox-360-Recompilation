@@ -80,7 +80,10 @@ public class SetupActivity extends Activity {
             deviceProblem="Checking this device's Vulkan graphics support...";
             graphicsLaunchPending=state==null;
         }
-        final boolean tryCatalogLaunch=deviceProblem.isEmpty() && state==null;
+        // The game's Update button: download the newer Setup instead of opening the game again.
+        final boolean selfUpdate=state==null && "1".equals(getIntent().getStringExtra("UNO_UPDATE"));
+        final boolean tryCatalogLaunch=deviceProblem.isEmpty() && state==null && !selfUpdate;
+        if(selfUpdate) graphicsLaunchPending=false;
         if (state!=null) {
             installOffered=state.getString("installOffered");
             playOffered=state.getBoolean("playOffered");
@@ -109,19 +112,21 @@ public class SetupActivity extends Activity {
         }
         String pending=pendingPermissionInstall();
         if(run.output==null && pending!=null) {
+            run.selfUpdate=isSetupApk(pending);
             run.output=pending;
             installOffered=pending;
             run.status="Return here after allowing installs from UNO Setup.";
         }
         // A fresh Setup process remembers nothing. Ask Android what is installed, and failing that
         // offer the APK already built, so a game that crashed at startup needs no rebuild.
-        if(!run.running && !run.scanning && !run.installed && !run.awaitingInstall && run.output==null) {
+        if(!selfUpdate && !run.running && !run.scanning && !run.installed && !run.awaitingInstall && run.output==null) {
             if(CatalogLaunch.isCurrentGame(this,expectedGamePackage())) {
                 run.installed=true;
                 run.status="UNO is installed. Use Play UNO, or build it again to repair it.";
             } else {
                 run.output=builtApk();
                 if(run.output!=null) run.status="UNO is ready to install.";
+                else if(gameOutdated()) run.status="UNO needs updating. Your saves are kept.";
             }
         }
         ScrollView scroll=new ScrollView(this);
@@ -143,6 +148,9 @@ public class SetupActivity extends Activity {
         pairing.setHint("Pairing code from the phone builder");
         if (needsPairing()) body.addView(pairing);
         addPlayerActions(body);
+        if(selfUpdate && !run.running && !run.scanning && !run.awaitingInstall) {
+            run.installed=false; run.downloadUpdate();
+        } else if((game==null || update==null) && !run.running && !run.scanning && run.output==null) restoreFiles();
         TextView duration=new TextView(this);
         duration.setText("Building UNO may take several minutes. Keep Setup open until the build finishes.");
         duration.setTextSize(14);
@@ -192,7 +200,12 @@ public class SetupActivity extends Activity {
                 if(!SetupFiles.validApkName(file.getName()) || file.lastModified()<=modified ||
                         !Files.isRegularFile(file.toPath(),LinkOption.NOFOLLOW_LINKS)) continue;
                 android.content.pm.PackageInfo built=getPackageManager().getPackageArchiveInfo(file.getPath(),0);
-                if(built==null || built.getLongVersionCode()<setup) continue;
+                if(built==null) continue;
+                if(getPackageName().equals(built.packageName)) { // A downloaded Setup update.
+                    if(built.getLongVersionCode()<=setup) file.delete();
+                    continue;
+                }
+                if(built.getLongVersionCode()<setup) continue;
                 newest=file.getName();
                 modified=file.lastModified();
             }
@@ -229,7 +242,7 @@ public class SetupActivity extends Activity {
                 playOffered=true;
                 run.status="Setup is still available. Use Play UNO or rebuild if the game needs repair.";
             }
-            if(run.awaitingInstall && CatalogLaunch.isCurrentGame(this,expectedGamePackage()))
+            if(!run.selfUpdate && run.awaitingInstall && CatalogLaunch.isCurrentGame(this,expectedGamePackage()))
                 completeInstall();
             continueReadyActions();
         }
@@ -274,6 +287,8 @@ public class SetupActivity extends Activity {
         game=run.selectedGame;update=run.selectedUpdate;
         chooseGame.setText(game==null?"Choose UNO game file":"UNO: "+name(game));
         chooseUpdate.setText(update==null?"Choose Title Update #5":"Update: "+name(update));
+        build.setText(gameOutdated()?"Update UNO":"Build UNO");
+        install.setText(run.selfUpdate?"Install update":"Install UNO");
         boolean busy=run.running || run.scanning || !deviceProblem.isEmpty();
         chooseFolder.setEnabled(!busy);
         chooseGame.setEnabled(!busy);
@@ -295,6 +310,23 @@ public class SetupActivity extends Activity {
     private void showNextPrompt() {
         if(prompt!=null && prompt.isShowing()) return;
         final boolean readyToPlay=run.installed;
+        if(run.selfUpdate) {
+            if(run.awaitingInstall || run.output==null || run.output.equals(installOffered)) return;
+            installOffered=run.output;
+            prompt=new android.app.AlertDialog.Builder(this).setTitle("UNO update downloaded")
+                .setMessage("Install it, then tap Open to finish updating UNO.")
+                .setPositiveButton("Install update",(dialog,which)->install())
+                .setNegativeButton("Later",null).show();
+            return;
+        }
+        if(!readyToPlay && run.output==null && game!=null && update!=null && !run.updateOffered && gameOutdated()) {
+            run.updateOffered=true;
+            prompt=new android.app.AlertDialog.Builder(this).setTitle("Update UNO")
+                .setMessage("Build and install the new version from the files you chose before. Your saves are kept.")
+                .setPositiveButton("Update UNO",(dialog,which)->build())
+                .setNegativeButton("Later",null).show();
+            return;
+        }
         if(readyToPlay ? playOffered : run.awaitingInstall || run.output==null ||
                 run.output.equals(installOffered)) return;
         if(readyToPlay) playOffered=true;
@@ -349,6 +381,12 @@ public class SetupActivity extends Activity {
     @Override protected void onActivityResult(int request,int result,Intent data) {
         super.onActivityResult(request,result,data);
         if(request==INSTALL_GAME && run!=null) {
+            if(run.selfUpdate) { // A successful Setup update replaces this process.
+                run.awaitingInstall=false;
+                run.status="The update wasn't installed. Tap Install update to try again.";
+                render();
+                return;
+            }
             if(CatalogLaunch.isCurrentGame(this,expectedGamePackage())) completeInstall();
             else {
                 run.awaitingInstall=false;
@@ -447,6 +485,38 @@ public class SetupActivity extends Activity {
         }
     }
 
+    private boolean gameOutdated() {
+        try {
+            return getPackageManager().getPackageInfo(expectedGamePackage(),0).getLongVersionCode()
+                < getPackageManager().getPackageInfo(getPackageName(),0).getLongVersionCode();
+        } catch (android.content.pm.PackageManager.NameNotFoundException absent) { return false; }
+    }
+
+    private boolean isSetupApk(String name) {
+        android.content.pm.PackageInfo apk=getPackageManager().getPackageArchiveInfo(
+            new java.io.File(new java.io.File(getFilesDir(),"ready"),name).getPath(),0);
+        return apk!=null && getPackageName().equals(apk.packageName);
+    }
+
+    /** The picker grants are persistent, so an update doesn't ask for the files again. */
+    private void restoreFiles() {
+        final var held=new java.util.ArrayList<>(getContentResolver().getPersistedUriPermissions());
+        held.sort((a,b)->Long.compare(b.getPersistedTime(),a.getPersistedTime()));
+        Uri one=null,two=null;
+        for(var grant:held) {
+            Uri u=grant.getUri();
+            if(!grant.isReadPermission()) continue;
+            if(DocumentsContract.isTreeUri(u)) { run.scan(u); return; }
+            try {
+                SetupFiles.InputKind kind=SetupFiles.classify(getContentResolver().openInputStream(u),-1);
+                if(kind==SetupFiles.InputKind.UNO && one==null) one=u;
+                else if(kind==SetupFiles.InputKind.TITLE_UPDATE && two==null) two=u;
+            } catch (IOException | RuntimeException moved) { /* The player can pick it again. */ }
+        }
+        if(game==null) game=run.selectedGame=one;
+        if(update==null) update=run.selectedUpdate=two;
+    }
+
     private String pendingPermissionInstall() {
         var state=getSharedPreferences("unoInstallResume",MODE_PRIVATE);
         if(!getApplicationInfo().sourceDir.equals(state.getString("source",null))) return null;
@@ -467,7 +537,79 @@ public class SetupActivity extends Activity {
         volatile Runnable observer;
         volatile boolean running,scanning;
         volatile Uri selectedGame,selectedUpdate;
-        boolean awaitingInstall,installed;
+        boolean awaitingInstall,installed,updateOffered;
+        volatile boolean selfUpdate;
+
+        /** Fetches this release's Setup APK. Android only installs it over ours if the signature matches. */
+        void downloadUpdate() {
+            if (running) return;
+            running=true; selfUpdate=true; output=null; percent=-1;
+            report("Downloading the UNO update. Keep this screen open.");
+            new Thread(()->{
+                Path part=null;
+                String message="Couldn't download the update. Check your connection and use Update in UNO again, "
+                    +"or get it from the GitHub releases page.";
+                try {
+                    Path ready=Files.createDirectories(ctx.getFilesDir().toPath().resolve("ready"));
+                    var release=new org.json.JSONObject(new String(read(
+                        "https://api.github.com/repos/BlashtedPC/Uno-2006-Xbox-360-Recompilation/releases/latest"),
+                        java.nio.charset.StandardCharsets.UTF_8));
+                    String wanted="UnoRecomp-"+release.getString("tag_name")+"-android-arm64.apk", url=null;
+                    var assets=release.getJSONArray("assets");
+                    for(int i=0;i<assets.length();i++) {
+                        var asset=assets.getJSONObject(i);
+                        if(wanted.equals(asset.optString("name"))) url=asset.optString("browser_download_url");
+                    }
+                    if(url==null || !url.startsWith("https://github.com/BlashtedPC/")) throw new IOException("No update");
+                    String id=UUID.randomUUID().toString().replace("-","")+".apk";
+                    part=ready.resolve(id+".part");
+                    var http=(javax.net.ssl.HttpsURLConnection)new java.net.URL(url).openConnection();
+                    http.setConnectTimeout(15000); http.setReadTimeout(30000);
+                    long total=http.getContentLengthLong(), done=0;
+                    if(http.getResponseCode()!=200 || total<=0 || total>(1L<<30)) throw new IOException("Download refused");
+                    try(var in=http.getInputStream(); var out=Files.newOutputStream(part)) {
+                        byte[] buffer=new byte[1<<16];
+                        for(int n;(n=in.read(buffer))>0;) {
+                            out.write(buffer,0,n); done+=n;
+                            int now=(int)(done*100/total);
+                            if(now!=percent) { percent=now; report(status); }
+                        }
+                    } finally { http.disconnect(); }
+                    if(done!=total) throw new IOException("Incomplete download");
+                    var pm=ctx.getPackageManager();
+                    var apk=pm.getPackageArchiveInfo(part.toString(),0);
+                    if(apk==null || !ctx.getPackageName().equals(apk.packageName)) throw new IOException("Not UNO Setup");
+                    if(apk.getLongVersionCode()<=pm.getPackageInfo(ctx.getPackageName(),0).getLongVersionCode()) {
+                        message="UNO Setup is already up to date.";
+                        selfUpdate=false;
+                    } else {
+                        Files.move(part,ready.resolve(id),StandardCopyOption.ATOMIC_MOVE);
+                        output=id;
+                        message="The update is ready to install.";
+                    }
+                } catch (Exception failed) {
+                    android.util.Log.w("UNOSetup","Update download failed.",failed);
+                } finally {
+                    if(part!=null) try { Files.deleteIfExists(part); } catch (IOException ignored) {}
+                    percent=-1;
+                    running=false;
+                    report(message);
+                }
+            },"UNO update").start();
+        }
+
+        private static byte[] read(String url) throws IOException {
+            var http=(javax.net.ssl.HttpsURLConnection)new java.net.URL(url).openConnection();
+            http.setConnectTimeout(15000); http.setReadTimeout(15000);
+            try(var in=http.getInputStream(); var out=new java.io.ByteArrayOutputStream()) {
+                byte[] buffer=new byte[8192];
+                for(int n;(n=in.read(buffer))>0;) {
+                    if(out.size()+n>(1<<20)) throw new IOException("Release listing too large");
+                    out.write(buffer,0,n);
+                }
+                return out.toByteArray();
+            } finally { http.disconnect(); }
+        }
         volatile String status="",output; volatile int percent=-1;
         private Found found;
 
@@ -546,7 +688,7 @@ public class SetupActivity extends Activity {
 
         void start(Uri game,Uri update,BuildAction action,String gameId) {
             if (running) return;
-            running=true; output=null; percent=-1;
+            running=true; output=null; percent=-1; selfUpdate=false;
             report("Reading your two files…");
             new Thread(()->{
                 Path job=null;

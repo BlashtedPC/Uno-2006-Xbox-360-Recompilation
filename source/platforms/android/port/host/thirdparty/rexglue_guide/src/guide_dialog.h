@@ -198,6 +198,8 @@ class GuideDialog final : public rex::ui::DialogBase {
   void QueueMailToast(int user, std::string sender, std::vector<uint64_t> ids);
   bool OpenMailToast(int user, int controller, float dt);
   bool OpenAchievementToast(int user, int controller);
+  bool OpenNotificationToast(int user, int controller);
+  bool OpenToast(int user, int controller, float dt);  // whatever the front pop-up is about
   void UpdateAchievementOwner();
   void EditMotto();
   void ConfirmSignOut();
@@ -536,6 +538,8 @@ class GuideDialog final : public rex::ui::DialogBase {
   std::atomic<uint64_t> achievement_epoch_{1};
   uint64_t achievement_owner_=0, achievement_auth_=0;
   bool achievement_signed_in_=false;
+  uint64_t greeted_[live::kMaxUsers]{};  // who has had the "signed in" toast
+  ImVec4 back_hint_{};  // where the Back / Close hint was last drawn; a click there presses it
   bool achievement_toast_hover_=false;
   bool achievement_toast_bounds_valid_=false;
   ImVec2 achievement_toast_min_{},achievement_toast_max_{};

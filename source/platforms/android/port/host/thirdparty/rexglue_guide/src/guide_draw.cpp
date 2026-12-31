@@ -308,6 +308,7 @@ float GuideDialog::DrawHints(ImDrawList* dl, ImVec2 pos, const std::vector<Legen
   float x = pos.x;
   const float y = pos.y;
   for (const LegendHint& h : hints) {
+    const float start = x;
     if (pad_) {
       const auto& glyph_style = TitlePromptInput().style;
       const auto gc_icon = glyph_style.family == PadFamily::kSteamController ?
@@ -337,6 +338,7 @@ float GuideDialog::DrawHints(ImDrawList* dl, ImVec2 pos, const std::vector<Legen
     }
     Caps(dl, Semibold(), Px(14), ImVec2(x, y - Px(8)), WithAlpha(color::kText, a), h.label, Px(1.2f));
     x += CapsWidth(Semibold(), Px(14), h.label, Px(1.2f)) + Px(30);
+    if (h.button == 'B') back_hint_ = ImVec4(start, y - Px(16), x - Px(24), y + Px(16));
   }
   return x;
 }
