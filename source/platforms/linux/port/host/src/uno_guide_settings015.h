@@ -65,7 +65,7 @@ class GuideSettings015 {
  {"Keyboard & Mouse","D-pad right","hid.keybind_dpad_right"},{"Keyboard & Mouse","Pause","hid.keybind_start"},
  {"Keyboard & Mouse","Back / Select","hid.keybind_back"},{"Keyboard & Mouse","Lobby Start","uno.lobby_start_key"},
  {"Keyboard & Mouse","Push to talk","uno.push_to_talk_key"},
- {"Privacy","Streamer Mode","uno.streamer_mode"},{"Privacy","Local OBS Overlay","uno.obs_overlay"},
+ {"Privacy","Hide Notifications","uno.streamer_mode"},
  {"Privacy","Discord Rich Presence","uno.discord_presence"}};
  static bool Editable(const rex::SettingBase& f){ return !f.IsFrozen() && f.GetLayer()!=rex::SettingLayer::kEnvironment && f.GetLayer()!=rex::SettingLayer::kCommandLine; }
  public:

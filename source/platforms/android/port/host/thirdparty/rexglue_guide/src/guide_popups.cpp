@@ -65,11 +65,6 @@ void GuideDialog::DrawBusy(ImDrawList* dl) {
 void GuideDialog::DrawToasts(ImDrawList* dl, float dt) {
   achievement_toast_hover_=false;
   achievement_toast_bounds_valid_=false;
-  if (UnoStreamerPrivacyActive()) {
-    for (auto& toast : toasts_) sign_in_friends::Shared().Unqueue(&toast);
-    toasts_.clear();
-    return;
-  }
   PumpSignedInFriends();
   // A queued count belongs to the session that requested it, not the
   // account/controller that happens to own the Guide when it reaches the front.
@@ -172,13 +167,12 @@ void GuideDialog::DrawToasts(ImDrawList* dl, float dt) {
 }
 
 void GuideDialog::ShowToast(Toast toast) {
-  if (UnoStreamerPrivacyActive()) return;
   if (!popups_) return;
   toasts_.push_back(std::move(toast));
 }
 
 void GuideDialog::QueueMailToast(int user, std::string sender, std::vector<uint64_t> ids) {
-  if (!popups_ || sender.empty() || ids.empty() || UnoStreamerPrivacyActive()) return;
+  if (!popups_ || sender.empty() || ids.empty() || UnoHideNotifications()) return;
   const auto& backend = backends_[user];
   if (!backend || !backend->signed_in()) return;
   const sign_in_friends::Identity current{backend->me().xuid, backend->auth_generation()};
@@ -198,7 +192,7 @@ void GuideDialog::QueueMailToast(int user, std::string sender, std::vector<uint6
 }
 
 bool GuideDialog::OpenMailToast(int user, int controller, float dt) {
-  if (!popups_ || closing_ || busy_ || keyboard_.active() || draft_ || UnoStreamerPrivacyActive() ||
+  if (!popups_ || closing_ || busy_ || keyboard_.active() || draft_ ||
       user < 0 || user >= live::kMaxUsers || toasts_.empty()) return false;
   const auto& toast = toasts_.front();
   if (toast.t <= 0.0f || toast.t + dt >= kToastTime) return false;
@@ -232,7 +226,7 @@ bool GuideDialog::OpenToast(int user, int controller, float dt) {
 }
 
 bool GuideDialog::OpenNotificationToast(int user, int controller) {
-  if (!popups_ || closing_ || busy_ || keyboard_.active() || draft_ || UnoStreamerPrivacyActive() ||
+  if (!popups_ || closing_ || busy_ || keyboard_.active() || draft_ ||
       user < 0 || user >= live::kMaxUsers || toasts_.empty()) return false;
   const uint64_t id = toasts_.front().notification_id;
   const auto& backend = backends_[user];
@@ -259,6 +253,9 @@ void GuideDialog::OnNotification(int user, const Notification& n) {
     QueueMailToast(user, n.from, {n.id});
     return;
   }
+  if (UnoHideNotifications() &&
+      (n.kind == NotificationKind::kInvite || n.kind == NotificationKind::kFriendRequest))
+    return;
   Toast t;
   t.gamerpic = n.from.empty() ? -1 : n.from_gamerpic;
   if (n.from.empty()) t.glyph = Glyph::kInfo;

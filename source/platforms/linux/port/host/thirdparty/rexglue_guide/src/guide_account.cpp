@@ -226,7 +226,6 @@ void GuideDialog::SignedInToast(int user) {
 }
 
 void GuideDialog::PumpSignedInFriends() {
-  if (UnoStreamerPrivacyActive()) return;
   for (int user = 0; user < live::kMaxUsers; ++user) {
     const auto& backend = backends_[user];
     if (!backend || !backend->signed_in()) greeted_[user] = 0;

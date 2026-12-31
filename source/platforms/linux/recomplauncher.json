@@ -617,7 +617,7 @@
     },
     {
       "id": "streamer_mode",
-      "label": "Streamer Mode",
+      "label": "Hide Notifications",
       "group": "Privacy",
       "help": "Hide online lobby details and RexLiveless pop-ups. Applies live.",
       "choices": [
@@ -636,29 +636,6 @@
       ],
       "defaults": {
         "uno/streamer_mode": "false"
-      }
-    },
-    {
-      "id": "obs_overlay",
-      "label": "Local OBS Overlay",
-      "group": "Privacy",
-      "help": "Requires Streamer Mode. Add http://127.0.0.1:19462/ as an OBS Browser Source. Applies live.",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "uno/obs_overlay": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "uno/obs_overlay": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "uno/obs_overlay": "false"
       }
     },
     {
@@ -1516,7 +1493,7 @@
       "defaults": {
         "uno/discord_presence": "true"
       },
-      "help": "Uses the title-specific Discord client where configured; respects Streamer Mode."
+      "help": "Uses the title-specific Discord client where configured."
     }
   ],
   "config": [
@@ -1574,7 +1551,6 @@
         "hid/keybind_back": "\"Tab\"",
         "uno/guide_key": "\"Backtick\"",
         "uno/streamer_mode": "false",
-        "uno/obs_overlay": "false",
         "uno/steam_trackpad": "\"auto\"",
         "apu.sdl/mono": "false",
         "uno/card_counter": "false",

@@ -1574,7 +1574,11 @@ uint16_t PortOffset() {
     const uint16_t offset = uint16_t(slot * kSlotStride);
     const native_t a = ReservePort(uint16_t(kBasePort - 1 + offset));
     const native_t b = a == kBadNative ? kBadNative : ReservePort(uint16_t(kBasePort + offset));
-    if (a != kBadNative && b != kBadNative) {
+    // Another recomp running here may hold the side port of this slot (its own sit ten apart).
+    const native_t side = ReservePort(uint16_t(kUnoPeerPort + offset));
+    const bool side_free = side != kBadNative;
+    if (side_free) CloseNative(side);
+    if (a != kBadNative && b != kBadNative && side_free) {
       g_reservations[uint16_t(kBasePort - 1 + offset)] = a;
       g_reservations[uint16_t(kBasePort + offset)] = b;
       g_offset = offset;
@@ -1582,6 +1586,7 @@ uint16_t PortOffset() {
       return g_offset;
     }
     if (a != kBadNative) CloseNative(a);
+    if (b != kBadNative) CloseNative(b);
   }
   REXSYS_WARN("Rexglue Guide: every System Link port slot is taken; using offset 0");
   return g_offset;

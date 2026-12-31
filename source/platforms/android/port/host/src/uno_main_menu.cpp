@@ -26,7 +26,6 @@
 #include "uno_device_sample_queue.h"
 #include "uno_android_boot_ready.h"
 #endif
-#include "uno_streamer_server.h"
 #include "uno_lightbar_windows.h"
 #include "uno_fps_counter.h"
 #include "uno_avatars.h"
@@ -674,96 +673,7 @@ void PublishHandLight(uint64_t scene, uint32_t display, bool guide,bool focused)
   output.SetColor(rgb);
 }
 
-std::optional<streamer::Color> PublicDiscardColor(std::string_view card) {
-  // Stock TU5 sub_920BEE10 serializes the discard through sub_920ABEA8.
-  // sub_920BF380 rewrites this same public Flash property on Wild confirm.
-  if (card.size()<2 || card.size()>3) return {};
-  const auto suffix=card.substr(1);
-  constexpr std::array<std::string_view, 9> special{"S","D","R","Wi","W4","S1","S2","S3","S4"};
-  const bool numeral=suffix.size()==1 && suffix[0]>='0' && suffix[0]<='9';
-  if (!numeral && std::find(special.begin(),special.end(),suffix)==special.end()) return {};
-  switch (card[0]) {
-    case 'Y': return streamer::Color::kYellow;
-    case 'R': return streamer::Color::kRed;
-    case 'B': return streamer::Color::kBlue;
-    case 'G': return streamer::Color::kGreen;
-    default: return {};
-  }
-}
 
-streamer::State g_streamer_state;
-streamer::BrowserSource g_streamer_browser(g_streamer_state);
-void UpdateStreamerBrowser(bool enabled) {
-  g_streamer_state.Enable(enabled);
-  static auto next=streamer::Clock::time_point{};
-  if (!enabled) {
-    // Disable/blank public state immediately. A slow local browser client
-    // must never delay the game thread during the bounded socket shutdown.
-    g_streamer_browser.RequestStop();
-    next={};
-    return;
-  }
-  const auto now=streamer::Clock::now();
-  if (!g_streamer_browser.Listening() && now>=next) {
-    next=now+std::chrono::seconds(3);
-    if (!g_streamer_browser.Start()) REXLOG_WARN("UNO OBS browser source could not bind to the local port");
-  }
-}
-void ObserveStreamerMatch(uno::native015::Runtime& kernel,uint64_t key) {
-  if (!g_streamer_state.Enabled()) return;
-  static auto last=streamer::Clock::time_point{};
-  static uint64_t previous=0;
-  if ((key>>32)!=kMatchVtable || rexglue_guide::IsOpen()) {
-    if (previous) g_streamer_state.Clear();
-    previous=0;
-    return;
-  }
-  const auto now=streamer::Clock::now();
-  if (previous==key && now-last<std::chrono::milliseconds(125)) return;
-  if (previous!=key) g_streamer_state.Clear();
-  previous=key;
-  last=now;
-  uno::native015::Memory memory_storage(kernel); auto* memory = &memory_storage;
-  const auto word=[&](uint32_t a)->std::optional<uint32_t> {
-    if (!a || a>UINT32_MAX-3 || a%4) return {};
-    if (!memory->Readable(a,4)) return {};
-    return rex::memory::load_and_swap<uint32_t>(memory->TranslateVirtual(a));
-  };
-  const auto fail=[&] {g_streamer_state.Clear();};
-  const auto board=word(kMatchBoard);
-  if (!board || !*board || *board>UINT32_MAX-1592) return fail();
-  const auto mode=word(*board+1588);
-  const auto model=mode ? word(*mode) : std::nullopt;
-  if (!model || !*model || *model>UINT32_MAX-68 || word(*model)!=0x92061C78)
-    return fail();
-  const auto seats=word(*model+60);
-  if (!seats || *seats<2 || *seats>4) return fail();
-  streamer::MatchSnapshot snapshot{.seats=*seats};
-  // Same active player and ordinary turn state used by ObserveUnoTimedTurn.
-  if (word(*model+8)==2) {
-    const auto turn=word(*model+64);
-    if (turn && *turn<*seats) snapshot.turn_seat=*turn;
-    // Skip during Wild choice and rendering transitions. Never read a hand.
-    const auto flash=word(*board+8);
-    if (flash && *flash && word(*flash)) {
-      FlashProperties properties(kernel,*flash);
-      if (properties && properties.Read("_root.ColorSelector.Active")!="true")
-        snapshot.color=PublicDiscardColor(properties.Read("_root.DiscardPile.NewDiscardValue"));
-    }
-  }
-  // Official cumulative score in the roster used by TU5's native summary.
-  constexpr uint32_t roster=0x92431CEC;
-  const auto begin=word(roster+52),end=word(roster+56);
-  if (begin && *begin && end && *end>=*begin && *end-*begin==*seats*4) {
-    for(uint32_t i=0;i<*seats;++i) {
-      const auto player=word(*begin+i*4);
-      if (player && *player && *player<=UINT32_MAX-63) {
-        if (const auto points=word(*player+60);points && *points<=999999) snapshot.scores[i]=*points;
-      }
-    }
-  }
-  g_streamer_state.Publish(snapshot,now);
-}
 
 
 
@@ -3734,7 +3644,15 @@ void DrawChallengeStack(const ImGuiViewport& viewport, ImVec2 edge, float width,
     const float pad_y = 4 * scale;
     const float wrap = width - 2 * pad_x;
     if (wrap > 0) {
-      const auto shown = guide_lang::Trs(notice.text);
+      std::string shown;  // translated a line at a time: the item name sits under its heading
+      for (size_t at = 0;;) {
+        const size_t next = notice.text.find('\n', at);
+        const auto line = std::string_view(notice.text).substr(at, next == std::string::npos ? next : next - at);
+        if (!line.empty()) shown += guide_lang::Trs(line);
+        if (next == std::string::npos) break;
+        shown += '\n';
+        at = next + 1;
+      }
       const auto text = font->CalcTextSizeA(size, FLT_MAX, wrap, shown.c_str());
       const ImVec2 start{edge.x - text.x - 2 * pad_x, edge.y - text.y - 2 * pad_y};
       if (start.y >= viewport.WorkPos.y) {
@@ -4496,15 +4414,21 @@ void DrawNameplate(ImDrawList& layers, ImVec2 tile, float scale, std::string_vie
   if (tag.empty() || (!force && !gold && !style.nameplate)) return;
   auto* draw = &layers;
   auto* font = rexglue_guide::ui::Semibold();
-  const float size = 15 * scale;
-  const auto text = rexglue_guide::ui::Measure(font, size, tag);
+  float size = 15 * scale;
+  auto text = rexglue_guide::ui::Measure(font, size, tag);
   const float center = tile.x + 37.5f * scale;
   const auto nameplate = style.nameplate;
   constexpr auto seasonal_start = rexglue_guide::net::kUnoNameplatePrestige.size();
   const bool seasonal = nameplate >= seasonal_start;
   const float name_gutter = seasonal ? 24 * scale : 7 * scale;
+  // The longest names get smaller letters, not a plate that reaches over the cards.
+  const float widest = 68 * scale;
+  if (text.x / 2 + name_gutter > widest) {
+    size *= std::max(.6f, (widest - name_gutter) / (text.x / 2));
+    text = rexglue_guide::ui::Measure(font, size, tag);
+  }
   const float half = std::max({43 * scale, original_width * scale / 2 + 4 * scale,
-                              text.x * 0.65f + 16 * scale, text.x / 2 + name_gutter});
+                              std::min(widest, text.x * 0.65f + 16 * scale), text.x / 2 + name_gutter});
   constexpr std::array backgrounds{
       IM_COL32(150, 186, 238, 255), IM_COL32(245, 158, 166, 255), IM_COL32(147, 217, 176, 255),
       IM_COL32(192, 173, 238, 255), IM_COL32(243, 192, 111, 255), IM_COL32(156, 227, 239, 255),
@@ -5112,7 +5036,6 @@ void ObserveMenuScene() {
   if (!kernel || kernel->GetTitleID() != 0x584107F3) {
     uno::menu015::lobby_controls.store(false);
     g_pointer_scene.store(0, std::memory_order_relaxed);
-    g_streamer_state.Clear();
     g_display_scene.store(0, std::memory_order_relaxed);
 #if defined(UNO_HAS_DISCORD_SOCIAL_SDK)
     g_discord_activity.store(discord::PackActivity(discord::Scene::unknown),std::memory_order_relaxed);
@@ -5289,7 +5212,6 @@ void ObserveMenuScene() {
 #endif
   ApplyMenuPointer(*kernel, scene_key);
   ApplyMatchPointer(*kernel, scene_key);
-  ObserveStreamerMatch(*kernel, scene_key);
   ObserveMatchPrompts(*kernel, scene_key);
 }
 
@@ -5332,7 +5254,7 @@ static void UpdateUnoDiscordPresence() {
   if(!g_discord_android_ready.Ready()){UnoDiscordPresence().Stop();return;}
 #endif
   const auto activity=g_discord_activity.load(std::memory_order_relaxed);
-  UnoDiscordPresence().Tick((uno::menu015::Text("uno_discord_presence")=="true") && !(uno::menu015::Text("uno_streamer_mode")=="true"),
+  UnoDiscordPresence().Tick((uno::menu015::Text("uno_discord_presence")=="true"),
     discord::ActivityScene(activity),rex::platform::GetExecutableFolder(),discord::Clock::now(),discord::ActivityRound(activity));
 }
 namespace {
@@ -5500,8 +5422,6 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     if(change->mono_audio&&editable("apu.sdl.mono"))(void)uno::menu015::Set("apu.sdl.mono",*change->mono_audio?"true":"false");
     if (change->streamer_mode && editable("uno_streamer_mode"))
       (void)uno::menu015::Set("uno_streamer_mode", (*change->streamer_mode)?"true":"false");
-    if (change->obs_overlay && editable("uno_obs_overlay"))
-      (void)uno::menu015::Set("uno_obs_overlay", (*change->obs_overlay)?"true":"false");
     if (change->show_cosmetics && editable("uno_show_cosmetics"))
       SetCosmeticsVisible(*change->show_cosmetics);
     if (change->show_fps && editable("uno_show_fps"))
@@ -5522,14 +5442,6 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
       (void)uno::menu015::Set("hid.left_stick_deadzone",std::to_string(value/100.0));previous_deadzone_percent_=value;
     }
   }
-#if defined(UNO_ANDROID_PORT)
-  // Streamer Mode protects private Guide/UI data on Android independently.
-  // The desktop browser-source endpoint is not exposed on phones/headsets,
-  // including when an imported desktop settings file enables the flag.
-  UpdateStreamerBrowser(false);
-#else
-  UpdateStreamerBrowser((uno::menu015::Text("uno_streamer_mode")=="true") && (uno::menu015::Text("uno_obs_overlay")=="true"));
-#endif
   PublishAvatarVisibility((uno::menu015::Text("uno_show_other_avatars")=="true"));
   prompt_textures_.EndFrame();
   rl_ach_frame();
@@ -5661,67 +5573,6 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   if(uno::wii::runtime::Enabled())uno::wii::runtime::BeforeRender();
   if(!guide_open)uno::steam015::Frame(io,recomp::steam_pad::Surface::native_menu,
       reinterpret_cast<uintptr_t>(REX_RUNTIME()),scene,display_scene,0,ui_.IsFocused(),scene!=0&&!popup&&!io.WantCaptureMouse);
-  if ((uno::menu015::Text("uno_streamer_mode")=="true") &&
-      (display_scene==kGameLobbyVtable || display_scene==kGameListVtable ||
-       display_scene==kGameConnectVtable || display_scene==kQuickMatchVtable ||
-       display_scene==kGameFilterVtable)) {
-    // Mask the entire guest surface, not individual guessed metadata controls.
-    // Background ImGui draw lists are still foreground of the guest image, and
-    // allow the manually opened Guide to remain visible above this mask.
-    auto* mask=ImGui::GetBackgroundDrawList();
-    const ImVec2 end{viewport->Pos.x+viewport->Size.x,viewport->Pos.y+viewport->Size.y};
-    mask->AddRectFilled(viewport->Pos,end,IM_COL32(17,21,37,255));
-    auto* mask_font=guide_lang::Current()==0?ImGui::GetFont():rexglue_guide::ui::Semibold();
-    const float mask_size=ImGui::GetFontSize();
-    const auto mask_text=[&](const char* value){return mask_font->CalcTextSizeA(mask_size,FLT_MAX,0,value);};
-    const auto translated_hidden=guide_lang::Trs("Streamer Mode: online lobby details hidden");
-    const char* hidden=translated_hidden.c_str();
-    const auto size=mask_text(hidden);
-    guide_lang::AddText(*mask, mask_font,mask_size,{viewport->Pos.x+(viewport->Size.x-size.x)*0.5f,
-                   viewport->Pos.y+(viewport->Size.y-size.y)*0.5f},IM_COL32_WHITE,hidden);
-    const auto translated_hint=guide_lang::Trs("To browse or edit the lobby, turn off Streamer Mode in Game Settings.");
-    const char* hint=translated_hint.c_str();
-    const auto hint_size=mask_text(hint);
-    guide_lang::AddText(*mask, mask_font,mask_size,{viewport->Pos.x+(viewport->Size.x-hint_size.x)*0.5f,
-                   viewport->Pos.y+viewport->Size.y*0.54f},IM_COL32(177,195,214,255),hint);
-#if defined(UNO_ANDROID_PORT)
-    // The privacy mask stays in place; these two public controls let a player
-    // reach Game Settings to turn Streamer Mode off without exposing the lobby.
-    if(draw_android_touch_controls(nullptr))return;
-#endif
-    if (!guide_open && scene) {
-      std::lock_guard lock(g_native_prompt_mutex);
-      const bool same=g_native_prompts.scene==uint32_t(scene) &&
-                      g_native_prompts.vtable==display_scene;
-      const auto button=[&](size_t idx,const char* title,float side) {
-        if (!same || idx>=g_native_prompts.handles.size() || !g_native_prompts.handles[idx] ||
-            !g_native_prompts.positions[idx]) return;
-        const auto translated_button=guide_lang::Trs(title);
-        const ImVec2 size=mask_text(translated_button.c_str());
-        const ImVec2 center{viewport->Pos.x+viewport->Size.x*side,
-                            viewport->Pos.y+viewport->Size.y*0.65f};
-        const ImVec2 lo{center.x-0.5f*size.x-22,center.y-0.5f*size.y-9};
-        const ImVec2 hi{center.x+0.5f*size.x+22,center.y+0.5f*size.y+9};
-        const bool hot=ImGui::IsMousePosValid() && !io.WantCaptureMouse &&
-          io.MousePos.x>=lo.x && io.MousePos.x<=hi.x && io.MousePos.y>=lo.y && io.MousePos.y<=hi.y;
-        mask->AddRectFilled(lo,hi,hot?IM_COL32(53,103,147,255):IM_COL32(40,66,95,255),8);
-        guide_lang::AddText(*mask, mask_font,mask_size,{center.x-size.x*0.5f,center.y-size.y*0.5f},IM_COL32_WHITE,translated_button.c_str());
-        if(hot && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
-#if defined(UNO_ANDROID_PORT)
-          if (io.MouseSource != ImGuiMouseSource_TouchScreen || uno::android_ui::TouchControlsEnabled()) {
-            // Existing native-prompt lock already owns the tap queue.
-            g_native_pointer_tap={scene,idx};
-          }
-#else
-          g_native_pointer_tap={scene,idx};
-#endif
-        }
-      };
-      button(1,"Back",display_scene==kGameLobbyVtable?0.4f:0.5f);
-      if (display_scene==kGameLobbyVtable) button(5,"Start Match",0.6f);
-    }
-    return;  // Never queue clicks for invisible guest widgets.
-  }
 
   PublishHandLight(scene, display_scene, guide_open,ui_.IsFocused());
   if (layout == &kMainMenuLayout && !guide_open) {

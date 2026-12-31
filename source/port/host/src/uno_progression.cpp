@@ -688,35 +688,35 @@ void Record(Event event, int64_t challenge_day = 0, unsigned reward_id = 0,
     const auto title = rank.prestige == kMasterPrestige ? std::string("Master Prestige")
                                                         : "Prestige " + std::to_string(rank.prestige);
     g_notices.push_back({"Congratulations, you've reached " + title + "!",
-                         "\n\n" + std::string(PrestigeBadgeName(rank.prestige)) + " badge earned!"});
-    add(std::string(PrestigeBadgeName(rank.prestige)) + " frame unlocked");
+                         "\n\nNew badge unlocked!\n" + std::string(PrestigeBadgeName(rank.prestige))});
+    add("New frame unlocked!\n" + std::string(PrestigeBadgeName(rank.prestige)));
   } else if (rank.level > previous_rank.level) {
     g_notices.push_back({"Level up! Level " + std::to_string(rank.level), {}});
   }
   if (new_reward) {
     if (const auto* reward = FindChallengeReward(reward_id)) {
-      add(std::string(reward->name) + (reward->badge ? " badge earned!" : " frame unlocked"));
+      add(std::string(reward->badge ? "New badge unlocked!\n" : "New frame unlocked!\n") + std::string(reward->name));
     }
   }
   const auto challenges = g_progress.legacy_challenges;
-  if (!previous_challenges && challenges > 0) add("Unlocked Wild Hand badge");
+  if (!previous_challenges && challenges > 0) add("New badge unlocked!\nWild Hand");
   if (previous_challenges < kNightShiftChallenges && challenges >= kNightShiftChallenges) {
-    add("Unlocked Night Shift frame");
+    add("New frame unlocked!\nNight Shift");
   }
-  if (old_streak < 5 && g_progress.longest_streak >= 5) add("Reverse Rally badge earned!");
-  if (old_streak < 10 && g_progress.longest_streak >= 10) add("Daily Double badge earned!");
-  if (old_streak < 30 && g_progress.longest_streak >= 30) add("Deck Devotee badge earned!");
-  if (old_streak < 7 && g_progress.longest_streak >= 7) add("Unlocked Seven-Card Streak frame");
-  if (previous_rank.HighestLevel() < 10 && rank.HighestLevel() >= 10) add("Unlocked Golden Draw frame");
-  if (previous_rank.HighestLevel() < 25 && rank.HighestLevel() >= 25) add("Unlocked Ruby Reverse frame");
-  if (previous_rank.HighestLevel() < 50 && rank.HighestLevel() >= 50) add("Unlocked Diamond Wild frame");
-  if (previous_rank.HighestLevel() < 100 && rank.HighestLevel() == 100) add("Unlocked Last Card Legend frame");
-  if (!was_founder && g_progress.founder) add("Unlocked First Deal Founder set");
+  if (old_streak < 5 && g_progress.longest_streak >= 5) add("New badge unlocked!\nReverse Rally");
+  if (old_streak < 10 && g_progress.longest_streak >= 10) add("New badge unlocked!\nDaily Double");
+  if (old_streak < 30 && g_progress.longest_streak >= 30) add("New badge unlocked!\nDeck Devotee");
+  if (old_streak < 7 && g_progress.longest_streak >= 7) add("New frame unlocked!\nSeven-Card Streak");
+  if (previous_rank.HighestLevel() < 10 && rank.HighestLevel() >= 10) add("New frame unlocked!\nGolden Draw");
+  if (previous_rank.HighestLevel() < 25 && rank.HighestLevel() >= 25) add("New frame unlocked!\nRuby Reverse");
+  if (previous_rank.HighestLevel() < 50 && rank.HighestLevel() >= 50) add("New frame unlocked!\nDiamond Wild");
+  if (previous_rank.HighestLevel() < 100 && rank.HighestLevel() == 100) add("New frame unlocked!\nLast Card Legend");
+  if (!was_founder && g_progress.founder) add("New cosmetic unlocked!\nFirst Deal Founder set");
   const auto new_holidays = g_progress.holidays & ~old_holidays;
   for (unsigned i = 0; i < kHolidayRewards.size(); ++i) {
     if (!(new_holidays & (1u << i))) continue;
-    add(std::string(kHolidayRewards[i].badge) + " badge earned!");
-    add(std::string(kHolidayRewards[i].frame) + " frame unlocked");
+    add("New badge unlocked!\n" + std::string(kHolidayRewards[i].badge));
+    add("New frame unlocked!\n" + std::string(kHolidayRewards[i].frame));
   }
 }
 
@@ -827,7 +827,7 @@ bool RecordSeasonResult(uint64_t xuid, std::optional<bool> won) {
   if (!Append(Event::kSeasonResult, now, key, result)) return false;
   Apply(Event::kSeasonResult, key, result);
   if (g_progress.seasonal_progress[key] == rule.target) {
-    g_notices.push_back({{}, std::string(rule.reward) + " nameplate unlocked"});
+    g_notices.push_back({{}, "New nameplate unlocked!\n" + std::string(rule.reward)});
   }
   return true;
 }
@@ -1090,7 +1090,7 @@ void RecordAchievementCompletion() {
   SelectJournal(profile.signed_in ? profile.xuid : 0);
   if (!g_progress.all_achievements && Append(Event::kAchievementCompletion, now, 1)) {
     Apply(Event::kAchievementCompletion, 1);
-    g_notices.push_back({{}, "Full Deck Trophy badge earned!"});
+    g_notices.push_back({{}, "New badge unlocked!\nFull Deck Trophy"});
   }
 }
 void RecordProgressionChallenge(int64_t day, unsigned reward_id, ProgressionOwner owner) {

@@ -35,7 +35,6 @@ struct LiveSettingsUpdate {
   std::optional<bool> show_fps;
   std::optional<bool> card_counter;
   std::optional<bool> streamer_mode;
-  std::optional<bool> obs_overlay;
   std::optional<bool> discord_presence;
   std::optional<int> hdr_paper_white, hdr_black_millinits, deadzone_percent;
   std::optional<bool> mono_audio;
@@ -122,14 +121,13 @@ class LiveSettingsFile {
           changed("uno_show_fps", last_saved_.show_fps),
           changed("uno_card_counter", last_saved_.card_counter),
           changed("uno_streamer_mode", last_saved_.streamer_mode),
-          changed("uno_obs_overlay", last_saved_.obs_overlay),
           changed("uno_discord_presence", last_saved_.discord_presence),
           integer("gpu.d3d12.hdr_brightness",last_saved_.hdr_paper_white,80,500),
           integer("gpu.d3d12.hdr_black_millinits",last_saved_.hdr_black_millinits,0,1000),
           integer("uno.controller_deadzone_percent",last_saved_.deadzone_percent,0,99),
           boolean("apu.sdl.mono",last_saved_.mono_audio),
       };
-      if (!update.show_cosmetics && !update.show_other_avatars && !update.show_fps && !update.card_counter && !update.streamer_mode && !update.obs_overlay && !update.discord_presence && !update.hdr_paper_white && !update.hdr_black_millinits && !update.mono_audio && !update.deadzone_percent)
+      if (!update.show_cosmetics && !update.show_other_avatars && !update.show_fps && !update.card_counter && !update.streamer_mode && !update.discord_presence && !update.hdr_paper_white && !update.hdr_black_millinits && !update.mono_audio && !update.deadzone_percent)
         return std::nullopt;
       return update;
     } catch (const toml::parse_error&) {

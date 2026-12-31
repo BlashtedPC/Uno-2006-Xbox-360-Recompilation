@@ -554,7 +554,7 @@
     },
     {
       "id": "streamer_mode",
-      "label": "Streamer Mode",
+      "label": "Hide Notifications",
       "group": "Privacy",
       "help": "Hide online lobby details and RexLiveless pop-ups. Applies live.",
       "choices": [
@@ -743,7 +743,7 @@
       "defaults": {
         "uno/discord_presence": "true"
       },
-      "help": "Uses the title-specific Discord client where configured; respects Streamer Mode."
+      "help": "Uses the title-specific Discord client where configured."
     }
   ],
   "config": [

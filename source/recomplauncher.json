@@ -1424,7 +1424,8 @@
     },
     {
       "id": "streamer_mode",
-      "label": "Streamer Mode",
+      "label": "Hide Notifications",
+      "help": "Hides message, invite and friend request pop-ups.",
       "group": "Privacy",
       "choices": [
         {
@@ -1442,28 +1443,6 @@
       ],
       "defaults": {
         "uno/streamer_mode": "false"
-      }
-    },
-    {
-      "id": "obs_overlay",
-      "label": "Local OBS Overlay",
-      "group": "Privacy",
-      "choices": [
-        {
-          "label": "Off",
-          "set": {
-            "uno/obs_overlay": "false"
-          }
-        },
-        {
-          "label": "On",
-          "set": {
-            "uno/obs_overlay": "true"
-          }
-        }
-      ],
-      "defaults": {
-        "uno/obs_overlay": "false"
       }
     },
     {
@@ -1487,7 +1466,7 @@
       "defaults": {
         "uno/discord_presence": "true"
       },
-      "help": "Uses the title-specific Discord client where configured; respects Streamer Mode."
+      "help": "Uses the title-specific Discord client where configured."
     },
     {
       "id": "vr_screen",
@@ -1633,7 +1612,6 @@
         "uno/push_to_talk_key": "\"T\"",
         "hid/keybind_back": "\"Tab\"",
         "uno/streamer_mode": "false",
-        "uno/obs_overlay": "false",
         "uno/discord_presence": "true",
         "uno/vr_enabled": "false",
         "uno/vr_input_mode": "\"controller\"",

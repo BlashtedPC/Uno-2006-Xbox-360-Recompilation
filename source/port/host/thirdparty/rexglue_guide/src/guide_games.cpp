@@ -394,7 +394,7 @@ void GuideDialog::UpdateAchievementOwner() {
 }
 
 bool GuideDialog::OpenAchievementToast(int player, int controller) {
-  if(!popups_ || UnoStreamerPrivacyActive() || player!=0 || toasts_.empty() || screen_==Screen::kSignIn || busy_ || keyboard_.active() || external_keyboard_open_) return false;
+  if(!popups_ || player!=0 || toasts_.empty() || screen_==Screen::kSignIn || busy_ || keyboard_.active() || external_keyboard_open_) return false;
   const auto& t=toasts_.front();
   if(!t.achievement_id || t.t<=0 || t.t>=kToastTime || t.achievement_epoch!=achievement_epoch_.load(std::memory_order_acquire) || (achievement_signed_in_&&!achievement_owner_)) return false;
   auto* runtime=REX_RUNTIME(); if(!runtime || runtime->GetTitleID()!=0x584107F3) return false;

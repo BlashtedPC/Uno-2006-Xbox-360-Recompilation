@@ -67,8 +67,7 @@ class UnoGuideSettings final : public rex::SettingOwner {
  public:
   UnoGuideSettings(): SettingOwner("uno") {}
   REX_SETTING(std::string, guide_key, "Backtick", "Keyboard shortcut for the RexLiveless Guide");
-  REX_SETTING(bool, streamer_mode, false, "Hide private RexLiveless details and pop-ups" );
-  REX_SETTING(bool, obs_overlay, false, "Enable public-only OBS overlay while Streamer Mode is on" );
+  REX_SETTING(bool, streamer_mode, false, "Hide message, invite and friend request pop-ups" );
 };
 UnoGuideSettings guide_settings;
 std::string NormalizeKey(std::string_view token) {

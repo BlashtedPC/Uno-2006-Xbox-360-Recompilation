@@ -50,7 +50,7 @@ inline std::string ScalarText(const toml::node& value) {
     };
     constexpr std::pair<std::string_view,std::string_view> keys[]{
       {"bind_guide","uno.guide_key"},{"uno_show_cosmetics","uno.show_cosmetics"},{"uno_show_other_avatars","uno.show_other_avatars"},
-      {"uno_card_counter","uno.card_counter"},{"uno_gamecube_enabled","uno.gamecube_enabled"},{"uno_wii_enabled","uno.wii_enabled"},{"uno_show_fps","uno.show_fps"},{"uno_streamer_mode","uno.streamer_mode"},{"uno_obs_overlay","uno.obs_overlay"},
+      {"uno_card_counter","uno.card_counter"},{"uno_gamecube_enabled","uno.gamecube_enabled"},{"uno_wii_enabled","uno.wii_enabled"},{"uno_show_fps","uno.show_fps"},{"uno_streamer_mode","uno.streamer_mode"},
       {"uno_discord_presence","uno.discord_presence"},{"uno_hide_remote_video","uno.hide_remote_video"},{"uno_video_chat","uno.video_chat"},
       {"uno_video_friends_only","uno.video_friends_only"},{"uno_card_lightbar","uno.card_lightbar"},{"uno_lobby_start_key","uno.lobby_start_key"},
       {"uno_push_to_talk_key","uno.push_to_talk_key"},{"uno_voice_chat","uno.voice_chat"},
