@@ -80,7 +80,7 @@ public:
         return name;
     }
 
-    explicit StfsReader(const fs::path& package) {
+    explicit StfsReader(const fs::path& package, bool verbose = true) {
         std::ifstream in(package, std::ios::binary | std::ios::ate);
         if (!in) throw std::runtime_error("Cannot open package.");
 
@@ -108,7 +108,7 @@ public:
         if (header_size > data.size())
             throw std::runtime_error("Header size exceeds package length.");
 
-        std::cout << "Signature: " << magic << "\n"
+        if (verbose) std::cout << "Signature: " << magic << "\n"
                   << "Header size: 0x" << std::hex << header_size << std::dec << "\n"
                   << "Hash-table blocks per level: " << blocks_per_hash_table << "\n";
     }
@@ -119,6 +119,18 @@ public:
 
     bool IsTitleUpdatePackage(uint32_t title_id) const {
         return Be32(At(0x344, 4)) == 0x000B0000 && Be32(At(0x360, 4)) == title_id;
+    }
+
+    // Say what was picked instead, so the player knows which file to change.
+    std::string TitleUpdateProblem(uint32_t title_id) const {
+        const std::string ask = " Select the UNO Title Update 5 package for the update input.";
+        if (Be32(At(0x360, 4)) != title_id)
+            return "The file chosen as the update belongs to another game." + ask;
+        switch (Be32(At(0x344, 4))) {
+            case 0x000D0000: return "The file chosen as the update is the UNO game itself." + ask;
+            case 0x00000002: return "The file chosen as the update is UNO downloadable content." + ask;
+            default: return "The file chosen as the update is not a title update." + ask;
+        }
     }
 
     std::string_view PackageBytes() const {

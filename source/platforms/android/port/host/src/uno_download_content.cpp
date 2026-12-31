@@ -22,6 +22,7 @@
 #include <rexglue_guide/guide.h>
 
 #include "uno_deck_payload.h"
+#include "uno_custom_music.h"
 #include "uno_stfs.h"
 #include "../thirdparty/rexglue_guide/src/live_sessions.h"
 
@@ -201,6 +202,7 @@ void StageDeck(const fs::path& package, const fs::path& source,
     marker.close();
     if (!marker) throw std::runtime_error("Could not mark the installed deck.");
     for (const auto& [input, name] : payload) fs::copy_file(input, package / name);
+    if (CardShapesOn()) AddCardShapes(source / deck.swf, package / deck.swf);
     rex::kernel::XCONTENT_AGGREGATE_DATA data{};
     data.device_id = 1;
     data.xuid = 0;

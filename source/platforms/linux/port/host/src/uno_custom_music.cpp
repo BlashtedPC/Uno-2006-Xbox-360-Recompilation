@@ -24,6 +24,7 @@
 #include <rex/ppc/hook.h>
 #include <rex/string/text.h>
 #include "uno_native_access015.h"
+#include "uno_card_shapes.h"
 #include <rexglue_guide/guide.h>
 
 #include "../thirdparty/rexglue_guide/src/guest.h"
@@ -513,6 +514,85 @@ void InstallQuietMenuAnimation(rex::kernel::TitleRuntime& runtime) {
 
 // "Skip Intro Videos": the logos are one timed animation, so a cached copy of it
 // jumps straight to its last frames. The player's own file is only read.
+// Card Shapes: the table movie with a symbol per card colour, laid over the
+// game's own file, which is left as it is.
+namespace {
+constexpr char kShapesMount[] = "\\Device\\UnoCardShapes";
+constexpr char kShapesMovie[] = "\\UnoClassic_Xenon.swf";
+constexpr char kShapesTarget[] = "\\Device\\Harddisk0\\Partition1\\UnoClassic_Xenon.swf";
+rex::kernel::TitleRuntime* g_shapes_runtime = nullptr;
+bool g_shapes_ready = false, g_shapes_linked = false;
+}  // namespace
+
+bool AddCardShapes(const fs::path& from, const fs::path& to) {
+  constexpr size_t kHeader = 8, kLimit = 8 * 1024 * 1024;
+  std::error_code ec;
+  const auto length = fs::file_size(from, ec);
+  if (ec || length <= kHeader || length > kLimit) return false;
+  std::string movie(static_cast<size_t>(length), '\0');
+  if (!std::ifstream(from, std::ios::binary).read(movie.data(), movie.size())) return false;
+  if (movie.starts_with("CWS")) {
+    size_t size = 0;
+    for (int i = 0; i < 4; ++i) size |= static_cast<size_t>(static_cast<uint8_t>(movie[4 + i])) << (8 * i);
+    if (size <= kHeader || size > kLimit) return false;
+    // This title's header can understate the unpacked size by a few bytes.
+    std::string inflated;
+    for (size_t extra = 0; extra <= 64 && inflated.empty(); ++extra) {
+      std::string attempt(size + extra, '\0');
+      movie.copy(attempt.data(), kHeader);
+      if (rexglue_guide::image::InflateZlib(std::span<const char>(movie).subspan(kHeader),
+                                            std::span<char>(attempt).subspan(kHeader)))
+        inflated = std::move(attempt);
+    }
+    if (inflated.empty()) return false;
+    inflated[0] = 'F';
+    movie = std::move(inflated);
+  }
+  if (!card_shapes::Add(movie)) return false;
+  std::ofstream output(to, std::ios::binary | std::ios::trunc);
+  output.write(movie.data(), movie.size());
+  output.close();
+  return static_cast<bool>(output);
+}
+
+bool CardShapesOn() {
+  const auto setting = REX_SETTINGS().Find("uno.card_shapes");
+  return setting && setting.value()->GetText() == "true";
+}
+
+void InstallCardShapes(rex::kernel::TitleRuntime& runtime) {
+  const auto cache_setting = REX_SETTINGS().Find("app.cache_root");
+  if (!cache_setting || cache_setting.value()->GetText().empty()) return;
+  const auto cache = rex::string::to_path(cache_setting.value()->GetText()) / "card-shapes";
+  std::error_code ec;
+  fs::create_directories(cache, ec);
+  if (ec) return;
+  const auto name = std::string_view(kShapesMovie).substr(1);
+  if (!AddCardShapes(runtime.GetTitlePaths().game_root.Get() / name, cache / name)) {
+    REXSYS_WARN("UNO: card shapes could not be prepared");
+    return;
+  }
+  if (!runtime.GetFileSystem().Mount({.path = kShapesMount, .type = rex::filesystem::ProviderType::kHostDirectory,
+                                      .source = cache})) return;
+  g_shapes_runtime = &runtime;
+  g_shapes_ready = true;
+  SyncCardShapes();
+}
+
+// Follows the setting; the game reads the movie again when it next loads a table.
+void SyncCardShapes() {
+  if (!g_shapes_ready) return;
+  const bool on = CardShapesOn();
+  if (on == g_shapes_linked) return;
+  auto& vfs = g_shapes_runtime->GetFileSystem();
+  if (on) {
+    g_shapes_linked = static_cast<bool>(vfs.Link(kShapesTarget, std::string(kShapesMount) + kShapesMovie));
+  } else {
+    g_shapes_linked = !vfs.Unlink(kShapesTarget);
+  }
+  REXSYS_INFO("UNO: card shapes {}", g_shapes_linked ? "on" : "off");
+}
+
 void InstallIntroSkip(rex::kernel::TitleRuntime& runtime) {
   const auto setting = REX_SETTINGS().Find("uno.skip_intro");
   if (!setting || setting.value()->GetText() != "true") return;

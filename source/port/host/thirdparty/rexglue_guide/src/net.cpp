@@ -359,6 +359,9 @@ uint32_t TokenFor(const XnAddr& addr, const Kid& kid) {
       observed_ports = peer.observed_ports;
     }
   }
+  // SendDatagram takes an address ending in 255 for a broadcast: never hand one
+  // out, or that peer's packets would only go to the local network.
+  if ((g_next_token & 0xFFu) == 0xFFu) ++g_next_token;
   const uint32_t token = g_next_token++;
   g_peers[token] = {addr, kid, observed_ip, observed_ports};
   return token;

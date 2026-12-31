@@ -25,6 +25,13 @@ namespace fs = std::filesystem;
 
 namespace {
 
+// path::string() throws when the Windows code page cannot represent a character
+// in the path. Messages must never fail that way, so print paths as UTF-8.
+std::string Text(const fs::path& path) {
+  const auto text = path.u8string();
+  return std::string(text.begin(), text.end());
+}
+
 std::wstring Argument(int argc, wchar_t** argv, const std::wstring& name) {
   const std::wstring prefix = L"--" + name + L"=";
   for (int i = 1; i < argc; ++i) {
@@ -152,8 +159,9 @@ std::optional<std::string> Sha256(const fs::path& path) {
 // A newer tools package can retain the same version string and runtime
 // filenames while changing the authored title source. The publisher-pinned
 // host ABI inventory identifies the exact inputs used for a local build.
-std::optional<std::string> BundleIdentity() {
-  const auto inventory=ToolFolder()/"tools"/"host-abi.json";
+// `tools` is the bundle that built the install: a staged update has its own.
+std::optional<std::string> BundleIdentity(const fs::path& tools=ToolFolder()) {
+  const auto inventory=tools/"tools"/"host-abi.json";
   std::error_code ec;
   if(!SafeRegularFile(inventory)||fs::file_size(inventory,ec)>1024*1024||ec)return {};
   return Sha256(inventory);
@@ -168,8 +176,8 @@ fs::path BundleMarker(const fs::path& path,const std::string& identity) {
   if(native.starts_with(LR"(\\)")) return fs::path(LR"(\\?\UNC\)"+native.substr(2));
   return fs::path(LR"(\\?\)"+native);
 }
-std::string BundleMarkerError(const fs::path& path) {
-  const auto identity=BundleIdentity();
+std::string BundleMarkerError(const fs::path& path,const fs::path& tools) {
+  const auto identity=BundleIdentity(tools);
   if(!identity)return "UNO tools manifest is missing or damaged; extract the complete release";
   const auto marker=BundleMarker(path,*identity);
   std::error_code ec;
@@ -207,16 +215,16 @@ std::string InstallReceiptError(const fs::path& root,bool verify_hashes) {
     return "install-integrity.sha256 (incomplete inventory)";
   return {};
 }
-std::string ReadyError(const fs::path& path,bool verify_hashes=false) {
+std::string ReadyError(const fs::path& path,bool verify_hashes=false,const fs::path& tools=ToolFolder()) {
   if(!RecognizedMarker(path))return "install-ready.txt (missing or invalid UNO 2.0 marker)";
   for(const auto* file : kInstallFiles) {
     std::error_code ec;const auto full=path/file;
     if(!fs::is_regular_file(full,ec)||ec||fs::file_size(full,ec)==0||ec)return file;
   }
-  if(const auto problem=BundleMarkerError(path);!problem.empty())return problem;
+  if(const auto problem=BundleMarkerError(path,tools);!problem.empty())return problem;
   return InstallReceiptError(path,verify_hashes);
 }
-bool Ready(const fs::path& path,bool verify_hashes=false){return ReadyError(path,verify_hashes).empty();}
+bool Ready(const fs::path& path,bool verify_hashes=false,const fs::path& tools=ToolFolder()){return ReadyError(path,verify_hashes,tools).empty();}
 bool Repairable(const fs::path& path,bool launcher_setup,bool explicit_repair) {
   const DWORD attr=GetFileAttributesW(path.c_str());
   if(attr==INVALID_FILE_ATTRIBUTES || !(attr&FILE_ATTRIBUTE_DIRECTORY) || (attr&FILE_ATTRIBUTE_REPARSE_POINT))return false;
@@ -235,7 +243,7 @@ bool CopyFolder(const fs::path& source, const fs::path& destination,
     if (ec) break;
     const auto target = destination / relative;
     if (fs::is_symlink(status)) {
-      error = "Symbolic links are not accepted: " + it->path().string();
+      error = "Symbolic links are not accepted: " + Text(it->path());
       return false;
     }
     if (fs::is_directory(status)) {
@@ -244,7 +252,7 @@ bool CopyFolder(const fs::path& source, const fs::path& destination,
       fs::create_directories(target.parent_path(), ec);
       if (!ec) fs::copy_file(it->path(), target, fs::copy_options::none, ec);
     } else {
-      error = "Unsupported game file: " + it->path().string();
+      error = "Unsupported game file: " + Text(it->path());
       return false;
     }
     if (ec) break;
@@ -261,19 +269,19 @@ bool ExtractOrCopy(const fs::path& input, const fs::path& output,
   std::error_code ec;
   if (fs::is_directory(input, ec) && !ec) return CopyFolder(input, output, error);
   if (!fs::is_regular_file(input, ec) || ec) {
-    error = "Input is not a game folder or STFS package: " + input.string();
+    error = "Input is not a game folder or STFS package: " + Text(input);
     return false;
   }
   try {
     uno_stfs::StfsReader reader(input);
     if (title_update && !reader.IsTitleUpdatePackage(0x584107F3)) {
-      error = "Select the UNO Title Update 5 STFS package for the update input.";
+      error = reader.TitleUpdateProblem(0x584107F3);
       return false;
     }
     const auto entries = reader.ListEntries();
     reader.Extract(entries, output);
   } catch (const std::exception& e) {
-    error = "Could not extract " + input.filename().string() + ": " + e.what();
+    error = "Could not extract " + Text(input.filename()) + ": " + e.what();
     return false;
   }
   return true;
@@ -282,7 +290,7 @@ bool ExtractOrCopy(const fs::path& input, const fs::path& output,
 bool RequireFile(const fs::path& root, const char* name, std::string& error) {
   std::error_code ec;
   if (!fs::is_regular_file(root / name, ec) || ec) {
-    error = "Required file is missing: " + (root / name).string();
+    error = "Required file is missing: " + Text(root / name);
     return false;
   }
   return true;
@@ -364,7 +372,7 @@ std::optional<fs::path> NewerPreparedRelease(const fs::path& root) {
     const auto path = it->path();
     if (!fs::is_regular_file(path / "update-ready.txt", ec) || ec ||
         !fs::is_regular_file(path / "tools/uno_2006_prepare.exe", ec) || ec ||
-        !Ready(path / "prepared")) {
+        !Ready(path / "prepared", false, path / "tools")) {
       ec.clear();
       continue;
     }
@@ -554,7 +562,7 @@ int wmain(int argc, wchar_t** argv) {
       repair_existing=true;
       std::cout << "Repairing recognized UNO installation (" << ReadyError(destination,true) << "). The existing folder and player data are retained until the new build succeeds.\n";
     } else {
-      std::cerr << "Refusing to replace unknown or unrecognized existing install: " << destination.string() << "\n";
+      std::cerr << "Refusing to replace unknown or unrecognized existing install: " << Text(destination) << "\n";
       return 3;
     }
   }
@@ -573,8 +581,8 @@ int wmain(int argc, wchar_t** argv) {
     return 4;
   }
   const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
-  const auto staging = parent / (destination.filename().string() + ".staging-" +
-                                 std::to_string(stamp));
+  const auto staging = parent / (destination.filename().native() + L".staging-" +
+                                 std::to_wstring(stamp));
   if (!fs::create_directory(staging, ec) || ec) {
     std::cerr << "Could not create unique staging directory: " << ec.message() << "\n";
     return 5;
@@ -583,7 +591,14 @@ int wmain(int argc, wchar_t** argv) {
   const auto game_root = staging / "game";
   const auto update_root = staging / "update";
   std::string error;
+  bool build_started = false;
   try {
+    // Check the update first: a wrong file then fails before the game is extracted.
+    if (fs::is_regular_file(content_source)) {
+      const uno_stfs::StfsReader update(content_source, false);
+      if (!update.IsTitleUpdatePackage(0x584107F3))
+        throw std::runtime_error(update.TitleUpdateProblem(0x584107F3));
+    }
     fs::create_directories(game_root);
     fs::create_directories(update_root);
     if (!ExtractOrCopy(game_source, game_root, error) ||
@@ -621,6 +636,7 @@ int wmain(int argc, wchar_t** argv) {
     if (accept_vs_license) build_arguments.emplace_back(L"-AcceptVsLicense");
     if (!launcher_setup && !accept_vs_license && !has_flag(L"--no-tool-install-prompt"))
       build_arguments.emplace_back(L"-PromptForVsLicense");
+    build_started = true;
     const auto result = Run(powershell, build_arguments, tools, true);
     if (result != 0 || !fs::is_regular_file(staging / "bin" / "uno_2006_tu5.exe")) {
       throw std::runtime_error("Local compilation failed. See the build output above.");
@@ -638,7 +654,7 @@ int wmain(int argc, wchar_t** argv) {
     marker << kReadyMarker << '\n';
     marker.close();
     if(const auto missing=ReadyError(staging,true);!missing.empty())throw std::runtime_error("Prepared staging is incomplete: "+missing);
-    const auto backup=parent/(destination.filename().string()+".repair-backup-"+std::to_string(stamp));
+    const auto backup=parent/(destination.filename().native()+L".repair-backup-"+std::to_wstring(stamp));
     if(repair_existing) {
       // Rerun admission immediately before renaming the exact managed sibling.
       if(!Repairable(destination,launcher_setup,explicit_repair)||Ready(destination,true))
@@ -652,18 +668,26 @@ int wmain(int argc, wchar_t** argv) {
       const auto activation_error=ec.message();
       if(repair_existing) {
         std::error_code rollback;fs::rename(backup,destination,rollback);
-        if(rollback)throw std::runtime_error("Activation failed: "+activation_error+". Existing files retained at "+backup.string()+"; could not restore original path: "+rollback.message());
+        if(rollback)throw std::runtime_error("Activation failed: "+activation_error+". Existing files retained at "+Text(backup)+"; could not restore original path: "+rollback.message());
       }
       throw std::runtime_error("Could not activate install: "+activation_error);
     }
-    if(repair_existing)std::cout << "Repair complete. Previous install kept at " << backup.string() << '\n';
+    if(repair_existing)std::cout << "Repair complete. Previous install kept at " << Text(backup) << '\n';
   } catch (const std::exception& e) {
-    std::cerr << "Failed staging retained for diagnostics: " << staging.string() << '\n';
-    std::cerr << "UNO preparation failed: " << e.what() << "\n";
+    // Keep the two output streams in order, so the reason is the last line.
+    std::cout << std::flush;
+    if (build_started) {
+      std::cerr << "Failed staging retained for diagnostics: " << Text(staging) << '\n';
+    } else {
+      // Nothing was compiled: it holds only copies of the player's files.
+      std::error_code cleanup;
+      fs::remove_all(staging, cleanup);
+    }
+    std::cerr << "UNO preparation failed: " << e.what() << std::endl;
     return 6;
   }
 
-  std::cout << "UNO prepared at " << destination.string() << "\n";
+  std::cout << "UNO prepared at " << Text(destination) << "\n";
   return 0;
 }
 

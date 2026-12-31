@@ -387,12 +387,29 @@ bool RecordUnoOnlineWin(uint64_t xuid) {
 
   const std::string name = HexId(xuid, 16);
   const auto path = g_launcher_wins_root / name;
+  const auto backup_path = g_launcher_wins_root / (name + ".bak");
   int32_t wins = 0;
-  if (std::filesystem::exists(path, error)) {
-    std::ifstream saved(path);
-    if (!(saved >> wins) || wins < 0) return false;
+  const bool existing = std::filesystem::exists(path, error);
+  if (error) return false;
+  if (existing) {
+    const auto read = [](const std::filesystem::path& file) {
+      int32_t count = -1;
+      std::ifstream saved(file);
+      return saved >> count && count >= 0 ? count : -1;
+    };
+    wins = read(path);
+    if (wins >= 0) {
+      std::error_code copy_error;  // a missing backup never stops counting
+      std::filesystem::copy_file(path, backup_path, std::filesystem::copy_options::overwrite_existing, copy_error);
+    } else {
+      // An empty or damaged count must not stop this player's wins for good.
+      // The backup is the count before the last win.
+      const auto previous = read(backup_path);
+      wins = previous >= 0 && previous < std::numeric_limits<int32_t>::max() ? previous + 1 : 0;
+      REXSYS_WARN("UNO: the saved online win count was unreadable; continuing from {}", wins);
+    }
   }
-  if (error || wins == std::numeric_limits<int32_t>::max()) return false;
+  if (wins == std::numeric_limits<int32_t>::max()) return false;
 
   // Save the count before publishing it. A subsequent launch continues
   // counting from the last successful write, even when launched directly.
@@ -414,7 +431,9 @@ void AddTotals(json& body, uint64_t me) {
   json ids = json::array();
   for (const json& view : body["views"]) ids.push_back(view["id"]);
   const std::string mine = HexId(me, 16);
-  const json found = Read({{"title_id", body["title_id"]}, {"views", ids}, {"by", "players"},
+  // Straight from the server: Read() looks for UNO players in the first 2000 rows
+  // only, and a player below those would look new and lose their totals.
+  const json found = ReadServer({{"title_id", body["title_id"]}, {"views", ids}, {"by", "players"},
                            {"xuids", json::array({mine})}});
   const bool read = found.is_array() && found.size() == ids.size();
   for (size_t v = 0; v < body["views"].size(); ++v) {

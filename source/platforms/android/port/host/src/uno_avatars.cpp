@@ -221,6 +221,19 @@ void Pick(const ItemPath& filename) {
         DeleteFileW(temp.c_str());
     }
   }
+#else
+  if (RealLocalEntry(state.root, fs::file_type::directory) && filename.size() <= 255) {
+    const auto dest = state.root / ".uno-avatar-selection";
+    const auto temp = state.root / (".uno-avatar-selection-" +
+        std::to_string(Clock::now().time_since_epoch().count()) + ".tmp");
+    const auto text = Utf8(fs::path(filename));
+    std::error_code ec;
+    std::ofstream file(temp, std::ios::binary | std::ios::trunc);
+    file.write(text.data(), static_cast<std::streamsize>(text.size()));
+    file.close();
+    if (file) fs::rename(temp, dest, ec);
+    if (!file || ec) fs::remove(temp, ec);
+  }
 #endif
 }
 }
@@ -274,6 +287,17 @@ void DrawMenu(rexglue_guide::Menu& menu) {
 #if defined(_WIN32)
     if (RealLocalEntry(snapshot.root, fs::file_type::directory))
       ShellExecuteW(nullptr, L"open", snapshot.root.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+#elif !defined(__ANDROID__)
+    if (RealLocalEntry(snapshot.root, fs::file_type::directory)) {
+      std::string url = "file://";
+      constexpr char hex[] = "0123456789ABCDEF";
+      for (const unsigned char c : Utf8(snapshot.root)) {
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
+            c == '/' || c == '-' || c == '_' || c == '.' || c == '~') url += char(c);
+        else { url += '%'; url += hex[c >> 4]; url += hex[c & 15]; }
+      }
+      SDL_OpenURL(url.c_str());
+    }
 #endif
   }
   if (menu.Button("How to Create an Avatar"))

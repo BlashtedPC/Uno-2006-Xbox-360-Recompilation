@@ -24,7 +24,7 @@
 - Take on optional rotating challenges **Friday, Saturday, and Sunday, from 6 p.m. to midnight local time**. Check the top right of the main menu to see what’s live.
 - Progress from level 1 to 100 and show off your level next to your gamerpic during matches.
 - Reach level 100 to automatically advance to the next Prestige and start back at level 1 without losing any unlocks. Each of the 10 Prestige ranks unlocks a unique badge and frame. Reach level 100 at Prestige 10 to earn **Master Prestige**.
-- Unlock badges and frames by reaching milestones, completing challenges, or playing on consecutive days. Seasonal challenges run all week, and special holiday cosmetics are available throughout the year. You can also choose to display a country flag badge. Play before **January 1, 2027** to earn a special **Founder’s badge and frame**. Rewards are cosmetic and never equip automatically.
+- Unlock badges and frames by reaching milestones, completing challenges, or playing on consecutive days. Seasonal challenges run all week, and special holiday cosmetics are available throughout the year. You can also choose to display a country flag badge. Play before **March 1, 2027** to earn a special **Founder’s badge and frame**. Rewards are cosmetic and never equip automatically.
 
 <h2 align="center">Avatars, Webcam, DLC, Cosmetics, Custom Music, and Mod Support</h2>
 

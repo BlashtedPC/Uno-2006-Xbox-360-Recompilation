@@ -110,6 +110,7 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_unlock_notices,true,"Show Unlock Notifications");
   REX_SETTING(bool, card_counter,false,"Show local hand count during a match");
   REX_SETTING(bool, skip_intro,false,"Skip Intro Videos");
+  REX_SETTING(bool, card_shapes,false,"Card Shapes");
 #ifdef _WIN32
   REX_SETTING(bool, vr_enabled,false,"Start optional UNO VR virtual screen",rex::kRequiresRestart);
   REX_SETTING(std::string, vr_input_mode,"controller","VR input mode",rex::kRequiresRestart);
@@ -5235,6 +5236,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   const ImGuiViewport stage = StageViewport(*viewport);
   DrawPrompts(stage, scene, scene ? static_cast<uint32_t>(scene >> 32) : display_scene,
               rexglue_guide::TitlePromptInput(), prompt_textures_);
+    uno::SyncCardShapes();
   // The in-match Stats screen has no portrait frame; only the main menu one does.
   static bool stats_in_match = false;
   if (display_scene == kMatchVtable || display_scene == kPauseMenuVtable) stats_in_match = true;

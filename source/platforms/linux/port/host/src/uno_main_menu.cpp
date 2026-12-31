@@ -115,6 +115,7 @@ class MenuSettings final: public rex::SettingOwner {
   REX_SETTING(bool, show_unlock_notices,true,"Show Unlock Notifications");
   REX_SETTING(bool, card_counter,false,"Show local hand count during a match");
   REX_SETTING(bool, skip_intro,false,"Skip Intro Videos");
+  REX_SETTING(bool, card_shapes,false,"Card Shapes");
   REX_SETTING(bool, discord_presence,true,"Share only coarse UNO activity with Discord");
   REX_SETTING(std::string, lobby_start_key,"Enter","Start game in lobby");
   REX_SETTING(std::string, steam_trackpad,"auto","Steam trackpad mouse route: auto, steam-input, native-left, native-right");
@@ -5205,6 +5206,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   const ImGuiViewport stage = StageViewport(*viewport);
   DrawPrompts(stage, scene, scene ? static_cast<uint32_t>(scene >> 32) : display_scene,
               rexglue_guide::TitlePromptInput(), prompt_textures_);
+    uno::SyncCardShapes();
   // The in-match Stats screen has no portrait frame; only the main menu one does.
   static bool stats_in_match = false;
   if (display_scene == kMatchVtable || display_scene == kPauseMenuVtable) stats_in_match = true;

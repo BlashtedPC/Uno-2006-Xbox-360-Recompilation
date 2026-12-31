@@ -47,6 +47,7 @@ class GuideSettings015 {
 #if defined(UNO_ANDROID_PORT)
  {"Display","Color-Vision Support","gpu.vulkan.color_vision"},
  {"Display","High-Contrast Mode","gpu.vulkan.high_contrast"},
+ {"Display","Card Shapes","uno.card_shapes"},
 #else
  {"Display","Color-Vision Support","gpu.d3d12.color_vision"},
  {"Display","High-Contrast Mode","gpu.d3d12.high_contrast"},

@@ -181,6 +181,7 @@ class Uno2006Tu5App : public rex::ReXApp {
     uno::LoadStartupSoundVolume(*runtime()->kernel_state());
     uno::InstallQuietMenuAnimation(*runtime());
     uno::InstallIntroSkip(*runtime());
+    uno::InstallCardShapes(*runtime());
     rl_ach_set_info(nullptr, UNO_TU5_BUILD_VERSION);
     rl_ach_init("x360", nullptr, nullptr);
     rexglue_guide::stats::ConfigureUnoLauncherLeaderboard(runtime()->user_data_root());

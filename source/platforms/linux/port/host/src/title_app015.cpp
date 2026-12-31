@@ -231,6 +231,7 @@ class Uno2006Tu5App : public rex::app::TitleApp {
     uno::LoadStartupSoundVolume(title);
     uno::InstallQuietMenuAnimation(title);
     uno::InstallIntroSkip(title);
+    uno::InstallCardShapes(title);
     rl_ach_set_info(nullptr,"2.4.0");rl_ach_init("x360",nullptr,nullptr);
     achievements_started_=true;
     rexglue_guide::stats::ConfigureUnoLauncherLeaderboard(user);

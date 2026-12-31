@@ -26,6 +26,11 @@ void LoadStartupSoundVolume(rex::kernel::TitleRuntime& kernel);
 void FinishStartupAudio();
 void InstallQuietMenuAnimation(rex::kernel::TitleRuntime& runtime);
 void InstallIntroSkip(rex::kernel::TitleRuntime& runtime);
+void InstallCardShapes(rex::kernel::TitleRuntime& runtime);
+void SyncCardShapes();
+bool CardShapesOn();
+// Writes a copy of a table movie with the card shapes added; false if it has no cards.
+bool AddCardShapes(const std::filesystem::path& from, const std::filesystem::path& to);
 
 class CustomMusic {
  public:

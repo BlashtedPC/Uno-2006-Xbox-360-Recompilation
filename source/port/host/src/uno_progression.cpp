@@ -38,7 +38,7 @@ constexpr unsigned kMatchXp = 100;
 constexpr unsigned kChallengeXp = 300;
 constexpr unsigned kMaxLevel = 100;
 constexpr size_t kNightShiftChallenges = 5;
-constexpr auto kFounderCutoffDay = std::chrono::sys_days(std::chrono::year{2027} / 1 / 1)
+constexpr auto kFounderCutoffDay = std::chrono::sys_days(std::chrono::year{2027} / 3 / 1)
                                         .time_since_epoch().count();
 
 enum class Event : char {
@@ -970,7 +970,7 @@ void InstallProgressionMenu() {
                                        "Daily Double", "Deck Devotee", "Full Deck Trophy"};
             constexpr std::array sources{
                 "", "Completed your first challenge in an earlier build.", "Play five days in a row.",
-                "Reach the main menu before January 1, 2027, local time.",
+                "Reach the main menu before March 1, 2027, local time.",
                 "Play ten days in a row.", "Play 30 days in a row.", "Unlock all 12 UNO achievements.",
             };
             for (unsigned i = 0; i < names.size(); ++i) {
@@ -997,7 +997,7 @@ void InstallProgressionMenu() {
             constexpr std::array sources{
                 "Use UNO\u2019s original gamerpic border.", "Play seven days in a row.", "Reach level 10.",
                 "Reach level 25.", "Reach level 50.", "Reach level 100.",
-                "Reach the main menu before January 1, 2027, local time.",
+                "Reach the main menu before March 1, 2027, local time.",
             };
             for (unsigned i = 0; i <= unsigned(ProgressionFrame::kNightShift); ++i) {
               const auto frame = static_cast<ProgressionFrame>(i);

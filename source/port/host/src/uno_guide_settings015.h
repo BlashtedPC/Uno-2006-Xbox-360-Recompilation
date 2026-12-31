@@ -41,6 +41,7 @@ class GuideSettings015 {
  {"Display","High-Contrast Mode","gpu.d3d12.high_contrast"},
  {"Display","Color-Vision Support","gpu.vulkan.color_vision"},
  {"Display","High-Contrast Mode","gpu.vulkan.high_contrast"},
+ {"Display","Card Shapes","uno.card_shapes"},
  {"Online","Show Other Players' Avatars","uno.show_other_avatars"},
  {"Audio","Mono Audio","apu.sdl.mono"},{"Audio","Mute audio","apu.mute"},{"Audio","Voice Chat","uno.voice_chat"},
  {"Audio","Voice Chat Volume (%)","uno.voice_chat_volume"},{"Audio","Open Microphone (optional)","uno.voice_open_mic"},
