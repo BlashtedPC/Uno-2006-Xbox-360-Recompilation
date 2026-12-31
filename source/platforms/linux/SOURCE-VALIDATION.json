@@ -95,7 +95,7 @@
     "port/host/src/uno_legacy_settings015.h": "197aab69165be0418b80ef7f8de45dd6f0665c07f947f5a41a00fc5279669cec",
     "port/host/src/uno_lightbar_windows.h": "c3efdb24617e8bbf7f3391050076d87d72529f6fbfe99b4dad269b6c2fc66513",
     "port/host/src/uno_live_settings.h": "251331da44568561ff5b1b35e47bd5cde6c119b8a291dbbd644aa99917c48684",
-    "port/host/src/uno_main_menu.cpp": "850d6c89b4c58139d013461f1d9a5a7bff68d3cfc912dd29ea20a767dcc6667c",
+    "port/host/src/uno_main_menu.cpp": "3d668e3590179e472196065568f76a1efd4a0522596dbe0ff685ce5aea2028df",
     "port/host/src/uno_main_menu.h": "834aea56e68b5fd9f917fe6c0c5616505d72d591f31ac62c562b8b5fca9994c0",
     "port/host/src/uno_match_perf.h": "042ecaf92457ee5355992250c5f3b77cd156675e27805432dee3396dbd754ffa",
     "port/host/src/uno_native_access015.h": "75dd0704da99e5b39526ed4a6827d14d704b352398c49bd3a19e1f0b3e8009f4",

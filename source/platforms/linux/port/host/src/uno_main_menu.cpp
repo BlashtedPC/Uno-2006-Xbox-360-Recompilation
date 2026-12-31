@@ -2802,12 +2802,13 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
     draw->AddImage(texture, {center.x - half, center.y - half}, {center.x + half, center.y + half},
                    {0.125f, 0.125f}, {0.875f, 0.875f});
   };
+  bool table_style = display_scene == kMatchVtable;  // also set while drawing the table behind the pause menu
   const auto draw_label = [&](std::string_view label, float x, float y, float half_height = 12) {
     label = guide_lang::Tr(label);
     const float size = 11 * scale;
     const ImVec2 center{origin.x + x * scale, origin.y + y * scale};
     const auto text = font->CalcTextSizeA(size, FLT_MAX, 0, label.data(), label.data() + label.size());
-    const bool match_prompt = display_scene == kMatchVtable;
+    const bool match_prompt = table_style;
     const float right = center.x + (match_prompt ? 6 : 12) * scale;
     const float width = std::max(24 * scale, text.x + 8 * scale);
     if (match_prompt) {
@@ -2835,7 +2836,7 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
     if (input.keyboard) {
       const auto binding = display_scene == kGameLobbyVtable && position == 5 ?
           "uno_lobby_start_key" : bindings[position];
-      draw_label((position == 1 && display_scene != kMatchVtable) ||
+      draw_label((position == 1 && !table_style) ||
                  (position == 2 && display_scene == kCommandCardsVtable) ? "Esc" :
                  PrimaryKeyLabel(binding), x, y);
     } else {
@@ -2981,6 +2982,16 @@ void DrawPrompts(const ImGuiViewport& viewport, uint64_t scene, uint32_t display
       if (const auto& pos = positions[i]) replace(static_cast<int>(i), pos->x, pos->y);
     }
   } else if (display_scene == kPauseMenuVtable) {
+    MatchPromptPositions behind;
+    {
+      std::lock_guard lock(g_match_prompt_mutex);
+      behind = g_match_prompt_positions;
+    }
+    table_style = true;
+    for (size_t i = 0; i < behind.size(); ++i) {
+      if (const auto& pos = behind[i]) replace(static_cast<int>(i), pos->x, pos->y);
+    }
+    table_style = false;
     replace(0, 537, 415);
     replace(1, 348, 415);
   } else if (display_scene == kCommandCardsVtable) {
