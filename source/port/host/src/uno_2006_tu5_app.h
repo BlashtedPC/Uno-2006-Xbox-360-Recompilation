@@ -52,7 +52,7 @@ class Uno2006Tu5App : public rex::ReXApp {
     // UNO draws a 16:9 layout or a 4:3 one. Told of any other shape it
     // stretches, so it gets 720p (other shapes get bars) unless the 4:3 mode
     // was chosen for a 4:3 screen.
-    if (rex::cvar::GetFlagByName("video_mode_width") != "960") {
+    if (rex::cvar::GetFlagByName("video_mode_width") != "956") {
       rex::cvar::SetFlagByName("video_mode_width", "1280");
       rex::cvar::SetFlagByName("video_mode_height", "720");
     }

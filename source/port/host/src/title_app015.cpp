@@ -1,4 +1,7 @@
 // UNO 2.0: official 0.15 title lifecycle, isolated candidate.
+#include <toml++/toml.hpp>
+#include <vector>
+#include <fstream>
 #include "thirdparty/rexglue_guide/src/uno_cross_game.h"
 #include "../thirdparty/rexglue_guide/lang/guide_lang.h"
 #include <SDL3/SDL_locale.h>
@@ -35,11 +38,75 @@
 #if !defined(UNO_ANDROID_PORT) && !defined(__ANDROID__)
 #include <SDL3/SDL_video.h>
 #include <algorithm>
+#ifdef _WIN32
+#include <windows.h>
+#include <shellapi.h>
+#endif
 inline std::pair<int,int> FitDesktop16x9(int width,int height) {
   // The SDK guest display API uses 12-bit dimensions (max 4095).
   const int units = std::min({width / 16, height / 9, 4095 / 16, 4095 / 9});
   if(width<=0||height<=0||units<54) return {0,0}; // minimum guest height 480
   return {16*units,9*units};
+}
+#endif
+
+#if !defined(UNO_ANDROID_PORT) && !defined(__ANDROID__)
+// Whether the window (or, fullscreen, the chosen screen) is 4:3 or narrower. Runs before the settings file and
+// command line are applied, so it reads the few values it needs from both itself.
+inline bool NarrowWindowAtStart(rex::SettingsRegistry& s, const std::filesystem::path& launcher_root) {
+  std::vector<std::string> args;
+#ifdef _WIN32
+  int argc = 0;
+  if (wchar_t** argv = CommandLineToArgvW(GetCommandLineW(), &argc)) {
+    for (int i = 1; i < argc; ++i) args.push_back(rex::string::PathToUTF8(std::filesystem::path(argv[i])));
+    LocalFree(argv);
+  }
+#else
+  std::ifstream line("/proc/self/cmdline", std::ios::binary);
+  for (std::string arg; std::getline(line, arg, '\0');) args.push_back(arg);
+#endif
+  const auto argument = [&](std::string_view key) -> std::string {
+    const std::string lead = "--" + std::string(key) + "=";
+    std::string found;
+    for (const auto& arg : args)
+      if (arg.starts_with(lead)) found = arg.substr(lead.size());
+    return found;
+  };
+  auto file = rex::string::to_path(argument("app.config_file"));
+  if (file.empty() && !launcher_root.empty()) file = launcher_root / "uno_2006-v2.toml";
+  if (file.empty()) file = rex::platform::GetExecutableFolder() / "uno_2006-v2.toml";
+  toml::table saved;
+  try {
+    std::ifstream in(file, std::ios::binary);
+    if (in) saved = toml::parse(in);
+  } catch (const toml::parse_error&) {
+  }
+  const auto value = [&](const char* key) -> std::string {
+    if (auto given = argument(std::string("ui.") + key); !given.empty()) return given;
+    for (const auto* node : {saved.get(std::string("ui.") + key), saved.at_path(std::string("ui.") + key).node()}) {
+      if (!node) continue;
+      if (const auto text = node->value_exact<std::string>()) return *text;
+      if (const auto flag = node->value_exact<bool>()) return *flag ? "true" : "false";
+      if (const auto number = node->value_exact<int64_t>()) return std::to_string(*number);
+    }
+    const auto setting = s.Find(std::string("ui.") + key);
+    return setting ? setting.value()->GetText() : std::string();
+  };
+  int width = 0, height = 0;
+  if (value("fullscreen") == "false") {
+    width = std::atoi(value("window_width").c_str());
+    height = std::atoi(value("window_height").c_str());
+  } else if (SDL_InitSubSystem(SDL_INIT_VIDEO)) {
+    int count = 0;
+    SDL_DisplayID* displays = SDL_GetDisplays(&count);
+    const int chosen = std::atoi(value("monitor").c_str());
+    const SDL_DisplayID display = displays && chosen > 0 && chosen <= count ? displays[chosen - 1]
+                                                                             : SDL_GetPrimaryDisplay();
+    if (const auto* mode = SDL_GetDesktopDisplayMode(display)) { width = mode->w; height = mode->h; }
+    SDL_free(displays);
+    SDL_QuitSubSystem(SDL_INIT_VIDEO);
+  }
+  return width > 0 && height > 0 && width * 2 <= height * 3;
 }
 #endif
 
@@ -99,6 +166,15 @@ class Uno2006Tu5App : public rex::app::TitleApp {
     };
     for (const auto& [key,value] : values)
       REX_TRY_VOID(s.SetText(rex::SettingLayer::kTitle,key,value));
+#if !defined(UNO_ANDROID_PORT) && !defined(__ANDROID__)
+    // A 4:3 or 5:4 screen (or window) gets UNO's own 4:3 layout. The mode must
+    // be standard definition and a little taller than 4:3: the game treats
+    // any HD mode, or exactly 4:3, as widescreen and only squeezes its 16:9 picture.
+    if(NarrowWindowAtStart(s, launcher_root_)){
+      REX_TRY_VOID(s.SetText(rex::SettingLayer::kTitle,"ui.video_mode_width","956"));
+      REX_TRY_VOID(s.SetText(rex::SettingLayer::kTitle,"ui.video_mode_height","719"));
+    }
+#endif
     if(!launcher_root_.empty()) {
       legacy_imported_=uno::legacy015::Import(s,launcher_root_/"uno_2006.toml",launcher_root_/"uno_2006-v2.toml",true);
     }else{
@@ -149,32 +225,6 @@ class Uno2006Tu5App : public rex::app::TitleApp {
                     std::to_string(width)+"x"+std::to_string(height)));
             }
           }
-        }
-      }
-    }
-#endif
-#if !defined(UNO_ANDROID_PORT) && !defined(__ANDROID__)
-    // A 4:3 or 5:4 screen (or window) gets UNO's own 4:3 layout. The mode must
-    // be a little taller than 4:3: exactly 4:3 is reported as widescreen.
-    if(!GetUI().IsHeadless()){
-      if(auto native=GetUI().GetNativeWindow();native&&native->sdl){
-        const auto text=[](const char* key){const auto s=REX_SETTINGS().Find(key);return s?s.value()->GetText():std::string();};
-        int width=0,height=0;
-        if(text("ui.fullscreen")=="false"){
-          width=std::atoi(text("ui.window_width").c_str());
-          height=std::atoi(text("ui.window_height").c_str());
-        }else{
-          auto display=SDL_GetDisplayForWindow(static_cast<SDL_Window*>(native->sdl));
-          int count=0;
-          SDL_DisplayID* displays=SDL_GetDisplays(&count);
-          const int chosen=std::atoi(text("ui.monitor").c_str());
-          if(displays&&chosen>0&&chosen<=count)display=displays[chosen-1];
-          SDL_free(displays);
-          if(display)if(const auto* mode=SDL_GetDesktopDisplayMode(display)){width=mode->w;height=mode->h;}
-        }
-        if(width>0&&height>0&&width*2<=height*3){
-          REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kTitle,"ui.video_mode_width","960"));
-          REX_TRY_VOID(REX_SETTINGS().SetText(rex::SettingLayer::kTitle,"ui.video_mode_height","722"));
         }
       }
     }
