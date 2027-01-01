@@ -63,6 +63,8 @@ enum class PageKind {
   // a kMenuList, a choice whose options it lists.
   kMenu,
   kClubs,
+  kCompareGames,  // arg: the other player's gamertag
+  kCompare,       // arg: gamertag '|' title id
 };
 
 constexpr char kMenuPath = '\x1f';
@@ -157,6 +159,8 @@ struct ListsDone {
 };
 
 struct Row {
+  // Compare Achievements: whether you, and the other player, have it.
+  std::optional<std::pair<bool, bool>> compare;
   std::optional<ImU32> swatch;  // a colour square on the left (themes)
   std::string key;  // an app menu's row: what tells it apart from the others
   std::string label;

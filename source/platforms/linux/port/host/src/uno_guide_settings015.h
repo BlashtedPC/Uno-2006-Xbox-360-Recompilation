@@ -93,12 +93,6 @@ class GuideSettings015 {
    const auto found=REX_SETTINGS().Find(r.key);if(!found)return;const auto& f=*found.value();
    const auto& c=f.GetConstraints();const auto type=f.GetType();
    const std::string_view key{r.key};
-   if(key=="uno.voice_chat"){
-     menu.Button("Voice Chat",{.detail="Disabled",.disabled=true});
-     menu.Text("RexLiveless does not currently support voice chat capabilities at this time.",Menu::Tone::kDim);
-     return;
-   }
-   if(key=="uno.voice_chat_volume"||key=="uno.voice_open_mic"||key=="uno.push_to_talk_key")return;
    std::string name=r.label;if(c.mode==rex::SettingMode::kRequiresRestart)name+=" (restart required)";
    auto value=f.GetText();if(auto it=draft_.find(r.key);it!=draft_.end())value=it->second;
    if(!Editable(f)){

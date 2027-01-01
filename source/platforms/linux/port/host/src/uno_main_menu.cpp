@@ -791,7 +791,6 @@ void ObserveMatchPrompts(uno::native015::Runtime& kernel, uint64_t scene_key) {
   }
   const MatchPromptPositions positions = ReadMatchTray(properties);
 
-  if (uno::menu015::Text("uno_voice_chat") == "true") (void)uno::menu015::Set("uno_voice_chat", "false");
   g_local_native_timer.store(properties.Read("_root.GamerTile0.Timer._visible")=="true" ||
                              properties.Read("_root.GamerTile0.timer._visible")=="true");
   std::lock_guard lock(g_match_prompt_mutex);
@@ -1680,12 +1679,18 @@ void ObserveLobbyCosmetics(uno::native015::Runtime& kernel, uint32_t scene) {
       if (!item_root) continue;
       const auto pic = find_child(item_root, u"graphic_GamerPic"), title = find_child(item_root, u"graphic_GamerTag");
       const auto pic_pos = point(pic), pic_size = point(pic, true);
-      if (!pic_pos || !pic_size || pic_size->x < 8 || pic_size->y < 8 ||
-          pic_size->x > extent->x || pic_size->y > extent->y) continue;
       const ImVec2 row_at{origin->x + row->x, origin->y + row->y};
       auto& tile = tiles[i];
-      tile = {xuid, absolute(row_at), absolute(row_at, *extent),
-              absolute(row_at, *pic_pos), absolute(*pic_size)};
+      tile = {xuid, absolute(row_at), absolute(row_at, *extent)};
+      if (pic_pos && pic_size && pic_size->x >= 8 && pic_size->y >= 8 &&
+          pic_size->x <= extent->x && pic_size->y <= extent->y) {
+        tile.photo = absolute(row_at, *pic_pos);
+        tile.photo_extent = absolute(*pic_size);
+      } else {
+        // The row doesn't name its picture: it sits at a fixed place in the row.
+        tile.photo = {tile.row_min.x + 10, tile.row_min.y + 32};
+        tile.photo_extent = {70, 70};
+      }
       const auto name_at = point(title), name_size = point(title, true);
       if (name_at && name_size && name_size->x >= 20 && name_size->x <= extent->x &&
           name_size->y >= 8 && name_size->y <= extent->y) {
@@ -4222,6 +4227,43 @@ rexglue_guide::ui::TextureRef LocalLobbyGamerpic(rexglue_guide::ui::Textures& te
   return OwnedMenuGamerpic(textures,profile,"uno-local-fallback");
 }
 
+// The speaker mark on whoever is talking. corner is the picture's top right; unit is one tile unit.
+void DrawTalkingMark(ImDrawList& draw, ImVec2 corner, float unit) {
+  const ImVec2 lo{corner.x - 20 * unit, corner.y + 3 * unit}, hi{corner.x - 3 * unit, corner.y + 20 * unit};
+  draw.AddRectFilled(lo, hi, IM_COL32(14, 12, 24, 235), 4 * unit);
+  draw.AddRect(lo, hi, IM_COL32(110, 232, 120, 255), 4 * unit, 0, 1.4f * unit);
+  const auto at = [&](float x, float y) { return ImVec2{lo.x + x * unit, lo.y + y * unit}; };
+  const ImU32 white = IM_COL32(255, 255, 255, 255);
+  draw.AddRectFilled(at(3, 6), at(5.5f, 11), white);
+  const ImVec2 cone[] = {at(5.5f, 6), at(9, 3), at(9, 14), at(5.5f, 11)};
+  draw.AddConvexPolyFilled(cone, 4, white);
+  for (const float radius : {2.5f, 5.0f}) {
+    draw.PathArcTo(at(9.5f, 8.5f), radius * unit, -0.85f, 0.85f, 8);
+    draw.PathStroke(IM_COL32(110, 232, 120, 255), 0, 1.3f * unit);
+  }
+}
+
+void DrawLobbyTalking(const ImGuiViewport& viewport) {
+  std::array<LobbyCosmeticTile, 4> tiles;
+  {
+    std::lock_guard lock(g_lobby_cosmetics_mutex);
+    if (!g_lobby_cosmetic_scene) return;
+    tiles = g_lobby_cosmetic_tiles;
+  }
+  const float scale = std::min(viewport.Size.x / 960.f, viewport.Size.y / 540.f);
+  if (scale <= 0) return;
+  const ImVec2 origin{viewport.Pos.x + (viewport.Size.x - 960 * scale) * .5f,
+                      viewport.Pos.y + (viewport.Size.y - 540 * scale) * .5f};
+  const auto profile = rexglue_guide::live::Display();
+  for (const auto& tile : tiles) {
+    if (!tile.xuid || !rexglue_guide::net::UnoTalking(tile.xuid == profile.identity.xuid ? 0 : tile.xuid)) continue;
+    const auto side = std::min(tile.photo_extent.x, tile.photo_extent.y) * scale;
+    if (side < 4) continue;
+    DrawTalkingMark(*ImGui::GetBackgroundDrawList(),
+                    {origin.x + tile.photo.x * scale + side, origin.y + tile.photo.y * scale}, side / 75.f);
+  }
+}
+
 void DrawLobbyCosmetics(const ImGuiViewport& viewport, rexglue_guide::ui::Textures& textures,
                         const ProgressionAppearance& local) {
   const bool show_cosmetics = CosmeticsVisible();
@@ -4399,6 +4441,10 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
         }
       }
       draw_tile(top_left, tile, local, camera || tile.video);
+      if (rexglue_guide::net::UnoTalking(0)) {
+        const bool wide = camera || tile.video;
+        DrawTalkingMark(draw, {top_left.x + (wide ? 95 : 75) * scale, top_left.y - (wide ? 15 : 0) * scale}, scale);
+      }
       continue;
     }
     const auto& peer = peer_views[seat];
@@ -4415,6 +4461,9 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
         cosmetic.level, static_cast<ProgressionBadge>(cosmetic.badge), static_cast<ProgressionFrame>(cosmetic.frame),
         cosmetic.prestige, cosmetic.prestige_badge, cosmetic.country_flag, cosmetic.nameplate};
     draw_tile(top_left, tile, appearance, tile.video);
+    if (rexglue_guide::net::UnoTalking(peer->xuid))
+      DrawTalkingMark(draw, {top_left.x + (tile.video ? 95 : 75) * scale,
+                             top_left.y - (tile.video ? 15 : 0) * scale}, scale);
     // Preserve the peer identity from the same snapshot used for its cosmetics.
     {
       // With video, inside the bottom left corner of the picture.
@@ -4630,10 +4679,8 @@ void InstallCommunicationPrivacy(std::filesystem::path config_path) {
       .build = [config_path = std::move(config_path)](Menu& menu) {
         static const std::vector<std::string> audiences{"Everyone", "Friends Only", "Off"};
         int video = uno::menu015::Text("uno_video_chat") != "true" ? 2 : int(uno::menu015::Text("uno_video_friends_only") == "true");
-        int voice = 2;
-        const bool voice_changed = false;
-        menu.Button("Voice Chat", {.detail = "Disabled", .disabled = true});
-        menu.Text("RexLiveless does not currently support voice chat capabilities at this time.", Menu::Tone::kDim);
+        int voice = uno::menu015::Text("uno_voice_chat") != "true" ? 2 : int(uno::menu015::Text("uno_voice_friends_only") == "true");
+        const bool voice_changed = menu.Choice("Voice Chat", &voice, audiences);
         const bool video_changed = menu.Choice("Video Chat", &video, audiences);
         static bool save_failed = false;
         const auto save_privacy = [&](std::string_view enabled, std::string_view friends, int audience) {
@@ -4825,6 +4872,7 @@ void ObserveMenuScene() {
   ObservePrivateSeats(*kernel, scene_key);
   ObserveVolumeSliders(*kernel, scene_key);
   ObserveRuleChoosers(*kernel, scene_key);
+  ObserveLobbyCosmetics(*kernel, vtable == kGameLobbyVtable && uno::menu015::Text("uno_voice_chat") == "true" ? scene : 0);
   uno::menu015::lobby_controls.store(vtable==kGameLobbyVtable);
   g_display_scene.store(vtable, std::memory_order_relaxed);
 #if defined(UNO_HAS_DISCORD_SOCIAL_SDK)
@@ -5168,6 +5216,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     if(display_scene==kMatchVtable&&!guide_open){DrawCardCounter(stage,scene);}
   }
   // No cosmetics in the lobby (Bradley): they cover its Wins, Losses and Rank. They show at the table.
+  if (!guide_open && display_scene == kGameLobbyVtable) DrawLobbyTalking(stage);
   if (display_scene == kMatchVtable && !guide_open) {
     if (DrawMatchProgression(stage, scene, prompt_textures_)) return;
   }

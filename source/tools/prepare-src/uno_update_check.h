@@ -17,7 +17,7 @@
 
 namespace uno_update {
 
-inline constexpr std::string_view kVersion = "2.4.0";
+inline constexpr std::string_view kVersion = "2.5.0";
 using Version = std::array<unsigned, 3>;
 
 inline std::optional<Version> ParseVersion(std::string_view tag) {

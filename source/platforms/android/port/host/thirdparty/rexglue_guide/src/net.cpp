@@ -19,6 +19,7 @@
 #include <ctime>
 
 #include <algorithm>
+#include <span>
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -42,6 +43,7 @@
 #include <rex/kernel/object/object_table.h>
 #include <rex/kernel/object/object_pin.h>
 #include "uno_voice_control015.h"
+#include "uno_voice_dsp.h"
 
 #include "guest.h"
 #include "live.h"
@@ -975,12 +977,16 @@ int ReceiveDatagram(Sock& s, uint8_t* buf, uint32_t len, uint32_t from_ptr, uint
 constexpr uint16_t kUnoPeerPort = 61001;
 constexpr std::array<uint8_t, 4> kVoiceHello{'U', 'N', 'V', '1'};
 constexpr std::array<uint8_t, 4> kWideVoiceHello{'U', 'N', 'V', '2'};
+// Opus at 48 kHz. Older builds ignore it and keep getting one of the two formats above.
+constexpr std::array<uint8_t, 4> kOpusVoiceHello{'U', 'N', 'V', '3'};
+constexpr size_t kOpusHeader = kOpusVoiceHello.size() + 2;  // and a sequence number
 constexpr std::array<uint8_t, 4> kCosmeticsTag{'U', 'N', 'P', '4'};
 constexpr size_t kCosmeticsHeader = kCosmeticsTag.size() + 8;
 constexpr size_t kMaxGamertagBytes = 15;
 constexpr int kVoiceFrameHz = 50;  // One packet per 20 ms.
 constexpr SDL_AudioSpec kLegacyVoiceFormat{SDL_AUDIO_S16LE, 1, 16000};
 constexpr SDL_AudioSpec kWideVoiceFormat{SDL_AUDIO_S16LE, 1, 24000};
+constexpr SDL_AudioSpec kFullVoiceFormat{SDL_AUDIO_S16LE, 1, uno::voice::kRate};
 constexpr int kLegacyVoiceBytes = kLegacyVoiceFormat.freq * 2 / kVoiceFrameHz;
 constexpr int kWideVoiceBytes = kWideVoiceFormat.freq * 2 / kVoiceFrameHz;
 constexpr int kVoiceDatagramCapacity = 1200;
@@ -1096,14 +1102,25 @@ std::unordered_set<uint64_t> g_voice_mutes;
 std::mutex g_hidden_video_mutex;
 std::unordered_set<uint64_t> g_hidden_video;
 
+// When each player was last heard talking; 0 is this player.
+std::mutex g_talking_mutex;
+std::unordered_map<uint64_t, std::chrono::steady_clock::time_point> g_talking;
+void MarkTalking(uint64_t xuid) {
+  std::lock_guard lock(g_talking_mutex);
+  g_talking[xuid] = std::chrono::steady_clock::now();
+}
+
 struct VoicePeer {
   VoiceTime last_hello{};
   VoiceTime last_wide_hello{};
-  AudioStream playback{nullptr, &SDL_DestroyAudioStream};
-  bool wide_playback = false;
-  VoiceTime next_playback_try{};
+  VoiceTime last_opus_hello{};
+  uno::voice::Receiver receiver;
+  // Brings an older build's 16 or 24 kHz voice up to 48 kHz.
+  AudioStream upsample{nullptr, &SDL_DestroyAudioStream};
+  bool upsample_wide = false;
 
   bool SupportsWide(VoiceTime now) const { return now - last_wide_hello < kVoicePeerTimeout; }
+  bool SupportsOpus(VoiceTime now) const { return now - last_opus_hello < kVoicePeerTimeout; }
 };
 
 std::vector<uint32_t> RecentUnoPeers(const Kid& kid, VoiceTime now) {
@@ -1123,32 +1140,22 @@ AudioStream OpenVoiceAudio(SDL_AudioDeviceID device, const SDL_AudioSpec& format
   return stream;
 }
 
-void PlayVoice(VoicePeer& peer, const uint8_t* data, bool wide, int volume, VoiceTime now) {
-  auto& stream = peer.playback;
-  if (!volume) return;
-  if (peer.wide_playback != wide) {
-    stream.reset();
-    peer.wide_playback = wide;
-    peer.next_playback_try = {};
+bool HearPcm(VoicePeer& peer, const uint8_t* data, bool wide) {
+  if (!peer.upsample || peer.upsample_wide != wide) {
+    peer.upsample.reset(SDL_CreateAudioStream(wide ? &kWideVoiceFormat : &kLegacyVoiceFormat, &kFullVoiceFormat));
+    peer.upsample_wide = wide;
   }
-  if (!stream && now >= peer.next_playback_try) {
-    stream = OpenVoiceAudio(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,
-                            wide ? kWideVoiceFormat : kLegacyVoiceFormat);
-    peer.next_playback_try = now + std::chrono::seconds(3);
-  }
-  if (stream) {
-    SDL_SetAudioStreamGain(stream.get(), volume / 100.0f);
-    const int bytes = wide ? kWideVoiceBytes : kLegacyVoiceBytes;
-    if (SDL_GetAudioStreamQueued(stream.get()) > 5 * bytes) {
-      SDL_ClearAudioStream(stream.get());
-    }
-    SDL_PutAudioStreamData(stream.get(), data, bytes);
-  }
+  if (!peer.upsample ||
+      !SDL_PutAudioStreamData(peer.upsample.get(), data, wide ? kWideVoiceBytes : kLegacyVoiceBytes))
+    return false;
+  std::array<int16_t, uno::voice::kFrame * 2> pcm;
+  const int bytes = SDL_GetAudioStreamData(peer.upsample.get(), pcm.data(), int(pcm.size() * 2));
+  return bytes > 0 && peer.receiver.Samples({pcm.data(), size_t(bytes) / 2});
 }
 
 void ReceiveUnoPeerPackets(Sock& socket, const Kid& current, const std::vector<uint32_t>& tokens,
                            std::unordered_map<uint32_t, VoicePeer>& voice, VoiceTime now,
-                           const std::vector<uint32_t>& voice_tokens, int volume, uint64_t account,
+                           const std::vector<uint32_t>& voice_tokens, uint64_t account,
                            std::unordered_map<uint64_t, std::pair<std::string, VoiceTime>>& recorded_peers) {
   for (int frame = 0; frame < 24; ++frame) {
     std::array<uint8_t, kVoiceDatagramCapacity> buffer;
@@ -1202,9 +1209,12 @@ void ReceiveUnoPeerPackets(Sock& socket, const Kid& current, const std::vector<u
       continue;
     }
     const bool wide = std::equal(kWideVoiceHello.begin(), kWideVoiceHello.end(), payload);
-    if (!cosmetics && !wide && !std::equal(kVoiceHello.begin(), kVoiceHello.end(), payload)) continue;
+    const bool coded = std::equal(kOpusVoiceHello.begin(), kOpusVoiceHello.end(), payload);
+    if (!cosmetics && !wide && !coded && !std::equal(kVoiceHello.begin(), kVoiceHello.end(), payload)) continue;
     const auto frame_bytes = wide ? kWideVoiceBytes : kLegacyVoiceBytes;
-    if (!cosmetics && size != kVoiceHello.size() && size != kVoiceHello.size() + frame_bytes) continue;
+    if (!cosmetics && size != kVoiceHello.size() &&
+        (coded ? size <= kOpusHeader || size > kOpusHeader + uno::voice::kMaxOpus
+               : size != kVoiceHello.size() + frame_bytes)) continue;
 
     for (uint32_t token : tokens) {
       Peer known;
@@ -1246,9 +1256,17 @@ void ReceiveUnoPeerPackets(Sock& socket, const Kid& current, const std::vector<u
       if (size == kVoiceHello.size()) {
         peer.last_hello = now;
         if (wide) peer.last_wide_hello = now;
-      } else if (!UnoVoiceMuted(known.addr.Xuid()) &&
-                 now - peer.last_hello < kVoicePeerTimeout && (!wide || peer.SupportsWide(now))) {
-        PlayVoice(peer, payload + kVoiceHello.size(), wide, volume, now);
+        if (coded) peer.last_opus_hello = now;
+      } else if (!UnoVoiceMuted(known.addr.Xuid()) && now - peer.last_hello < kVoicePeerTimeout) {
+        bool talking = false;
+        if (coded) {
+          if (peer.SupportsOpus(now))
+            talking = peer.receiver.Opus(uint16_t(payload[4] | payload[5] << 8),
+                                         {payload + kOpusHeader, size - kOpusHeader});
+        } else if (!wide || peer.SupportsWide(now)) {
+          talking = HearPcm(peer, payload + kVoiceHello.size(), wide);
+        }
+        if (talking) MarkTalking(known.addr.Xuid());
       }
       break;
     }
@@ -1283,6 +1301,14 @@ void UnoPeerWorker(std::stop_token stop, Kid kid, relay_scope::Owner owner) {
   std::unordered_map<uint32_t, VoicePeer> voice;
   AudioStream capture{nullptr, &SDL_DestroyAudioStream};
   AudioStream legacy{nullptr, &SDL_DestroyAudioStream};
+  AudioStream wide{nullptr, &SDL_DestroyAudioStream};
+  AudioStream speaker{nullptr, &SDL_DestroyAudioStream};
+  std::unique_ptr<uno::voice::Sender> sender;
+  std::vector<int16_t> heard_frame;
+  std::array<uint8_t, kOpusHeader + uno::voice::kMaxOpus> opus_packet;
+  std::copy(kOpusVoiceHello.begin(), kOpusVoiceHello.end(), opus_packet.begin());
+  uint16_t opus_sequence = 0;
+  VoiceTime talk_until{}, next_speaker_try{};
   VoiceTime next_hello{}, next_register{}, next_capture_try{}, next_avatar_frame{};
   uint64_t last_sent_appearance = 0;
   const uint64_t recent_account = owner.xuid;
@@ -1301,7 +1327,11 @@ void UnoPeerWorker(std::stop_token stop, Kid kid, relay_scope::Owner owner) {
     const bool voice_configured = voice015::settings.voice_chat.Get();
     if (voice_configured && !audio.ready && now >= next_capture_try) {
       audio.ready = SDL_InitSubSystem(SDL_INIT_AUDIO);
-      if (audio.ready) legacy.reset(SDL_CreateAudioStream(&kWideVoiceFormat, &kLegacyVoiceFormat));
+      if (audio.ready) {
+        wide.reset(SDL_CreateAudioStream(&kFullVoiceFormat, &kWideVoiceFormat));
+        legacy.reset(SDL_CreateAudioStream(&kFullVoiceFormat, &kLegacyVoiceFormat));
+        sender = std::make_unique<uno::voice::Sender>();
+      }
       next_capture_try = audio.ready ? VoiceTime{} : now + std::chrono::seconds(3);
     }
     const bool voice_enabled = audio.ready && voice_configured;
@@ -1320,12 +1350,6 @@ void UnoPeerWorker(std::stop_token stop, Kid kid, relay_scope::Owner owner) {
       return !allowed_voice(item.first) || now - item.second.last_hello >= kVoicePeerTimeout;
     });
     const int volume = voice_enabled ? std::clamp(voice015::settings.voice_chat_volume.Get(), 0, 100) : 0;
-    for (auto& [token, peer] : voice) {
-      Peer address;
-      if (!volume || (LookupToken(token, &address) && UnoVoiceMuted(address.addr.Xuid()))) {
-        peer.playback.reset();
-      }
-    }
     if (now >= next_register) {
       const Relay relay = CurrentRelay();
       if (relay.ok && relay.owner==owner) RegisterWithRelay(socket.fd, socket.title_port, relay);
@@ -1363,6 +1387,8 @@ void UnoPeerWorker(std::stop_token stop, Kid kid, relay_scope::Owner owner) {
                        {kUnoPeerPort, token});
           SendDatagram(socket, kWideVoiceHello.data(), static_cast<uint32_t>(kWideVoiceHello.size()),
                        {kUnoPeerPort, token});
+          SendDatagram(socket, kOpusVoiceHello.data(), static_cast<uint32_t>(kOpusVoiceHello.size()),
+                       {kUnoPeerPort, token});
         }
       }
       if (!tokens.empty()) last_sent_appearance = appearance;
@@ -1375,38 +1401,83 @@ void UnoPeerWorker(std::stop_token stop, Kid kid, relay_scope::Owner owner) {
       }
     }
     if(!owner.Matches(live::Identity())) break;
-    ReceiveUnoPeerPackets(socket, kid, tokens, voice, now, voice_tokens, volume,
+    ReceiveUnoPeerPackets(socket, kid, tokens, voice, now, voice_tokens,
                           recent_account, recorded_recent_peers);
     SendAvatar(socket, tokens, now, next_avatar_frame, avatar_serial, avatar_clears);
 
     const bool ready = voice_enabled && std::any_of(voice.begin(), voice.end(), [&](const auto& entry) {
       return now - entry.second.last_hello < kVoicePeerTimeout;
     });
-    const bool transmit = ready && (voice015::settings.voice_open_mic.Get() ||
-                                    voice015::PttHeld());
+    const bool open_mic = true;
+    const bool transmit = ready && sender && (open_mic || voice015::PttHeld());
     if (!transmit) {
       capture.reset();
       if (legacy) SDL_ClearAudioStream(legacy.get());
+      if (wide) SDL_ClearAudioStream(wide.get());
+      if (sender) sender->Reset();
     }
     if (transmit && !capture && now >= next_capture_try) {
-      capture = OpenVoiceAudio(SDL_AUDIO_DEVICE_DEFAULT_RECORDING, kWideVoiceFormat);
+      capture = OpenVoiceAudio(SDL_AUDIO_DEVICE_DEFAULT_RECORDING, kFullVoiceFormat);
       if (!capture) next_capture_try = now + std::chrono::seconds(3);
     }
-    if (capture && SDL_GetAudioStreamAvailable(capture.get()) >= kWideVoiceBytes &&
-        SDL_GetAudioStreamData(capture.get(), wide_packet.data() + kWideVoiceHello.size(),
-                               kWideVoiceBytes) == kWideVoiceBytes) {
-      const bool have_legacy_frame = legacy &&
-          SDL_PutAudioStreamData(legacy.get(), wide_packet.data() + kWideVoiceHello.size(),
-                                 kWideVoiceBytes) &&
+    // Play everyone together, and show the echo canceller exactly what is played.
+    if (ready && volume && sender) {
+      if (!speaker && now >= next_speaker_try) {
+        speaker = OpenVoiceAudio(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, kFullVoiceFormat);
+        next_speaker_try = now + std::chrono::seconds(3);
+      }
+      while (speaker && SDL_GetAudioStreamQueued(speaker.get()) < uno::voice::kTick * 2 * 4) {
+        std::array<int32_t, uno::voice::kTick> mix{};
+        for (auto& [token, peer] : voice) {
+          Peer address;
+          if (LookupToken(token, &address) && !UnoVoiceMuted(address.addr.Xuid())) peer.receiver.Mix(mix.data());
+        }
+        std::array<int16_t, uno::voice::kTick> out;
+        for (size_t i = 0; i < out.size(); ++i)
+          out[i] = int16_t(std::clamp(mix[i] * volume / 100, -32768, 32767));
+        sender->Heard(out.data());
+        if (!SDL_PutAudioStreamData(speaker.get(), out.data(), int(out.size() * 2))) break;
+      }
+    } else {
+      speaker.reset();
+    }
+    if (capture) {
+      std::array<int16_t, uno::voice::kFrame * 2> raw;
+      for (int bytes; (bytes = SDL_GetAudioStreamData(capture.get(), raw.data(), int(raw.size() * 2))) > 0;)
+        sender->Captured({raw.data(), size_t(bytes) / 2});
+    }
+    while (capture && sender->Take(heard_frame)) {
+      const bool speaking = uno::voice::Speaking(heard_frame);
+      if (speaking) {
+        talk_until = now + std::chrono::milliseconds(400);
+        MarkTalking(0);
+      }
+      // An open microphone sends only while there is something to hear.
+      if (open_mic && !voice015::PttHeld() && now >= talk_until) continue;
+      const size_t coded = sender->Encode(heard_frame, std::span(opus_packet).subspan(kOpusHeader));
+      ++opus_sequence;
+      opus_packet[4] = uint8_t(opus_sequence);
+      opus_packet[5] = uint8_t(opus_sequence >> 8);
+      const int frame_bytes = int(heard_frame.size() * 2);
+      const bool have_wide = wide && SDL_PutAudioStreamData(wide.get(), heard_frame.data(), frame_bytes) &&
+          SDL_GetAudioStreamAvailable(wide.get()) >= kWideVoiceBytes &&
+          SDL_GetAudioStreamData(wide.get(), wide_packet.data() + kWideVoiceHello.size(), kWideVoiceBytes) ==
+              kWideVoiceBytes;
+      const bool have_legacy = legacy && SDL_PutAudioStreamData(legacy.get(), heard_frame.data(), frame_bytes) &&
           SDL_GetAudioStreamAvailable(legacy.get()) >= kLegacyVoiceBytes &&
-          SDL_GetAudioStreamData(legacy.get(), legacy_packet.data() + kVoiceHello.size(),
-                                 kLegacyVoiceBytes) == kLegacyVoiceBytes;
+          SDL_GetAudioStreamData(legacy.get(), legacy_packet.data() + kVoiceHello.size(), kLegacyVoiceBytes) ==
+              kLegacyVoiceBytes;
       for (const auto& [token, peer] : voice) {
         if (now - peer.last_hello >= kVoicePeerTimeout) continue;
-        if (peer.SupportsWide(now)) {
-          SendDatagram(socket, wide_packet.data(), static_cast<uint32_t>(wide_packet.size()),
-                       {kUnoPeerPort, token});
-        } else if (have_legacy_frame) {
+        if (peer.SupportsOpus(now)) {
+          if (coded)
+            SendDatagram(socket, opus_packet.data(), static_cast<uint32_t>(kOpusHeader + coded),
+                         {kUnoPeerPort, token});
+        } else if (peer.SupportsWide(now)) {
+          if (have_wide)
+            SendDatagram(socket, wide_packet.data(), static_cast<uint32_t>(wide_packet.size()),
+                         {kUnoPeerPort, token});
+        } else if (have_legacy) {
           SendDatagram(socket, legacy_packet.data(), static_cast<uint32_t>(legacy_packet.size()),
                        {kUnoPeerPort, token});
         }
@@ -1739,6 +1810,12 @@ std::optional<uint64_t> UnoPeerXuid(std::string_view gamertag) {
   return result;
 }
 
+bool UnoTalking(uint64_t xuid) {
+  std::lock_guard lock(g_talking_mutex);
+  const auto found = g_talking.find(xuid);
+  return found != g_talking.end() &&
+         std::chrono::steady_clock::now() - found->second < std::chrono::milliseconds(350);
+}
 bool UnoVoiceMuted(uint64_t xuid) {
   std::lock_guard lock(g_voice_mutes_mutex);
   return g_voice_mutes.contains(xuid);

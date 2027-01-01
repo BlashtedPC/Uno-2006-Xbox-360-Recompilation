@@ -19,6 +19,8 @@
 #include "net.h"
 #include "uno_social_identity.h"
 
+#include "uno_gamer_zone.h"
+
 namespace rexglue_guide {
 
 using namespace ui;
@@ -109,8 +111,35 @@ void GuideDialog::GamercardRows(std::vector<Row>& rows, Page& page) {
   const bool mine = backend_->signed_in() &&
       (page.profile_xuid ? page.profile_xuid == backend_->me().xuid :
                           !page.arg.empty() && page.arg == backend_->me().gamertag);
+  // A historical alias may be another account's name by now.
+  const auto* name_match = FindFriend(page.arg);
+  const bool stale_name = page.profile_xuid && !mine &&
+      (!page.profile_name_verified || (name_match && name_match->profile.xuid != page.profile_xuid));
   if (!mine) {
-    const auto* friend_info = FindFriend(page.arg);
+    // The invites come first on another player's card.
+    if (!stale_name) {
+      const Friend* f = name_match;
+      rows.push_back(NeedSignIn({.label = "Invite to Game",
+                      .disabled = f && !f->online,
+                      .activate = [this, gt = page.arg] {
+                        const auto owner=CaptureSocialOwner();
+                        if(!owner.Matches(backend_))return;
+                        const std::string session = sessions::HostedSessionId();
+                        if (session.empty()) {
+                          ShowMessage({"Invite to Game", "Host an online lobby first, then invite " + gt + ".", {"OK"}});
+                          return;
+                        }
+                        backend_->SendInvite(gt, session, [this, gt,owner](const Result& r) {
+                          if(!owner.Matches(backend_))return;
+                          if (r.ok) ShowToast({.glyph = Glyph::kInvite, .line1 = "Invite sent", .line2 = "to " + gt});
+                          else ShowMessage({"Invite to Game", r.error, {"OK"}});
+                        });
+                      }}));
+    }
+    rows.push_back(NeedSignIn({.label = "Invite to Party", .activate = [this] {
+                                 NotSupported("Party", "RexLiveless does not currently support party chat.");
+                               }}));
+    const auto* friend_info = name_match;
     const auto xuid = page.profile_xuid ? std::optional(page.profile_xuid) :
                       friend_info ? std::optional(friend_info->profile.xuid) : net::UnoPeerXuid(page.arg);
     if (xuid && *xuid) {
@@ -134,9 +163,7 @@ void GuideDialog::GamercardRows(std::vector<Row>& rows, Page& page) {
   // Historical aliases are safe to display, but the backend's social APIs
   // take a name, not the pinned account ID. Do not send those actions to a
   // reused alias or to a friend entry belonging to a different account.
-  const auto* name_match = FindFriend(page.arg);
-  if (page.profile_xuid && !mine &&
-      (!page.profile_name_verified || (name_match && name_match->profile.xuid != page.profile_xuid))) {
+  if (stale_name) {
     rows.push_back({.label = "Current gamertag unavailable",
                     .sub = "Social actions need the current gamertag for this account.",
                     .disabled = true});
@@ -147,9 +174,25 @@ void GuideDialog::GamercardRows(std::vector<Row>& rows, Page& page) {
   rows.push_back(NeedSignIn({.label = "Games", .glyph = Glyph::kTrophy, .activate = [this, gt = page.arg] {
                                Push({PageKind::kPlayerGames, "Games", gt});
                              }}));
+  if (!mine) {
+    rows.push_back(NeedSignIn({.label = "Compare Achievements", .activate = [this, gt = page.arg] {
+                                 Push({PageKind::kCompareGames, "Compare Achievements", gt});
+                               }}));
+  }
   if (mine) {
     rows.push_back({.label = "Change Gamerpic", .activate = [this] { Push({PageKind::kChangeGamerpic, "Change Gamerpic"}); }});
     rows.push_back({.label = "Edit Motto", .activate = [this] { EditMotto(); }});
+    const uint64_t me = backend_->me().xuid;
+    const int zone = zones::Load(config_.data_dir, me);
+    const auto choose = [this, me](int next) {
+      if (!backend_->signed_in() || backend_->me().xuid != me) return;
+      zones::Save(config_.data_dir, me, next);
+      backend_->SetZone(zones::kNames[next]);
+    };
+    rows.push_back({.label = "Gamer Zone",
+                    .detail = zones::kNames[zone],
+                    .activate = [choose, zone] { choose((zone + 1) % zones::kCount); },
+                    .step = [choose, zone](int d) { choose((zone + d + zones::kCount) % zones::kCount); }});
   } else if (!FindFriend(page.arg)) {
     // Only offer non-friend messaging when the current title has verified the
     // exact account/name association. Recheck after the keyboard closes.
@@ -180,22 +223,6 @@ void GuideDialog::GamercardRows(std::vector<Row>& rows, Page& page) {
   } else {
     const Friend* f = FindFriend(page.arg);
     rows.push_back({.label = "Send Message", .activate = [this, gt = page.arg] { Compose(gt); }});
-    rows.push_back({.label = "Invite to Game",
-                    .disabled = !f || !f->online,
-                    .activate = [this, gt = page.arg] {
-                      const auto owner=CaptureSocialOwner();
-                      if(!owner.Matches(backend_))return;
-                      const std::string session = sessions::HostedSessionId();
-                      if (session.empty()) {
-                        ShowMessage({"Invite to Game", "Host an online lobby first, then invite " + gt + ".", {"OK"}});
-                        return;
-                      }
-                      backend_->SendInvite(gt, session, [this, gt,owner](const Result& r) {
-                        if(!owner.Matches(backend_))return;
-                        if (r.ok) ShowToast({.glyph = Glyph::kInvite, .line1 = "Invite sent", .line2 = "to " + gt});
-                        else ShowMessage({"Invite to Game", r.error, {"OK"}});
-                      });
-                    }});
     rows.push_back({.label = "Remove Friend", .activate = [this, gt = page.arg] {
                       const auto owner=CaptureSocialOwner();
                       if(!owner.Matches(backend_))return;
@@ -217,6 +244,10 @@ void GuideDialog::NotSupported(const std::string& title, const std::string& text
 // Another player's card: the 360's Send Feedback and Report. RexLiveless can't
 // take either yet, so each says so, and every card shows five empty stars.
 void GuideDialog::PlayerReviewRows(std::vector<Row>& rows) {
+  // The 360 showed another player's friends; RexLiveless has no way to ask yet.
+  rows.push_back(NeedSignIn({.label = "View Friends", .activate = [this] {
+                               NotSupported("View Friends", "RexLiveless does not currently support viewing another player's friends.");
+                             }}));
   rows.push_back(NeedSignIn({.label = "Send Feedback", .activate = [this] {
                                NotSupported("Send Feedback", "RexLiveless does not currently support sending player feedback.");
                              }}));

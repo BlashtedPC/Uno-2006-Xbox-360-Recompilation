@@ -44,7 +44,6 @@ class Uno2006Tu5App : public rex::ReXApp {
     if (rex::cvar::GetFlagByName("swap_post_effect") == "fxaa_extreme")
       rex::cvar::SetFlagByName("swap_post_effect", "fxaa");
     rex::cvar::SetFlagByName("anisotropic_override", "-1");
-    rex::cvar::SetFlagByName("uno_voice_chat", "false");
     (void)config;
     uno::SetCameraPreferenceTracking(true);
     rex::cvar::SetFlagByName("fixed_guest_60hz", "true");

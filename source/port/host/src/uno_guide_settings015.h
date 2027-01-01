@@ -91,12 +91,6 @@ class GuideSettings015 {
  void DrawRow(Menu& menu,const Row& r){
    const auto found=REX_SETTINGS().Find(r.key);if(!found)return;const auto& f=*found.value();
    const std::string_view key(r.key);
-   if(key=="uno.voice_chat"){
-     menu.Button("Voice Chat",{.detail="Disabled",.disabled=true});
-     menu.Text("RexLiveless does not currently support voice chat capabilities at this time.",Menu::Tone::kDim);
-     return;
-   }
-   if(key=="uno.voice_chat_volume"||key=="uno.voice_open_mic"||key=="uno.push_to_talk_key")return;
    if(key=="gpu.vulkan.color_vision"||key=="gpu.vulkan.high_contrast"||
       key=="gpu.d3d12.color_vision"||key=="gpu.d3d12.high_contrast"){
      const bool vulkan_key=key.starts_with("gpu.vulkan.");

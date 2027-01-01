@@ -20,6 +20,7 @@
 #include <utility>
 
 #include <SDL3/SDL.h>
+#include <imgui.h>
 #include <rexglue_guide/guide.h>
 #include "thirdparty/rexglue_guide/src/live.h"
 #include "thirdparty/rexglue_guide/src/net.h"
@@ -1052,6 +1053,11 @@ void InstallProgressionMenu() {
               return result;
             };
             static std::string query;
+            // The search lasts while the list is on screen: come back and it's empty.
+            static int shown = 0;
+            const int frame = ImGui::GetFrameCount();
+            if (frame - shown > 2) query.clear();
+            shown = frame;
             menu.TextField("Find country", &query, 32);
             equip("Off", Event::kFlag, CosmeticPreview::Flag, 0, true, !equipped.country_flag, "");
             const auto search = folded(query);

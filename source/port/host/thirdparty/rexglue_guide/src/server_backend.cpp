@@ -174,6 +174,7 @@ Profile ParseProfile(const json& j) {
   p.gamerpic = ProfileGamerpic(j).value_or(0);
   p.gamerscore = j.value("gamerscore", 0u);
   p.motto = j.value("motto", "");
+  if (const auto z = j.find("zone"); z != j.end() && z->is_string()) p.zone = z->get<std::string>();
   for (const char* key : {"created_at", "created", "account_created_at"}) {
     if (const auto field = j.find(key); field != j.end()) p.created_at = ParseAccountCreation(*field);
     if (p.created_at) break;
@@ -353,6 +354,12 @@ class ServerBackend final : public Backend {
     if(!SocialReady())return;
     me_.motto = motto;
     PostSocial("/api/profile", {{"motto", motto}}, nullptr);
+  }
+
+  void SetZone(const std::string& zone) override {
+    if(!SocialReady())return;
+    me_.zone = zone;
+    PostSocial("/api/profile", {{"zone", zone}}, nullptr);
   }
 
   const std::vector<Friend>& friends() const override { return friends_; }

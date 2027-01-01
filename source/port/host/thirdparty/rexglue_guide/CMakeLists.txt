@@ -17,9 +17,13 @@ endfunction()
 
 function(rexglue_guide_attach target)
   set(dir ${CMAKE_CURRENT_FUNCTION_LIST_DIR})
+  if(NOT TARGET uno_apm)
+    add_subdirectory(${dir}/third_party/voice ${CMAKE_BINARY_DIR}/uno_voice EXCLUDE_FROM_ALL)
+  endif()
   set(sources
     ${dir}/src/assets.cpp
     ${dir}/src/audio.cpp
+    ${dir}/src/uno_voice_dsp.cpp
     ${dir}/src/file_picker.cpp
     ${dir}/src/guest.cpp
     ${dir}/src/guide.cpp
@@ -60,6 +64,7 @@ function(rexglue_guide_attach target)
     ${dir}/lang/guide_shaper.cpp
   )
   target_sources(${target} PRIVATE ${sources})
+  target_link_libraries(${target} PRIVATE opus uno_apm)
   # src/assets.cpp includes "<asset>.inc" for each file in assets/: the bytes as
   # a comma-separated list, generated here since #embed needs clang 19.
   set(inc_dir ${CMAKE_BINARY_DIR}/rexglue_guide_assets)
