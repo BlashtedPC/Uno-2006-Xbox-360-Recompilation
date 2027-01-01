@@ -118,6 +118,10 @@ These decks are optional and aren’t included with the recompilation. If you ha
   <strong>Android phones and Android TV:</strong> Open UNO Setup through the RecompLauncher catalog or download the signed UNO Setup APK from Releases.
 </p>
 
+<p align="center">
+  <strong>Supported version:</strong> the Xbox Live Arcade release (title ID <code>584107F3</code>) with Title Update #5.
+</p>
+
 <p align="center"><em>Support for macOS, iOS, and Roku is not planned. I'm focusing on platforms that give players more freedom to build, install, and run UNO on their own terms, not platforms that restrict your technical freedoms.</em></p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
