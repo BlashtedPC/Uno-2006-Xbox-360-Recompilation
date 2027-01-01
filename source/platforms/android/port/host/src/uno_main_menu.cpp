@@ -4274,8 +4274,23 @@ void DrawPrestigeBadge(ImDrawList& draw, ImVec2 center, float scale, unsigned ti
                          ivory, number);
 }
 
+// Draws around the game's speaker bubble: while its player talks, nothing of ours goes in the
+// top right corner of the tile where the game shows it. Units are tile units (75 to a picture).
+template <class Draw>
+void ClearOfSpeaker(ImDrawList& list, ImVec2 tile, float scale, bool video, bool speaking, const Draw& draw) {
+  if (!speaking) return draw();
+  const float left = tile.x + (video ? 88 : 68) * scale, bottom = tile.y + (video ? -3 : 12) * scale;
+  list.PushClipRect({-10000, -10000}, {left, 10000}, true);
+  draw();
+  list.PopClipRect();
+  list.PushClipRect({left, bottom}, {10000, 10000}, true);
+  draw();
+  list.PopClipRect();
+}
+
 void DrawProgressionCard(ImDrawList& layers, ImVec2 top_left, float scale,
-                         const ProgressionAppearance& progress, bool awards = true, bool video = false) {
+                         const ProgressionAppearance& progress, bool awards = true, bool video = false,
+                         bool speaking = false) {
   // The native tile (including its rim) fills 75 pixels in a 960x540 viewport. Webcam video is the game's own larger
   // 4:3 window around the same spot (UnoClassic_Xenon.swf), so everything moves out to its edges.
   const ImVec2 bottom_right{top_left.x + (video ? 95 : 75) * scale, top_left.y + (video ? 71 : 75) * scale};
@@ -4361,7 +4376,7 @@ void DrawProgressionCard(ImDrawList& layers, ImVec2 top_left, float scale,
                          IM_COL32(255, 247, 205, 255), number);
   // One badge a player: the one they picked, else their prestige badge.
   const float badge_scale = 1.05f * scale;
-  const ImVec2 badge_pos{award_column + 3 * scale, top_left.y + 17 * scale};
+  const ImVec2 badge_pos{award_column + 3 * scale, top_left.y + (speaking ? 34 : 17) * scale};
   if (progress.badge != ProgressionBadge::kNone) DrawProgressionBadge(*draw, badge_pos, badge_scale, progress.badge);
   else DrawPrestigeBadge(*draw, badge_pos, badge_scale, progress.prestige_badge);
 }
@@ -4516,43 +4531,6 @@ rexglue_guide::ui::TextureRef LocalLobbyGamerpic(rexglue_guide::ui::Textures& te
   return OwnedMenuGamerpic(textures,profile,"uno-local-fallback");
 }
 
-// The speaker mark on whoever is talking. corner is the picture's top right; unit is one tile unit.
-void DrawTalkingMark(ImDrawList& draw, ImVec2 corner, float unit) {
-  const ImVec2 lo{corner.x - 20 * unit, corner.y + 3 * unit}, hi{corner.x - 3 * unit, corner.y + 20 * unit};
-  draw.AddRectFilled(lo, hi, IM_COL32(14, 12, 24, 235), 4 * unit);
-  draw.AddRect(lo, hi, IM_COL32(110, 232, 120, 255), 4 * unit, 0, 1.4f * unit);
-  const auto at = [&](float x, float y) { return ImVec2{lo.x + x * unit, lo.y + y * unit}; };
-  const ImU32 white = IM_COL32(255, 255, 255, 255);
-  draw.AddRectFilled(at(3, 6), at(5.5f, 11), white);
-  const ImVec2 cone[] = {at(5.5f, 6), at(9, 3), at(9, 14), at(5.5f, 11)};
-  draw.AddConvexPolyFilled(cone, 4, white);
-  for (const float radius : {2.5f, 5.0f}) {
-    draw.PathArcTo(at(9.5f, 8.5f), radius * unit, -0.85f, 0.85f, 8);
-    draw.PathStroke(IM_COL32(110, 232, 120, 255), 0, 1.3f * unit);
-  }
-}
-
-void DrawLobbyTalking(const ImGuiViewport& viewport) {
-  std::array<LobbyCosmeticTile, 4> tiles;
-  {
-    std::lock_guard lock(g_lobby_cosmetics_mutex);
-    if (!g_lobby_cosmetic_scene) return;
-    tiles = g_lobby_cosmetic_tiles;
-  }
-  const float scale = std::min(viewport.Size.x / 960.f, viewport.Size.y / 540.f);
-  if (scale <= 0) return;
-  const ImVec2 origin{viewport.Pos.x + (viewport.Size.x - 960 * scale) * .5f,
-                      viewport.Pos.y + (viewport.Size.y - 540 * scale) * .5f};
-  const auto profile = rexglue_guide::live::Display();
-  for (const auto& tile : tiles) {
-    if (!tile.xuid || !rexglue_guide::net::UnoTalking(tile.xuid == profile.identity.xuid ? 0 : tile.xuid)) continue;
-    const auto side = std::min(tile.photo_extent.x, tile.photo_extent.y) * scale;
-    if (side < 4) continue;
-    DrawTalkingMark(*ImGui::GetBackgroundDrawList(),
-                    {origin.x + tile.photo.x * scale + side, origin.y + tile.photo.y * scale}, side / 75.f);
-  }
-}
-
 void DrawLobbyCosmetics(const ImGuiViewport& viewport, rexglue_guide::ui::Textures& textures,
                         const ProgressionAppearance& local) {
   const bool show_cosmetics = CosmeticsVisible();
@@ -4653,13 +4631,16 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
   const auto local = CurrentProgressionAppearance();
   const bool show_cosmetics = CosmeticsVisible();
   auto& draw = *ImGui::GetBackgroundDrawList();
-  const auto draw_tile = [&](ImVec2 position, const MatchGamerpic& tile, const ProgressionAppearance& style, bool video) {
+  const auto draw_tile = [&](ImVec2 position, const MatchGamerpic& tile, const ProgressionAppearance& style, bool video,
+                             bool speaking) {
     const auto visible = show_cosmetics ? style : ProgressionAppearance{.level = style.level};
-    DrawProgressionCard(draw, position, scale, visible, true, video);
+    ClearOfSpeaker(draw, position, scale, video, speaking, [&] {
+    DrawProgressionCard(draw, position, scale, visible, true, video, speaking);
     DrawCountryFlag(textures, draw,
                     video ? ImVec2{position.x - 21 * scale, position.y - 15 * scale} : position, scale,
                     visible.country_flag);
     DrawNameplate(draw, position, scale, tile.gamertag, visible, tile.name_width);
+    });
   };
   const ImVec2 origin{viewport.Pos.x + (viewport.Size.x - 960 * scale) / 2,
                       viewport.Pos.y + (viewport.Size.y - 540 * scale) / 2};
@@ -4777,11 +4758,7 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
         SDL_Log("UNO Android tile route: allowed=%d live=%d avatar=%d stock_visible=%d owner=%d tag=%d drawn=%d",camera_allowed,camera,painted,tile.picture_visible,signed_in,tag_match,fallback_drawn);
       }
 #endif
-      draw_tile(top_left, tile, local, camera || tile.video);
-      if (rexglue_guide::net::UnoTalking(0)) {
-        const bool wide = camera || tile.video;
-        DrawTalkingMark(draw, {top_left.x + (wide ? 95 : 75) * scale, top_left.y - (wide ? 15 : 0) * scale}, scale);
-      }
+      draw_tile(top_left, tile, local, camera || tile.video, rexglue_guide::net::UnoTalking(0));
       continue;
     }
     const auto& peer = peer_views[seat];
@@ -4790,17 +4767,16 @@ bool DrawMatchProgression(const ImGuiViewport& viewport, uint64_t scene,
       const auto frame=textures.RgbaShared("uno-peer-avatar-"+std::to_string(seat),pixels,pixels->rgba.data(),
            rexglue_guide::net::UnoAvatarFrame::kSide,rexglue_guide::net::UnoAvatarFrame::kSide);
       const float inset = 2 * scale;
-      if (frame) draw.AddImage(frame, {top_left.x+inset,top_left.y+inset},
-          {top_left.x+75*scale-inset,top_left.y+75*scale-inset});
+      if (frame) ClearOfSpeaker(draw, top_left, scale, tile.video, rexglue_guide::net::UnoTalking(peer->xuid), [&] {
+        draw.AddImage(frame, {top_left.x+inset,top_left.y+inset},
+            {top_left.x+75*scale-inset,top_left.y+75*scale-inset});
+      });
     }
     const auto& cosmetic = peer->appearance;
     const ProgressionAppearance appearance{
         cosmetic.level, static_cast<ProgressionBadge>(cosmetic.badge), static_cast<ProgressionFrame>(cosmetic.frame),
         cosmetic.prestige, cosmetic.prestige_badge, cosmetic.country_flag, cosmetic.nameplate};
-    draw_tile(top_left, tile, appearance, tile.video);
-    if (rexglue_guide::net::UnoTalking(peer->xuid))
-      DrawTalkingMark(draw, {top_left.x + (tile.video ? 95 : 75) * scale,
-                             top_left.y - (tile.video ? 15 : 0) * scale}, scale);
+    draw_tile(top_left, tile, appearance, tile.video, rexglue_guide::net::UnoTalking(peer->xuid));
     // Preserve the peer identity from the same snapshot used for its cosmetics.
     {
       // With video, inside the bottom left corner of the picture.
@@ -5659,7 +5635,6 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
     DrawClock(*viewport, main_menu && !guide_open, true, hud_safe);
     if(display_scene==kMatchVtable&&!guide_open){DrawCardCounter(*viewport,scene);}
   }
-  if (!guide_open && display_scene == kGameLobbyVtable) DrawLobbyTalking(*viewport);
   if (g_offline_wheel.valid && (display_scene != kMatchVtable || guide_open || paused)) {
     TraceGamerpic("table overlay off: screen=" + std::to_string(display_scene) +
                   " guide=" + std::to_string(guide_open) + " paused=" + std::to_string(paused));
@@ -6477,3 +6452,30 @@ Java_com_blashted_unorecomp_android_UnoActivity_nativeDiscordReady(JNIEnv*,jclas
   uno::g_discord_android_ready.Publish(epoch,ready==JNI_TRUE);
 }
 #endif
+
+// The game's own speaker icons (lobby and table) ask this per-player object whether the player is
+// talking and has voice. Also say yes while our voice chat hears them. XUID is at +40.
+namespace {
+bool HeardByRexLiveless(uint64_t xuid) {
+  if (!xuid) return false;
+  if (rexglue_guide::net::UnoTalking(xuid)) return true;
+  // Our own microphone is filed under 0.
+  return rexglue_guide::net::UnoTalking(0) && rexglue_guide::live::Display().identity.xuid == xuid;
+}
+}  // namespace
+
+REX_HOOK_RAW(sub_92102800) {  // IsTalking
+  if (ctx.r3.u32 && HeardByRexLiveless(REX_LOAD_U64(ctx.r3.u32 + 40))) {
+    ctx.r3.u64 = 1;
+    return;
+  }
+  __imp__sub_92102800(ctx, base);
+}
+
+REX_HOOK_RAW(sub_92102838) {  // HasVoice
+  if (ctx.r3.u32 && HeardByRexLiveless(REX_LOAD_U64(ctx.r3.u32 + 40))) {
+    ctx.r3.u64 = 1;
+    return;
+  }
+  __imp__sub_92102838(ctx, base);
+}
