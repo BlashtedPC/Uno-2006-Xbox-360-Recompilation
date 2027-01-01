@@ -514,7 +514,13 @@ NavInput Input::Poll(float dt, bool text_entry, int controller) {
   // every pad.
   bool fresh = false;
   const Pad own = controller >= 0 && controller < 4 ? GamePad(controller, &fresh) : Pad{};
-  const Pad pads = fresh ? own : Merge(sdl, GamePad(-1));
+  // That read is blank while the Guide is one the game asked for (the runtime keeps input from the
+  // game then), so when every read is blank the Guide's own reading counts. Another player's
+  // buttons show in the game's reads otherwise, and stay theirs.
+  const Pad all = GamePad(-1);
+  const bool blank = all.lx == 0 && all.ly == 0 && all.lt == 0 && all.rt == 0 &&
+                     std::none_of(std::begin(all.buttons), std::end(all.buttons), [](bool b) { return b; });
+  const Pad pads = fresh && !blank ? own : Merge(sdl, all);
   // The app's keyboard pad joins in unless another controller drives the
   // Guide, and never while typing (its keys are letters then). It counts as
   // the keyboard, not a pad, for the hints shown.
