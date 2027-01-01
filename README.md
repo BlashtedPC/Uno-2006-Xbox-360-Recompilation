@@ -12,7 +12,7 @@
 
 ---
 
-<h2 align="center">RexLiveless, Multiplayer, Leaderboards, Achievements, Progression, and Challenges</h2>
+<h2 align="center">RexLiveless, Multiplayer, Voice Chat, Leaderboards, Achievements, Progression, and Challenges</h2>
 
 - The **RexLiveless Guide** brings back customizable profiles and gamerpics, friends lists, messaging, notifications, game invites, auto sign-in, and customizable Guide themes. Messages are kept as one chat per friend, and Guide pop-ups open with a click or a tap. Open Friends and Achievements directly from UNO’s menus or via the Guide. On Windows and Linux, press the tilde key (`~`) or your controller’s **Guide** button to open the **RexLiveless Guide**. You can change the keyboard shortcut in **Keyboard & Mouse → RexLiveless Guide**. On Android phones, tap the on-screen **RexLiveless Guide** button. 
 - More of the 360 Guide is back in its original places: your controller’s battery level at the top of the Guide (a plug if it reports none), a gamertag on a gold line with your years on RexLiveless, plus **Party**, **Clubs**, **Send Feedback**, **Report Player** and a five-star rating. These last five are **not supported yet**: RexLiveless has no party chat, clubs, feedback or reporting, so the menus say so and every player shows five grey stars.
