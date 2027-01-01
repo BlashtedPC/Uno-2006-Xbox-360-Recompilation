@@ -1041,8 +1041,14 @@ void InstallProgressionMenu() {
             static const auto order = [] {
               std::array<unsigned, kCountryFlagNames.size()> ids{};
               for (unsigned i = 0; i < ids.size(); ++i) ids[i] = i + 1;
-              std::sort(ids.begin(), ids.end(),
-                        [](unsigned a, unsigned b) { return kCountryFlagNames[a - 1] < kCountryFlagNames[b - 1]; });
+              // United States, Canada and United Kingdom first, everything else A to Z.
+              const auto rank = [](std::string_view name) {
+                return name == "United States (US)" ? 0 : name == "Canada (CA)" ? 1 : name == "United Kingdom (GB)" ? 2 : 3;
+              };
+              std::sort(ids.begin(), ids.end(), [rank](unsigned a, unsigned b) {
+                const auto left = kCountryFlagNames[a - 1], right = kCountryFlagNames[b - 1];
+                return rank(left) != rank(right) ? rank(left) < rank(right) : left < right;
+              });
               return ids;
             }();
             const auto folded = [](std::string_view text) {
