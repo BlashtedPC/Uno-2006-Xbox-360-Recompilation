@@ -176,8 +176,15 @@ final class CatalogLaunch {
         } catch (Exception unavailable) { return false; }
     }
 
+    // Setup raises the flag before the game exists, and a player may never reach the menu report
+    // that clears it. So it only counts against the install it was raised for.
     static boolean needsRepair(Context context) {
-        return context.getSharedPreferences("unoLauncher",Context.MODE_PRIVATE).getBoolean("needsRepair",false);
+        final android.content.SharedPreferences p=context.getSharedPreferences("unoLauncher",Context.MODE_PRIVATE);
+        return p.getBoolean("needsRepair",false) && p.getLong("repairInstall",-1)==installTime(context);
+    }
+    private static long installTime(Context context) {
+        try { return context.getPackageManager().getPackageInfo(GAME,0).lastUpdateTime; }
+        catch (PackageManager.NameNotFoundException absent) { return 0; }
     }
 
     static void setupIcon(Context context,boolean visible) {
@@ -202,7 +209,7 @@ final class CatalogLaunch {
                 }
             }
             context.getSharedPreferences("unoLauncher",Context.MODE_PRIVATE).edit()
-                .putBoolean("needsRepair",visible).apply();
+                .putBoolean("needsRepair",visible).putLong("repairInstall",installTime(context)).apply();
         } catch (IllegalArgumentException unavailable) {
             android.util.Log.w("UNOSetup","Launcher entry could not be updated.",unavailable);
         }

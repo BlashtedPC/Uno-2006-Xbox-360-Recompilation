@@ -50,7 +50,7 @@
     "platforms/android/android/game/UnoUpdates.java": "fa83d24bb3b8e88f4d51cb1cfbded9859387c73755f0892194a68e2f65fed440",
     "platforms/android/android/game/com/recomplauncher/savedoor/RecompSaveDoor.java": "db4df9b06eeca9f3a594304b565bf896706fba22e5a220f416feaaf6b508fe3c",
     "platforms/android/android/game/recomplauncher.json": "8944e409b7ef73b8d413c7de44131ee016fe9495745c4d3b6a7990000e0610af",
-    "platforms/android/android/setup/CatalogLaunch.java": "7f5a11b40a58028d72d6147075ff2f85741a0859b3540c28c2a7ebdef9888ed6",
+    "platforms/android/android/setup/CatalogLaunch.java": "bfe73bd04099b58bbdc102ba0b851f0c16d8a9910977ef4b70d1a9db603367c4",
     "platforms/android/android/setup/CompilerWorkerClient.java": "dcaf1f3213df01d8659ba4ce87b2ea6eeee953e3adbb5a6197b00a87c1e654d2",
     "platforms/android/android/setup/LauncherStateProvider.java": "4d94c82fe600e9190aab80ea672ffc894ccee452f9d93cfc3716e87cfa624388",
     "platforms/android/android/setup/LocalApkIdentity.java": "00fb09880d56d303055b5daa4a66e782cd5daa907dceacd84f981a06b16d9622",
