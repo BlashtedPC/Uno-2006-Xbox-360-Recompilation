@@ -5214,7 +5214,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   if (!guide_open && display_scene == kPlayerSettingsVtable) DrawPlayerSettingsGamerpic(stage, prompt_textures_);
   if (layout || display_scene == kMatchVtable || paused) {
     const bool main_menu = layout == &kMainMenuLayout;
-    DrawClock(picture, main_menu && !guide_open, true);
+    DrawClock(picture, main_menu, true);
     if(display_scene==kMatchVtable&&!guide_open){DrawCardCounter(stage,scene);}
   }
   // No cosmetics in the lobby (Bradley): they cover its Wins, Losses and Rank. They show at the table.

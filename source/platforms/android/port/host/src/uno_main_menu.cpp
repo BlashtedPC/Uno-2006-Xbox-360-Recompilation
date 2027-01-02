@@ -5632,7 +5632,7 @@ void MainMenuDialog::OnDraw(ImGuiIO& io) {
   if (layout || display_scene == kMatchVtable || paused) {
     const bool main_menu = layout == &kMainMenuLayout;
 #endif
-    DrawClock(*viewport, main_menu && !guide_open, true, hud_safe);
+    DrawClock(*viewport, main_menu, true, hud_safe);
     if(display_scene==kMatchVtable&&!guide_open){DrawCardCounter(*viewport,scene);}
   }
   if (g_offline_wheel.valid && (display_scene != kMatchVtable || guide_open || paused)) {
