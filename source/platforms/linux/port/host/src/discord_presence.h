@@ -82,12 +82,15 @@ inline bool Opaque(std::string_view s) {
                      (c>='0'&&c<='9') || c=='-' || c=='_')) return false;
     return true;
 }
+// Discord's two lines.
+struct Lines { std::string details, state; };
 struct PublicPresence {
     Scene scene=Scene::unknown;
     uint32_t round=0;
     std::optional<Grant> grant;
     unsigned players=0;
     unsigned capacity=0;
+    std::string details, state;
     bool operator==(const PublicPresence&) const = default;
 };
 inline bool Eligible(Settings settings,Scene scene,Host host) {
@@ -128,7 +131,7 @@ class PresenceController {
 public:
     explicit PresenceController(Transport& wire,JoinService* joins=nullptr)
         : wire_(wire),joins_(joins) {}
-    void Tick(Settings settings,Scene scene,Host host,Clock::time_point now,uint32_t round=0) {
+    void Tick(Settings settings,Scene scene,Host host,Clock::time_point now,uint32_t round=0,Lines lines={}) {
         wire_.Pump();
         if(!settings.presence) {
             Withdraw();
@@ -138,6 +141,9 @@ public:
         if(!eligible && eligible_) joins_->RevokeHostGrant();
         eligible_=eligible;
         auto current=Compose(settings,scene,host,eligible?joins_->CurrentHostGrant(now):std::nullopt,now,round);
+        // The title's own lines when it has set its presence; our coarse ones until then.
+        if(lines.details.empty() && scene!=Scene::unknown) lines={std::string(Label(scene)),StateLabel(scene,round)};
+        current.details=std::move(lines.details); current.state=std::move(lines.state);
         dirty_=wire_.DeliveryFailed() || dirty_;
         if(sent_ && sent_->grant && (!current.grant || current.grant->invite!=sent_->grant->invite)) {
             // Withdraw stale host grant immediately, even during publish throttling.

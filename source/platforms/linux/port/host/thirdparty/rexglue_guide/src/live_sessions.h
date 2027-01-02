@@ -60,4 +60,7 @@ void RefreshFriendSessions();
 std::string HostGamertag(uint64_t xuid);
 social::NameEvidence VerifiedHostName(uint64_t viewer, uint64_t owner, std::string_view name);
 
+// The integer value of a context or property the title set, or false.
+bool TitleValue(uint32_t id, uint32_t* value);
+
 }  // namespace rexglue_guide::sessions

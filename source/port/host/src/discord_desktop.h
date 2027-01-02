@@ -22,16 +22,16 @@ public:
         auto file=dir/L"uno_discord_provider.dll";
         result->module_=LoadLibraryExW(file.c_str(),nullptr,LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
         if(!result->module_) return {};
-        auto entry=reinterpret_cast<UnoDiscordProviderEntry>(GetProcAddress(result->module_,"UnoGetDiscordProviderV2"));
+        auto entry=reinterpret_cast<UnoDiscordProviderEntry>(GetProcAddress(result->module_,"UnoGetDiscordProviderV3"));
 #else
         auto file=dir/"libuno_discord_provider.so";
         result->module_=dlopen(file.c_str(),RTLD_NOW|RTLD_LOCAL|RTLD_NODELETE);
         if(!result->module_) return {};
-        auto entry=reinterpret_cast<UnoDiscordProviderEntry>(dlsym(result->module_,"UnoGetDiscordProviderV2"));
+        auto entry=reinterpret_cast<UnoDiscordProviderEntry>(dlsym(result->module_,"UnoGetDiscordProviderV3"));
 #endif
         if(!entry) return {};
         auto api=entry();
-        if(!api || api->version!=2 || api->size!=sizeof(UnoDiscordProviderV2) || !api->create || !api->pump || !api->publish || !api->clear || !api->failed || !api->destroy) return {};
+        if(!api || api->version!=3 || api->size!=sizeof(UnoDiscordProviderV3) || !api->create || !api->pump || !api->publish || !api->clear || !api->failed || !api->destroy) return {};
 #ifdef _WIN32
         // The SDK may finish its callback asynchronously. Keep the validated
         // provider text mapped for the process lifetime even after opt-out.
@@ -53,7 +53,7 @@ public:
     }
     void Pump() override { api_->pump(client_); }
     void Clear() override { api_->clear(client_); }
-    void Publish(const PublicPresence& p) override { api_->publish(client_,static_cast<uint32_t>(p.scene),p.round); }
+    void Publish(const PublicPresence& p) override { api_->publish(client_,p.details.c_str(),p.state.c_str()); }
     bool DeliveryFailed() override { return api_->failed(client_); }
 private:
     DesktopWire()=default;
@@ -62,12 +62,13 @@ private:
 #else
     void* module_=nullptr;
 #endif
-    const UnoDiscordProviderV2* api_=nullptr;
+    const UnoDiscordProviderV3* api_=nullptr;
     void* client_=nullptr;
 };
 class DesktopPresence {
 public:
-    void Tick(bool enabled,Scene scene,const std::filesystem::path& dir,Clock::time_point now=Clock::now(),uint32_t round=0) {
+    void Tick(bool enabled,Scene scene,const std::filesystem::path& dir,Clock::time_point now=Clock::now(),uint32_t round=0,
+              Lines lines={}) {
         if (!enabled) { Stop(); return; }
         if (!controller_) {
             const auto id=ApplicationId(UNO_DISCORD_APPLICATION_ID);
@@ -77,7 +78,7 @@ public:
             if(!wire_) return;
             controller_=std::make_unique<PresenceController>(*wire_);
         }
-        controller_->Tick({true,false},scene,{},now,round);
+        controller_->Tick({true,false},scene,{},now,round,std::move(lines));
     }
     void Stop() {
         if(controller_) controller_->Withdraw();

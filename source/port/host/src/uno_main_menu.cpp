@@ -4958,10 +4958,36 @@ void MainMenuDialog::SyncLauncherAchievements() {
 
 #if defined(UNO_HAS_DISCORD_SOCIAL_SDK)
 static discord::DesktopPresence& UnoDiscordPresence() { static discord::DesktopPresence instance; return instance; }
+// The presence lines and values from the title's own Xbox Live data: context 0x8001 picks the
+// line, context 4 the game type, and three properties give the round and score.
+static discord::Lines UnoRichPresence() {
+  const auto value = [](uint32_t id, uint32_t* out) { return rexglue_guide::sessions::TitleValue(id, out); };
+  uint32_t mode = 0;
+  if (!value(0x8001, &mode) || mode > 3) return {};
+  if (mode == 0) return {"Game Menus", ""};
+  if (mode == 1) return {"Game Lobby", "Waiting to play"};
+  static constexpr const char* kTypes[] = {"Standard", "Partner", "Elimination"};
+  uint32_t type = 0, round = 0, score = 0, goal = 0;
+  std::string details = value(4, &type) && type < 3 ? std::string(kTypes[type]) + " - " : std::string();
+  details += mode == 2 ? "Single Player" : "Multiplayer";
+  std::string state;
+  if (value(0x1000001A, &round) && value(0x1000001D, &score) && value(0x10000012, &goal))
+    state = "Round " + std::to_string(round) + " Score " + std::to_string(score) + "/" + std::to_string(goal);
+  return {details, state};
+}
+static discord::Lines LoggedRichPresence() {
+  auto lines = UnoRichPresence();
+  static std::string logged;
+  if (const auto now = lines.details + " | " + lines.state; logged != now) {
+    logged = now;
+    REXSYS_INFO("UNO Discord status: {}", now);
+  }
+  return lines;
+}
 static void UpdateUnoDiscordPresence() {
   const auto activity=g_discord_activity.load(std::memory_order_relaxed);
   UnoDiscordPresence().Tick((uno::menu015::Text("uno_discord_presence")=="true"),
-    discord::ActivityScene(activity),rex::platform::GetExecutableFolder(),discord::Clock::now(),discord::ActivityRound(activity));
+    discord::ActivityScene(activity),rex::platform::GetExecutableFolder(),discord::Clock::now(),discord::ActivityRound(activity),LoggedRichPresence());
 }
 namespace {
 struct PresencePulse {

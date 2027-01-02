@@ -21,7 +21,8 @@
 - **Hide Notifications** *(new in 2.4.0)* turns off message, game invite and friend request pop-ups. Everything still waits for you in the Guide.
 - Revisit players from your online matches under **Social → Recent Players**. Open **Games & Apps → Progression** to see your level, ranked placement when available, match record, and achievement progress.
 - Windows, Linux, and Android builds use the same matchmaking and hosting pool, allowing for live cross-play between platforms. 
-- **In-game voice chat** *(new in 2.5.0)*: clear 48 kHz voice (Opus), echo cancellation, noise suppression and automatic volume, with a speaker icon on whoever is talking. Turn it on in the game settings, then hold **T** to talk or switch on Open Microphone. Android uses the open microphone. You can limit it to friends, change its volume or mute a player. Players on older versions are still heard, at lower quality.
+- **Discord status** *(Windows and Linux)*: shows what UNO showed on Xbox Live, including the game type, round and score.
+- **In-game voice chat** *(new in 2.5.0)*: clear 48 kHz voice (Opus), echo cancellation, noise suppression and automatic volume, with a speaker icon on whoever is talking. It is on by default: hold **T** to talk or switch on Open Microphone. Android uses the open microphone, so your microphone is live while you play with others. You can turn it off, limit it to friends, change its volume or mute a player. Players on older versions are still heard, at lower quality.
 - Online play needs the latest version of UNO. Offline play works on any version.
 - Compare scores with friends and see where you rank on the worldwide leaderboards through RexLiveless and RecompLauncher integration (if used). 
 - Unlock the original UNO achievements through RexLiveless and RecompLauncher (if used). 

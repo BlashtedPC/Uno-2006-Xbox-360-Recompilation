@@ -17,7 +17,7 @@
 
 namespace uno_update {
 
-inline constexpr std::string_view kVersion = "2.5.0";
+inline constexpr std::string_view kVersion = "2.5.1";
 using Version = std::array<unsigned, 3>;
 inline constexpr Version kCurrent{2, 4, 0};
 static_assert(kVersion == "2.4.0", "set kCurrent to the same release as kVersion");

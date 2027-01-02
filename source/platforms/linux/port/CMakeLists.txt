@@ -80,7 +80,7 @@ if(UNO_FULL_HOST)
   foreach(target uno_2006_tu5_common uno_2006_tu5)
     target_include_directories(${target} PRIVATE "${HOST}" "${HOST}/src" "${GUIDE}/include" "${GUIDE}/src" "${GUIDE}/third_party"
       "${UNO_GUIDE_ASSET_INCLUDES}" "${PINNED_SDK_SOURCE}/src" "${PINNED_SDK_SOURCE}/thirdparty" "${CMAKE_CURRENT_SOURCE_DIR}/portable-deps" "${ACH}/include")
-    target_compile_definitions(${target} PRIVATE UNO_TU5_BUILD_VERSION="2.5.0" _CRT_SECURE_NO_WARNINGS)
+    target_compile_definitions(${target} PRIVATE UNO_TU5_BUILD_VERSION="2.5.1" _CRT_SECURE_NO_WARNINGS)
     target_compile_options(${target} PRIVATE -include "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/uno_2006_tu5_init.h")
   endforeach()
     target_link_libraries(uno_2006_tu5 PRIVATE rl_achievements SDL3::SDL3-shared)

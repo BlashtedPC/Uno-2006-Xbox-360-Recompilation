@@ -948,6 +948,14 @@ bool WriteSearchResult(const json& s, uint32_t res_ptr, ResultSpace& space, cons
 
 }  // namespace
 
+bool TitleValue(uint32_t id, uint32_t* value) {
+  std::lock_guard lock(g_mutex);
+  const auto it = g_attrs.find(id);
+  if (it == g_attrs.end() || (!it->second.context && it->second.type != 1)) return false;
+  *value = Load32(it->second.value);
+  return true;
+}
+
 void RegisterUnoMatchResult(std::function<bool(uint64_t, std::optional<bool>)> callback) {
   std::lock_guard lock(g_mutex);
   g_uno_match_result = std::move(callback);
